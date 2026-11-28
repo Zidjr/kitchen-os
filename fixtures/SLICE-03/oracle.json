@@ -1,0 +1,3336 @@
+{
+  "schema_version": "SLICE-03-v1",
+  "constants": {
+    "DEFAULT_TOLERANCE_G": 10,
+    "STANDARD_PROTEIN_PORTION_G": 30,
+    "AISLE_ORDER": [
+      "PRODUCE",
+      "DAIRY_AND_EGGS",
+      "MEAT_POULTRY_FISH",
+      "PANTRY_DRY_GOODS",
+      "SPICES_AND_OILS"
+    ],
+    "DEFAULT_FX_RATES_TO_EGP": {
+      "EGP": 1.0,
+      "USD": 50.0,
+      "EUR": 54.0
+    }
+  },
+  "egypt_nov_2026_staples": {
+    "catalog": {
+      "ing_foul_dry": {
+        "id": "ing_foul_dry",
+        "name": "Dry Fava Beans (Foul)",
+        "name_ar": "فول تدميس جاف",
+        "shelf_type": "STABLE",
+        "aisle": "PANTRY_DRY_GOODS",
+        "std_pack_g": 500,
+        "region_price_per_kg": 63.0,
+        "currency": "EGP",
+        "protein_100g": 26.1,
+        "fat_100g": 1.5,
+        "kcal_100g": 341.0,
+        "tolerance_g": 10
+      },
+      "ing_lentils_dry": {
+        "id": "ing_lentils_dry",
+        "name": "Dry Red Lentils (Adas)",
+        "name_ar": "عدس أصفر جاف",
+        "shelf_type": "STABLE",
+        "aisle": "PANTRY_DRY_GOODS",
+        "std_pack_g": 500,
+        "region_price_per_kg": 67.0,
+        "currency": "EGP",
+        "protein_100g": 24.6,
+        "fat_100g": 1.1,
+        "kcal_100g": 352.0,
+        "tolerance_g": 10
+      },
+      "ing_quraish_loose": {
+        "id": "ing_quraish_loose",
+        "name": "Loose Quraish Cheese",
+        "name_ar": "جبنة قريش سايبة",
+        "shelf_type": "PERISHABLE",
+        "aisle": "DAIRY_AND_EGGS",
+        "std_pack_g": 250,
+        "region_price_per_kg": 85.0,
+        "currency": "EGP",
+        "protein_100g": 17.0,
+        "fat_100g": 1.5,
+        "kcal_100g": 98.0,
+        "tolerance_g": 10
+      },
+      "ing_quraish_tub": {
+        "id": "ing_quraish_tub",
+        "name": "Packaged Quraish Cheese (250g tub)",
+        "name_ar": "جبنة قريش علبة ٢٥٠ جم",
+        "shelf_type": "PERISHABLE",
+        "aisle": "DAIRY_AND_EGGS",
+        "std_pack_g": 250,
+        "region_price_per_kg": 130.0,
+        "currency": "EGP",
+        "protein_100g": 17.0,
+        "fat_100g": 1.5,
+        "kcal_100g": 98.0,
+        "tolerance_g": 10
+      },
+      "ing_tuna_shredded": {
+        "id": "ing_tuna_shredded",
+        "name": "Value Shredded Canned Tuna (140g)",
+        "name_ar": "تونة مفتتة علبة ١٤٠ جم",
+        "shelf_type": "STABLE",
+        "aisle": "PANTRY_DRY_GOODS",
+        "std_pack_g": 140,
+        "region_price_per_kg": 150.0,
+        "currency": "EGP",
+        "protein_100g": 21.0,
+        "fat_100g": 1.0,
+        "kcal_100g": 100.0,
+        "tolerance_g": 10
+      },
+      "ing_eggs_carton": {
+        "id": "ing_eggs_carton",
+        "name": "Eggs (30-Egg Carton)",
+        "name_ar": "بيض (طبق ٣٠ بيضة)",
+        "shelf_type": "PERISHABLE",
+        "aisle": "DAIRY_AND_EGGS",
+        "std_pack_g": 1500,
+        "region_price_per_kg": 88.34,
+        "currency": "EGP",
+        "protein_100g": 12.6,
+        "fat_100g": 9.5,
+        "kcal_100g": 143.0,
+        "tolerance_g": 10
+      },
+      "ing_chicken_breast_baneh": {
+        "id": "ing_chicken_breast_baneh",
+        "name": "Boneless Chicken Breast (Baneh)",
+        "name_ar": "صدور دجاج مخلية (بانية)",
+        "shelf_type": "PERISHABLE",
+        "aisle": "MEAT_POULTRY_FISH",
+        "std_pack_g": 500,
+        "region_price_per_kg": 215.0,
+        "currency": "EGP",
+        "protein_100g": 22.5,
+        "fat_100g": 2.6,
+        "kcal_100g": 120.0,
+        "tolerance_g": 10
+      },
+      "ing_greek_yogurt": {
+        "id": "ing_greek_yogurt",
+        "name": "Branded Greek Yogurt (170g cup)",
+        "name_ar": "زبادي يوناني علبة ١٧٠ جم",
+        "shelf_type": "PERISHABLE",
+        "aisle": "DAIRY_AND_EGGS",
+        "std_pack_g": 170,
+        "region_price_per_kg": 200.0,
+        "currency": "EGP",
+        "protein_100g": 9.0,
+        "fat_100g": 2.0,
+        "kcal_100g": 75.0,
+        "tolerance_g": 10
+      }
+    },
+    "evaluations_egp": {
+      "ing_foul_dry": {
+        "ingredient_id": "ing_foul_dry",
+        "name": "Dry Fava Beans (Foul)",
+        "name_ar": "فول تدميس جاف",
+        "currency": "EGP",
+        "price_per_kg": 63.0,
+        "pack_price": 31.5,
+        "protein_per_pack_g": 130.5,
+        "cost_per_30g_protein": 7.241379,
+        "fat_per_30g_protein_g": 1.724138,
+        "kcal_per_30g_protein": 391.954023
+      },
+      "ing_lentils_dry": {
+        "ingredient_id": "ing_lentils_dry",
+        "name": "Dry Red Lentils (Adas)",
+        "name_ar": "عدس أصفر جاف",
+        "currency": "EGP",
+        "price_per_kg": 67.0,
+        "pack_price": 33.5,
+        "protein_per_pack_g": 123.0,
+        "cost_per_30g_protein": 8.170732,
+        "fat_per_30g_protein_g": 1.341463,
+        "kcal_per_30g_protein": 429.268293
+      },
+      "ing_quraish_loose": {
+        "ingredient_id": "ing_quraish_loose",
+        "name": "Loose Quraish Cheese",
+        "name_ar": "جبنة قريش سايبة",
+        "currency": "EGP",
+        "price_per_kg": 85.0,
+        "pack_price": 21.25,
+        "protein_per_pack_g": 42.5,
+        "cost_per_30g_protein": 15.0,
+        "fat_per_30g_protein_g": 2.647059,
+        "kcal_per_30g_protein": 172.941176
+      },
+      "ing_quraish_tub": {
+        "ingredient_id": "ing_quraish_tub",
+        "name": "Packaged Quraish Cheese (250g tub)",
+        "name_ar": "جبنة قريش علبة ٢٥٠ جم",
+        "currency": "EGP",
+        "price_per_kg": 130.0,
+        "pack_price": 32.5,
+        "protein_per_pack_g": 42.5,
+        "cost_per_30g_protein": 22.941176,
+        "fat_per_30g_protein_g": 2.647059,
+        "kcal_per_30g_protein": 172.941176
+      },
+      "ing_tuna_shredded": {
+        "ingredient_id": "ing_tuna_shredded",
+        "name": "Value Shredded Canned Tuna (140g)",
+        "name_ar": "تونة مفتتة علبة ١٤٠ جم",
+        "currency": "EGP",
+        "price_per_kg": 150.0,
+        "pack_price": 21.0,
+        "protein_per_pack_g": 29.4,
+        "cost_per_30g_protein": 21.428571,
+        "fat_per_30g_protein_g": 1.428571,
+        "kcal_per_30g_protein": 142.857143
+      },
+      "ing_eggs_carton": {
+        "ingredient_id": "ing_eggs_carton",
+        "name": "Eggs (30-Egg Carton)",
+        "name_ar": "بيض (طبق ٣٠ بيضة)",
+        "currency": "EGP",
+        "price_per_kg": 88.34,
+        "pack_price": 132.51,
+        "protein_per_pack_g": 189.0,
+        "cost_per_30g_protein": 21.033333,
+        "fat_per_30g_protein_g": 22.619048,
+        "kcal_per_30g_protein": 340.47619
+      },
+      "ing_chicken_breast_baneh": {
+        "ingredient_id": "ing_chicken_breast_baneh",
+        "name": "Boneless Chicken Breast (Baneh)",
+        "name_ar": "صدور دجاج مخلية (بانية)",
+        "currency": "EGP",
+        "price_per_kg": 215.0,
+        "pack_price": 107.5,
+        "protein_per_pack_g": 112.5,
+        "cost_per_30g_protein": 28.666667,
+        "fat_per_30g_protein_g": 3.466667,
+        "kcal_per_30g_protein": 160.0
+      },
+      "ing_greek_yogurt": {
+        "ingredient_id": "ing_greek_yogurt",
+        "name": "Branded Greek Yogurt (170g cup)",
+        "name_ar": "زبادي يوناني علبة ١٧٠ جم",
+        "currency": "EGP",
+        "price_per_kg": 200.0,
+        "pack_price": 34.0,
+        "protein_per_pack_g": 15.3,
+        "cost_per_30g_protein": 66.666667,
+        "fat_per_30g_protein_g": 6.666667,
+        "kcal_per_30g_protein": 250.0
+      }
+    },
+    "baneh_only_130g_protein_30d_cost_egp": 3726.666667,
+    "zero_protein_olive_oil_eval": {
+      "ingredient_id": "ing_olive_oil",
+      "name": "Extra Virgin Olive Oil",
+      "name_ar": "زيت زيتون بكر ممتاز",
+      "currency": "EGP",
+      "price_per_kg": 400.0,
+      "pack_price": 200.0,
+      "protein_per_pack_g": 0.0,
+      "cost_per_30g_protein": null,
+      "fat_per_30g_protein_g": null,
+      "kcal_per_30g_protein": null
+    }
+  },
+  "portfolio_2day_case": {
+    "profile": {
+      "owned_equipment_ids": [
+        "eq_hotplate",
+        "eq_deep_pan",
+        "eq_chopper",
+        "eq_hand_mixer"
+      ],
+      "daily_protein_floor_g": 120.0,
+      "daily_fat_cap_g": 45.0,
+      "weekly_budget_cap": 500.0,
+      "currency": "EGP",
+      "tolerance_g": 10
+    },
+    "components": [
+      {
+        "id": "comp_baneh_herb",
+        "role": "PROTEIN",
+        "required_caps": [
+          "single_hotplate",
+          "deep_nonstick_pan"
+        ],
+        "accelerator_caps": [],
+        "workarounds": [],
+        "active_prep_min": 10,
+        "passive_cook_min": 15,
+        "fridge_life_days": 3,
+        "freezer_safe": true,
+        "dish_count": 1,
+        "ingredient_usages": [
+          {
+            "ingredient_id": "ing_chicken_breast_baneh",
+            "grams_per_serving": 250
+          }
+        ],
+        "primary_protein": "chicken"
+      },
+      {
+        "id": "comp_lentil_rice",
+        "role": "GRAIN",
+        "required_caps": [
+          "single_hotplate",
+          "deep_nonstick_pan"
+        ],
+        "accelerator_caps": [],
+        "workarounds": [],
+        "active_prep_min": 10,
+        "passive_cook_min": 15,
+        "fridge_life_days": 4,
+        "freezer_safe": true,
+        "dish_count": 1,
+        "ingredient_usages": [
+          {
+            "ingredient_id": "ing_lentils_dry",
+            "grams_per_serving": 100
+          },
+          {
+            "ingredient_id": "ing_rice",
+            "grams_per_serving": 80
+          }
+        ]
+      },
+      {
+        "id": "comp_spinach_tomato_sauce",
+        "role": "SAUCE",
+        "required_caps": [
+          "single_hotplate",
+          "deep_nonstick_pan"
+        ],
+        "accelerator_caps": [],
+        "workarounds": [],
+        "active_prep_min": 10,
+        "passive_cook_min": 15,
+        "fridge_life_days": 4,
+        "freezer_safe": true,
+        "dish_count": 1,
+        "ingredient_usages": [
+          {
+            "ingredient_id": "ing_spinach",
+            "grams_per_serving": 117.5
+          },
+          {
+            "ingredient_id": "ing_tomato",
+            "grams_per_serving": 100
+          },
+          {
+            "ingredient_id": "ing_olive_oil",
+            "grams_per_serving": 5
+          }
+        ]
+      }
+    ],
+    "extra_ingredients": [
+      {
+        "id": "ing_tomato",
+        "name": "Fresh Tomatoes",
+        "name_ar": "طماطم طازجة",
+        "shelf_type": "PERISHABLE",
+        "aisle": "PRODUCE",
+        "std_pack_g": 500,
+        "region_price_per_kg": 18.0,
+        "currency": "EGP",
+        "protein_100g": 0.9,
+        "fat_100g": 0.2,
+        "kcal_100g": 18.0,
+        "tolerance_g": 10
+      },
+      {
+        "id": "ing_cucumber",
+        "name": "Fresh Cucumber",
+        "name_ar": "خيار طازج",
+        "shelf_type": "PERISHABLE",
+        "aisle": "PRODUCE",
+        "std_pack_g": 500,
+        "region_price_per_kg": 20.0,
+        "currency": "EGP",
+        "protein_100g": 0.7,
+        "fat_100g": 0.1,
+        "kcal_100g": 15.0,
+        "tolerance_g": 10
+      },
+      {
+        "id": "ing_spinach",
+        "name": "Fresh Spinach",
+        "name_ar": "سبانخ طازجة",
+        "shelf_type": "PERISHABLE",
+        "aisle": "PRODUCE",
+        "std_pack_g": 250,
+        "region_price_per_kg": 40.0,
+        "currency": "EGP",
+        "protein_100g": 2.9,
+        "fat_100g": 0.4,
+        "kcal_100g": 23.0,
+        "tolerance_g": 10
+      },
+      {
+        "id": "ing_rice",
+        "name": "Egyptian Short-Grain Rice",
+        "name_ar": "أرز مصري",
+        "shelf_type": "STABLE",
+        "aisle": "PANTRY_DRY_GOODS",
+        "std_pack_g": 1000,
+        "region_price_per_kg": 35.0,
+        "currency": "EGP",
+        "protein_100g": 7.1,
+        "fat_100g": 0.7,
+        "kcal_100g": 360.0,
+        "tolerance_g": 10
+      },
+      {
+        "id": "ing_oats",
+        "name": "Rolled Oats",
+        "name_ar": "شوفان كامل",
+        "shelf_type": "STABLE",
+        "aisle": "PANTRY_DRY_GOODS",
+        "std_pack_g": 500,
+        "region_price_per_kg": 90.0,
+        "currency": "EGP",
+        "protein_100g": 13.0,
+        "fat_100g": 6.5,
+        "kcal_100g": 379.0,
+        "tolerance_g": 10
+      },
+      {
+        "id": "ing_cocoa_unsweetened",
+        "name": "Unsweetened Cocoa Powder",
+        "name_ar": "كاكاو خام بدون سكر",
+        "shelf_type": "STABLE",
+        "aisle": "PANTRY_DRY_GOODS",
+        "std_pack_g": 100,
+        "region_price_per_kg": 450.0,
+        "currency": "EGP",
+        "protein_100g": 19.6,
+        "fat_100g": 13.7,
+        "kcal_100g": 228.0,
+        "tolerance_g": 10
+      },
+      {
+        "id": "ing_olive_oil",
+        "name": "Extra Virgin Olive Oil",
+        "name_ar": "زيت زيتون بكر ممتاز",
+        "shelf_type": "STABLE",
+        "aisle": "SPICES_AND_OILS",
+        "std_pack_g": 500,
+        "region_price_per_kg": 400.0,
+        "currency": "EGP",
+        "protein_100g": 0.0,
+        "fat_100g": 100.0,
+        "kcal_100g": 884.0,
+        "tolerance_g": 10
+      }
+    ],
+    "entries": [
+      {
+        "day_index": 0,
+        "meal": {
+          "id": "meal_b_quraish_eggs_d0",
+          "slot": "BREAKFAST",
+          "component_ids": [],
+          "flavor_profile": "savory_herb",
+          "texture_class": "creamy_crisp",
+          "temp_class": "COLD",
+          "sensory_contrasts_count": 3,
+          "assembly_min": 5,
+          "dish_count": 2,
+          "no_chop_eligible": true,
+          "finisher_usages": [
+            {
+              "ingredient_id": "ing_quraish_tub",
+              "grams_per_serving": 132.5
+            },
+            {
+              "ingredient_id": "ing_eggs_carton",
+              "grams_per_serving": 150
+            },
+            {
+              "ingredient_id": "ing_cucumber",
+              "grams_per_serving": 125
+            }
+          ],
+          "primary_protein": "quraish_eggs"
+        }
+      },
+      {
+        "day_index": 0,
+        "meal": {
+          "id": "meal_l_lentil_bowl_d0",
+          "slot": "LUNCH",
+          "component_ids": [
+            "comp_lentil_rice"
+          ],
+          "flavor_profile": "spiced_cumin",
+          "texture_class": "creamy_crisp",
+          "temp_class": "WARM",
+          "sensory_contrasts_count": 3,
+          "assembly_min": 5,
+          "dish_count": 2,
+          "no_chop_eligible": false,
+          "finisher_usages": [
+            {
+              "ingredient_id": "ing_cucumber",
+              "grams_per_serving": 125
+            }
+          ],
+          "sauce_id": "comp_spinach_tomato_sauce",
+          "primary_protein": "lentils"
+        }
+      },
+      {
+        "day_index": 0,
+        "meal": {
+          "id": "meal_d_baneh_d0",
+          "slot": "DINNER",
+          "component_ids": [
+            "comp_baneh_herb"
+          ],
+          "flavor_profile": "lemon_garlic",
+          "texture_class": "creamy_crisp",
+          "temp_class": "WARM",
+          "sensory_contrasts_count": 3,
+          "assembly_min": 5,
+          "dish_count": 2,
+          "no_chop_eligible": false,
+          "finisher_usages": [
+            {
+              "ingredient_id": "ing_tomato",
+              "grams_per_serving": 100
+            }
+          ],
+          "primary_protein": "chicken"
+        }
+      },
+      {
+        "day_index": 0,
+        "meal": {
+          "id": "meal_s_tiramisu_d0",
+          "slot": "DESSERT",
+          "component_ids": [],
+          "flavor_profile": "espresso_cocoa",
+          "texture_class": "creamy_crisp",
+          "temp_class": "COLD",
+          "sensory_contrasts_count": 3,
+          "assembly_min": 5,
+          "dish_count": 2,
+          "no_chop_eligible": true,
+          "finisher_usages": [
+            {
+              "ingredient_id": "ing_quraish_tub",
+              "grams_per_serving": 125
+            },
+            {
+              "ingredient_id": "ing_oats",
+              "grams_per_serving": 30
+            },
+            {
+              "ingredient_id": "ing_cocoa_unsweetened",
+              "grams_per_serving": 10
+            }
+          ],
+          "primary_protein": "quraish"
+        }
+      },
+      {
+        "day_index": 1,
+        "meal": {
+          "id": "meal_b_quraish_eggs_d1",
+          "slot": "BREAKFAST",
+          "component_ids": [],
+          "flavor_profile": "savory_herb",
+          "texture_class": "creamy_crisp",
+          "temp_class": "COLD",
+          "sensory_contrasts_count": 3,
+          "assembly_min": 5,
+          "dish_count": 2,
+          "no_chop_eligible": true,
+          "finisher_usages": [
+            {
+              "ingredient_id": "ing_quraish_tub",
+              "grams_per_serving": 132.5
+            },
+            {
+              "ingredient_id": "ing_eggs_carton",
+              "grams_per_serving": 150
+            },
+            {
+              "ingredient_id": "ing_cucumber",
+              "grams_per_serving": 125
+            }
+          ],
+          "primary_protein": "quraish_eggs"
+        }
+      },
+      {
+        "day_index": 1,
+        "meal": {
+          "id": "meal_l_lentil_bowl_d1",
+          "slot": "LUNCH",
+          "component_ids": [
+            "comp_lentil_rice"
+          ],
+          "flavor_profile": "smoky_paprika",
+          "texture_class": "creamy_crisp",
+          "temp_class": "WARM",
+          "sensory_contrasts_count": 3,
+          "assembly_min": 5,
+          "dish_count": 2,
+          "no_chop_eligible": false,
+          "finisher_usages": [
+            {
+              "ingredient_id": "ing_cucumber",
+              "grams_per_serving": 125
+            }
+          ],
+          "sauce_id": "comp_spinach_tomato_sauce",
+          "primary_protein": "lentils"
+        }
+      },
+      {
+        "day_index": 1,
+        "meal": {
+          "id": "meal_d_baneh_tuna_combo_d1",
+          "slot": "DINNER",
+          "component_ids": [
+            "comp_baneh_herb"
+          ],
+          "flavor_profile": "mediterranean_chili",
+          "texture_class": "creamy_crisp",
+          "temp_class": "WARM",
+          "sensory_contrasts_count": 3,
+          "assembly_min": 5,
+          "dish_count": 2,
+          "no_chop_eligible": false,
+          "finisher_usages": [
+            {
+              "ingredient_id": "ing_tomato",
+              "grams_per_serving": 100
+            },
+            {
+              "ingredient_id": "ing_tuna_shredded",
+              "grams_per_serving": 70
+            }
+          ],
+          "primary_protein": "chicken"
+        }
+      },
+      {
+        "day_index": 1,
+        "meal": {
+          "id": "meal_s_tiramisu_d1",
+          "slot": "DESSERT",
+          "component_ids": [],
+          "flavor_profile": "espresso_cocoa",
+          "texture_class": "creamy_crisp",
+          "temp_class": "COLD",
+          "sensory_contrasts_count": 3,
+          "assembly_min": 5,
+          "dish_count": 2,
+          "no_chop_eligible": true,
+          "finisher_usages": [
+            {
+              "ingredient_id": "ing_quraish_tub",
+              "grams_per_serving": 125
+            },
+            {
+              "ingredient_id": "ing_oats",
+              "grams_per_serving": 30
+            },
+            {
+              "ingredient_id": "ing_cocoa_unsweetened",
+              "grams_per_serving": 10
+            }
+          ],
+          "primary_protein": "quraish"
+        }
+      }
+    ],
+    "already_have_ingredient_ids": [
+      "ing_olive_oil",
+      "ing_rice",
+      "ing_lentils_dry",
+      "ing_oats",
+      "ing_cocoa_unsweetened"
+    ],
+    "expected_full": {
+      "currency": "EGP",
+      "daily_summaries": [
+        {
+          "day_index": 0,
+          "meal_count": 4,
+          "protein_g": 162.0225,
+          "fat_g": 35.7125,
+          "kcal": 1688.075,
+          "consumed_cost": 132.476,
+          "meets_protein_floor": true,
+          "within_fat_cap": true,
+          "protein_deficit_g": 0.0,
+          "fat_excess_g": 0.0,
+          "meals": [
+            {
+              "meal_id": "meal_b_quraish_eggs_d0",
+              "slot": "BREAKFAST",
+              "currency": "EGP",
+              "protein_g": 42.3,
+              "fat_g": 16.3625,
+              "kcal": 363.1,
+              "consumed_cost": 32.976,
+              "ingredients": [
+                {
+                  "ingredient_id": "ing_cucumber",
+                  "grams": 125.0,
+                  "consumed_cost": 2.5
+                },
+                {
+                  "ingredient_id": "ing_eggs_carton",
+                  "grams": 150.0,
+                  "consumed_cost": 13.251
+                },
+                {
+                  "ingredient_id": "ing_quraish_tub",
+                  "grams": 132.5,
+                  "consumed_cost": 17.225
+                }
+              ]
+            },
+            {
+              "meal_id": "meal_l_lentil_bowl_d0",
+              "slot": "LUNCH",
+              "currency": "EGP",
+              "protein_g": 35.4625,
+              "fat_g": 7.455,
+              "kcal": 747.975,
+              "consumed_cost": 20.5,
+              "ingredients": [
+                {
+                  "ingredient_id": "ing_cucumber",
+                  "grams": 125.0,
+                  "consumed_cost": 2.5
+                },
+                {
+                  "ingredient_id": "ing_lentils_dry",
+                  "grams": 100.0,
+                  "consumed_cost": 6.7
+                },
+                {
+                  "ingredient_id": "ing_olive_oil",
+                  "grams": 5.0,
+                  "consumed_cost": 2.0
+                },
+                {
+                  "ingredient_id": "ing_rice",
+                  "grams": 80.0,
+                  "consumed_cost": 2.8
+                },
+                {
+                  "ingredient_id": "ing_spinach",
+                  "grams": 117.5,
+                  "consumed_cost": 4.7
+                },
+                {
+                  "ingredient_id": "ing_tomato",
+                  "grams": 100.0,
+                  "consumed_cost": 1.8
+                }
+              ]
+            },
+            {
+              "meal_id": "meal_d_baneh_d0",
+              "slot": "DINNER",
+              "currency": "EGP",
+              "protein_g": 57.15,
+              "fat_g": 6.7,
+              "kcal": 318.0,
+              "consumed_cost": 55.55,
+              "ingredients": [
+                {
+                  "ingredient_id": "ing_chicken_breast_baneh",
+                  "grams": 250.0,
+                  "consumed_cost": 53.75
+                },
+                {
+                  "ingredient_id": "ing_tomato",
+                  "grams": 100.0,
+                  "consumed_cost": 1.8
+                }
+              ]
+            },
+            {
+              "meal_id": "meal_s_tiramisu_d0",
+              "slot": "DESSERT",
+              "currency": "EGP",
+              "protein_g": 27.11,
+              "fat_g": 5.195,
+              "kcal": 259.0,
+              "consumed_cost": 23.45,
+              "ingredients": [
+                {
+                  "ingredient_id": "ing_cocoa_unsweetened",
+                  "grams": 10.0,
+                  "consumed_cost": 4.5
+                },
+                {
+                  "ingredient_id": "ing_oats",
+                  "grams": 30.0,
+                  "consumed_cost": 2.7
+                },
+                {
+                  "ingredient_id": "ing_quraish_tub",
+                  "grams": 125.0,
+                  "consumed_cost": 16.25
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "day_index": 1,
+          "meal_count": 4,
+          "protein_g": 176.7225,
+          "fat_g": 36.4125,
+          "kcal": 1758.075,
+          "consumed_cost": 142.976,
+          "meets_protein_floor": true,
+          "within_fat_cap": true,
+          "protein_deficit_g": 0.0,
+          "fat_excess_g": 0.0,
+          "meals": [
+            {
+              "meal_id": "meal_b_quraish_eggs_d1",
+              "slot": "BREAKFAST",
+              "currency": "EGP",
+              "protein_g": 42.3,
+              "fat_g": 16.3625,
+              "kcal": 363.1,
+              "consumed_cost": 32.976,
+              "ingredients": [
+                {
+                  "ingredient_id": "ing_cucumber",
+                  "grams": 125.0,
+                  "consumed_cost": 2.5
+                },
+                {
+                  "ingredient_id": "ing_eggs_carton",
+                  "grams": 150.0,
+                  "consumed_cost": 13.251
+                },
+                {
+                  "ingredient_id": "ing_quraish_tub",
+                  "grams": 132.5,
+                  "consumed_cost": 17.225
+                }
+              ]
+            },
+            {
+              "meal_id": "meal_l_lentil_bowl_d1",
+              "slot": "LUNCH",
+              "currency": "EGP",
+              "protein_g": 35.4625,
+              "fat_g": 7.455,
+              "kcal": 747.975,
+              "consumed_cost": 20.5,
+              "ingredients": [
+                {
+                  "ingredient_id": "ing_cucumber",
+                  "grams": 125.0,
+                  "consumed_cost": 2.5
+                },
+                {
+                  "ingredient_id": "ing_lentils_dry",
+                  "grams": 100.0,
+                  "consumed_cost": 6.7
+                },
+                {
+                  "ingredient_id": "ing_olive_oil",
+                  "grams": 5.0,
+                  "consumed_cost": 2.0
+                },
+                {
+                  "ingredient_id": "ing_rice",
+                  "grams": 80.0,
+                  "consumed_cost": 2.8
+                },
+                {
+                  "ingredient_id": "ing_spinach",
+                  "grams": 117.5,
+                  "consumed_cost": 4.7
+                },
+                {
+                  "ingredient_id": "ing_tomato",
+                  "grams": 100.0,
+                  "consumed_cost": 1.8
+                }
+              ]
+            },
+            {
+              "meal_id": "meal_d_baneh_tuna_combo_d1",
+              "slot": "DINNER",
+              "currency": "EGP",
+              "protein_g": 71.85,
+              "fat_g": 7.4,
+              "kcal": 388.0,
+              "consumed_cost": 66.05,
+              "ingredients": [
+                {
+                  "ingredient_id": "ing_chicken_breast_baneh",
+                  "grams": 250.0,
+                  "consumed_cost": 53.75
+                },
+                {
+                  "ingredient_id": "ing_tomato",
+                  "grams": 100.0,
+                  "consumed_cost": 1.8
+                },
+                {
+                  "ingredient_id": "ing_tuna_shredded",
+                  "grams": 70.0,
+                  "consumed_cost": 10.5
+                }
+              ]
+            },
+            {
+              "meal_id": "meal_s_tiramisu_d1",
+              "slot": "DESSERT",
+              "currency": "EGP",
+              "protein_g": 27.11,
+              "fat_g": 5.195,
+              "kcal": 259.0,
+              "consumed_cost": 23.45,
+              "ingredients": [
+                {
+                  "ingredient_id": "ing_cocoa_unsweetened",
+                  "grams": 10.0,
+                  "consumed_cost": 4.5
+                },
+                {
+                  "ingredient_id": "ing_oats",
+                  "grams": 30.0,
+                  "consumed_cost": 2.7
+                },
+                {
+                  "ingredient_id": "ing_quraish_tub",
+                  "grams": 125.0,
+                  "consumed_cost": 16.25
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "total_protein_g": 338.745,
+      "total_fat_g": 72.125,
+      "total_kcal": 3446.15,
+      "days_meeting_protein_floor": 2,
+      "days_within_fat_cap": 2,
+      "total_consumed_cost": 275.452,
+      "grocery_purchase_cost": 713.51,
+      "weekly_budget_cap": 500.0,
+      "budget_delta": -213.51,
+      "within_budget": false,
+      "package_waste_raw_g": 1550.0,
+      "package_waste_adjusted_g": 1300.0,
+      "tolerance_waste_saved_g": 250.0,
+      "unpooled_package_waste_raw_g": 7050.0,
+      "waste_avoided_g": 5750.0,
+      "all_perishables_overlap_ok": true,
+      "flagged_single_use_perishable_ids": [],
+      "shopping_list": [
+        {
+          "ingredient_id": "ing_cucumber",
+          "name": "Fresh Cucumber",
+          "name_ar": "خيار طازج",
+          "aisle": "PRODUCE",
+          "shelf_type": "PERISHABLE",
+          "currency": "EGP",
+          "std_pack_g": 500,
+          "pack_price": 10.0,
+          "total_raw_grams": 500.0,
+          "adjusted_grams": 500.0,
+          "tolerance_delta_g": 0.0,
+          "meal_use_count": 4,
+          "raw_packs": 1,
+          "adjusted_packs": 1,
+          "already_have": false,
+          "packs_to_buy": 1,
+          "raw_leftover_g": 0.0,
+          "adjusted_leftover_g": 0.0,
+          "raw_waste_g": 0.0,
+          "adjusted_waste_g": 0.0,
+          "tolerance_waste_saved_g": 0.0,
+          "unpooled_raw_waste_g": 1500.0,
+          "consumed_cost": 10.0,
+          "estimated_spend": 10.0,
+          "perishable_overlap_ok": true
+        },
+        {
+          "ingredient_id": "ing_spinach",
+          "name": "Fresh Spinach",
+          "name_ar": "سبانخ طازجة",
+          "aisle": "PRODUCE",
+          "shelf_type": "PERISHABLE",
+          "currency": "EGP",
+          "std_pack_g": 250,
+          "pack_price": 10.0,
+          "total_raw_grams": 235.0,
+          "adjusted_grams": 250.0,
+          "tolerance_delta_g": 15.0,
+          "meal_use_count": 2,
+          "raw_packs": 1,
+          "adjusted_packs": 1,
+          "already_have": false,
+          "packs_to_buy": 1,
+          "raw_leftover_g": 15.0,
+          "adjusted_leftover_g": 0.0,
+          "raw_waste_g": 15.0,
+          "adjusted_waste_g": 0.0,
+          "tolerance_waste_saved_g": 15.0,
+          "unpooled_raw_waste_g": 265.0,
+          "consumed_cost": 9.4,
+          "estimated_spend": 10.0,
+          "perishable_overlap_ok": true
+        },
+        {
+          "ingredient_id": "ing_tomato",
+          "name": "Fresh Tomatoes",
+          "name_ar": "طماطم طازجة",
+          "aisle": "PRODUCE",
+          "shelf_type": "PERISHABLE",
+          "currency": "EGP",
+          "std_pack_g": 500,
+          "pack_price": 9.0,
+          "total_raw_grams": 400.0,
+          "adjusted_grams": 400.0,
+          "tolerance_delta_g": 0.0,
+          "meal_use_count": 4,
+          "raw_packs": 1,
+          "adjusted_packs": 1,
+          "already_have": false,
+          "packs_to_buy": 1,
+          "raw_leftover_g": 100.0,
+          "adjusted_leftover_g": 100.0,
+          "raw_waste_g": 100.0,
+          "adjusted_waste_g": 100.0,
+          "tolerance_waste_saved_g": 0.0,
+          "unpooled_raw_waste_g": 1600.0,
+          "consumed_cost": 7.2,
+          "estimated_spend": 9.0,
+          "perishable_overlap_ok": true
+        },
+        {
+          "ingredient_id": "ing_eggs_carton",
+          "name": "Eggs (30-Egg Carton)",
+          "name_ar": "بيض (طبق ٣٠ بيضة)",
+          "aisle": "DAIRY_AND_EGGS",
+          "shelf_type": "PERISHABLE",
+          "currency": "EGP",
+          "std_pack_g": 1500,
+          "pack_price": 132.51,
+          "total_raw_grams": 300.0,
+          "adjusted_grams": 300.0,
+          "tolerance_delta_g": 0.0,
+          "meal_use_count": 2,
+          "raw_packs": 1,
+          "adjusted_packs": 1,
+          "already_have": false,
+          "packs_to_buy": 1,
+          "raw_leftover_g": 1200.0,
+          "adjusted_leftover_g": 1200.0,
+          "raw_waste_g": 1200.0,
+          "adjusted_waste_g": 1200.0,
+          "tolerance_waste_saved_g": 0.0,
+          "unpooled_raw_waste_g": 2700.0,
+          "consumed_cost": 26.502,
+          "estimated_spend": 132.51,
+          "perishable_overlap_ok": true
+        },
+        {
+          "ingredient_id": "ing_quraish_tub",
+          "name": "Packaged Quraish Cheese (250g tub)",
+          "name_ar": "جبنة قريش علبة ٢٥٠ جم",
+          "aisle": "DAIRY_AND_EGGS",
+          "shelf_type": "PERISHABLE",
+          "currency": "EGP",
+          "std_pack_g": 250,
+          "pack_price": 32.5,
+          "total_raw_grams": 515.0,
+          "adjusted_grams": 500.0,
+          "tolerance_delta_g": -15.0,
+          "meal_use_count": 4,
+          "raw_packs": 3,
+          "adjusted_packs": 2,
+          "already_have": false,
+          "packs_to_buy": 2,
+          "raw_leftover_g": 235.0,
+          "adjusted_leftover_g": 0.0,
+          "raw_waste_g": 235.0,
+          "adjusted_waste_g": 0.0,
+          "tolerance_waste_saved_g": 235.0,
+          "unpooled_raw_waste_g": 485.0,
+          "consumed_cost": 66.95,
+          "estimated_spend": 65.0,
+          "perishable_overlap_ok": true
+        },
+        {
+          "ingredient_id": "ing_chicken_breast_baneh",
+          "name": "Boneless Chicken Breast (Baneh)",
+          "name_ar": "صدور دجاج مخلية (بانية)",
+          "aisle": "MEAT_POULTRY_FISH",
+          "shelf_type": "PERISHABLE",
+          "currency": "EGP",
+          "std_pack_g": 500,
+          "pack_price": 107.5,
+          "total_raw_grams": 500.0,
+          "adjusted_grams": 500.0,
+          "tolerance_delta_g": 0.0,
+          "meal_use_count": 2,
+          "raw_packs": 1,
+          "adjusted_packs": 1,
+          "already_have": false,
+          "packs_to_buy": 1,
+          "raw_leftover_g": 0.0,
+          "adjusted_leftover_g": 0.0,
+          "raw_waste_g": 0.0,
+          "adjusted_waste_g": 0.0,
+          "tolerance_waste_saved_g": 0.0,
+          "unpooled_raw_waste_g": 500.0,
+          "consumed_cost": 107.5,
+          "estimated_spend": 107.5,
+          "perishable_overlap_ok": true
+        },
+        {
+          "ingredient_id": "ing_cocoa_unsweetened",
+          "name": "Unsweetened Cocoa Powder",
+          "name_ar": "كاكاو خام بدون سكر",
+          "aisle": "PANTRY_DRY_GOODS",
+          "shelf_type": "STABLE",
+          "currency": "EGP",
+          "std_pack_g": 100,
+          "pack_price": 45.0,
+          "total_raw_grams": 20.0,
+          "adjusted_grams": 20.0,
+          "tolerance_delta_g": 0.0,
+          "meal_use_count": 2,
+          "raw_packs": 1,
+          "adjusted_packs": 1,
+          "already_have": false,
+          "packs_to_buy": 1,
+          "raw_leftover_g": 80.0,
+          "adjusted_leftover_g": 80.0,
+          "raw_waste_g": 0.0,
+          "adjusted_waste_g": 0.0,
+          "tolerance_waste_saved_g": 0.0,
+          "unpooled_raw_waste_g": 0.0,
+          "consumed_cost": 9.0,
+          "estimated_spend": 45.0,
+          "perishable_overlap_ok": true
+        },
+        {
+          "ingredient_id": "ing_lentils_dry",
+          "name": "Dry Red Lentils (Adas)",
+          "name_ar": "عدس أصفر جاف",
+          "aisle": "PANTRY_DRY_GOODS",
+          "shelf_type": "STABLE",
+          "currency": "EGP",
+          "std_pack_g": 500,
+          "pack_price": 33.5,
+          "total_raw_grams": 200.0,
+          "adjusted_grams": 200.0,
+          "tolerance_delta_g": 0.0,
+          "meal_use_count": 2,
+          "raw_packs": 1,
+          "adjusted_packs": 1,
+          "already_have": false,
+          "packs_to_buy": 1,
+          "raw_leftover_g": 300.0,
+          "adjusted_leftover_g": 300.0,
+          "raw_waste_g": 0.0,
+          "adjusted_waste_g": 0.0,
+          "tolerance_waste_saved_g": 0.0,
+          "unpooled_raw_waste_g": 0.0,
+          "consumed_cost": 13.4,
+          "estimated_spend": 33.5,
+          "perishable_overlap_ok": true
+        },
+        {
+          "ingredient_id": "ing_oats",
+          "name": "Rolled Oats",
+          "name_ar": "شوفان كامل",
+          "aisle": "PANTRY_DRY_GOODS",
+          "shelf_type": "STABLE",
+          "currency": "EGP",
+          "std_pack_g": 500,
+          "pack_price": 45.0,
+          "total_raw_grams": 60.0,
+          "adjusted_grams": 60.0,
+          "tolerance_delta_g": 0.0,
+          "meal_use_count": 2,
+          "raw_packs": 1,
+          "adjusted_packs": 1,
+          "already_have": false,
+          "packs_to_buy": 1,
+          "raw_leftover_g": 440.0,
+          "adjusted_leftover_g": 440.0,
+          "raw_waste_g": 0.0,
+          "adjusted_waste_g": 0.0,
+          "tolerance_waste_saved_g": 0.0,
+          "unpooled_raw_waste_g": 0.0,
+          "consumed_cost": 5.4,
+          "estimated_spend": 45.0,
+          "perishable_overlap_ok": true
+        },
+        {
+          "ingredient_id": "ing_rice",
+          "name": "Egyptian Short-Grain Rice",
+          "name_ar": "أرز مصري",
+          "aisle": "PANTRY_DRY_GOODS",
+          "shelf_type": "STABLE",
+          "currency": "EGP",
+          "std_pack_g": 1000,
+          "pack_price": 35.0,
+          "total_raw_grams": 160.0,
+          "adjusted_grams": 160.0,
+          "tolerance_delta_g": 0.0,
+          "meal_use_count": 2,
+          "raw_packs": 1,
+          "adjusted_packs": 1,
+          "already_have": false,
+          "packs_to_buy": 1,
+          "raw_leftover_g": 840.0,
+          "adjusted_leftover_g": 840.0,
+          "raw_waste_g": 0.0,
+          "adjusted_waste_g": 0.0,
+          "tolerance_waste_saved_g": 0.0,
+          "unpooled_raw_waste_g": 0.0,
+          "consumed_cost": 5.6,
+          "estimated_spend": 35.0,
+          "perishable_overlap_ok": true
+        },
+        {
+          "ingredient_id": "ing_tuna_shredded",
+          "name": "Value Shredded Canned Tuna (140g)",
+          "name_ar": "تونة مفتتة علبة ١٤٠ جم",
+          "aisle": "PANTRY_DRY_GOODS",
+          "shelf_type": "STABLE",
+          "currency": "EGP",
+          "std_pack_g": 140,
+          "pack_price": 21.0,
+          "total_raw_grams": 70.0,
+          "adjusted_grams": 70.0,
+          "tolerance_delta_g": 0.0,
+          "meal_use_count": 1,
+          "raw_packs": 1,
+          "adjusted_packs": 1,
+          "already_have": false,
+          "packs_to_buy": 1,
+          "raw_leftover_g": 70.0,
+          "adjusted_leftover_g": 70.0,
+          "raw_waste_g": 0.0,
+          "adjusted_waste_g": 0.0,
+          "tolerance_waste_saved_g": 0.0,
+          "unpooled_raw_waste_g": 0.0,
+          "consumed_cost": 10.5,
+          "estimated_spend": 21.0,
+          "perishable_overlap_ok": true
+        },
+        {
+          "ingredient_id": "ing_olive_oil",
+          "name": "Extra Virgin Olive Oil",
+          "name_ar": "زيت زيتون بكر ممتاز",
+          "aisle": "SPICES_AND_OILS",
+          "shelf_type": "STABLE",
+          "currency": "EGP",
+          "std_pack_g": 500,
+          "pack_price": 200.0,
+          "total_raw_grams": 10.0,
+          "adjusted_grams": 10.0,
+          "tolerance_delta_g": 0.0,
+          "meal_use_count": 2,
+          "raw_packs": 1,
+          "adjusted_packs": 1,
+          "already_have": false,
+          "packs_to_buy": 1,
+          "raw_leftover_g": 490.0,
+          "adjusted_leftover_g": 490.0,
+          "raw_waste_g": 0.0,
+          "adjusted_waste_g": 0.0,
+          "tolerance_waste_saved_g": 0.0,
+          "unpooled_raw_waste_g": 0.0,
+          "consumed_cost": 4.0,
+          "estimated_spend": 200.0,
+          "perishable_overlap_ok": true
+        }
+      ]
+    },
+    "expected_with_crossoff": {
+      "currency": "EGP",
+      "daily_summaries": [
+        {
+          "day_index": 0,
+          "meal_count": 4,
+          "protein_g": 162.0225,
+          "fat_g": 35.7125,
+          "kcal": 1688.075,
+          "consumed_cost": 132.476,
+          "meets_protein_floor": true,
+          "within_fat_cap": true,
+          "protein_deficit_g": 0.0,
+          "fat_excess_g": 0.0,
+          "meals": [
+            {
+              "meal_id": "meal_b_quraish_eggs_d0",
+              "slot": "BREAKFAST",
+              "currency": "EGP",
+              "protein_g": 42.3,
+              "fat_g": 16.3625,
+              "kcal": 363.1,
+              "consumed_cost": 32.976,
+              "ingredients": [
+                {
+                  "ingredient_id": "ing_cucumber",
+                  "grams": 125.0,
+                  "consumed_cost": 2.5
+                },
+                {
+                  "ingredient_id": "ing_eggs_carton",
+                  "grams": 150.0,
+                  "consumed_cost": 13.251
+                },
+                {
+                  "ingredient_id": "ing_quraish_tub",
+                  "grams": 132.5,
+                  "consumed_cost": 17.225
+                }
+              ]
+            },
+            {
+              "meal_id": "meal_l_lentil_bowl_d0",
+              "slot": "LUNCH",
+              "currency": "EGP",
+              "protein_g": 35.4625,
+              "fat_g": 7.455,
+              "kcal": 747.975,
+              "consumed_cost": 20.5,
+              "ingredients": [
+                {
+                  "ingredient_id": "ing_cucumber",
+                  "grams": 125.0,
+                  "consumed_cost": 2.5
+                },
+                {
+                  "ingredient_id": "ing_lentils_dry",
+                  "grams": 100.0,
+                  "consumed_cost": 6.7
+                },
+                {
+                  "ingredient_id": "ing_olive_oil",
+                  "grams": 5.0,
+                  "consumed_cost": 2.0
+                },
+                {
+                  "ingredient_id": "ing_rice",
+                  "grams": 80.0,
+                  "consumed_cost": 2.8
+                },
+                {
+                  "ingredient_id": "ing_spinach",
+                  "grams": 117.5,
+                  "consumed_cost": 4.7
+                },
+                {
+                  "ingredient_id": "ing_tomato",
+                  "grams": 100.0,
+                  "consumed_cost": 1.8
+                }
+              ]
+            },
+            {
+              "meal_id": "meal_d_baneh_d0",
+              "slot": "DINNER",
+              "currency": "EGP",
+              "protein_g": 57.15,
+              "fat_g": 6.7,
+              "kcal": 318.0,
+              "consumed_cost": 55.55,
+              "ingredients": [
+                {
+                  "ingredient_id": "ing_chicken_breast_baneh",
+                  "grams": 250.0,
+                  "consumed_cost": 53.75
+                },
+                {
+                  "ingredient_id": "ing_tomato",
+                  "grams": 100.0,
+                  "consumed_cost": 1.8
+                }
+              ]
+            },
+            {
+              "meal_id": "meal_s_tiramisu_d0",
+              "slot": "DESSERT",
+              "currency": "EGP",
+              "protein_g": 27.11,
+              "fat_g": 5.195,
+              "kcal": 259.0,
+              "consumed_cost": 23.45,
+              "ingredients": [
+                {
+                  "ingredient_id": "ing_cocoa_unsweetened",
+                  "grams": 10.0,
+                  "consumed_cost": 4.5
+                },
+                {
+                  "ingredient_id": "ing_oats",
+                  "grams": 30.0,
+                  "consumed_cost": 2.7
+                },
+                {
+                  "ingredient_id": "ing_quraish_tub",
+                  "grams": 125.0,
+                  "consumed_cost": 16.25
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "day_index": 1,
+          "meal_count": 4,
+          "protein_g": 176.7225,
+          "fat_g": 36.4125,
+          "kcal": 1758.075,
+          "consumed_cost": 142.976,
+          "meets_protein_floor": true,
+          "within_fat_cap": true,
+          "protein_deficit_g": 0.0,
+          "fat_excess_g": 0.0,
+          "meals": [
+            {
+              "meal_id": "meal_b_quraish_eggs_d1",
+              "slot": "BREAKFAST",
+              "currency": "EGP",
+              "protein_g": 42.3,
+              "fat_g": 16.3625,
+              "kcal": 363.1,
+              "consumed_cost": 32.976,
+              "ingredients": [
+                {
+                  "ingredient_id": "ing_cucumber",
+                  "grams": 125.0,
+                  "consumed_cost": 2.5
+                },
+                {
+                  "ingredient_id": "ing_eggs_carton",
+                  "grams": 150.0,
+                  "consumed_cost": 13.251
+                },
+                {
+                  "ingredient_id": "ing_quraish_tub",
+                  "grams": 132.5,
+                  "consumed_cost": 17.225
+                }
+              ]
+            },
+            {
+              "meal_id": "meal_l_lentil_bowl_d1",
+              "slot": "LUNCH",
+              "currency": "EGP",
+              "protein_g": 35.4625,
+              "fat_g": 7.455,
+              "kcal": 747.975,
+              "consumed_cost": 20.5,
+              "ingredients": [
+                {
+                  "ingredient_id": "ing_cucumber",
+                  "grams": 125.0,
+                  "consumed_cost": 2.5
+                },
+                {
+                  "ingredient_id": "ing_lentils_dry",
+                  "grams": 100.0,
+                  "consumed_cost": 6.7
+                },
+                {
+                  "ingredient_id": "ing_olive_oil",
+                  "grams": 5.0,
+                  "consumed_cost": 2.0
+                },
+                {
+                  "ingredient_id": "ing_rice",
+                  "grams": 80.0,
+                  "consumed_cost": 2.8
+                },
+                {
+                  "ingredient_id": "ing_spinach",
+                  "grams": 117.5,
+                  "consumed_cost": 4.7
+                },
+                {
+                  "ingredient_id": "ing_tomato",
+                  "grams": 100.0,
+                  "consumed_cost": 1.8
+                }
+              ]
+            },
+            {
+              "meal_id": "meal_d_baneh_tuna_combo_d1",
+              "slot": "DINNER",
+              "currency": "EGP",
+              "protein_g": 71.85,
+              "fat_g": 7.4,
+              "kcal": 388.0,
+              "consumed_cost": 66.05,
+              "ingredients": [
+                {
+                  "ingredient_id": "ing_chicken_breast_baneh",
+                  "grams": 250.0,
+                  "consumed_cost": 53.75
+                },
+                {
+                  "ingredient_id": "ing_tomato",
+                  "grams": 100.0,
+                  "consumed_cost": 1.8
+                },
+                {
+                  "ingredient_id": "ing_tuna_shredded",
+                  "grams": 70.0,
+                  "consumed_cost": 10.5
+                }
+              ]
+            },
+            {
+              "meal_id": "meal_s_tiramisu_d1",
+              "slot": "DESSERT",
+              "currency": "EGP",
+              "protein_g": 27.11,
+              "fat_g": 5.195,
+              "kcal": 259.0,
+              "consumed_cost": 23.45,
+              "ingredients": [
+                {
+                  "ingredient_id": "ing_cocoa_unsweetened",
+                  "grams": 10.0,
+                  "consumed_cost": 4.5
+                },
+                {
+                  "ingredient_id": "ing_oats",
+                  "grams": 30.0,
+                  "consumed_cost": 2.7
+                },
+                {
+                  "ingredient_id": "ing_quraish_tub",
+                  "grams": 125.0,
+                  "consumed_cost": 16.25
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "total_protein_g": 338.745,
+      "total_fat_g": 72.125,
+      "total_kcal": 3446.15,
+      "days_meeting_protein_floor": 2,
+      "days_within_fat_cap": 2,
+      "total_consumed_cost": 275.452,
+      "grocery_purchase_cost": 355.01,
+      "weekly_budget_cap": 500.0,
+      "budget_delta": 144.99,
+      "within_budget": true,
+      "package_waste_raw_g": 1550.0,
+      "package_waste_adjusted_g": 1300.0,
+      "tolerance_waste_saved_g": 250.0,
+      "unpooled_package_waste_raw_g": 7050.0,
+      "waste_avoided_g": 5750.0,
+      "all_perishables_overlap_ok": true,
+      "flagged_single_use_perishable_ids": [],
+      "shopping_list": [
+        {
+          "ingredient_id": "ing_cucumber",
+          "name": "Fresh Cucumber",
+          "name_ar": "خيار طازج",
+          "aisle": "PRODUCE",
+          "shelf_type": "PERISHABLE",
+          "currency": "EGP",
+          "std_pack_g": 500,
+          "pack_price": 10.0,
+          "total_raw_grams": 500.0,
+          "adjusted_grams": 500.0,
+          "tolerance_delta_g": 0.0,
+          "meal_use_count": 4,
+          "raw_packs": 1,
+          "adjusted_packs": 1,
+          "already_have": false,
+          "packs_to_buy": 1,
+          "raw_leftover_g": 0.0,
+          "adjusted_leftover_g": 0.0,
+          "raw_waste_g": 0.0,
+          "adjusted_waste_g": 0.0,
+          "tolerance_waste_saved_g": 0.0,
+          "unpooled_raw_waste_g": 1500.0,
+          "consumed_cost": 10.0,
+          "estimated_spend": 10.0,
+          "perishable_overlap_ok": true
+        },
+        {
+          "ingredient_id": "ing_spinach",
+          "name": "Fresh Spinach",
+          "name_ar": "سبانخ طازجة",
+          "aisle": "PRODUCE",
+          "shelf_type": "PERISHABLE",
+          "currency": "EGP",
+          "std_pack_g": 250,
+          "pack_price": 10.0,
+          "total_raw_grams": 235.0,
+          "adjusted_grams": 250.0,
+          "tolerance_delta_g": 15.0,
+          "meal_use_count": 2,
+          "raw_packs": 1,
+          "adjusted_packs": 1,
+          "already_have": false,
+          "packs_to_buy": 1,
+          "raw_leftover_g": 15.0,
+          "adjusted_leftover_g": 0.0,
+          "raw_waste_g": 15.0,
+          "adjusted_waste_g": 0.0,
+          "tolerance_waste_saved_g": 15.0,
+          "unpooled_raw_waste_g": 265.0,
+          "consumed_cost": 9.4,
+          "estimated_spend": 10.0,
+          "perishable_overlap_ok": true
+        },
+        {
+          "ingredient_id": "ing_tomato",
+          "name": "Fresh Tomatoes",
+          "name_ar": "طماطم طازجة",
+          "aisle": "PRODUCE",
+          "shelf_type": "PERISHABLE",
+          "currency": "EGP",
+          "std_pack_g": 500,
+          "pack_price": 9.0,
+          "total_raw_grams": 400.0,
+          "adjusted_grams": 400.0,
+          "tolerance_delta_g": 0.0,
+          "meal_use_count": 4,
+          "raw_packs": 1,
+          "adjusted_packs": 1,
+          "already_have": false,
+          "packs_to_buy": 1,
+          "raw_leftover_g": 100.0,
+          "adjusted_leftover_g": 100.0,
+          "raw_waste_g": 100.0,
+          "adjusted_waste_g": 100.0,
+          "tolerance_waste_saved_g": 0.0,
+          "unpooled_raw_waste_g": 1600.0,
+          "consumed_cost": 7.2,
+          "estimated_spend": 9.0,
+          "perishable_overlap_ok": true
+        },
+        {
+          "ingredient_id": "ing_eggs_carton",
+          "name": "Eggs (30-Egg Carton)",
+          "name_ar": "بيض (طبق ٣٠ بيضة)",
+          "aisle": "DAIRY_AND_EGGS",
+          "shelf_type": "PERISHABLE",
+          "currency": "EGP",
+          "std_pack_g": 1500,
+          "pack_price": 132.51,
+          "total_raw_grams": 300.0,
+          "adjusted_grams": 300.0,
+          "tolerance_delta_g": 0.0,
+          "meal_use_count": 2,
+          "raw_packs": 1,
+          "adjusted_packs": 1,
+          "already_have": false,
+          "packs_to_buy": 1,
+          "raw_leftover_g": 1200.0,
+          "adjusted_leftover_g": 1200.0,
+          "raw_waste_g": 1200.0,
+          "adjusted_waste_g": 1200.0,
+          "tolerance_waste_saved_g": 0.0,
+          "unpooled_raw_waste_g": 2700.0,
+          "consumed_cost": 26.502,
+          "estimated_spend": 132.51,
+          "perishable_overlap_ok": true
+        },
+        {
+          "ingredient_id": "ing_quraish_tub",
+          "name": "Packaged Quraish Cheese (250g tub)",
+          "name_ar": "جبنة قريش علبة ٢٥٠ جم",
+          "aisle": "DAIRY_AND_EGGS",
+          "shelf_type": "PERISHABLE",
+          "currency": "EGP",
+          "std_pack_g": 250,
+          "pack_price": 32.5,
+          "total_raw_grams": 515.0,
+          "adjusted_grams": 500.0,
+          "tolerance_delta_g": -15.0,
+          "meal_use_count": 4,
+          "raw_packs": 3,
+          "adjusted_packs": 2,
+          "already_have": false,
+          "packs_to_buy": 2,
+          "raw_leftover_g": 235.0,
+          "adjusted_leftover_g": 0.0,
+          "raw_waste_g": 235.0,
+          "adjusted_waste_g": 0.0,
+          "tolerance_waste_saved_g": 235.0,
+          "unpooled_raw_waste_g": 485.0,
+          "consumed_cost": 66.95,
+          "estimated_spend": 65.0,
+          "perishable_overlap_ok": true
+        },
+        {
+          "ingredient_id": "ing_chicken_breast_baneh",
+          "name": "Boneless Chicken Breast (Baneh)",
+          "name_ar": "صدور دجاج مخلية (بانية)",
+          "aisle": "MEAT_POULTRY_FISH",
+          "shelf_type": "PERISHABLE",
+          "currency": "EGP",
+          "std_pack_g": 500,
+          "pack_price": 107.5,
+          "total_raw_grams": 500.0,
+          "adjusted_grams": 500.0,
+          "tolerance_delta_g": 0.0,
+          "meal_use_count": 2,
+          "raw_packs": 1,
+          "adjusted_packs": 1,
+          "already_have": false,
+          "packs_to_buy": 1,
+          "raw_leftover_g": 0.0,
+          "adjusted_leftover_g": 0.0,
+          "raw_waste_g": 0.0,
+          "adjusted_waste_g": 0.0,
+          "tolerance_waste_saved_g": 0.0,
+          "unpooled_raw_waste_g": 500.0,
+          "consumed_cost": 107.5,
+          "estimated_spend": 107.5,
+          "perishable_overlap_ok": true
+        },
+        {
+          "ingredient_id": "ing_cocoa_unsweetened",
+          "name": "Unsweetened Cocoa Powder",
+          "name_ar": "كاكاو خام بدون سكر",
+          "aisle": "PANTRY_DRY_GOODS",
+          "shelf_type": "STABLE",
+          "currency": "EGP",
+          "std_pack_g": 100,
+          "pack_price": 45.0,
+          "total_raw_grams": 20.0,
+          "adjusted_grams": 20.0,
+          "tolerance_delta_g": 0.0,
+          "meal_use_count": 2,
+          "raw_packs": 1,
+          "adjusted_packs": 1,
+          "already_have": true,
+          "packs_to_buy": 0,
+          "raw_leftover_g": 80.0,
+          "adjusted_leftover_g": 80.0,
+          "raw_waste_g": 0.0,
+          "adjusted_waste_g": 0.0,
+          "tolerance_waste_saved_g": 0.0,
+          "unpooled_raw_waste_g": 0.0,
+          "consumed_cost": 9.0,
+          "estimated_spend": 0.0,
+          "perishable_overlap_ok": true
+        },
+        {
+          "ingredient_id": "ing_lentils_dry",
+          "name": "Dry Red Lentils (Adas)",
+          "name_ar": "عدس أصفر جاف",
+          "aisle": "PANTRY_DRY_GOODS",
+          "shelf_type": "STABLE",
+          "currency": "EGP",
+          "std_pack_g": 500,
+          "pack_price": 33.5,
+          "total_raw_grams": 200.0,
+          "adjusted_grams": 200.0,
+          "tolerance_delta_g": 0.0,
+          "meal_use_count": 2,
+          "raw_packs": 1,
+          "adjusted_packs": 1,
+          "already_have": true,
+          "packs_to_buy": 0,
+          "raw_leftover_g": 300.0,
+          "adjusted_leftover_g": 300.0,
+          "raw_waste_g": 0.0,
+          "adjusted_waste_g": 0.0,
+          "tolerance_waste_saved_g": 0.0,
+          "unpooled_raw_waste_g": 0.0,
+          "consumed_cost": 13.4,
+          "estimated_spend": 0.0,
+          "perishable_overlap_ok": true
+        },
+        {
+          "ingredient_id": "ing_oats",
+          "name": "Rolled Oats",
+          "name_ar": "شوفان كامل",
+          "aisle": "PANTRY_DRY_GOODS",
+          "shelf_type": "STABLE",
+          "currency": "EGP",
+          "std_pack_g": 500,
+          "pack_price": 45.0,
+          "total_raw_grams": 60.0,
+          "adjusted_grams": 60.0,
+          "tolerance_delta_g": 0.0,
+          "meal_use_count": 2,
+          "raw_packs": 1,
+          "adjusted_packs": 1,
+          "already_have": true,
+          "packs_to_buy": 0,
+          "raw_leftover_g": 440.0,
+          "adjusted_leftover_g": 440.0,
+          "raw_waste_g": 0.0,
+          "adjusted_waste_g": 0.0,
+          "tolerance_waste_saved_g": 0.0,
+          "unpooled_raw_waste_g": 0.0,
+          "consumed_cost": 5.4,
+          "estimated_spend": 0.0,
+          "perishable_overlap_ok": true
+        },
+        {
+          "ingredient_id": "ing_rice",
+          "name": "Egyptian Short-Grain Rice",
+          "name_ar": "أرز مصري",
+          "aisle": "PANTRY_DRY_GOODS",
+          "shelf_type": "STABLE",
+          "currency": "EGP",
+          "std_pack_g": 1000,
+          "pack_price": 35.0,
+          "total_raw_grams": 160.0,
+          "adjusted_grams": 160.0,
+          "tolerance_delta_g": 0.0,
+          "meal_use_count": 2,
+          "raw_packs": 1,
+          "adjusted_packs": 1,
+          "already_have": true,
+          "packs_to_buy": 0,
+          "raw_leftover_g": 840.0,
+          "adjusted_leftover_g": 840.0,
+          "raw_waste_g": 0.0,
+          "adjusted_waste_g": 0.0,
+          "tolerance_waste_saved_g": 0.0,
+          "unpooled_raw_waste_g": 0.0,
+          "consumed_cost": 5.6,
+          "estimated_spend": 0.0,
+          "perishable_overlap_ok": true
+        },
+        {
+          "ingredient_id": "ing_tuna_shredded",
+          "name": "Value Shredded Canned Tuna (140g)",
+          "name_ar": "تونة مفتتة علبة ١٤٠ جم",
+          "aisle": "PANTRY_DRY_GOODS",
+          "shelf_type": "STABLE",
+          "currency": "EGP",
+          "std_pack_g": 140,
+          "pack_price": 21.0,
+          "total_raw_grams": 70.0,
+          "adjusted_grams": 70.0,
+          "tolerance_delta_g": 0.0,
+          "meal_use_count": 1,
+          "raw_packs": 1,
+          "adjusted_packs": 1,
+          "already_have": false,
+          "packs_to_buy": 1,
+          "raw_leftover_g": 70.0,
+          "adjusted_leftover_g": 70.0,
+          "raw_waste_g": 0.0,
+          "adjusted_waste_g": 0.0,
+          "tolerance_waste_saved_g": 0.0,
+          "unpooled_raw_waste_g": 0.0,
+          "consumed_cost": 10.5,
+          "estimated_spend": 21.0,
+          "perishable_overlap_ok": true
+        },
+        {
+          "ingredient_id": "ing_olive_oil",
+          "name": "Extra Virgin Olive Oil",
+          "name_ar": "زيت زيتون بكر ممتاز",
+          "aisle": "SPICES_AND_OILS",
+          "shelf_type": "STABLE",
+          "currency": "EGP",
+          "std_pack_g": 500,
+          "pack_price": 200.0,
+          "total_raw_grams": 10.0,
+          "adjusted_grams": 10.0,
+          "tolerance_delta_g": 0.0,
+          "meal_use_count": 2,
+          "raw_packs": 1,
+          "adjusted_packs": 1,
+          "already_have": true,
+          "packs_to_buy": 0,
+          "raw_leftover_g": 490.0,
+          "adjusted_leftover_g": 490.0,
+          "raw_waste_g": 0.0,
+          "adjusted_waste_g": 0.0,
+          "tolerance_waste_saved_g": 0.0,
+          "unpooled_raw_waste_g": 0.0,
+          "consumed_cost": 4.0,
+          "estimated_spend": 0.0,
+          "perishable_overlap_ok": true
+        }
+      ]
+    },
+    "expected_without_tolerance": {
+      "currency": "EGP",
+      "daily_summaries": [
+        {
+          "day_index": 0,
+          "meal_count": 4,
+          "protein_g": 162.0225,
+          "fat_g": 35.7125,
+          "kcal": 1688.075,
+          "consumed_cost": 132.476,
+          "meets_protein_floor": true,
+          "within_fat_cap": true,
+          "protein_deficit_g": 0.0,
+          "fat_excess_g": 0.0,
+          "meals": [
+            {
+              "meal_id": "meal_b_quraish_eggs_d0",
+              "slot": "BREAKFAST",
+              "currency": "EGP",
+              "protein_g": 42.3,
+              "fat_g": 16.3625,
+              "kcal": 363.1,
+              "consumed_cost": 32.976,
+              "ingredients": [
+                {
+                  "ingredient_id": "ing_cucumber",
+                  "grams": 125.0,
+                  "consumed_cost": 2.5
+                },
+                {
+                  "ingredient_id": "ing_eggs_carton",
+                  "grams": 150.0,
+                  "consumed_cost": 13.251
+                },
+                {
+                  "ingredient_id": "ing_quraish_tub",
+                  "grams": 132.5,
+                  "consumed_cost": 17.225
+                }
+              ]
+            },
+            {
+              "meal_id": "meal_l_lentil_bowl_d0",
+              "slot": "LUNCH",
+              "currency": "EGP",
+              "protein_g": 35.4625,
+              "fat_g": 7.455,
+              "kcal": 747.975,
+              "consumed_cost": 20.5,
+              "ingredients": [
+                {
+                  "ingredient_id": "ing_cucumber",
+                  "grams": 125.0,
+                  "consumed_cost": 2.5
+                },
+                {
+                  "ingredient_id": "ing_lentils_dry",
+                  "grams": 100.0,
+                  "consumed_cost": 6.7
+                },
+                {
+                  "ingredient_id": "ing_olive_oil",
+                  "grams": 5.0,
+                  "consumed_cost": 2.0
+                },
+                {
+                  "ingredient_id": "ing_rice",
+                  "grams": 80.0,
+                  "consumed_cost": 2.8
+                },
+                {
+                  "ingredient_id": "ing_spinach",
+                  "grams": 117.5,
+                  "consumed_cost": 4.7
+                },
+                {
+                  "ingredient_id": "ing_tomato",
+                  "grams": 100.0,
+                  "consumed_cost": 1.8
+                }
+              ]
+            },
+            {
+              "meal_id": "meal_d_baneh_d0",
+              "slot": "DINNER",
+              "currency": "EGP",
+              "protein_g": 57.15,
+              "fat_g": 6.7,
+              "kcal": 318.0,
+              "consumed_cost": 55.55,
+              "ingredients": [
+                {
+                  "ingredient_id": "ing_chicken_breast_baneh",
+                  "grams": 250.0,
+                  "consumed_cost": 53.75
+                },
+                {
+                  "ingredient_id": "ing_tomato",
+                  "grams": 100.0,
+                  "consumed_cost": 1.8
+                }
+              ]
+            },
+            {
+              "meal_id": "meal_s_tiramisu_d0",
+              "slot": "DESSERT",
+              "currency": "EGP",
+              "protein_g": 27.11,
+              "fat_g": 5.195,
+              "kcal": 259.0,
+              "consumed_cost": 23.45,
+              "ingredients": [
+                {
+                  "ingredient_id": "ing_cocoa_unsweetened",
+                  "grams": 10.0,
+                  "consumed_cost": 4.5
+                },
+                {
+                  "ingredient_id": "ing_oats",
+                  "grams": 30.0,
+                  "consumed_cost": 2.7
+                },
+                {
+                  "ingredient_id": "ing_quraish_tub",
+                  "grams": 125.0,
+                  "consumed_cost": 16.25
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "day_index": 1,
+          "meal_count": 4,
+          "protein_g": 176.7225,
+          "fat_g": 36.4125,
+          "kcal": 1758.075,
+          "consumed_cost": 142.976,
+          "meets_protein_floor": true,
+          "within_fat_cap": true,
+          "protein_deficit_g": 0.0,
+          "fat_excess_g": 0.0,
+          "meals": [
+            {
+              "meal_id": "meal_b_quraish_eggs_d1",
+              "slot": "BREAKFAST",
+              "currency": "EGP",
+              "protein_g": 42.3,
+              "fat_g": 16.3625,
+              "kcal": 363.1,
+              "consumed_cost": 32.976,
+              "ingredients": [
+                {
+                  "ingredient_id": "ing_cucumber",
+                  "grams": 125.0,
+                  "consumed_cost": 2.5
+                },
+                {
+                  "ingredient_id": "ing_eggs_carton",
+                  "grams": 150.0,
+                  "consumed_cost": 13.251
+                },
+                {
+                  "ingredient_id": "ing_quraish_tub",
+                  "grams": 132.5,
+                  "consumed_cost": 17.225
+                }
+              ]
+            },
+            {
+              "meal_id": "meal_l_lentil_bowl_d1",
+              "slot": "LUNCH",
+              "currency": "EGP",
+              "protein_g": 35.4625,
+              "fat_g": 7.455,
+              "kcal": 747.975,
+              "consumed_cost": 20.5,
+              "ingredients": [
+                {
+                  "ingredient_id": "ing_cucumber",
+                  "grams": 125.0,
+                  "consumed_cost": 2.5
+                },
+                {
+                  "ingredient_id": "ing_lentils_dry",
+                  "grams": 100.0,
+                  "consumed_cost": 6.7
+                },
+                {
+                  "ingredient_id": "ing_olive_oil",
+                  "grams": 5.0,
+                  "consumed_cost": 2.0
+                },
+                {
+                  "ingredient_id": "ing_rice",
+                  "grams": 80.0,
+                  "consumed_cost": 2.8
+                },
+                {
+                  "ingredient_id": "ing_spinach",
+                  "grams": 117.5,
+                  "consumed_cost": 4.7
+                },
+                {
+                  "ingredient_id": "ing_tomato",
+                  "grams": 100.0,
+                  "consumed_cost": 1.8
+                }
+              ]
+            },
+            {
+              "meal_id": "meal_d_baneh_tuna_combo_d1",
+              "slot": "DINNER",
+              "currency": "EGP",
+              "protein_g": 71.85,
+              "fat_g": 7.4,
+              "kcal": 388.0,
+              "consumed_cost": 66.05,
+              "ingredients": [
+                {
+                  "ingredient_id": "ing_chicken_breast_baneh",
+                  "grams": 250.0,
+                  "consumed_cost": 53.75
+                },
+                {
+                  "ingredient_id": "ing_tomato",
+                  "grams": 100.0,
+                  "consumed_cost": 1.8
+                },
+                {
+                  "ingredient_id": "ing_tuna_shredded",
+                  "grams": 70.0,
+                  "consumed_cost": 10.5
+                }
+              ]
+            },
+            {
+              "meal_id": "meal_s_tiramisu_d1",
+              "slot": "DESSERT",
+              "currency": "EGP",
+              "protein_g": 27.11,
+              "fat_g": 5.195,
+              "kcal": 259.0,
+              "consumed_cost": 23.45,
+              "ingredients": [
+                {
+                  "ingredient_id": "ing_cocoa_unsweetened",
+                  "grams": 10.0,
+                  "consumed_cost": 4.5
+                },
+                {
+                  "ingredient_id": "ing_oats",
+                  "grams": 30.0,
+                  "consumed_cost": 2.7
+                },
+                {
+                  "ingredient_id": "ing_quraish_tub",
+                  "grams": 125.0,
+                  "consumed_cost": 16.25
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "total_protein_g": 338.745,
+      "total_fat_g": 72.125,
+      "total_kcal": 3446.15,
+      "days_meeting_protein_floor": 2,
+      "days_within_fat_cap": 2,
+      "total_consumed_cost": 275.452,
+      "grocery_purchase_cost": 746.01,
+      "weekly_budget_cap": 500.0,
+      "budget_delta": -246.01,
+      "within_budget": false,
+      "package_waste_raw_g": 1550.0,
+      "package_waste_adjusted_g": 1550.0,
+      "tolerance_waste_saved_g": 0.0,
+      "unpooled_package_waste_raw_g": 7050.0,
+      "waste_avoided_g": 5500.0,
+      "all_perishables_overlap_ok": true,
+      "flagged_single_use_perishable_ids": [],
+      "shopping_list": [
+        {
+          "ingredient_id": "ing_cucumber",
+          "name": "Fresh Cucumber",
+          "name_ar": "خيار طازج",
+          "aisle": "PRODUCE",
+          "shelf_type": "PERISHABLE",
+          "currency": "EGP",
+          "std_pack_g": 500,
+          "pack_price": 10.0,
+          "total_raw_grams": 500.0,
+          "adjusted_grams": 500.0,
+          "tolerance_delta_g": 0.0,
+          "meal_use_count": 4,
+          "raw_packs": 1,
+          "adjusted_packs": 1,
+          "already_have": false,
+          "packs_to_buy": 1,
+          "raw_leftover_g": 0.0,
+          "adjusted_leftover_g": 0.0,
+          "raw_waste_g": 0.0,
+          "adjusted_waste_g": 0.0,
+          "tolerance_waste_saved_g": 0.0,
+          "unpooled_raw_waste_g": 1500.0,
+          "consumed_cost": 10.0,
+          "estimated_spend": 10.0,
+          "perishable_overlap_ok": true
+        },
+        {
+          "ingredient_id": "ing_spinach",
+          "name": "Fresh Spinach",
+          "name_ar": "سبانخ طازجة",
+          "aisle": "PRODUCE",
+          "shelf_type": "PERISHABLE",
+          "currency": "EGP",
+          "std_pack_g": 250,
+          "pack_price": 10.0,
+          "total_raw_grams": 235.0,
+          "adjusted_grams": 235.0,
+          "tolerance_delta_g": 0.0,
+          "meal_use_count": 2,
+          "raw_packs": 1,
+          "adjusted_packs": 1,
+          "already_have": false,
+          "packs_to_buy": 1,
+          "raw_leftover_g": 15.0,
+          "adjusted_leftover_g": 15.0,
+          "raw_waste_g": 15.0,
+          "adjusted_waste_g": 15.0,
+          "tolerance_waste_saved_g": 0.0,
+          "unpooled_raw_waste_g": 265.0,
+          "consumed_cost": 9.4,
+          "estimated_spend": 10.0,
+          "perishable_overlap_ok": true
+        },
+        {
+          "ingredient_id": "ing_tomato",
+          "name": "Fresh Tomatoes",
+          "name_ar": "طماطم طازجة",
+          "aisle": "PRODUCE",
+          "shelf_type": "PERISHABLE",
+          "currency": "EGP",
+          "std_pack_g": 500,
+          "pack_price": 9.0,
+          "total_raw_grams": 400.0,
+          "adjusted_grams": 400.0,
+          "tolerance_delta_g": 0.0,
+          "meal_use_count": 4,
+          "raw_packs": 1,
+          "adjusted_packs": 1,
+          "already_have": false,
+          "packs_to_buy": 1,
+          "raw_leftover_g": 100.0,
+          "adjusted_leftover_g": 100.0,
+          "raw_waste_g": 100.0,
+          "adjusted_waste_g": 100.0,
+          "tolerance_waste_saved_g": 0.0,
+          "unpooled_raw_waste_g": 1600.0,
+          "consumed_cost": 7.2,
+          "estimated_spend": 9.0,
+          "perishable_overlap_ok": true
+        },
+        {
+          "ingredient_id": "ing_eggs_carton",
+          "name": "Eggs (30-Egg Carton)",
+          "name_ar": "بيض (طبق ٣٠ بيضة)",
+          "aisle": "DAIRY_AND_EGGS",
+          "shelf_type": "PERISHABLE",
+          "currency": "EGP",
+          "std_pack_g": 1500,
+          "pack_price": 132.51,
+          "total_raw_grams": 300.0,
+          "adjusted_grams": 300.0,
+          "tolerance_delta_g": 0.0,
+          "meal_use_count": 2,
+          "raw_packs": 1,
+          "adjusted_packs": 1,
+          "already_have": false,
+          "packs_to_buy": 1,
+          "raw_leftover_g": 1200.0,
+          "adjusted_leftover_g": 1200.0,
+          "raw_waste_g": 1200.0,
+          "adjusted_waste_g": 1200.0,
+          "tolerance_waste_saved_g": 0.0,
+          "unpooled_raw_waste_g": 2700.0,
+          "consumed_cost": 26.502,
+          "estimated_spend": 132.51,
+          "perishable_overlap_ok": true
+        },
+        {
+          "ingredient_id": "ing_quraish_tub",
+          "name": "Packaged Quraish Cheese (250g tub)",
+          "name_ar": "جبنة قريش علبة ٢٥٠ جم",
+          "aisle": "DAIRY_AND_EGGS",
+          "shelf_type": "PERISHABLE",
+          "currency": "EGP",
+          "std_pack_g": 250,
+          "pack_price": 32.5,
+          "total_raw_grams": 515.0,
+          "adjusted_grams": 515.0,
+          "tolerance_delta_g": 0.0,
+          "meal_use_count": 4,
+          "raw_packs": 3,
+          "adjusted_packs": 3,
+          "already_have": false,
+          "packs_to_buy": 3,
+          "raw_leftover_g": 235.0,
+          "adjusted_leftover_g": 235.0,
+          "raw_waste_g": 235.0,
+          "adjusted_waste_g": 235.0,
+          "tolerance_waste_saved_g": 0.0,
+          "unpooled_raw_waste_g": 485.0,
+          "consumed_cost": 66.95,
+          "estimated_spend": 97.5,
+          "perishable_overlap_ok": true
+        },
+        {
+          "ingredient_id": "ing_chicken_breast_baneh",
+          "name": "Boneless Chicken Breast (Baneh)",
+          "name_ar": "صدور دجاج مخلية (بانية)",
+          "aisle": "MEAT_POULTRY_FISH",
+          "shelf_type": "PERISHABLE",
+          "currency": "EGP",
+          "std_pack_g": 500,
+          "pack_price": 107.5,
+          "total_raw_grams": 500.0,
+          "adjusted_grams": 500.0,
+          "tolerance_delta_g": 0.0,
+          "meal_use_count": 2,
+          "raw_packs": 1,
+          "adjusted_packs": 1,
+          "already_have": false,
+          "packs_to_buy": 1,
+          "raw_leftover_g": 0.0,
+          "adjusted_leftover_g": 0.0,
+          "raw_waste_g": 0.0,
+          "adjusted_waste_g": 0.0,
+          "tolerance_waste_saved_g": 0.0,
+          "unpooled_raw_waste_g": 500.0,
+          "consumed_cost": 107.5,
+          "estimated_spend": 107.5,
+          "perishable_overlap_ok": true
+        },
+        {
+          "ingredient_id": "ing_cocoa_unsweetened",
+          "name": "Unsweetened Cocoa Powder",
+          "name_ar": "كاكاو خام بدون سكر",
+          "aisle": "PANTRY_DRY_GOODS",
+          "shelf_type": "STABLE",
+          "currency": "EGP",
+          "std_pack_g": 100,
+          "pack_price": 45.0,
+          "total_raw_grams": 20.0,
+          "adjusted_grams": 20.0,
+          "tolerance_delta_g": 0.0,
+          "meal_use_count": 2,
+          "raw_packs": 1,
+          "adjusted_packs": 1,
+          "already_have": false,
+          "packs_to_buy": 1,
+          "raw_leftover_g": 80.0,
+          "adjusted_leftover_g": 80.0,
+          "raw_waste_g": 0.0,
+          "adjusted_waste_g": 0.0,
+          "tolerance_waste_saved_g": 0.0,
+          "unpooled_raw_waste_g": 0.0,
+          "consumed_cost": 9.0,
+          "estimated_spend": 45.0,
+          "perishable_overlap_ok": true
+        },
+        {
+          "ingredient_id": "ing_lentils_dry",
+          "name": "Dry Red Lentils (Adas)",
+          "name_ar": "عدس أصفر جاف",
+          "aisle": "PANTRY_DRY_GOODS",
+          "shelf_type": "STABLE",
+          "currency": "EGP",
+          "std_pack_g": 500,
+          "pack_price": 33.5,
+          "total_raw_grams": 200.0,
+          "adjusted_grams": 200.0,
+          "tolerance_delta_g": 0.0,
+          "meal_use_count": 2,
+          "raw_packs": 1,
+          "adjusted_packs": 1,
+          "already_have": false,
+          "packs_to_buy": 1,
+          "raw_leftover_g": 300.0,
+          "adjusted_leftover_g": 300.0,
+          "raw_waste_g": 0.0,
+          "adjusted_waste_g": 0.0,
+          "tolerance_waste_saved_g": 0.0,
+          "unpooled_raw_waste_g": 0.0,
+          "consumed_cost": 13.4,
+          "estimated_spend": 33.5,
+          "perishable_overlap_ok": true
+        },
+        {
+          "ingredient_id": "ing_oats",
+          "name": "Rolled Oats",
+          "name_ar": "شوفان كامل",
+          "aisle": "PANTRY_DRY_GOODS",
+          "shelf_type": "STABLE",
+          "currency": "EGP",
+          "std_pack_g": 500,
+          "pack_price": 45.0,
+          "total_raw_grams": 60.0,
+          "adjusted_grams": 60.0,
+          "tolerance_delta_g": 0.0,
+          "meal_use_count": 2,
+          "raw_packs": 1,
+          "adjusted_packs": 1,
+          "already_have": false,
+          "packs_to_buy": 1,
+          "raw_leftover_g": 440.0,
+          "adjusted_leftover_g": 440.0,
+          "raw_waste_g": 0.0,
+          "adjusted_waste_g": 0.0,
+          "tolerance_waste_saved_g": 0.0,
+          "unpooled_raw_waste_g": 0.0,
+          "consumed_cost": 5.4,
+          "estimated_spend": 45.0,
+          "perishable_overlap_ok": true
+        },
+        {
+          "ingredient_id": "ing_rice",
+          "name": "Egyptian Short-Grain Rice",
+          "name_ar": "أرز مصري",
+          "aisle": "PANTRY_DRY_GOODS",
+          "shelf_type": "STABLE",
+          "currency": "EGP",
+          "std_pack_g": 1000,
+          "pack_price": 35.0,
+          "total_raw_grams": 160.0,
+          "adjusted_grams": 160.0,
+          "tolerance_delta_g": 0.0,
+          "meal_use_count": 2,
+          "raw_packs": 1,
+          "adjusted_packs": 1,
+          "already_have": false,
+          "packs_to_buy": 1,
+          "raw_leftover_g": 840.0,
+          "adjusted_leftover_g": 840.0,
+          "raw_waste_g": 0.0,
+          "adjusted_waste_g": 0.0,
+          "tolerance_waste_saved_g": 0.0,
+          "unpooled_raw_waste_g": 0.0,
+          "consumed_cost": 5.6,
+          "estimated_spend": 35.0,
+          "perishable_overlap_ok": true
+        },
+        {
+          "ingredient_id": "ing_tuna_shredded",
+          "name": "Value Shredded Canned Tuna (140g)",
+          "name_ar": "تونة مفتتة علبة ١٤٠ جم",
+          "aisle": "PANTRY_DRY_GOODS",
+          "shelf_type": "STABLE",
+          "currency": "EGP",
+          "std_pack_g": 140,
+          "pack_price": 21.0,
+          "total_raw_grams": 70.0,
+          "adjusted_grams": 70.0,
+          "tolerance_delta_g": 0.0,
+          "meal_use_count": 1,
+          "raw_packs": 1,
+          "adjusted_packs": 1,
+          "already_have": false,
+          "packs_to_buy": 1,
+          "raw_leftover_g": 70.0,
+          "adjusted_leftover_g": 70.0,
+          "raw_waste_g": 0.0,
+          "adjusted_waste_g": 0.0,
+          "tolerance_waste_saved_g": 0.0,
+          "unpooled_raw_waste_g": 0.0,
+          "consumed_cost": 10.5,
+          "estimated_spend": 21.0,
+          "perishable_overlap_ok": true
+        },
+        {
+          "ingredient_id": "ing_olive_oil",
+          "name": "Extra Virgin Olive Oil",
+          "name_ar": "زيت زيتون بكر ممتاز",
+          "aisle": "SPICES_AND_OILS",
+          "shelf_type": "STABLE",
+          "currency": "EGP",
+          "std_pack_g": 500,
+          "pack_price": 200.0,
+          "total_raw_grams": 10.0,
+          "adjusted_grams": 10.0,
+          "tolerance_delta_g": 0.0,
+          "meal_use_count": 2,
+          "raw_packs": 1,
+          "adjusted_packs": 1,
+          "already_have": false,
+          "packs_to_buy": 1,
+          "raw_leftover_g": 490.0,
+          "adjusted_leftover_g": 490.0,
+          "raw_waste_g": 0.0,
+          "adjusted_waste_g": 0.0,
+          "tolerance_waste_saved_g": 0.0,
+          "unpooled_raw_waste_g": 0.0,
+          "consumed_cost": 4.0,
+          "estimated_spend": 200.0,
+          "perishable_overlap_ok": true
+        }
+      ]
+    }
+  },
+  "waste_and_overlap_cases": {
+    "downward_pack_save_265g_2uses": {
+      "entries": [
+        {
+          "day_index": 0,
+          "meal": {
+            "id": "m1",
+            "slot": "BREAKFAST",
+            "component_ids": [],
+            "flavor_profile": "savory",
+            "texture_class": "creamy_crisp",
+            "temp_class": "COLD",
+            "sensory_contrasts_count": 3,
+            "assembly_min": 5,
+            "dish_count": 2,
+            "no_chop_eligible": true,
+            "finisher_usages": [
+              {
+                "ingredient_id": "ing_quraish_tub",
+                "grams_per_serving": 132.5
+              }
+            ]
+          }
+        },
+        {
+          "day_index": 1,
+          "meal": {
+            "id": "m2",
+            "slot": "BREAKFAST",
+            "component_ids": [],
+            "flavor_profile": "savory",
+            "texture_class": "creamy_crisp",
+            "temp_class": "COLD",
+            "sensory_contrasts_count": 3,
+            "assembly_min": 5,
+            "dish_count": 2,
+            "no_chop_eligible": true,
+            "finisher_usages": [
+              {
+                "ingredient_id": "ing_quraish_tub",
+                "grams_per_serving": 132.5
+              }
+            ]
+          }
+        }
+      ],
+      "expected_item": {
+        "ingredient_id": "ing_quraish_tub",
+        "name": "Packaged Quraish Cheese (250g tub)",
+        "name_ar": "جبنة قريش علبة ٢٥٠ جم",
+        "aisle": "DAIRY_AND_EGGS",
+        "shelf_type": "PERISHABLE",
+        "currency": "EGP",
+        "std_pack_g": 250,
+        "pack_price": 32.5,
+        "total_raw_grams": 265.0,
+        "adjusted_grams": 250.0,
+        "tolerance_delta_g": -15.0,
+        "meal_use_count": 2,
+        "raw_packs": 2,
+        "adjusted_packs": 1,
+        "already_have": false,
+        "packs_to_buy": 1,
+        "raw_leftover_g": 235.0,
+        "adjusted_leftover_g": 0.0,
+        "raw_waste_g": 235.0,
+        "adjusted_waste_g": 0.0,
+        "tolerance_waste_saved_g": 235.0,
+        "unpooled_raw_waste_g": 235.0,
+        "consumed_cost": 34.45,
+        "estimated_spend": 32.5,
+        "perishable_overlap_ok": true
+      }
+    },
+    "upward_pack_fill_235g_2uses": {
+      "entries": [
+        {
+          "day_index": 0,
+          "meal": {
+            "id": "m1",
+            "slot": "BREAKFAST",
+            "component_ids": [],
+            "flavor_profile": "savory",
+            "texture_class": "creamy_crisp",
+            "temp_class": "COLD",
+            "sensory_contrasts_count": 3,
+            "assembly_min": 5,
+            "dish_count": 2,
+            "no_chop_eligible": true,
+            "finisher_usages": [
+              {
+                "ingredient_id": "ing_quraish_tub",
+                "grams_per_serving": 117.5
+              }
+            ]
+          }
+        },
+        {
+          "day_index": 1,
+          "meal": {
+            "id": "m2",
+            "slot": "BREAKFAST",
+            "component_ids": [],
+            "flavor_profile": "savory",
+            "texture_class": "creamy_crisp",
+            "temp_class": "COLD",
+            "sensory_contrasts_count": 3,
+            "assembly_min": 5,
+            "dish_count": 2,
+            "no_chop_eligible": true,
+            "finisher_usages": [
+              {
+                "ingredient_id": "ing_quraish_tub",
+                "grams_per_serving": 117.5
+              }
+            ]
+          }
+        }
+      ],
+      "expected_item": {
+        "ingredient_id": "ing_quraish_tub",
+        "name": "Packaged Quraish Cheese (250g tub)",
+        "name_ar": "جبنة قريش علبة ٢٥٠ جم",
+        "aisle": "DAIRY_AND_EGGS",
+        "shelf_type": "PERISHABLE",
+        "currency": "EGP",
+        "std_pack_g": 250,
+        "pack_price": 32.5,
+        "total_raw_grams": 235.0,
+        "adjusted_grams": 250.0,
+        "tolerance_delta_g": 15.0,
+        "meal_use_count": 2,
+        "raw_packs": 1,
+        "adjusted_packs": 1,
+        "already_have": false,
+        "packs_to_buy": 1,
+        "raw_leftover_g": 15.0,
+        "adjusted_leftover_g": 0.0,
+        "raw_waste_g": 15.0,
+        "adjusted_waste_g": 0.0,
+        "tolerance_waste_saved_g": 15.0,
+        "unpooled_raw_waste_g": 265.0,
+        "consumed_cost": 30.55,
+        "estimated_spend": 32.5,
+        "perishable_overlap_ok": true
+      }
+    },
+    "zero_pack_guard_15g_2uses": {
+      "entries": [
+        {
+          "day_index": 0,
+          "meal": {
+            "id": "m1",
+            "slot": "BREAKFAST",
+            "component_ids": [],
+            "flavor_profile": "savory",
+            "texture_class": "creamy_crisp",
+            "temp_class": "COLD",
+            "sensory_contrasts_count": 3,
+            "assembly_min": 5,
+            "dish_count": 2,
+            "no_chop_eligible": true,
+            "finisher_usages": [
+              {
+                "ingredient_id": "ing_quraish_tub",
+                "grams_per_serving": 7.5
+              }
+            ]
+          }
+        },
+        {
+          "day_index": 1,
+          "meal": {
+            "id": "m2",
+            "slot": "BREAKFAST",
+            "component_ids": [],
+            "flavor_profile": "savory",
+            "texture_class": "creamy_crisp",
+            "temp_class": "COLD",
+            "sensory_contrasts_count": 3,
+            "assembly_min": 5,
+            "dish_count": 2,
+            "no_chop_eligible": true,
+            "finisher_usages": [
+              {
+                "ingredient_id": "ing_quraish_tub",
+                "grams_per_serving": 7.5
+              }
+            ]
+          }
+        }
+      ],
+      "expected_item": {
+        "ingredient_id": "ing_quraish_tub",
+        "name": "Packaged Quraish Cheese (250g tub)",
+        "name_ar": "جبنة قريش علبة ٢٥٠ جم",
+        "aisle": "DAIRY_AND_EGGS",
+        "shelf_type": "PERISHABLE",
+        "currency": "EGP",
+        "std_pack_g": 250,
+        "pack_price": 32.5,
+        "total_raw_grams": 15.0,
+        "adjusted_grams": 15.0,
+        "tolerance_delta_g": 0.0,
+        "meal_use_count": 2,
+        "raw_packs": 1,
+        "adjusted_packs": 1,
+        "already_have": false,
+        "packs_to_buy": 1,
+        "raw_leftover_g": 235.0,
+        "adjusted_leftover_g": 235.0,
+        "raw_waste_g": 235.0,
+        "adjusted_waste_g": 235.0,
+        "tolerance_waste_saved_g": 0.0,
+        "unpooled_raw_waste_g": 485.0,
+        "consumed_cost": 1.95,
+        "estimated_spend": 32.5,
+        "perishable_overlap_ok": true
+      }
+    },
+    "single_use_non_exact_fail": {
+      "entries": [
+        {
+          "day_index": 0,
+          "meal": {
+            "id": "m1",
+            "slot": "BREAKFAST",
+            "component_ids": [],
+            "flavor_profile": "savory",
+            "texture_class": "creamy_crisp",
+            "temp_class": "COLD",
+            "sensory_contrasts_count": 3,
+            "assembly_min": 5,
+            "dish_count": 2,
+            "no_chop_eligible": true,
+            "finisher_usages": [
+              {
+                "ingredient_id": "ing_quraish_tub",
+                "grams_per_serving": 125.0
+              }
+            ]
+          }
+        }
+      ],
+      "all_perishables_overlap_ok": false,
+      "flagged_single_use_perishable_ids": [
+        "ing_quraish_tub"
+      ],
+      "item": {
+        "ingredient_id": "ing_quraish_tub",
+        "name": "Packaged Quraish Cheese (250g tub)",
+        "name_ar": "جبنة قريش علبة ٢٥٠ جم",
+        "aisle": "DAIRY_AND_EGGS",
+        "shelf_type": "PERISHABLE",
+        "currency": "EGP",
+        "std_pack_g": 250,
+        "pack_price": 32.5,
+        "total_raw_grams": 125.0,
+        "adjusted_grams": 125.0,
+        "tolerance_delta_g": 0.0,
+        "meal_use_count": 1,
+        "raw_packs": 1,
+        "adjusted_packs": 1,
+        "already_have": false,
+        "packs_to_buy": 1,
+        "raw_leftover_g": 125.0,
+        "adjusted_leftover_g": 125.0,
+        "raw_waste_g": 125.0,
+        "adjusted_waste_g": 125.0,
+        "tolerance_waste_saved_g": 0.0,
+        "unpooled_raw_waste_g": 125.0,
+        "consumed_cost": 16.25,
+        "estimated_spend": 32.5,
+        "perishable_overlap_ok": false
+      }
+    },
+    "single_pack_exact_pass": {
+      "entries": [
+        {
+          "day_index": 0,
+          "meal": {
+            "id": "m1",
+            "slot": "BREAKFAST",
+            "component_ids": [],
+            "flavor_profile": "savory",
+            "texture_class": "creamy_crisp",
+            "temp_class": "COLD",
+            "sensory_contrasts_count": 3,
+            "assembly_min": 5,
+            "dish_count": 2,
+            "no_chop_eligible": true,
+            "finisher_usages": [
+              {
+                "ingredient_id": "ing_quraish_tub",
+                "grams_per_serving": 250.0
+              }
+            ]
+          }
+        }
+      ],
+      "all_perishables_overlap_ok": true,
+      "flagged_single_use_perishable_ids": [],
+      "item": {
+        "ingredient_id": "ing_quraish_tub",
+        "name": "Packaged Quraish Cheese (250g tub)",
+        "name_ar": "جبنة قريش علبة ٢٥٠ جم",
+        "aisle": "DAIRY_AND_EGGS",
+        "shelf_type": "PERISHABLE",
+        "currency": "EGP",
+        "std_pack_g": 250,
+        "pack_price": 32.5,
+        "total_raw_grams": 250.0,
+        "adjusted_grams": 250.0,
+        "tolerance_delta_g": 0.0,
+        "meal_use_count": 1,
+        "raw_packs": 1,
+        "adjusted_packs": 1,
+        "already_have": false,
+        "packs_to_buy": 1,
+        "raw_leftover_g": 0.0,
+        "adjusted_leftover_g": 0.0,
+        "raw_waste_g": 0.0,
+        "adjusted_waste_g": 0.0,
+        "tolerance_waste_saved_g": 0.0,
+        "unpooled_raw_waste_g": 0.0,
+        "consumed_cost": 32.5,
+        "estimated_spend": 32.5,
+        "perishable_overlap_ok": true
+      }
+    },
+    "same_meal_duplicate_ingredient_consolidation": {
+      "component": {
+        "id": "comp_quraish_partial",
+        "role": "PROTEIN",
+        "required_caps": [
+          "single_hotplate",
+          "deep_nonstick_pan"
+        ],
+        "accelerator_caps": [],
+        "workarounds": [],
+        "active_prep_min": 10,
+        "passive_cook_min": 15,
+        "fridge_life_days": 3,
+        "freezer_safe": true,
+        "dish_count": 1,
+        "ingredient_usages": [
+          {
+            "ingredient_id": "ing_quraish_tub",
+            "grams_per_serving": 60.0
+          }
+        ],
+        "primary_protein": "quraish"
+      },
+      "entry": {
+        "day_index": 0,
+        "meal": {
+          "id": "m_dup",
+          "slot": "BREAKFAST",
+          "component_ids": [
+            "comp_quraish_partial"
+          ],
+          "flavor_profile": "savory",
+          "texture_class": "creamy_crisp",
+          "temp_class": "COLD",
+          "sensory_contrasts_count": 3,
+          "assembly_min": 5,
+          "dish_count": 2,
+          "no_chop_eligible": true,
+          "finisher_usages": [
+            {
+              "ingredient_id": "ing_quraish_tub",
+              "grams_per_serving": 65.0
+            }
+          ],
+          "primary_protein": "quraish"
+        }
+      },
+      "expected": {
+        "currency": "EGP",
+        "daily_summaries": [
+          {
+            "day_index": 0,
+            "meal_count": 1,
+            "protein_g": 21.25,
+            "fat_g": 1.875,
+            "kcal": 122.5,
+            "consumed_cost": 16.25,
+            "meets_protein_floor": false,
+            "within_fat_cap": true,
+            "protein_deficit_g": 98.75,
+            "fat_excess_g": 0.0,
+            "meals": [
+              {
+                "meal_id": "m_dup",
+                "slot": "BREAKFAST",
+                "currency": "EGP",
+                "protein_g": 21.25,
+                "fat_g": 1.875,
+                "kcal": 122.5,
+                "consumed_cost": 16.25,
+                "ingredients": [
+                  {
+                    "ingredient_id": "ing_quraish_tub",
+                    "grams": 125.0,
+                    "consumed_cost": 16.25
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "total_protein_g": 21.25,
+        "total_fat_g": 1.875,
+        "total_kcal": 122.5,
+        "days_meeting_protein_floor": 0,
+        "days_within_fat_cap": 1,
+        "total_consumed_cost": 16.25,
+        "grocery_purchase_cost": 32.5,
+        "weekly_budget_cap": 500.0,
+        "budget_delta": 467.5,
+        "within_budget": true,
+        "package_waste_raw_g": 125.0,
+        "package_waste_adjusted_g": 125.0,
+        "tolerance_waste_saved_g": 0.0,
+        "unpooled_package_waste_raw_g": 125.0,
+        "waste_avoided_g": 0.0,
+        "all_perishables_overlap_ok": false,
+        "flagged_single_use_perishable_ids": [
+          "ing_quraish_tub"
+        ],
+        "shopping_list": [
+          {
+            "ingredient_id": "ing_quraish_tub",
+            "name": "Packaged Quraish Cheese (250g tub)",
+            "name_ar": "جبنة قريش علبة ٢٥٠ جم",
+            "aisle": "DAIRY_AND_EGGS",
+            "shelf_type": "PERISHABLE",
+            "currency": "EGP",
+            "std_pack_g": 250,
+            "pack_price": 32.5,
+            "total_raw_grams": 125.0,
+            "adjusted_grams": 125.0,
+            "tolerance_delta_g": 0.0,
+            "meal_use_count": 1,
+            "raw_packs": 1,
+            "adjusted_packs": 1,
+            "already_have": false,
+            "packs_to_buy": 1,
+            "raw_leftover_g": 125.0,
+            "adjusted_leftover_g": 125.0,
+            "raw_waste_g": 125.0,
+            "adjusted_waste_g": 125.0,
+            "tolerance_waste_saved_g": 0.0,
+            "unpooled_raw_waste_g": 125.0,
+            "consumed_cost": 16.25,
+            "estimated_spend": 32.5,
+            "perishable_overlap_ok": false
+          }
+        ]
+      }
+    },
+    "daily_deficit_and_excess": {
+      "profile": {
+        "owned_equipment_ids": [
+          "eq_hotplate",
+          "eq_deep_pan",
+          "eq_chopper",
+          "eq_hand_mixer"
+        ],
+        "daily_protein_floor_g": 120.0,
+        "daily_fat_cap_g": 20.0,
+        "weekly_budget_cap": 500.0,
+        "currency": "EGP",
+        "tolerance_g": 10
+      },
+      "entries": [
+        {
+          "day_index": 0,
+          "meal": {
+            "id": "m_low_p_high_f",
+            "slot": "DINNER",
+            "component_ids": [],
+            "flavor_profile": "savory",
+            "texture_class": "creamy_crisp",
+            "temp_class": "WARM",
+            "sensory_contrasts_count": 3,
+            "assembly_min": 5,
+            "dish_count": 2,
+            "no_chop_eligible": false,
+            "finisher_usages": [
+              {
+                "ingredient_id": "ing_eggs_carton",
+                "grams_per_serving": 100.0
+              },
+              {
+                "ingredient_id": "ing_olive_oil",
+                "grams_per_serving": 20.0
+              }
+            ]
+          }
+        }
+      ],
+      "expected_daily": {
+        "day_index": 0,
+        "meal_count": 1,
+        "protein_g": 12.6,
+        "fat_g": 29.5,
+        "kcal": 319.8,
+        "consumed_cost": 16.834,
+        "meets_protein_floor": false,
+        "within_fat_cap": false,
+        "protein_deficit_g": 107.4,
+        "fat_excess_g": 9.5,
+        "meals": [
+          {
+            "meal_id": "m_low_p_high_f",
+            "slot": "DINNER",
+            "currency": "EGP",
+            "protein_g": 12.6,
+            "fat_g": 29.5,
+            "kcal": 319.8,
+            "consumed_cost": 16.834,
+            "ingredients": [
+              {
+                "ingredient_id": "ing_eggs_carton",
+                "grams": 100.0,
+                "consumed_cost": 8.834
+              },
+              {
+                "ingredient_id": "ing_olive_oil",
+                "grams": 20.0,
+                "consumed_cost": 8.0
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "currency_cases": {
+    "usd_oats_ingredient": {
+      "id": "ing_imported_oats_usd",
+      "name": "Rolled Oats",
+      "name_ar": "شوفان كامل",
+      "shelf_type": "STABLE",
+      "aisle": "PANTRY_DRY_GOODS",
+      "std_pack_g": 500,
+      "region_price_per_kg": 2.0,
+      "currency": "USD",
+      "protein_100g": 13.0,
+      "fat_100g": 6.5,
+      "kcal_100g": 379.0,
+      "tolerance_g": 10
+    },
+    "mixed_entries": [
+      {
+        "day_index": 0,
+        "meal": {
+          "id": "m_mixed",
+          "slot": "DESSERT",
+          "component_ids": [],
+          "flavor_profile": "savory",
+          "texture_class": "creamy_crisp",
+          "temp_class": "COLD",
+          "sensory_contrasts_count": 3,
+          "assembly_min": 5,
+          "dish_count": 2,
+          "no_chop_eligible": true,
+          "finisher_usages": [
+            {
+              "ingredient_id": "ing_quraish_tub",
+              "grams_per_serving": 250
+            },
+            {
+              "ingredient_id": "ing_imported_oats_usd",
+              "grams_per_serving": 500
+            }
+          ]
+        }
+      }
+    ],
+    "profile_usd": {
+      "owned_equipment_ids": [
+        "eq_hotplate",
+        "eq_deep_pan",
+        "eq_chopper",
+        "eq_hand_mixer"
+      ],
+      "daily_protein_floor_g": 120.0,
+      "daily_fat_cap_g": 45.0,
+      "weekly_budget_cap": 10.0,
+      "currency": "USD",
+      "tolerance_g": 10
+    },
+    "profile_eur_custom": {
+      "owned_equipment_ids": [
+        "eq_hotplate",
+        "eq_deep_pan",
+        "eq_chopper",
+        "eq_hand_mixer"
+      ],
+      "daily_protein_floor_g": 120.0,
+      "daily_fat_cap_g": 45.0,
+      "weekly_budget_cap": 10.0,
+      "currency": "EUR",
+      "tolerance_g": 10
+    },
+    "custom_fx": {
+      "EGP": 1.0,
+      "USD": 48.0,
+      "EUR": 55.0
+    },
+    "expected_usd_default_fx": {
+      "currency": "USD",
+      "daily_summaries": [
+        {
+          "day_index": 0,
+          "meal_count": 1,
+          "protein_g": 107.5,
+          "fat_g": 36.25,
+          "kcal": 2140.0,
+          "consumed_cost": 1.65,
+          "meets_protein_floor": false,
+          "within_fat_cap": true,
+          "protein_deficit_g": 12.5,
+          "fat_excess_g": 0.0,
+          "meals": [
+            {
+              "meal_id": "m_mixed",
+              "slot": "DESSERT",
+              "currency": "USD",
+              "protein_g": 107.5,
+              "fat_g": 36.25,
+              "kcal": 2140.0,
+              "consumed_cost": 1.65,
+              "ingredients": [
+                {
+                  "ingredient_id": "ing_imported_oats_usd",
+                  "grams": 500.0,
+                  "consumed_cost": 1.0
+                },
+                {
+                  "ingredient_id": "ing_quraish_tub",
+                  "grams": 250.0,
+                  "consumed_cost": 0.65
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "total_protein_g": 107.5,
+      "total_fat_g": 36.25,
+      "total_kcal": 2140.0,
+      "days_meeting_protein_floor": 0,
+      "days_within_fat_cap": 1,
+      "total_consumed_cost": 1.65,
+      "grocery_purchase_cost": 1.65,
+      "weekly_budget_cap": 10.0,
+      "budget_delta": 8.35,
+      "within_budget": true,
+      "package_waste_raw_g": 0.0,
+      "package_waste_adjusted_g": 0.0,
+      "tolerance_waste_saved_g": 0.0,
+      "unpooled_package_waste_raw_g": 0.0,
+      "waste_avoided_g": 0.0,
+      "all_perishables_overlap_ok": true,
+      "flagged_single_use_perishable_ids": [],
+      "shopping_list": [
+        {
+          "ingredient_id": "ing_quraish_tub",
+          "name": "Packaged Quraish Cheese (250g tub)",
+          "name_ar": "جبنة قريش علبة ٢٥٠ جم",
+          "aisle": "DAIRY_AND_EGGS",
+          "shelf_type": "PERISHABLE",
+          "currency": "USD",
+          "std_pack_g": 250,
+          "pack_price": 0.65,
+          "total_raw_grams": 250.0,
+          "adjusted_grams": 250.0,
+          "tolerance_delta_g": 0.0,
+          "meal_use_count": 1,
+          "raw_packs": 1,
+          "adjusted_packs": 1,
+          "already_have": false,
+          "packs_to_buy": 1,
+          "raw_leftover_g": 0.0,
+          "adjusted_leftover_g": 0.0,
+          "raw_waste_g": 0.0,
+          "adjusted_waste_g": 0.0,
+          "tolerance_waste_saved_g": 0.0,
+          "unpooled_raw_waste_g": 0.0,
+          "consumed_cost": 0.65,
+          "estimated_spend": 0.65,
+          "perishable_overlap_ok": true
+        },
+        {
+          "ingredient_id": "ing_imported_oats_usd",
+          "name": "Rolled Oats",
+          "name_ar": "شوفان كامل",
+          "aisle": "PANTRY_DRY_GOODS",
+          "shelf_type": "STABLE",
+          "currency": "USD",
+          "std_pack_g": 500,
+          "pack_price": 1.0,
+          "total_raw_grams": 500.0,
+          "adjusted_grams": 500.0,
+          "tolerance_delta_g": 0.0,
+          "meal_use_count": 1,
+          "raw_packs": 1,
+          "adjusted_packs": 1,
+          "already_have": false,
+          "packs_to_buy": 1,
+          "raw_leftover_g": 0.0,
+          "adjusted_leftover_g": 0.0,
+          "raw_waste_g": 0.0,
+          "adjusted_waste_g": 0.0,
+          "tolerance_waste_saved_g": 0.0,
+          "unpooled_raw_waste_g": 0.0,
+          "consumed_cost": 1.0,
+          "estimated_spend": 1.0,
+          "perishable_overlap_ok": true
+        }
+      ]
+    },
+    "expected_eur_custom_fx": {
+      "currency": "EUR",
+      "daily_summaries": [
+        {
+          "day_index": 0,
+          "meal_count": 1,
+          "protein_g": 107.5,
+          "fat_g": 36.25,
+          "kcal": 2140.0,
+          "consumed_cost": 1.463636,
+          "meets_protein_floor": false,
+          "within_fat_cap": true,
+          "protein_deficit_g": 12.5,
+          "fat_excess_g": 0.0,
+          "meals": [
+            {
+              "meal_id": "m_mixed",
+              "slot": "DESSERT",
+              "currency": "EUR",
+              "protein_g": 107.5,
+              "fat_g": 36.25,
+              "kcal": 2140.0,
+              "consumed_cost": 1.463636,
+              "ingredients": [
+                {
+                  "ingredient_id": "ing_imported_oats_usd",
+                  "grams": 500.0,
+                  "consumed_cost": 0.872727
+                },
+                {
+                  "ingredient_id": "ing_quraish_tub",
+                  "grams": 250.0,
+                  "consumed_cost": 0.590909
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "total_protein_g": 107.5,
+      "total_fat_g": 36.25,
+      "total_kcal": 2140.0,
+      "days_meeting_protein_floor": 0,
+      "days_within_fat_cap": 1,
+      "total_consumed_cost": 1.463636,
+      "grocery_purchase_cost": 1.463636,
+      "weekly_budget_cap": 10.0,
+      "budget_delta": 8.536364,
+      "within_budget": true,
+      "package_waste_raw_g": 0.0,
+      "package_waste_adjusted_g": 0.0,
+      "tolerance_waste_saved_g": 0.0,
+      "unpooled_package_waste_raw_g": 0.0,
+      "waste_avoided_g": 0.0,
+      "all_perishables_overlap_ok": true,
+      "flagged_single_use_perishable_ids": [],
+      "shopping_list": [
+        {
+          "ingredient_id": "ing_quraish_tub",
+          "name": "Packaged Quraish Cheese (250g tub)",
+          "name_ar": "جبنة قريش علبة ٢٥٠ جم",
+          "aisle": "DAIRY_AND_EGGS",
+          "shelf_type": "PERISHABLE",
+          "currency": "EUR",
+          "std_pack_g": 250,
+          "pack_price": 0.590909,
+          "total_raw_grams": 250.0,
+          "adjusted_grams": 250.0,
+          "tolerance_delta_g": 0.0,
+          "meal_use_count": 1,
+          "raw_packs": 1,
+          "adjusted_packs": 1,
+          "already_have": false,
+          "packs_to_buy": 1,
+          "raw_leftover_g": 0.0,
+          "adjusted_leftover_g": 0.0,
+          "raw_waste_g": 0.0,
+          "adjusted_waste_g": 0.0,
+          "tolerance_waste_saved_g": 0.0,
+          "unpooled_raw_waste_g": 0.0,
+          "consumed_cost": 0.590909,
+          "estimated_spend": 0.590909,
+          "perishable_overlap_ok": true
+        },
+        {
+          "ingredient_id": "ing_imported_oats_usd",
+          "name": "Rolled Oats",
+          "name_ar": "شوفان كامل",
+          "aisle": "PANTRY_DRY_GOODS",
+          "shelf_type": "STABLE",
+          "currency": "EUR",
+          "std_pack_g": 500,
+          "pack_price": 0.872727,
+          "total_raw_grams": 500.0,
+          "adjusted_grams": 500.0,
+          "tolerance_delta_g": 0.0,
+          "meal_use_count": 1,
+          "raw_packs": 1,
+          "adjusted_packs": 1,
+          "already_have": false,
+          "packs_to_buy": 1,
+          "raw_leftover_g": 0.0,
+          "adjusted_leftover_g": 0.0,
+          "raw_waste_g": 0.0,
+          "adjusted_waste_g": 0.0,
+          "tolerance_waste_saved_g": 0.0,
+          "unpooled_raw_waste_g": 0.0,
+          "consumed_cost": 0.872727,
+          "estimated_spend": 0.872727,
+          "perishable_overlap_ok": true
+        }
+      ]
+    }
+  }
+}
