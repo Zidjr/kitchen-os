@@ -1,0 +1,141 @@
+[
+  {
+    "id": "SLICE-01",
+    "title": "Capability-Based Equipment Loadout, Workarounds & Single-Upgrade Graph",
+    "package": "packages/food-core",
+    "spec_path": "specs/SLICE-01/SPEC.md",
+    "oracle_cmd": "pnpm --filter food-core test src/equipment.test.ts",
+    "steps": [
+      "Define core Capability, EquipmentItem, Workaround, and PlayabilityState DTOs",
+      "Implement deterministic unlock evaluator (UNLOCKED, WORKAROUND_UNLOCKED, LOCKED)",
+      "Implement +1 Gear upgrade previewer grouping locked recipes by single missing capability",
+      "Verify against read-only fixtures/SLICE-01/oracle.json covering single-hotplate no-oven Egypt loadout",
+      "Pass fault-injection check confirming test failure when oven exclusion is perturbed"
+    ],
+    "passes": false
+  },
+  {
+    "id": "SLICE-02",
+    "title": "Boredom Penalty, Circadian Cooldowns & Sensory Contrast Scorer",
+    "package": "packages/food-core",
+    "spec_path": "specs/SLICE-02/SPEC.md",
+    "oracle_cmd": "pnpm --filter food-core test src/boredom.test.ts",
+    "steps": [
+      "Implement 14-day exponential decay penalty B(c, t, m) with circadian slot multipliers",
+      "Enforce hard >=10-day dinner exact-repeat cooldown and zero consecutive-day flavor repeats",
+      "Apply -0.15 sensory complexity bonus when sensory_contrasts_count >= 3",
+      "Verify Component Prep week stays in [0.19, 0.26] while monolithic Day-3 hits ~2.90 against oracle.json"
+    ],
+    "passes": false
+  },
+  {
+    "id": "SLICE-03",
+    "title": "Regional Protein Economics, Macro Calculator & Discrete Package Waste",
+    "package": "packages/food-core",
+    "spec_path": "specs/SLICE-03/SPEC.md",
+    "oracle_cmd": "pnpm --filter food-core test src/economics.test.ts",
+    "steps": [
+      "Implement per-meal and daily protein/fat/kcal/EGP cost computation",
+      "Implement perishable package waste W(P) with +/-10g per-use realism tolerance",
+      "Implement aisle-grouped consolidated shopping list generator with >=2-use perishable overlap metrics",
+      "Verify Egypt Nov-2026 staple economics (Quraish, foul, lentils, tuna, eggs, baneh) against oracle.json"
+    ],
+    "passes": false
+  },
+  {
+    "id": "SLICE-04",
+    "title": "Two-Wave Component Scheduler, Single-Burner Timeline & Low-Battery Shifter",
+    "package": "packages/food-core",
+    "spec_path": "specs/SLICE-04/SPEC.md",
+    "oracle_cmd": "pnpm --filter food-core test src/scheduler.test.ts",
+    "steps": [
+      "Partition 7-day plan into Wave A (Days 1-3) and Wave B (Days 4-7) respecting fridge_life_days",
+      "Run seeded greedy set-cover + local-swap solver in <200ms including Daily Protein Dessert Slot",
+      "Serialize single-burner (heat_lanes == 1) batch timelines interleaving zero-heat prep Worst-Task-First",
+      "Implement marginal-grocery-delta meal swapper and Low-Battery +24h component shifter with freeze prompt"
+    ],
+    "passes": false
+  },
+  {
+    "id": "SLICE-05",
+    "title": "Local-First IndexedDB Storage Port, Mastery Tracker & JSON/MD Exporter",
+    "package": "packages/storage-local",
+    "spec_path": "specs/SLICE-05/SPEC.md",
+    "oracle_cmd": "pnpm --filter storage-local test",
+    "steps": [
+      "Define StoragePort seam and Dexie/IndexedDB implementation with Egypt staple seed data",
+      "Implement Weekly Prep Streak (>=1 batch/wk), monthly Streak Freeze, Zen Mode, and Level 1-3 Mastery counts",
+      "Implement lossless one-click JSON and human-readable Markdown export/import",
+      "Verify contract suite with boundary stubs/spies and round-trip import/export invariance"
+    ],
+    "passes": false
+  },
+  {
+    "id": "SLICE-06",
+    "title": "Cookbook, YouTube & Deep Research Offline Ingestion CLI",
+    "package": "packages/ingest-tools",
+    "spec_path": "specs/SLICE-06/SPEC.md",
+    "oracle_cmd": "pnpm --filter ingest-tools test",
+    "steps": [
+      "Build audit_cookbook.py (pymupdf/ebooklib) CLI with --help for TOC & selective recipe auditing",
+      "Build fetch_yt_transcript.py CLI for YouTube recipe transcript extraction",
+      "Build schema validator outputting clean RecipeBundle JSON compliant with food-core types",
+      "Seed initial 15-20 verified Egypt high-protein low-fat savory + Tiramisu/dessert recipes"
+    ],
+    "passes": false
+  },
+  {
+    "id": "SLICE-07",
+    "title": "W3C 2025.10 Design Token System & Tactile Workbench Primitives",
+    "package": "packages/ui-app",
+    "spec_path": "specs/SLICE-07/SPEC.md",
+    "oracle_cmd": "pnpm --filter ui-app test:visual src/components/primitives.spec.ts",
+    "steps": [
+      "Create design/tokens.json (W3C 2025.10 Primitive/Semantic) and design/LAYOUT_SPECS.md",
+      "Build One-Component-per-Job primitives (Card, MetricPill, ProgressBar, GearTile, Button) using semantic tokens only",
+      "Configure static token linter blocking raw hex colors and off-scale font/spacing literals",
+      "Verify visual baselines at 390px and 1280px with disabled animations and loaded fonts"
+    ],
+    "passes": false
+  },
+  {
+    "id": "SLICE-08",
+    "title": "Kitchen Loadout Grid (Gear Locker) & What-If Unlock Drawer",
+    "package": "packages/ui-app",
+    "spec_path": "specs/SLICE-08/SPEC.md",
+    "oracle_cmd": "pnpm --filter ui-app test:visual src/views/gear-locker.spec.ts",
+    "steps": [
+      "Implement 60-second onboarding Gear Locker with tactile equip/unequip rack",
+      "Implement What-If Unlock Drawer previewing recipes unlocked by adding a single appliance",
+      "Wire live updates to UserProfile in storage-local and verify 0% uncookable schedule invariant"
+    ],
+    "passes": false
+  },
+  {
+    "id": "SLICE-09",
+    "title": "3-Minute Lock & Shuffle Weekly Planner & Package-Overlap Grocery List",
+    "package": "packages/ui-app",
+    "spec_path": "specs/SLICE-09/SPEC.md",
+    "oracle_cmd": "pnpm --filter ui-app test:visual src/views/weekly-planner.spec.ts",
+    "steps": [
+      "Render Wave A (Days 1-3) and Wave B (Days 4-7) cards with 4 live telemetry pills (Cost, Protein, Waste, Prep Time)",
+      "Implement Lock meal + Shuffle Unlocked using marginal-grocery-delta swaps",
+      "Render aisle-grouped offline grocery checklist with Pre-Shop Cross-Off and editable local EGP prices"
+    ],
+    "passes": false
+  },
+  {
+    "id": "SLICE-10",
+    "title": "Today Command View, Daily Dessert Reward, Low-Battery Hatch & Wake-Locked Batch Mode",
+    "package": "packages/ui-app",
+    "spec_path": "specs/SLICE-10/SPEC.md",
+    "oracle_cmd": "pnpm --filter ui-app test:visual src/views/today-and-batch.spec.ts",
+    "steps": [
+      "Build 3-card Today Command View (Next Assembly <=10m, Protein Floor Bar, Highlighted Dessert Reward Slot)",
+      "Wire one-tap Ate This completion (zero manual logging) and Low Battery Today escape hatch (+24h shift)",
+      "Build Wake-Locked Batch Mode with Screen Wake Lock API + visibilitychange reacquisition, chimes, and Pro Card Mastery view",
+      "Wire PWA offline service worker caching and prominent one-click JSON/Markdown export"
+    ],
+    "passes": false
+  }
+]

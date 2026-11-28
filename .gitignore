@@ -1,0 +1,14 @@
+# Large source reference documents (~68 MB) kept locally untracked
+*.pdf
+*.docx
+
+# Node / pnpm / TypeScript build outputs
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Local IDE / OS / Harness ephemeral artifacts
+.DS_Store
+.harness/renders/
+.claude/settings.local.json

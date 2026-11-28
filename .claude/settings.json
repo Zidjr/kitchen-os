@@ -1,0 +1,56 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(fixtures/**)",
+      "Write(fixtures/**)",
+      "Edit(packages/**/generated/**)",
+      "Write(packages/**/generated/**)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/guard-immutable.sh"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=$(jq -r '.tool_input.file_path // empty') && [ -n \"$f\" ] && case \"$f\" in */fixtures/*|fixtures/*) exit 0;; esac && ./node_modules/.bin/prettier --write --ignore-unknown \"$f\" >/dev/null 2>&1 || true"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/stop-verify.sh",
+            "timeout": 180
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'POST-COMPACT INVARIANTS: Re-read .harness/PROGRESS.md and active specs/<slice>/SPEC.md. Never edit fixtures/. Run pnpm -r typecheck before stopping.'"
+          }
+        ]
+      }
+    ]
+  }
+}
