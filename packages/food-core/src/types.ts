@@ -47,6 +47,7 @@ export type ComponentRole = "PROTEIN" | "GRAIN" | "SAUCE";
 export interface BatchComponent {
   readonly id: string;
   readonly role: ComponentRole;
+  readonly primary_protein?: string;
   readonly required_caps: readonly Capability[];
   readonly accelerator_caps: readonly Capability[];
   readonly workarounds: readonly Workaround[];
@@ -65,6 +66,7 @@ export interface AssemblyMeal {
   readonly slot: MealSlot;
   readonly component_ids: readonly string[];
   readonly sauce_id?: string;
+  readonly primary_protein?: string;
   readonly flavor_profile: string;
   readonly texture_class: string;
   readonly temp_class: TempClass;
@@ -111,6 +113,61 @@ export interface EquipmentUnlockSimulation {
   readonly accelerated_component_ids: readonly string[];
 }
 
+export type BoredomFeatureKey =
+  "recipe_id" | "flavor_profile" | "texture_class" | "primary_protein" | "temp_class";
+
+export interface MealHistoryEntry {
+  readonly day_index: number;
+  readonly slot: MealSlot;
+  readonly meal_id: string;
+  readonly flavor_profile: string;
+  readonly texture_class: string;
+  readonly temp_class: TempClass;
+  readonly primary_protein?: string;
+}
+
+export type CooldownViolationType = "DINNER_EXACT_REPEAT" | "FLAVOR_CONSECUTIVE_REPEAT";
+
+export interface CooldownViolation {
+  readonly type: CooldownViolationType;
+  readonly meal_id: string;
+  readonly flavor_profile?: string;
+  readonly conflicting_day_index: number;
+  readonly conflicting_slot: MealSlot;
+  readonly days_since: number;
+  readonly min_required_gap_days: number;
+}
+
+export type BoredomFeatureBreakdown = Readonly<Record<BoredomFeatureKey, number>>;
+
+export interface BoredomEvaluation {
+  readonly meal_id: string;
+  readonly day_index: number;
+  readonly slot: MealSlot;
+  readonly alpha_m: number;
+  readonly raw_penalty: number;
+  readonly sensory_bonus: number;
+  readonly total_penalty: number;
+  readonly feature_contributions: BoredomFeatureBreakdown;
+  readonly cooldown_violations: readonly CooldownViolation[];
+  readonly blocked: boolean;
+  readonly meets_sensory_complexity_target: boolean;
+}
+
+export interface ScheduledMealEntry {
+  readonly day_index: number;
+  readonly meal: AssemblyMeal;
+}
+
+export interface ScheduleBoredomSummary {
+  readonly evaluations: readonly BoredomEvaluation[];
+  readonly max_dinner_raw_penalty: number;
+  readonly max_dinner_total_penalty: number;
+  readonly max_total_penalty: number;
+  readonly blocked_count: number;
+  readonly all_dinners_under_half: boolean;
+}
+
 export type DomainErrorCode =
   | "UNKNOWN_EQUIPMENT_ID"
   | "DUPLICATE_CATALOG_ID"
@@ -118,7 +175,10 @@ export type DomainErrorCode =
   | "INVALID_PRICE"
   | "UNKNOWN_COMPONENT_ID"
   | "EMPTY_ALT_CAPS"
-  | "NON_FINITE_NUMBER";
+  | "NON_FINITE_NUMBER"
+  | "INVALID_DAY_INDEX"
+  | "INVALID_FEATURE_VALUE"
+  | "DUPLICATE_SLOT_ASSIGNMENT";
 
 export interface DomainError {
   readonly code: DomainErrorCode;

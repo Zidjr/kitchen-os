@@ -26,7 +26,7 @@
       "Apply -0.15 sensory complexity bonus when sensory_contrasts_count >= 3",
       "Verify Component Prep week stays in [0.19, 0.26] while monolithic Day-3 hits ~2.90 against oracle.json"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "SLICE-03",
