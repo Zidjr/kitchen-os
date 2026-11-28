@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import type {
   AssemblyMeal,
   BatchComponent,
@@ -35,8 +35,20 @@ function localizeSlot(slot: AssemblyMeal["slot"], locale: "en" | "ar"): string {
   return slot.charAt(0) + slot.slice(1).toLowerCase();
 }
 
+function getFocusableElements(container: HTMLElement): HTMLElement[] {
+  const selector = [
+    "button:not([disabled])",
+    "[href]",
+    "input:not([disabled])",
+    "select:not([disabled])",
+    "textarea:not([disabled])",
+    '[tabindex]:not([tabindex="-1"])',
+  ].join(", ");
+  return Array.from(container.querySelectorAll<HTMLElement>(selector));
+}
+
 /**
- * Preview bottom/side drawer quantifying recipes unlocked or upgraded before equipping an appliance.
+ * Accessible bottom/side preview dialog quantifying unlocked and upgraded recipes before equipping.
  */
 export function WhatIfUnlockDrawer({
   equipment,
@@ -48,16 +60,65 @@ export function WhatIfUnlockDrawer({
   onConfirmEquip,
   onClose,
 }: WhatIfUnlockDrawerProps) {
+  const isOpen = equipment !== null && simulation !== null;
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+  const onCloseRef = useRef(onClose);
+
   useEffect(() => {
-    if (!equipment) return;
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
+  useEffect(() => {
+    if (!isOpen) {
+      return;
+    }
+
+    previousFocusRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+
+    if (dialogRef.current) {
+      const focusables = getFocusableElements(dialogRef.current);
+      focusables[0]?.focus();
+    }
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        onClose();
+        event.preventDefault();
+        onCloseRef.current();
+        return;
+      }
+
+      if (event.key === "Tab" && dialogRef.current) {
+        const focusables = getFocusableElements(dialogRef.current);
+        if (focusables.length === 0) return;
+
+        const active =
+          document.activeElement instanceof HTMLElement ? document.activeElement : null;
+        const currentIndex = active ? focusables.indexOf(active) : -1;
+        const nextIndex = event.shiftKey
+          ? currentIndex <= 0
+            ? focusables.length - 1
+            : currentIndex - 1
+          : currentIndex < 0 || currentIndex >= focusables.length - 1
+            ? 0
+            : currentIndex + 1;
+
+        event.preventDefault();
+        focusables[nextIndex]!.focus();
       }
     };
+
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [equipment, onClose]);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      const trigger = previousFocusRef.current;
+      previousFocusRef.current = null;
+      if (trigger && trigger.isConnected) {
+        trigger.focus();
+      }
+    };
+  }, [isOpen, equipment?.id]);
 
   if (!equipment || !simulation) {
     return null;
@@ -83,6 +144,7 @@ export function WhatIfUnlockDrawer({
   return (
     <div className={styles.drawerBackdrop} data-testid="what-if-backdrop" onClick={onClose}>
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="what-if-drawer-title"

@@ -219,8 +219,29 @@ export interface CommitEquipmentSelectionInput {
   readonly nowIso?: string;
 }
 
+function buildUpdatedWeeklyRecord(
+  currentPlan: SavedWeeklyPlanRecord | null,
+  planResult: ReturnType<typeof generateWeeklyPlan> extends Result<infer T> ? T : never,
+  nowIso?: string,
+): SavedWeeklyPlanRecord {
+  return {
+    id: currentPlan?.id ?? "active",
+    week_key: currentPlan?.week_key ?? "2026-W48",
+    saved_at_iso: nowIso ?? new Date().toISOString(),
+    plan: planResult,
+    ...(currentPlan?.locked_slots ? { locked_slots: currentPlan.locked_slots } : {}),
+    ...(currentPlan?.checked_ingredient_ids
+      ? { checked_ingredient_ids: currentPlan.checked_ingredient_ids }
+      : {}),
+    ...(currentPlan?.price_overrides_egp
+      ? { price_overrides_egp: currentPlan.price_overrides_egp }
+      : {}),
+  };
+}
+
 /**
- * Persists updated equipment to UserProfile and auto-replans any impacted active weekly plan.
+ * Transactionally commits equipment updates to UserProfile and keeps any active weekly schedule 0% LOCKED,
+ * rolling back saveProfile cleanly if saveWeeklyPlan fails.
  */
 export async function commitEquipmentSelection(
   input: CommitEquipmentSelectionInput,
@@ -235,52 +256,72 @@ export async function commitEquipmentSelection(
     owned_equipment_ids: loadoutRes.value.owned_equipment_ids,
   };
 
-  const savedProfileRes = await input.port.saveProfile(candidateProfile);
-  if (!savedProfileRes.ok) {
-    return savedProfileRes;
-  }
-  const persistedProfile = savedProfileRes.value;
-
+  // Phase 1: Read active plan and prepare any replacement schedule purely in memory BEFORE mutating storage.
   const activePlanRes = await input.port.getActivePlan();
   if (!activePlanRes.ok) {
     return activePlanRes;
   }
   const currentPlan = activePlanRes.value;
 
-  if (!currentPlan) {
+  let plannedStatus: ScheduleSyncStatus = currentPlan ? "UNCHANGED" : "NO_PLAN";
+  let plannedRecord: SavedWeeklyPlanRecord | null = null;
+  let scheduleWarning: string | undefined;
+
+  if (currentPlan) {
+    const nextVm = buildGearLockerViewModel({
+      catalog: input.catalog,
+      components: input.components,
+      meals: input.meals,
+      profile: candidateProfile,
+      activePlan: currentPlan,
+    });
+
+    if (nextVm.activeScheduleAudit.lockedScheduledSlots > 0) {
+      const planRes = generateWeeklyPlan({
+        components: input.components,
+        meals: input.meals,
+        ingredients: input.ingredients,
+        equipment_catalog: input.catalog,
+        profile: candidateProfile,
+        seed: currentPlan.plan.seed,
+        initial_history: input.mealHistory,
+      });
+
+      if (planRes.ok) {
+        plannedStatus = "REPLANNED";
+        plannedRecord = buildUpdatedWeeklyRecord(currentPlan, planRes.value, input.nowIso);
+      } else {
+        plannedStatus = "INFEASIBLE";
+        scheduleWarning = planRes.error.message;
+      }
+    }
+  }
+
+  // Phase 2: Commit profile, then replacement weekly plan; roll back profile if saving the plan fails.
+  const savedProfileRes = await input.port.saveProfile(candidateProfile);
+  if (!savedProfileRes.ok) {
+    return savedProfileRes;
+  }
+  const persistedProfile = savedProfileRes.value;
+
+  if (plannedRecord !== null) {
+    const savedPlanRes = await input.port.saveWeeklyPlan(plannedRecord);
+    if (!savedPlanRes.ok) {
+      await input.port.saveProfile(input.profile);
+      return savedPlanRes;
+    }
     return ok({
       profile: persistedProfile,
-      activePlan: null,
-      scheduleStatus: "NO_PLAN",
+      activePlan: savedPlanRes.value,
+      scheduleStatus: plannedStatus,
     });
   }
 
-  const nextVm = buildGearLockerViewModel({
-    catalog: input.catalog,
-    components: input.components,
-    meals: input.meals,
+  return ok({
     profile: persistedProfile,
     activePlan: currentPlan,
-  });
-
-  if (nextVm.activeScheduleAudit.lockedScheduledSlots === 0) {
-    return ok({
-      profile: persistedProfile,
-      activePlan: currentPlan,
-      scheduleStatus: "UNCHANGED",
-    });
-  }
-
-  return replanForLoadout({
-    port: input.port,
-    catalog: input.catalog,
-    components: input.components,
-    ingredients: input.ingredients,
-    meals: input.meals,
-    profile: persistedProfile,
-    currentPlan,
-    mealHistory: input.mealHistory,
-    nowIso: input.nowIso,
+    scheduleStatus: plannedStatus,
+    ...(scheduleWarning ? { scheduleWarning } : {}),
   });
 }
 
@@ -300,12 +341,6 @@ export interface VerifyScheduleInput {
  * Runs the deterministic SLICE-04 planner against the current hardware loadout to confirm 0% uncookable slots.
  */
 export async function verifyPlayableSchedulePlan(
-  input: VerifyScheduleInput,
-): Promise<Result<EquipmentCommitOutcome>> {
-  return replanForLoadout(input);
-}
-
-async function replanForLoadout(
   input: VerifyScheduleInput,
 ): Promise<Result<EquipmentCommitOutcome>> {
   const seed = input.currentPlan?.plan.seed ?? 42;
@@ -328,20 +363,7 @@ async function replanForLoadout(
     });
   }
 
-  const nextRecord: SavedWeeklyPlanRecord = {
-    id: input.currentPlan?.id ?? "active",
-    week_key: input.currentPlan?.week_key ?? "2026-W48",
-    saved_at_iso: input.nowIso ?? new Date().toISOString(),
-    plan: planRes.value,
-    ...(input.currentPlan?.locked_slots ? { locked_slots: input.currentPlan.locked_slots } : {}),
-    ...(input.currentPlan?.checked_ingredient_ids
-      ? { checked_ingredient_ids: input.currentPlan.checked_ingredient_ids }
-      : {}),
-    ...(input.currentPlan?.price_overrides_egp
-      ? { price_overrides_egp: input.currentPlan.price_overrides_egp }
-      : {}),
-  };
-
+  const nextRecord = buildUpdatedWeeklyRecord(input.currentPlan, planRes.value, input.nowIso);
   const savedPlanRes = await input.port.saveWeeklyPlan(nextRecord);
   if (!savedPlanRes.ok) {
     return savedPlanRes;

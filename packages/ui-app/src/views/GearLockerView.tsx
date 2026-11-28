@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { DEFAULT_STARTER_PROFILE, type StoragePort } from "storage-local";
 import { Button, Card, GearTile, MetricPill, ProgressBar } from "../components/index.js";
 import {
@@ -20,31 +20,61 @@ export interface GearLockerViewProps {
   readonly locale: "en" | "ar";
 }
 
+const portInstanceIds = new WeakMap<StoragePort, number>();
+let nextPortInstanceId = 1;
+
+function getStoragePortKey(port: StoragePort): number {
+  const existing = portInstanceIds.get(port);
+  if (existing !== undefined) {
+    return existing;
+  }
+  const assigned = nextPortInstanceId;
+  nextPortInstanceId += 1;
+  portInstanceIds.set(port, assigned);
+  return assigned;
+}
+
 /**
  * Interactive Kitchen Loadout Grid and What-If Unlock Drawer synced to StoragePort.
  */
 export function GearLockerView({ storagePort, locale }: GearLockerViewProps) {
+  return (
+    <GearLockerSession
+      key={getStoragePortKey(storagePort)}
+      storagePort={storagePort}
+      locale={locale}
+    />
+  );
+}
+
+function GearLockerSession({ storagePort, locale }: GearLockerViewProps) {
   const [workspace, setWorkspace] = useState<WorkspaceSnapshotData | null>(null);
   const [selectedUpgradeId, setSelectedUpgradeId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [storageError, setStorageError] = useState<string | null>(null);
   const [scheduleStatus, setScheduleStatus] = useState<ScheduleSyncStatus>("NO_PLAN");
   const [scheduleWarning, setScheduleWarning] = useState<string | null>(null);
+  const inFlightRef = useRef(false);
 
   const isAr = locale === "ar";
 
   useEffect(() => {
     let cancelled = false;
-    void loadWorkspaceSnapshotData(storagePort).then((res) => {
-      if (cancelled) return;
-      if (!res.ok) {
-        setStorageError(`${res.error.code}: ${res.error.message}`);
-        return;
-      }
-      setWorkspace(res.value);
-      setStorageError(null);
-      setScheduleStatus(res.value.activePlan ? "UNCHANGED" : "NO_PLAN");
-    });
+    void loadWorkspaceSnapshotData(storagePort)
+      .then((res) => {
+        if (cancelled) return;
+        if (!res.ok) {
+          setStorageError(`${res.error.code}: ${res.error.message}`);
+          return;
+        }
+        setWorkspace(res.value);
+        setStorageError(null);
+        setScheduleStatus(res.value.activePlan ? "UNCHANGED" : "NO_PLAN");
+      })
+      .catch((error: unknown) => {
+        if (cancelled) return;
+        setStorageError(error instanceof Error ? error.message : String(error));
+      });
     return () => {
       cancelled = true;
     };
@@ -72,47 +102,62 @@ export function GearLockerView({ storagePort, locale }: GearLockerViewProps) {
   );
 
   const applyOwnedEquipmentIds = async (nextOwnedIds: readonly string[]) => {
-    if (!workspace || busy) return;
+    const current = workspace;
+    if (!current || inFlightRef.current) return;
+    inFlightRef.current = true;
     setBusy(true);
     setStorageError(null);
 
-    const outcome = await commitEquipmentSelection({
-      port: storagePort,
-      catalog: workspace.equipment,
-      components: workspace.components,
-      ingredients: workspace.ingredients,
-      meals: workspace.meals,
-      profile: workspace.profile,
-      mealHistory: workspace.mealHistory,
-      nextOwnedIds,
-    });
+    try {
+      const outcome = await commitEquipmentSelection({
+        port: storagePort,
+        catalog: current.equipment,
+        components: current.components,
+        ingredients: current.ingredients,
+        meals: current.meals,
+        profile: current.profile,
+        mealHistory: current.mealHistory,
+        nextOwnedIds,
+      });
 
-    setBusy(false);
+      if (!outcome.ok) {
+        setStorageError(`${outcome.error.code}: ${outcome.error.message}`);
+        const reconciled = await loadWorkspaceSnapshotData(storagePort);
+        if (reconciled.ok) {
+          setWorkspace(reconciled.value);
+        }
+        return;
+      }
 
-    if (!outcome.ok) {
-      setStorageError(`${outcome.error.code}: ${outcome.error.message}`);
-      return;
+      setWorkspace((prev) =>
+        prev
+          ? {
+              ...prev,
+              profile: outcome.value.profile,
+              activePlan: outcome.value.activePlan,
+            }
+          : prev,
+      );
+      setScheduleStatus(outcome.value.scheduleStatus);
+      setScheduleWarning(outcome.value.scheduleWarning ?? null);
+      setSelectedUpgradeId(null);
+    } catch (error) {
+      setStorageError(error instanceof Error ? error.message : String(error));
+    } finally {
+      inFlightRef.current = false;
+      setBusy(false);
     }
-
-    setWorkspace({
-      ...workspace,
-      profile: outcome.value.profile,
-      activePlan: outcome.value.activePlan,
-    });
-    setScheduleStatus(outcome.value.scheduleStatus);
-    setScheduleWarning(outcome.value.scheduleWarning ?? null);
-    setSelectedUpgradeId(null);
   };
 
   const handleUnequip = (equipmentId: string) => {
-    if (!workspace) return;
-    const nextOwnedIds = workspace.profile.owned_equipment_ids.filter((id) => id !== equipmentId);
+    if (!viewModel || inFlightRef.current) return;
+    const nextOwnedIds = viewModel.loadout.owned_equipment_ids.filter((id) => id !== equipmentId);
     void applyOwnedEquipmentIds(nextOwnedIds);
   };
 
   const handleEquipFromDrawer = (equipmentId: string) => {
-    if (!workspace) return;
-    const nextOwnedIds = [...workspace.profile.owned_equipment_ids, equipmentId];
+    if (!viewModel || inFlightRef.current) return;
+    const nextOwnedIds = [...viewModel.loadout.owned_equipment_ids, equipmentId];
     void applyOwnedEquipmentIds(nextOwnedIds);
   };
 
@@ -121,34 +166,38 @@ export function GearLockerView({ storagePort, locale }: GearLockerViewProps) {
   };
 
   const handleVerifyWeeklyPlan = async () => {
-    if (!workspace || busy) return;
+    const current = workspace;
+    if (!current || inFlightRef.current) return;
+    inFlightRef.current = true;
     setBusy(true);
     setStorageError(null);
 
-    const res = await verifyPlayableSchedulePlan({
-      port: storagePort,
-      catalog: workspace.equipment,
-      components: workspace.components,
-      ingredients: workspace.ingredients,
-      meals: workspace.meals,
-      profile: workspace.profile,
-      currentPlan: workspace.activePlan,
-      mealHistory: workspace.mealHistory,
-    });
+    try {
+      const res = await verifyPlayableSchedulePlan({
+        port: storagePort,
+        catalog: current.equipment,
+        components: current.components,
+        ingredients: current.ingredients,
+        meals: current.meals,
+        profile: current.profile,
+        currentPlan: current.activePlan,
+        mealHistory: current.mealHistory,
+      });
 
-    setBusy(false);
+      if (!res.ok) {
+        setStorageError(`${res.error.code}: ${res.error.message}`);
+        return;
+      }
 
-    if (!res.ok) {
-      setStorageError(`${res.error.code}: ${res.error.message}`);
-      return;
+      setWorkspace((prev) => (prev ? { ...prev, activePlan: res.value.activePlan } : prev));
+      setScheduleStatus(res.value.scheduleStatus);
+      setScheduleWarning(res.value.scheduleWarning ?? null);
+    } catch (error) {
+      setStorageError(error instanceof Error ? error.message : String(error));
+    } finally {
+      inFlightRef.current = false;
+      setBusy(false);
     }
-
-    setWorkspace({
-      ...workspace,
-      activePlan: res.value.activePlan,
-    });
-    setScheduleStatus(res.value.scheduleStatus);
-    setScheduleWarning(res.value.scheduleWarning ?? null);
   };
 
   if (!workspace || !viewModel) {

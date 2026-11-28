@@ -303,4 +303,185 @@ describe("SLICE-08 Gear Locker Grid, What-If Unlock Drawer & Live Profile Sync",
     expect(drawer).toHaveTextContent("فرن تقليدي");
     expect(drawer).toHaveTextContent(/7500/);
   });
+
+  it("renders inline error banner when workspace initialization fails cleanly", async () => {
+    const spyPort = createSpyStoragePort(new InMemoryStorageAdapter());
+    spyPort.setFaultOn("initialize", "STORAGE_READ_FAILED");
+
+    render(<App storagePort={spyPort} initialView="gear" initialLocale="en" />);
+    const banner = await screen.findByTestId("storage-error-banner");
+    expect(banner).toHaveTextContent(/STORAGE_READ_FAILED/i);
+  });
+
+  it("rolls back UserProfile and avoids UI/storage divergence when saveWeeklyPlan faults", async () => {
+    const extendedSeed = createExtendedAirFryerSeed();
+    const adapter = new InMemoryStorageAdapter();
+    await adapter.initialize(extendedSeed);
+
+    const compRes = await adapter.listComponents();
+    const mealsRes = await adapter.listMeals();
+    const ingsRes = await adapter.listIngredients();
+    const eqRes = await adapter.listEquipment();
+    const profRes = await adapter.getProfile();
+    if (!compRes.ok || !mealsRes.ok || !ingsRes.ok || !eqRes.ok || !profRes.ok) {
+      throw new Error("Unexpected seed error");
+    }
+
+    const extraMeal = mealsRes.value.find((m) => m.id === "meal_airfryer_baneh_potato_plate");
+    if (!extraMeal) throw new Error("Expected meal_airfryer_baneh_potato_plate");
+
+    const generated = generateWeeklyPlan({
+      components: compRes.value,
+      meals: mealsRes.value,
+      ingredients: ingsRes.value,
+      equipment_catalog: eqRes.value,
+      profile: profRes.value,
+      seed: 42,
+    });
+    if (!generated.ok) throw new Error(generated.error.message);
+
+    await adapter.saveWeeklyPlan({
+      id: "active",
+      week_key: "2026-W48",
+      saved_at_iso: "2026-11-28T12:00:00Z",
+      plan: {
+        ...generated.value,
+        entries: generated.value.entries.map((entry, idx) =>
+          idx === generated.value.entries.findIndex((e) => e.meal.slot === "DINNER")
+            ? { ...entry, meal: extraMeal }
+            : entry,
+        ),
+      },
+    });
+
+    const spyPort = createSpyStoragePort(adapter);
+    render(<App storagePort={spyPort} initialView="gear" initialLocale="en" />);
+    await screen.findByTestId("gear-locker-view");
+    expect(screen.getByTestId("equipped-count")).toHaveTextContent("6/9");
+
+    spyPort.setFaultOn("saveWeeklyPlan", "STORAGE_WRITE_FAILED");
+    fireEvent.click(within(screen.getByTestId("equipped-rack")).getByTestId("gear-tile-air_fryer"));
+
+    const errorBanner = await screen.findByTestId("storage-error-banner");
+    expect(errorBanner).toHaveTextContent(/STORAGE_WRITE_FAILED/i);
+
+    const persistedProfile = await adapter.getProfile();
+    expect(persistedProfile.ok).toBe(true);
+    if (persistedProfile.ok) {
+      expect(persistedProfile.value.owned_equipment_ids).toContain("air_fryer");
+    }
+    expect(screen.getByTestId("equipped-count")).toHaveTextContent("6/9");
+  });
+
+  it("serializes rapid concurrent tile clicks via in-flight guard without overwriting state", async () => {
+    const spyPort = createSpyStoragePort(new InMemoryStorageAdapter());
+    render(<App storagePort={spyPort} initialView="gear" initialLocale="en" />);
+    await screen.findByTestId("gear-locker-view");
+
+    spyPort.clearCalls();
+    const rack = screen.getByTestId("equipped-rack");
+    // Fire two rapid back-to-back clicks without awaiting React state flush
+    fireEvent.click(within(rack).getByTestId("gear-tile-hand_mixer"));
+    fireEvent.click(within(rack).getByTestId("gear-tile-single_hotplate"));
+
+    await waitFor(() => {
+      expect(screen.getByTestId("equipped-count")).toHaveTextContent("4/9");
+    });
+    expect(spyPort.calls.filter((c) => c.method === "saveProfile" && c.ok)).toHaveLength(1);
+    expect(
+      within(screen.getByTestId("equipped-rack")).getByTestId("gear-tile-single_hotplate"),
+    ).toBeInTheDocument();
+  });
+
+  it("manages dialog focus trap and dismissal via Keep Unowned button and backdrop scrim", async () => {
+    const spyPort = createSpyStoragePort(new InMemoryStorageAdapter());
+    render(<App storagePort={spyPort} initialView="gear" initialLocale="en" />);
+    await screen.findByTestId("gear-locker-view");
+
+    const unownedOven = within(screen.getByTestId("unowned-upgrade-grid")).getByTestId(
+      "gear-tile-oven",
+    );
+    unownedOven.focus();
+    fireEvent.click(unownedOven);
+
+    await screen.findByTestId("what-if-drawer");
+    const equipBtn = screen.getByTestId("drawer-equip-button");
+    const closeBtn = screen.getByTestId("drawer-close-button");
+    expect(document.activeElement).toBe(equipBtn);
+
+    fireEvent.keyDown(window, { key: "Tab" });
+    expect(document.activeElement).toBe(closeBtn);
+    fireEvent.keyDown(window, { key: "Tab" });
+    expect(document.activeElement).toBe(equipBtn);
+    fireEvent.keyDown(window, { key: "Tab", shiftKey: true });
+    expect(document.activeElement).toBe(closeBtn);
+
+    fireEvent.click(closeBtn);
+    await waitFor(() => {
+      expect(screen.queryByTestId("what-if-drawer")).not.toBeInTheDocument();
+    });
+    expect(document.activeElement).toBe(unownedOven);
+
+    // Dismiss via backdrop scrim preserves zero profile writes and restores focus
+    unownedOven.focus();
+    fireEvent.click(unownedOven);
+    await screen.findByTestId("what-if-drawer");
+    fireEvent.click(screen.getByTestId("what-if-backdrop"));
+    await waitFor(() => {
+      expect(screen.queryByTestId("what-if-drawer")).not.toBeInTheDocument();
+    });
+    expect(document.activeElement).toBe(unownedOven);
+    expect(spyPort.calls.filter((c) => c.method === "saveProfile")).toHaveLength(0);
+  });
+
+  it("surfaces INFEASIBLE warning automatically when removing gear with an existing activePlan", async () => {
+    const adapter = new InMemoryStorageAdapter();
+    await adapter.initialize(createDefaultWorkspaceSeed("2026-11-28T12:00:00Z"));
+    const compRes = await adapter.listComponents();
+    const mealsRes = await adapter.listMeals();
+    const ingsRes = await adapter.listIngredients();
+    const eqRes = await adapter.listEquipment();
+    const profRes = await adapter.getProfile();
+    if (!compRes.ok || !mealsRes.ok || !ingsRes.ok || !eqRes.ok || !profRes.ok) {
+      throw new Error("Unexpected seed error");
+    }
+
+    const planRes = generateWeeklyPlan({
+      components: compRes.value,
+      meals: mealsRes.value,
+      ingredients: ingsRes.value,
+      equipment_catalog: eqRes.value,
+      profile: profRes.value,
+      seed: 42,
+    });
+    if (!planRes.ok) throw new Error(planRes.error.message);
+
+    await adapter.saveWeeklyPlan({
+      id: "active",
+      week_key: "2026-W48",
+      saved_at_iso: "2026-11-28T12:00:00Z",
+      plan: planRes.value,
+    });
+
+    const spyPort = createSpyStoragePort(adapter);
+    render(<App storagePort={spyPort} initialView="gear" initialLocale="en" />);
+    await screen.findByTestId("gear-locker-view");
+
+    // Removing single_hotplate replans around hotplate; also removing electric_chopper turns activePlan INFEASIBLE immediately
+    fireEvent.click(
+      within(screen.getByTestId("equipped-rack")).getByTestId("gear-tile-single_hotplate"),
+    );
+    await waitFor(() => expect(screen.getByTestId("equipped-count")).toHaveTextContent("4/9"));
+
+    fireEvent.click(
+      within(screen.getByTestId("equipped-rack")).getByTestId("gear-tile-electric_chopper"),
+    );
+    const warnCard = await screen.findByTestId("schedule-warning-card");
+    expect(warnCard).toBeInTheDocument();
+    expect(screen.getByTestId("schedule-guard-pill")).not.toHaveTextContent(/^0%/);
+
+    fireEvent.click(screen.getByTestId("restore-starter-loadout"));
+    await waitFor(() => expect(screen.getByTestId("equipped-count")).toHaveTextContent("5/9"));
+    expect(screen.getByTestId("schedule-guard-pill")).toHaveTextContent("0%");
+  });
 });
