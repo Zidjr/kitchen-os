@@ -180,7 +180,7 @@ describe("SLICE-04 Two-Wave Component Scheduler, Single-Burner Timeline & Low-Ba
   });
 
   it("generates deterministic 28-slot Two-Wave weekly plan in <200ms matching oracle invariants", () => {
-    const t0 = performance.now();
+    const t0 = Date.now();
     const res1 = generateWeeklyPlan({
       components,
       meals,
@@ -190,7 +190,7 @@ describe("SLICE-04 Two-Wave Component Scheduler, Single-Burner Timeline & Low-Ba
       seed: 1337,
       already_have_ingredient_ids: alreadyHave,
     });
-    const elapsedMs = performance.now() - t0;
+    const elapsedMs = Date.now() - t0;
     const plan: WeeklyPlanResult = unwrapOk(res1);
 
     const planRepeat = unwrapOk(
@@ -714,5 +714,250 @@ describe("SLICE-04 Two-Wave Component Scheduler, Single-Burner Timeline & Low-Ba
     });
     expect(invalidShiftDay.ok).toBe(false);
     if (!invalidShiftDay.ok) expect(invalidShiftDay.error.code).toBe("INVALID_DAY_INDEX");
+  });
+
+  it("verifies waves/wave_timelines structure, Day-6 week boundary shift, -0 normalization, ties, and sequential interleaving", () => {
+    const plan = unwrapOk(
+      generateWeeklyPlan({
+        components,
+        meals,
+        ingredients,
+        equipment_catalog: equipmentCatalog,
+        profile: { ...defaultProfile, prep_days: [-0, 3] },
+        seed: -0,
+        already_have_ingredient_ids: alreadyHave,
+      }),
+    );
+
+    expect(Object.is(plan.seed, -0)).toBe(false);
+    expect(Object.is(plan.waves[0]?.prep_day_index, -0)).toBe(false);
+    expect(plan.waves).toHaveLength(2);
+    expect(plan.waves[0]!.wave).toBe("WAVE_A");
+    expect(plan.waves[1]!.wave).toBe("WAVE_B");
+    expect(plan.wave_timelines.WAVE_A.heat_lane_violations).toBe(0);
+    expect(plan.wave_timelines.WAVE_B.heat_lane_violations).toBe(0);
+
+    // Day-6 Low-Battery shift crosses week boundary (shifted_day_index: 7)
+    const baseEntries: ScheduledMealEntry[] = plan.entries.map((e) => ({
+      day_index: e.day_index,
+      meal: e.meal,
+    }));
+    const d6 = unwrapOk(
+      triggerLowBatteryShift({
+        current_entries: baseEntries,
+        target_day_index: 6,
+        target_slot: "DINNER",
+        candidate_meals: meals,
+        componentsById,
+        ingredientsById,
+        equipment_catalog: equipmentCatalog,
+        profile: defaultProfile,
+        already_have_ingredient_ids: alreadyHave,
+      }),
+    );
+    expect(d6.shifted_components.length).toBeGreaterThan(0);
+    for (const notice of d6.shifted_components) {
+      expect(notice.crosses_week_boundary).toBe(true);
+      expect(notice.shifted_day_index).toBe(7);
+    }
+
+    // Empty component list timeline returns 0 metrics cleanly
+    const emptyTl = unwrapOk(
+      buildBatchPrepTimeline({
+        wave: "WAVE_A",
+        component_ids: [],
+        componentsById,
+        equipment_catalog: equipmentCatalog,
+        owned_equipment_ids: defaultProfile.owned_equipment_ids,
+      }),
+    );
+    expect(emptyTl.steps).toEqual([]);
+    expect(emptyTl.total_wall_clock_min).toBe(0);
+    expect(emptyTl.uninterleaved_serial_min).toBe(0);
+    expect(emptyTl.interleaved_time_saved_min).toBe(0);
+
+    // Tied total_min & dish_count sorts by component_id asc without hidden active-time tie-break
+    const tieCompA: BatchComponent = {
+      id: "comp_tie_a",
+      role: "PROTEIN",
+      required_caps: ["BOIL_SIMMER"],
+      accelerator_caps: [],
+      workarounds: [],
+      active_prep_min: 2,
+      passive_cook_min: 18,
+      fridge_life_days: 4,
+      freezer_safe: true,
+      dish_count: 1,
+    };
+    const tieCompB: BatchComponent = {
+      id: "comp_tie_b",
+      role: "PROTEIN",
+      required_caps: ["BOIL_SIMMER"],
+      accelerator_caps: [],
+      workarounds: [],
+      active_prep_min: 10,
+      passive_cook_min: 10,
+      fridge_life_days: 4,
+      freezer_safe: true,
+      dish_count: 1,
+    };
+    const tieMap = new Map<string, BatchComponent>([
+      [tieCompA.id, tieCompA],
+      [tieCompB.id, tieCompB],
+    ]);
+    const tieTl = unwrapOk(
+      buildBatchPrepTimeline({
+        wave: "WAVE_A",
+        component_ids: ["comp_tie_b", "comp_tie_a"],
+        componentsById: tieMap,
+        equipment_catalog: equipmentCatalog,
+        owned_equipment_ids: defaultProfile.owned_equipment_ids,
+      }),
+    );
+    expect(tieTl.steps[0]?.component_id).toBe("comp_tie_a");
+
+    // 2-lane overlapping passive simmer windows still serialize zero-heat prep sequentially without overlap
+    const z1: BatchComponent = {
+      id: "comp_z_1",
+      role: "SAUCE",
+      required_caps: ["CHOP_MINCE"],
+      accelerator_caps: [],
+      workarounds: [],
+      active_prep_min: 7,
+      passive_cook_min: 0,
+      fridge_life_days: 5,
+      freezer_safe: true,
+      dish_count: 1,
+    };
+    const z2: BatchComponent = {
+      id: "comp_z_2",
+      role: "SAUCE",
+      required_caps: ["WHIP_EMULSIFY"],
+      accelerator_caps: [],
+      workarounds: [],
+      active_prep_min: 6,
+      passive_cook_min: 0,
+      fridge_life_days: 5,
+      freezer_safe: true,
+      dish_count: 1,
+    };
+    const twoLaneTl = unwrapOk(
+      buildBatchPrepTimeline({
+        wave: "WAVE_B",
+        component_ids: ["comp_tie_a", "comp_tie_b", "comp_z_1", "comp_z_2"],
+        componentsById: new Map([...tieMap, [z1.id, z1], [z2.id, z2]]),
+        equipment_catalog: equipmentCatalog,
+        owned_equipment_ids: [...defaultProfile.owned_equipment_ids, "eq_second_hotplate"],
+      }),
+    );
+    const zSteps = twoLaneTl.steps.filter((s) => s.kind === "ZERO_HEAT_PREP");
+    expect(zSteps).toHaveLength(2);
+    expect(zSteps[0]!.end_min).toBeLessThanOrEqual(zSteps[1]!.start_min);
+  });
+
+  it("rejects empty catalogs, duplicate meal ids, invalid solver_config, NaN/negative specs, and swapper/shifter validation errors", () => {
+    const emptyMeals = generateWeeklyPlan({
+      components,
+      meals: [],
+      ingredients,
+      equipment_catalog: equipmentCatalog,
+      profile: defaultProfile,
+    });
+    expect(emptyMeals.ok).toBe(false);
+    if (!emptyMeals.ok) expect(emptyMeals.error.code).toBe("NO_PLAYABLE_MEALS");
+
+    const emptySlots = generateWeeklyPlan({
+      components,
+      meals,
+      ingredients,
+      equipment_catalog: equipmentCatalog,
+      profile: defaultProfile,
+      slots: [],
+    });
+    expect(emptySlots.ok).toBe(false);
+    if (!emptySlots.ok) expect(emptySlots.error.code).toBe("NO_PLAYABLE_MEALS");
+
+    const dupMeal = generateWeeklyPlan({
+      components,
+      meals: [meals[0]!, meals[0]!],
+      ingredients,
+      equipment_catalog: equipmentCatalog,
+      profile: defaultProfile,
+    });
+    expect(dupMeal.ok).toBe(false);
+    if (!dupMeal.ok) expect(dupMeal.error.code).toBe("DUPLICATE_CATALOG_ID");
+
+    const infRestarts = generateWeeklyPlan({
+      components,
+      meals,
+      ingredients,
+      equipment_catalog: equipmentCatalog,
+      profile: defaultProfile,
+      solver_config: { restarts: Number.POSITIVE_INFINITY },
+    });
+    expect(infRestarts.ok).toBe(false);
+    if (!infRestarts.ok) expect(infRestarts.error.code).toBe("NON_FINITE_NUMBER");
+
+    const zeroRestarts = generateWeeklyPlan({
+      components,
+      meals,
+      ingredients,
+      equipment_catalog: equipmentCatalog,
+      profile: defaultProfile,
+      solver_config: { restarts: 0 },
+    });
+    expect(zeroRestarts.ok).toBe(false);
+    if (!zeroRestarts.ok) expect(zeroRestarts.error.code).toBe("INVALID_TIMELINE_INPUT");
+
+    const negSwaps = generateWeeklyPlan({
+      components,
+      meals,
+      ingredients,
+      equipment_catalog: equipmentCatalog,
+      profile: defaultProfile,
+      solver_config: { swap_rounds: -1 },
+    });
+    expect(negSwaps.ok).toBe(false);
+    if (!negSwaps.ok) expect(negSwaps.error.code).toBe("INVALID_TIMELINE_INPUT");
+
+    const nanDessert: AssemblyMeal = {
+      ...mealsById.get("meal_des_tiramisu_quraish")!,
+      assembly_min: Number.NaN,
+    };
+    const loadout = unwrapOk(deriveLoadout(defaultProfile.owned_equipment_ids, equipmentCatalog));
+    const nanDessertRes = isDessertSlotCompliant(
+      nanDessert,
+      componentsById,
+      ingredientsById,
+      new Set<Capability>(loadout.capabilities),
+    );
+    expect(nanDessertRes.ok).toBe(false);
+    if (!nanDessertRes.ok) expect(nanDessertRes.error.code).toBe("NON_FINITE_NUMBER");
+
+    const badProfileSwap = rankMealSwapCandidates({
+      current_entries: [{ day_index: 0, meal: meals[0]! }],
+      target_day_index: 0,
+      target_slot: meals[0]!.slot,
+      candidate_meals: meals,
+      componentsById,
+      ingredientsById,
+      equipment_catalog: equipmentCatalog,
+      profile: { ...defaultProfile, daily_protein_floor_g: -10 },
+    });
+    expect(badProfileSwap.ok).toBe(false);
+    if (!badProfileSwap.ok) expect(badProfileSwap.error.code).toBe("INVALID_PROFILE_TARGET");
+
+    const missingSlotShift = triggerLowBatteryShift({
+      current_entries: [],
+      target_day_index: 2,
+      target_slot: "DINNER",
+      candidate_meals: meals,
+      componentsById,
+      ingredientsById,
+      equipment_catalog: equipmentCatalog,
+      profile: defaultProfile,
+    });
+    expect(missingSlotShift.ok).toBe(false);
+    if (!missingSlotShift.ok) expect(missingSlotShift.error.code).toBe("SLOT_NOT_FOUND");
   });
 });

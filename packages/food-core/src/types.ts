@@ -80,6 +80,7 @@ export interface AssemblyMeal {
   readonly assembly_min: number;
   readonly dish_count: number;
   readonly no_chop_eligible: boolean;
+  readonly is_flex?: boolean;
   readonly required_caps?: readonly Capability[];
   readonly accelerator_caps?: readonly Capability[];
   readonly workarounds?: readonly Workaround[];
@@ -197,12 +198,17 @@ export interface Ingredient {
   readonly tolerance_g?: number;
 }
 
+export type DessertTiming = "MORNING" | "EVENING";
+
 export interface UserProfile {
   readonly owned_equipment_ids: readonly string[];
   readonly daily_protein_floor_g: number;
   readonly daily_fat_cap_g: number;
   readonly weekly_budget_cap: number;
   readonly currency: CurrencyCode;
+  readonly dessert_timing?: DessertTiming;
+  readonly weekday_day_indices?: readonly number[];
+  readonly prep_days?: readonly number[];
   readonly tolerance_g?: number;
 }
 
@@ -311,6 +317,171 @@ export interface PlanEconomicsSummary {
   readonly shopping_list: readonly ShoppingListItem[];
 }
 
+export type WaveId = "WAVE_A" | "WAVE_B";
+
+export interface CompositeObjectiveWeights {
+  readonly cost: number;
+  readonly waste: number;
+  readonly boredom: number;
+  readonly macro: number;
+}
+
+export interface CompositeScoreBreakdown {
+  readonly cost_ratio: number;
+  readonly waste_ratio: number;
+  readonly boredom_score: number;
+  readonly macro_deviation_ratio: number;
+  readonly composite_score: number;
+  readonly hard_violations: number;
+}
+
+export interface WaveAssignment {
+  readonly wave: WaveId;
+  readonly prep_day_index: number;
+  readonly served_day_indices: readonly number[];
+  readonly batch_component_ids: readonly string[];
+}
+
+export interface WeeklyScheduleSlotEntry extends ScheduledMealEntry {
+  readonly wave: WaveId;
+  readonly timing_period: "DAY" | DessertTiming;
+  readonly effective_assembly_min: number;
+  readonly playability_status: PlayabilityStatus;
+}
+
+export type BatchTimelineStepKind = "ACTIVE_HEAT" | "PASSIVE_SIMMER" | "ZERO_HEAT_PREP";
+
+export interface BatchTimelineStep {
+  readonly step_id: string;
+  readonly component_id: string;
+  readonly kind: BatchTimelineStepKind;
+  readonly start_min: number;
+  readonly end_min: number;
+  readonly duration_min: number;
+  readonly heat_lane_index: number | null;
+  readonly interleaved_inside_component_id?: string;
+  readonly dish_count: number;
+}
+
+export interface BatchPrepTimelineInput {
+  readonly wave: WaveId;
+  readonly component_ids: readonly string[];
+  readonly componentsById: ReadonlyMap<string, BatchComponent>;
+  readonly equipment_catalog: readonly EquipmentItem[];
+  readonly owned_equipment_ids: readonly string[];
+}
+
+export interface BatchPrepTimeline {
+  readonly wave: WaveId;
+  readonly total_heat_lanes: number;
+  readonly component_ids: readonly string[];
+  readonly steps: readonly BatchTimelineStep[];
+  readonly total_wall_clock_min: number;
+  readonly uninterleaved_serial_min: number;
+  readonly interleaved_time_saved_min: number;
+  readonly max_concurrent_heat_lanes: number;
+  readonly heat_lane_violations: number;
+}
+
+export interface WeeklyPlanInput {
+  readonly components: readonly BatchComponent[];
+  readonly meals: readonly AssemblyMeal[];
+  readonly ingredients: readonly Ingredient[];
+  readonly equipment_catalog: readonly EquipmentItem[];
+  readonly profile: UserProfile;
+  readonly seed?: number;
+  readonly slots?: readonly MealSlot[];
+  readonly initial_history?: readonly MealHistoryEntry[];
+  readonly already_have_ingredient_ids?: readonly string[];
+  readonly apply_tolerance?: boolean;
+  readonly fx_rates?: Readonly<Record<CurrencyCode, number>>;
+  readonly weights?: Partial<CompositeObjectiveWeights>;
+  readonly solver_config?: {
+    readonly restarts?: number;
+    readonly swap_rounds?: number;
+  };
+}
+
+export interface WeeklyPlanResult {
+  readonly seed: number;
+  readonly dessert_timing: DessertTiming;
+  readonly entries: readonly WeeklyScheduleSlotEntry[];
+  readonly waves: readonly WaveAssignment[];
+  readonly wave_timelines: Readonly<Record<WaveId, BatchPrepTimeline>>;
+  readonly boredom_summary: ScheduleBoredomSummary;
+  readonly economics_summary: PlanEconomicsSummary;
+  readonly score_breakdown: CompositeScoreBreakdown;
+}
+
+export interface MealSwapInput {
+  readonly current_entries: readonly ScheduledMealEntry[];
+  readonly target_day_index: number;
+  readonly target_slot: MealSlot;
+  readonly candidate_meals: readonly AssemblyMeal[];
+  readonly componentsById: ReadonlyMap<string, BatchComponent>;
+  readonly ingredientsById: ReadonlyMap<string, Ingredient>;
+  readonly equipment_catalog: readonly EquipmentItem[];
+  readonly profile: UserProfile;
+  readonly initial_history?: readonly MealHistoryEntry[];
+  readonly already_have_ingredient_ids?: readonly string[];
+  readonly apply_tolerance?: boolean;
+  readonly fx_rates?: Readonly<Record<CurrencyCode, number>>;
+  readonly weights?: Partial<CompositeObjectiveWeights>;
+}
+
+export interface MealSwapCandidate {
+  readonly meal: AssemblyMeal;
+  readonly marginal_grocery_delta: number;
+  readonly consumed_cost_delta: number;
+  readonly waste_delta_g: number;
+  readonly boredom_delta: number;
+  readonly swapped_grocery_purchase_cost: number;
+  readonly all_perishables_overlap_ok: boolean;
+  readonly score_after_swap: CompositeScoreBreakdown;
+}
+
+export type LowBatteryAction = "SHIFT_SAFE_24H" | "FREEZE_PROMPT" | "EXPIRY_WARNING";
+
+export interface ComponentShiftNotice {
+  readonly component_id: string;
+  readonly original_day_index: number;
+  readonly shifted_day_index: number;
+  readonly prep_day_index: number;
+  readonly fridge_life_days: number;
+  readonly shifted_age_days: number;
+  readonly expires_on_shift: boolean;
+  readonly crosses_week_boundary: boolean;
+  readonly freezer_safe: boolean;
+  readonly action: LowBatteryAction;
+  readonly prompt_message: string;
+  readonly prompt_message_ar: string;
+}
+
+export interface LowBatteryShiftInput {
+  readonly current_entries: readonly ScheduledMealEntry[];
+  readonly target_day_index: number;
+  readonly target_slot?: MealSlot;
+  readonly candidate_meals: readonly AssemblyMeal[];
+  readonly componentsById: ReadonlyMap<string, BatchComponent>;
+  readonly ingredientsById: ReadonlyMap<string, Ingredient>;
+  readonly equipment_catalog: readonly EquipmentItem[];
+  readonly profile: UserProfile;
+  readonly already_have_ingredient_ids?: readonly string[];
+  readonly apply_tolerance?: boolean;
+  readonly fx_rates?: Readonly<Record<CurrencyCode, number>>;
+}
+
+export interface LowBatteryShiftResult {
+  readonly target_day_index: number;
+  readonly target_slot: MealSlot;
+  readonly original_meal: AssemblyMeal;
+  readonly replacement_meal: AssemblyMeal;
+  readonly used_flex_fallback: boolean;
+  readonly updated_entries: readonly ScheduledMealEntry[];
+  readonly marginal_grocery_delta: number;
+  readonly shifted_components: readonly ComponentShiftNotice[];
+}
+
 export type DomainErrorCode =
   | "UNKNOWN_EQUIPMENT_ID"
   | "DUPLICATE_CATALOG_ID"
@@ -326,7 +497,12 @@ export type DomainErrorCode =
   | "INVALID_INGREDIENT_SPEC"
   | "INVALID_QUANTITY"
   | "INVALID_FX_RATE"
-  | "INVALID_PROFILE_TARGET";
+  | "INVALID_PROFILE_TARGET"
+  | "NO_PLAYABLE_MEALS"
+  | "INFEASIBLE_SCHEDULE"
+  | "SLOT_NOT_FOUND"
+  | "INVALID_SEED"
+  | "INVALID_TIMELINE_INPUT";
 
 export interface DomainError {
   readonly code: DomainErrorCode;

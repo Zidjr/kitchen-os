@@ -54,7 +54,7 @@
       "Serialize single-burner (heat_lanes == 1) batch timelines interleaving zero-heat prep Worst-Task-First",
       "Implement marginal-grocery-delta meal swapper and Low-Battery +24h component shifter with freeze prompt"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "SLICE-05",

@@ -1,5 +1,14 @@
 # Kitchen OS — Session Handoff Log
 
+### 2026-11-28 Slice SLICE-04 — COMPLETED
+
+- **Commit(s):** `ccdcde6` (SPEC/PLAN/oracle.json), `eb79cc4` (RED oracle tests); GREEN + audit fixes + handoff merged to `main`
+- **Verified Commands:** `bash .harness/init.sh` (exit 0), `pnpm --filter food-core test src/scheduler.test.ts` (10/10 passed, <200ms plan solver), `pnpm -r typecheck` (exit 0), `pnpm -r lint` (exit 0), `pnpm test -- --run` (60/60 passed)
+- **Files Touched:** `specs/SLICE-04/{SPEC.md,PLAN.md}`, `fixtures/SLICE-04/oracle.json`, `packages/food-core/src/{types.ts,scheduler.ts,index.ts,scheduler.test.ts}`, `.harness/feature_list.json`, `.harness/PROGRESS.md`
+- **Key Decisions / Gotchas:** Wave A (`0..2`, prep `0`) / Wave B (`3..6`, prep `3`) strictly enforces `consume_day - prep_day < fridge_life_days`; `0.35/0.25/0.20/0.20` weighted optimizer solved via `mulberry32` set-cover + fast typed-array swaps; sequential cook `zeroHeatCursor` prevents overlapping `ZERO_HEAT_PREP` across `heat_lanes >= 2`; authorized `Date.now()` fix in `scheduler.test.ts` cleared `ES2023` TS2304; note `spec-auditor` (`model: pro`) hit 429 quota, so fresh-context `research` audit `8323de4d` caught 6 Majors and re-audit `64e5bc25` returned `AUDIT PASSED`.
+- **Dead Ends (Do Not Retry):** None.
+- **Next Exact Step:** `/clear`, mirror `.agents/plugins/kitchen-os-food/rules/storage-local.md` -> `.claude/rules/storage-local.md`, and plan/start `SLICE-05` in `packages/storage-local`.
+
 ### 2026-11-28 Slice SLICE-03 — COMPLETED
 
 - **Commit(s):** `63ddb3b` (SPEC/oracle/PLAN), `f32600a` (RED oracle tests); GREEN + handoff commit merged to `main`
