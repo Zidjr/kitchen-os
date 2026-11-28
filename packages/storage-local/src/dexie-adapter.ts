@@ -89,6 +89,20 @@ function toStorageError(code: DomainErrorCode, error: unknown): Result<never> {
   return err(code, message);
 }
 
+function sortSessions(sessions: readonly BatchSessionRecord[]): BatchSessionRecord[] {
+  return [...sessions].sort((a, b) =>
+    a.completed_at_iso < b.completed_at_iso
+      ? -1
+      : a.completed_at_iso > b.completed_at_iso
+        ? 1
+        : a.session_id < b.session_id
+          ? -1
+          : a.session_id > b.session_id
+            ? 1
+            : 0,
+  );
+}
+
 /**
  * Browser IndexedDB (`Dexie`) implementation hidden cleanly behind the `StoragePort` seam.
  */
@@ -129,77 +143,80 @@ export class DexieStorageAdapter implements StoragePort {
     return structuredClone(rec.value as PrepStreakState);
   }
 
-  private async writeSnapshotTx(clean: WorkspaceExportSnapshot): Promise<void> {
-    await this.db.transaction(
-      "rw",
-      [
-        this.db.meta,
-        this.db.equipment,
-        this.db.ingredients,
-        this.db.components,
-        this.db.meals,
-        this.db.weekly_plans,
-        this.db.batch_sessions,
-        this.db.meal_history,
-      ],
-      async () => {
-        await Promise.all([
-          this.db.meta.clear(),
-          this.db.equipment.clear(),
-          this.db.ingredients.clear(),
-          this.db.components.clear(),
-          this.db.meals.clear(),
-          this.db.weekly_plans.clear(),
-          this.db.batch_sessions.clear(),
-          this.db.meal_history.clear(),
-        ]);
+  private async populateSnapshotStores(clean: WorkspaceExportSnapshot): Promise<void> {
+    await Promise.all([
+      this.db.meta.clear(),
+      this.db.equipment.clear(),
+      this.db.ingredients.clear(),
+      this.db.components.clear(),
+      this.db.meals.clear(),
+      this.db.weekly_plans.clear(),
+      this.db.batch_sessions.clear(),
+      this.db.meal_history.clear(),
+    ]);
 
-        await this.db.meta.bulkPut([
-          { key: "initialized", value: true },
-          { key: "profile", value: structuredClone(clean.profile) },
-          { key: "streak_state", value: structuredClone(clean.streak_state) },
-        ]);
+    await this.db.meta.bulkPut([
+      { key: "initialized", value: true },
+      { key: "profile", value: structuredClone(clean.profile) },
+      { key: "streak_state", value: structuredClone(clean.streak_state) },
+      { key: "active_plan_id", value: clean.active_plan ? clean.active_plan.id : null },
+    ]);
 
-        if (clean.equipment_catalog.length > 0) {
-          await this.db.equipment.bulkPut(structuredClone([...clean.equipment_catalog]));
-        }
-        if (clean.ingredients.length > 0) {
-          await this.db.ingredients.bulkPut(structuredClone([...clean.ingredients]));
-        }
-        if (clean.components.length > 0) {
-          await this.db.components.bulkPut(structuredClone([...clean.components]));
-        }
-        if (clean.meals.length > 0) {
-          await this.db.meals.bulkPut(structuredClone([...clean.meals]));
-        }
-        if (clean.active_plan !== null) {
-          await this.db.weekly_plans.put(structuredClone(clean.active_plan));
-        }
-        if (clean.batch_sessions.length > 0) {
-          await this.db.batch_sessions.bulkPut(structuredClone([...clean.batch_sessions]));
-        }
-        if (clean.meal_history.length > 0) {
-          await this.db.meal_history.bulkAdd(
-            clean.meal_history.map((entry) => ({ entry: structuredClone(entry) })),
-          );
-        }
-      },
-    );
+    if (clean.equipment_catalog.length > 0) {
+      await this.db.equipment.bulkPut(structuredClone([...clean.equipment_catalog]));
+    }
+    if (clean.ingredients.length > 0) {
+      await this.db.ingredients.bulkPut(structuredClone([...clean.ingredients]));
+    }
+    if (clean.components.length > 0) {
+      await this.db.components.bulkPut(structuredClone([...clean.components]));
+    }
+    if (clean.meals.length > 0) {
+      await this.db.meals.bulkPut(structuredClone([...clean.meals]));
+    }
+    if (clean.active_plan !== null) {
+      await this.db.weekly_plans.put(structuredClone(clean.active_plan));
+    }
+    if (clean.batch_sessions.length > 0) {
+      await this.db.batch_sessions.bulkPut(structuredClone([...clean.batch_sessions]));
+    }
+    if (clean.meal_history.length > 0) {
+      await this.db.meal_history.bulkAdd(
+        clean.meal_history.map((entry) => ({ entry: structuredClone(entry) })),
+      );
+    }
+  }
+
+  private async allStoresTx(): Promise<readonly Table[]> {
+    return [
+      this.db.meta,
+      this.db.equipment,
+      this.db.ingredients,
+      this.db.components,
+      this.db.meals,
+      this.db.weekly_plans,
+      this.db.batch_sessions,
+      this.db.meal_history,
+    ];
   }
 
   async initialize(seed?: WorkspaceExportSnapshot): Promise<Result<boolean>> {
+    const baseSeed = seed ?? createDefaultWorkspaceSeed();
+    const valid = validateWorkspaceSnapshot(baseSeed);
+    if (!valid.ok) {
+      return valid;
+    }
     try {
-      const existing = await this.db.meta.get("initialized");
-      if (existing?.value === true) {
-        return ok(false);
-      }
-      const baseSeed = seed ?? createDefaultWorkspaceSeed();
-      const valid = validateWorkspaceSnapshot(baseSeed);
-      if (!valid.ok) {
-        return valid;
-      }
-      await this.writeSnapshotTx(valid.value);
-      return ok(true);
+      const tables = await this.allStoresTx();
+      const seeded = await this.db.transaction("rw", tables, async () => {
+        const existing = await this.db.meta.get("initialized");
+        if (existing?.value === true) {
+          return false;
+        }
+        await this.populateSnapshotStores(valid.value);
+        return true;
+      });
+      return ok(seeded);
     } catch (error) {
       return toStorageError("STORAGE_WRITE_FAILED", error);
     }
@@ -317,7 +334,10 @@ export class DexieStorageAdapter implements StoragePort {
   async saveWeeklyPlan(record: SavedWeeklyPlanRecord): Promise<Result<SavedWeeklyPlanRecord>> {
     try {
       const copy = structuredClone(record);
-      await this.db.weekly_plans.put(copy);
+      await this.db.transaction("rw", [this.db.meta, this.db.weekly_plans], async () => {
+        await this.db.weekly_plans.put(copy);
+        await this.db.meta.put({ key: "active_plan_id", value: copy.id });
+      });
       return ok(structuredClone(copy));
     } catch (error) {
       return toStorageError("STORAGE_WRITE_FAILED", error);
@@ -354,16 +374,23 @@ export class DexieStorageAdapter implements StoragePort {
     planId: string = "active",
   ): Promise<Result<SavedWeeklyPlanRecord>> {
     try {
-      const current = await this.db.weekly_plans.get(planId);
-      if (!current) {
-        return err("SLOT_NOT_FOUND", `No active plan "${planId}" to set price override`);
-      }
-      const nextRes = applyPriceOverrideUpdate(current, ingredientId, pricePerKgEgp);
-      if (!nextRes.ok) {
-        return nextRes;
-      }
-      await this.db.weekly_plans.put(structuredClone(nextRes.value));
-      return ok(structuredClone(nextRes.value));
+      const txResult = await this.db.transaction(
+        "rw",
+        this.db.weekly_plans,
+        async (): Promise<Result<SavedWeeklyPlanRecord>> => {
+          const current = await this.db.weekly_plans.get(planId);
+          if (!current) {
+            return err("SLOT_NOT_FOUND", `No active plan "${planId}" to set price override`);
+          }
+          const nextRes = applyPriceOverrideUpdate(current, ingredientId, pricePerKgEgp);
+          if (!nextRes.ok) {
+            return nextRes;
+          }
+          await this.db.weekly_plans.put(structuredClone(nextRes.value));
+          return ok(structuredClone(nextRes.value));
+        },
+      );
+      return txResult;
     } catch (error) {
       return toStorageError("STORAGE_WRITE_FAILED", error);
     }
@@ -371,7 +398,8 @@ export class DexieStorageAdapter implements StoragePort {
 
   async listBatchSessions(): Promise<Result<readonly BatchSessionRecord[]>> {
     try {
-      return ok(structuredClone(await this.db.batch_sessions.toArray()));
+      const rows = await this.db.batch_sessions.toArray();
+      return ok(structuredClone(sortSessions(rows)));
     } catch (error) {
       return toStorageError("STORAGE_READ_FAILED", error);
     }
@@ -380,12 +408,6 @@ export class DexieStorageAdapter implements StoragePort {
   async recordBatchCompletion(
     sessionInput: BatchCompletionInput,
   ): Promise<Result<BatchCompletionResult>> {
-    const resolvedRes = resolveBatchSessionRecord(sessionInput);
-    if (!resolvedRes.ok) {
-      return resolvedRes;
-    }
-    const resolvedSession = resolvedRes.value;
-
     try {
       const txResult = await this.db.transaction(
         "rw",
@@ -398,6 +420,20 @@ export class DexieStorageAdapter implements StoragePort {
           ]);
 
           const seenIds = new Set(existingSessions.map((s) => s.session_id));
+          if (seenIds.has(sessionInput.session_id)) {
+            return ok({
+              streak_state: structuredClone(streakState),
+              profile: structuredClone(profile),
+              duplicate_ignored: true,
+            });
+          }
+
+          const resolvedRes = resolveBatchSessionRecord(sessionInput);
+          if (!resolvedRes.ok) {
+            return resolvedRes;
+          }
+          const resolvedSession = resolvedRes.value;
+
           const applied = applyBatchSessionRetention(
             streakState,
             profile.mastery_counts ?? {},
@@ -513,30 +549,41 @@ export class DexieStorageAdapter implements StoragePort {
     exportedAtIso: string = new Date().toISOString(),
   ): Promise<Result<WorkspaceExportSnapshot>> {
     try {
-      const [
-        profile,
-        equipment,
-        ingredients,
-        components,
-        meals,
-        activePlan,
-        batchSessions,
-        mealHistoryRows,
-        streakState,
-      ] = await Promise.all([
-        this.readProfileInternal(),
-        this.db.equipment.toArray(),
-        this.db.ingredients.toArray(),
-        this.db.components.toArray(),
-        this.db.meals.toArray(),
-        this.db.weekly_plans.get("active"),
-        this.db.batch_sessions.toArray(),
-        this.db.meal_history.orderBy("seq").toArray(),
-        this.readStreakInternal(),
-      ]);
+      const tables = await this.allStoresTx();
+      const snapshot = await this.db.transaction("r", tables, async () => {
+        const [
+          profile,
+          equipment,
+          ingredients,
+          components,
+          meals,
+          allPlans,
+          activePlanMeta,
+          batchSessions,
+          mealHistoryRows,
+          streakState,
+        ] = await Promise.all([
+          this.readProfileInternal(),
+          this.db.equipment.toArray(),
+          this.db.ingredients.toArray(),
+          this.db.components.toArray(),
+          this.db.meals.toArray(),
+          this.db.weekly_plans.toArray(),
+          this.db.meta.get("active_plan_id"),
+          this.db.batch_sessions.toArray(),
+          this.db.meal_history.orderBy("seq").toArray(),
+          this.readStreakInternal(),
+        ]);
 
-      return ok(
-        normalizeSnapshotOrder({
+        const planById = new Map(allPlans.map((p) => [p.id, p]));
+        const metaKey = typeof activePlanMeta?.value === "string" ? activePlanMeta.value : null;
+        const activePlan =
+          planById.get("active") ??
+          (metaKey !== null ? (planById.get(metaKey) ?? null) : null) ??
+          allPlans[0] ??
+          null;
+
+        return normalizeSnapshotOrder({
           schema_version: "1.0",
           exported_at_iso: exportedAtIso,
           profile,
@@ -544,12 +591,14 @@ export class DexieStorageAdapter implements StoragePort {
           ingredients,
           components,
           meals,
-          active_plan: activePlan ?? null,
+          active_plan: activePlan,
           batch_sessions: batchSessions,
           meal_history: mealHistoryRows.map((r) => r.entry),
           streak_state: streakState,
-        }),
-      );
+        });
+      });
+
+      return ok(snapshot);
     } catch (error) {
       return toStorageError("STORAGE_READ_FAILED", error);
     }
@@ -561,7 +610,10 @@ export class DexieStorageAdapter implements StoragePort {
       return valid;
     }
     try {
-      await this.writeSnapshotTx(valid.value);
+      const tables = await this.allStoresTx();
+      await this.db.transaction("rw", tables, async () => {
+        await this.populateSnapshotStores(valid.value);
+      });
       return ok(undefined);
     } catch (error) {
       return toStorageError("STORAGE_WRITE_FAILED", error);

@@ -200,4 +200,84 @@ describe("SLICE-05 Retention, ISO Weeks, Streak Freeze, Zen Mode & L1-L3 Mastery
       expect(zenView.value.mastery_map.comp_baneh?.level).toBe(3);
     }
   });
+
+  it("handles backdated completions chronologically, preserves idempotent month-rollover evaluation, and enforces strict ISO timestamps", () => {
+    // Backdated completion bridging gap W46 -> [insert W47] -> W48 reclaims unused Nov freeze
+    const afterW46 = applyBatchSessionRetention(createInitialStreakState(), {}, new Set<string>(), {
+      session_id: "s_w46",
+      completed_at_iso: "2026-11-11T10:00:00Z",
+      completed_component_ids: ["comp_baneh"],
+    });
+    expect(afterW46.ok).toBe(true);
+    if (!afterW46.ok) {
+      throw new Error(afterW46.error.message);
+    }
+    const afterW48 = applyBatchSessionRetention(
+      afterW46.value.streak_state,
+      afterW46.value.mastery_counts,
+      afterW46.value.seen_session_ids,
+      {
+        session_id: "s_w48",
+        completed_at_iso: "2026-11-25T10:00:00Z",
+        completed_component_ids: ["comp_baneh"],
+      },
+    );
+    expect(afterW48.ok).toBe(true);
+    if (!afterW48.ok) {
+      throw new Error(afterW48.error.message);
+    }
+    expect(afterW48.value.streak_state.freezes_remaining_in_month).toBe(0);
+
+    const backdatedW47 = applyBatchSessionRetention(
+      afterW48.value.streak_state,
+      afterW48.value.mastery_counts,
+      afterW48.value.seen_session_ids,
+      {
+        session_id: "s_w47_backdate",
+        completed_at_iso: "2026-11-18T10:00:00Z",
+        completed_component_ids: ["comp_baneh"],
+      },
+    );
+    expect(backdatedW47.ok).toBe(true);
+    if (backdatedW47.ok) {
+      expect(backdatedW47.value.streak_state.current_streak_weeks).toBe(3);
+      expect(backdatedW47.value.streak_state.freezes_remaining_in_month).toBe(1);
+      expect(backdatedW47.value.streak_state.last_freeze_used_week_key).toBeNull();
+      expect(backdatedW47.value.mastery_counts.comp_baneh).toBe(3);
+    }
+
+    // Repeated evaluateStreakAtDate across Dec rollover from W47 (diff === 2, Nov unused freeze) is idempotent
+    const w47State: PrepStreakState = {
+      current_streak_weeks: 2,
+      longest_streak_weeks: 2,
+      last_prep_week_key: "2026-W47",
+      active_freeze_month: "2026-11",
+      freezes_remaining_in_month: 1,
+      last_freeze_used_week_key: null,
+      completed_prep_week_keys: ["2026-W46", "2026-W47"],
+    };
+    const eval1 = evaluateStreakAtDate(w47State, "2026-12-03T10:00:00Z");
+    expect(eval1.ok).toBe(true);
+    if (eval1.ok) {
+      const eval2 = evaluateStreakAtDate(eval1.value, "2026-12-03T10:00:00Z");
+      expect(eval2).toEqual(eval1);
+      expect(eval1.value.current_streak_weeks).toBe(2);
+      const nextCook = applyBatchSessionRetention(eval1.value, {}, new Set<string>(), {
+        session_id: "s_w49_after_eval",
+        completed_at_iso: "2026-12-03T12:00:00Z",
+        completed_component_ids: ["comp_foul"],
+      });
+      expect(nextCook.ok).toBe(true);
+      if (nextCook.ok) {
+        expect(nextCook.value.streak_state.current_streak_weeks).toBe(3);
+        expect(nextCook.value.streak_state.freezes_remaining_in_month).toBe(1);
+      }
+    }
+
+    // Timezone offset converts to UTC calendar day & malformed trailing timestamps are rejected
+    expect(toIsoWeekKey("2026-11-30T00:30:00+02:00")).toEqual({ ok: true, value: "2026-W48" });
+    expect(toCalendarMonthKey("2026-11-30T00:30:00+02:00")).toEqual({ ok: true, value: "2026-11" });
+    expect(toIsoWeekKey("2026-11-28Tgarbage").ok).toBe(false);
+    expect(isoWeekDiff("2026-W48", "2027-W53").ok).toBe(false);
+  });
 });

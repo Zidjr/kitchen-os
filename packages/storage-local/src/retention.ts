@@ -12,7 +12,8 @@ import {
 import type { BatchCompletionInput } from "./port.js";
 
 const MS_PER_DAY = 86_400_000;
-const ISO_DATE_PREFIX_RE = /^(\d{4})-(\d{2})-(\d{2})(?:$|T)/;
+const STRICT_ISO_DATE_RE =
+  /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}):(\d{2})(?:\.\d+)?(Z|[+-]\d{2}:\d{2}))?$/;
 const ISO_WEEK_KEY_RE = /^(\d{4})-W(\d{2})$/;
 
 export interface RetentionApplyResult {
@@ -34,6 +35,10 @@ function pad2(n: number): string {
   return String(n).padStart(2, "0");
 }
 
+function compareAscii(a: string, b: string): number {
+  return a < b ? -1 : a > b ? 1 : 0;
+}
+
 function parseUtcCalendarDate(dateIso: string): Result<{
   readonly year: number;
   readonly month: number;
@@ -43,7 +48,7 @@ function parseUtcCalendarDate(dateIso: string): Result<{
   if (typeof dateIso !== "string") {
     return err("INVALID_DATE_KEY", "Date value must be a string");
   }
-  const match = ISO_DATE_PREFIX_RE.exec(dateIso);
+  const match = STRICT_ISO_DATE_RE.exec(dateIso);
   if (!match) {
     return err("INVALID_DATE_KEY", `Invalid ISO date format "${dateIso}"`);
   }
@@ -53,16 +58,51 @@ function parseUtcCalendarDate(dateIso: string): Result<{
   if (month < 1 || month > 12 || day < 1 || day > 31) {
     return err("INVALID_DATE_KEY", `Out-of-range calendar date "${dateIso}"`);
   }
-  const utcMs = Date.UTC(year, month - 1, day);
-  const verify = new Date(utcMs);
+
+  const baseDateMs = Date.UTC(year, month - 1, day);
+  const checkDate = new Date(baseDateMs);
   if (
-    verify.getUTCFullYear() !== year ||
-    verify.getUTCMonth() !== month - 1 ||
-    verify.getUTCDate() !== day
+    checkDate.getUTCFullYear() !== year ||
+    checkDate.getUTCMonth() !== month - 1 ||
+    checkDate.getUTCDate() !== day
   ) {
     return err("INVALID_DATE_KEY", `Non-existent calendar date "${dateIso}"`);
   }
-  return ok({ year, month, day, utcMs });
+
+  if (match[4] === undefined) {
+    return ok({ year, month, day, utcMs: baseDateMs });
+  }
+
+  const hour = Number(match[4]);
+  const minute = Number(match[5]);
+  const second = Number(match[6]);
+  const tz = match[7] ?? "Z";
+  if (hour > 23 || minute > 59 || second > 59) {
+    return err("INVALID_DATE_KEY", `Invalid time component in "${dateIso}"`);
+  }
+
+  let offsetMs = 0;
+  if (tz !== "Z") {
+    const sign = tz[0] === "+" ? 1 : -1;
+    const tzHours = Number(tz.slice(1, 3));
+    const tzMinutes = Number(tz.slice(4, 6));
+    if (tzHours > 23 || tzMinutes > 59) {
+      return err("INVALID_DATE_KEY", `Invalid timezone offset "${tz}" in "${dateIso}"`);
+    }
+    offsetMs = sign * (tzHours * 60 + tzMinutes) * 60_000;
+  }
+
+  const utcTimestampMs = Date.UTC(year, month - 1, day, hour, minute, second) - offsetMs;
+  const utcDate = new Date(utcTimestampMs);
+  const utcYear = utcDate.getUTCFullYear();
+  const utcMonth = utcDate.getUTCMonth() + 1;
+  const utcDay = utcDate.getUTCDate();
+  return ok({
+    year: utcYear,
+    month: utcMonth,
+    day: utcDay,
+    utcMs: Date.UTC(utcYear, utcMonth - 1, utcDay),
+  });
 }
 
 function isoWeekMondayFromParts(utcMs: number): number {
@@ -125,7 +165,7 @@ export function toIsoWeekKey(dateIso: string): Result<string> {
 }
 
 /**
- * Extracts `"YYYY-MM"` from a validated UTC ISO-8601 date or timestamp.
+ * Extracts `"YYYY-MM"` (UTC) from a validated ISO-8601 date or timestamp.
  */
 export function toCalendarMonthKey(dateIso: string): Result<string> {
   const parsed = parseUtcCalendarDate(dateIso);
@@ -159,6 +199,14 @@ export function getIsoWeekMonth(weekKey: string): Result<string> {
     return mondayRes;
   }
   return ok(monthOfMondayMs(mondayRes.value));
+}
+
+/**
+ * Validates that an explicit `"YYYY-Www"` key is structurally and calendar-valid.
+ */
+export function validateIsoWeekKey(weekKey: string): Result<string> {
+  const parsed = parseIsoWeekMondayMs(weekKey);
+  return parsed.ok ? ok(weekKey) : parsed;
 }
 
 /**
@@ -205,7 +253,7 @@ export function computeMasteryMap(
   counts: Readonly<Record<string, number>>,
 ): Readonly<Record<string, MasteryProgress>> {
   const result: Record<string, MasteryProgress> = {};
-  const sortedIds = Object.keys(counts).sort();
+  const sortedIds = Object.keys(counts).sort(compareAscii);
   for (const id of sortedIds) {
     result[id] = getMasteryProgress(id, counts[id] ?? 0);
   }
@@ -234,11 +282,91 @@ function freezeAvailableForMissedMonth(state: PrepStreakState, missedMonth: stri
   if (missedMonth === state.active_freeze_month) {
     return state.freezes_remaining_in_month;
   }
-  return 0;
+  // If missedMonth predates active_freeze_month, check if a freeze was already recorded in missedMonth.
+  if (state.last_freeze_used_week_key !== null) {
+    const usedMonthRes = getIsoWeekMonth(state.last_freeze_used_week_key);
+    if (usedMonthRes.ok && usedMonthRes.value === missedMonth) {
+      return 0;
+    }
+  }
+  return state.freezes_remaining_in_month;
+}
+
+function advanceForwardWeekStep(state: PrepStreakState, weekKey: string): Result<PrepStreakState> {
+  const eventMonthRes = getIsoWeekMonth(weekKey);
+  if (!eventMonthRes.ok) {
+    return eventMonthRes;
+  }
+  const eventMonth = eventMonthRes.value;
+
+  let currentStreak = state.current_streak_weeks;
+  let lastPrepWeek = state.last_prep_week_key;
+  let lastFreezeUsedWeek = state.last_freeze_used_week_key;
+  let usedFreezeMonth: string | null = null;
+
+  if (lastPrepWeek === null) {
+    currentStreak = 1;
+    lastPrepWeek = weekKey;
+  } else {
+    const diffRes = isoWeekDiff(lastPrepWeek, weekKey);
+    if (!diffRes.ok) {
+      return diffRes;
+    }
+    const diff = diffRes.value;
+    if (diff === 1) {
+      currentStreak += 1;
+      lastPrepWeek = weekKey;
+    } else if (diff === 2) {
+      const missedWeekRes = addWeeksToKey(lastPrepWeek, 1);
+      if (!missedWeekRes.ok) {
+        return missedWeekRes;
+      }
+      const missedMonthRes = getIsoWeekMonth(missedWeekRes.value);
+      if (!missedMonthRes.ok) {
+        return missedMonthRes;
+      }
+      const missedMonth = missedMonthRes.value;
+      if (freezeAvailableForMissedMonth(state, missedMonth) > 0) {
+        currentStreak += 1;
+        lastFreezeUsedWeek = missedWeekRes.value;
+        usedFreezeMonth = missedMonth;
+      } else {
+        currentStreak = 1;
+      }
+      lastPrepWeek = weekKey;
+    } else if (diff >= 3) {
+      currentStreak = 1;
+      lastPrepWeek = weekKey;
+    }
+  }
+
+  let activeFreezeMonth = state.active_freeze_month;
+  let freezesRemaining = state.freezes_remaining_in_month;
+  if (activeFreezeMonth === null || eventMonth > activeFreezeMonth) {
+    activeFreezeMonth = eventMonth;
+    freezesRemaining = usedFreezeMonth === eventMonth ? 0 : 1;
+  } else if (usedFreezeMonth === activeFreezeMonth) {
+    freezesRemaining = 0;
+  }
+
+  const completedWeeks = [...new Set([...state.completed_prep_week_keys, weekKey])].sort(
+    compareAscii,
+  );
+
+  return ok({
+    current_streak_weeks: currentStreak,
+    longest_streak_weeks: Math.max(state.longest_streak_weeks, currentStreak),
+    last_prep_week_key: lastPrepWeek,
+    active_freeze_month: activeFreezeMonth,
+    freezes_remaining_in_month: freezesRemaining,
+    last_freeze_used_week_key: lastFreezeUsedWeek,
+    completed_prep_week_keys: completedWeeks,
+  });
 }
 
 /**
  * Evaluates current streak & monthly freeze rollover at a passive observation date without logging a session.
+ * Idempotent across repeated evaluations on the same date or unresolved `diff === 2` grace window.
  */
 export function evaluateStreakAtDate(
   state: PrepStreakState,
@@ -277,7 +405,6 @@ export function evaluateStreakAtDate(
     return diffRes;
   }
   const diff = diffRes.value;
-  let currentStreak = state.current_streak_weeks;
 
   if (diff === 2) {
     const missedWeekRes = addWeeksToKey(state.last_prep_week_key, 1);
@@ -288,13 +415,32 @@ export function evaluateStreakAtDate(
     if (!missedMonthRes.ok) {
       return missedMonthRes;
     }
-    if (freezeAvailableForMissedMonth(state, missedMonthRes.value) <= 0) {
-      currentStreak = 0;
+    const missedMonth = missedMonthRes.value;
+    const avail = freezeAvailableForMissedMonth(state, missedMonth);
+    if (avail > 0) {
+      // Preserve prior missedMonth freeze state until resolved by a new cook or >=2-week expiration.
+      if (missedMonth < refMonth) {
+        return ok({
+          ...state,
+          active_freeze_month: missedMonth,
+          freezes_remaining_in_month: avail,
+        });
+      }
+      return ok({
+        ...state,
+        active_freeze_month: rolledMonth,
+        freezes_remaining_in_month: rolledFreezes,
+      });
     }
-  } else if (diff >= 3) {
-    currentStreak = 0;
+    return ok({
+      ...state,
+      current_streak_weeks: 0,
+      active_freeze_month: rolledMonth,
+      freezes_remaining_in_month: rolledFreezes,
+    });
   }
 
+  const currentStreak = diff >= 3 ? 0 : state.current_streak_weeks;
   return ok({
     ...state,
     current_streak_weeks: currentStreak,
@@ -327,6 +473,7 @@ export function resolveBatchSessionRecord(
 
 /**
  * Advances forgiving weekly prep streak, monthly freeze usage, and monotonic Level 1-3 mastery counts.
+ * Replays chronological week timeline cleanly when a backdated week (`diff < 0`) is inserted.
  */
 export function applyBatchSessionRetention(
   state: PrepStreakState,
@@ -348,14 +495,9 @@ export function applyBatchSessionRetention(
     return resolvedRes;
   }
   const session = resolvedRes.value;
-  const eventMonthRes = getIsoWeekMonth(session.iso_week_key);
-  if (!eventMonthRes.ok) {
-    return eventMonthRes;
-  }
-  const eventMonth = eventMonthRes.value;
 
   const nextCounts: Record<string, number> = { ...masteryCounts };
-  const uniqueComponents = [...new Set(session.completed_component_ids)].sort();
+  const uniqueComponents = [...new Set(session.completed_component_ids)].sort(compareAscii);
   for (const cid of uniqueComponents) {
     nextCounts[cid] = (nextCounts[cid] ?? 0) + 1;
   }
@@ -363,70 +505,49 @@ export function applyBatchSessionRetention(
   const nextSeen = new Set(seenSessionIds);
   nextSeen.add(session.session_id);
 
-  let currentStreak = state.current_streak_weeks;
-  let lastPrepWeek = state.last_prep_week_key;
-  let lastFreezeUsedWeek = state.last_freeze_used_week_key;
-  let usedFreezeMonth: string | null = null;
-
-  if (lastPrepWeek === null) {
-    currentStreak = 1;
-    lastPrepWeek = session.iso_week_key;
-  } else {
-    const diffRes = isoWeekDiff(lastPrepWeek, session.iso_week_key);
+  let nextState: PrepStreakState;
+  if (state.last_prep_week_key !== null) {
+    const diffRes = isoWeekDiff(state.last_prep_week_key, session.iso_week_key);
     if (!diffRes.ok) {
       return diffRes;
     }
-    const diff = diffRes.value;
-    if (diff === 1) {
-      currentStreak += 1;
-      lastPrepWeek = session.iso_week_key;
-    } else if (diff === 2) {
-      const missedWeekRes = addWeeksToKey(lastPrepWeek, 1);
-      if (!missedWeekRes.ok) {
-        return missedWeekRes;
-      }
-      const missedMonthRes = getIsoWeekMonth(missedWeekRes.value);
-      if (!missedMonthRes.ok) {
-        return missedMonthRes;
-      }
-      const missedMonth = missedMonthRes.value;
-      if (freezeAvailableForMissedMonth(state, missedMonth) > 0) {
-        currentStreak += 1;
-        lastFreezeUsedWeek = missedWeekRes.value;
-        usedFreezeMonth = missedMonth;
+    if (diffRes.value < 0) {
+      if (state.completed_prep_week_keys.includes(session.iso_week_key)) {
+        nextState = state;
       } else {
-        currentStreak = 1;
+        const allWeeks = [
+          ...new Set([...state.completed_prep_week_keys, session.iso_week_key]),
+        ].sort(compareAscii);
+        let replayed = createInitialStreakState();
+        for (const wk of allWeeks) {
+          const stepRes = advanceForwardWeekStep(replayed, wk);
+          if (!stepRes.ok) {
+            return stepRes;
+          }
+          replayed = stepRes.value;
+        }
+        nextState = {
+          ...replayed,
+          longest_streak_weeks: Math.max(state.longest_streak_weeks, replayed.longest_streak_weeks),
+        };
       }
-      lastPrepWeek = session.iso_week_key;
-    } else if (diff >= 3) {
-      currentStreak = 1;
-      lastPrepWeek = session.iso_week_key;
+    } else {
+      const fwdRes = advanceForwardWeekStep(state, session.iso_week_key);
+      if (!fwdRes.ok) {
+        return fwdRes;
+      }
+      nextState = fwdRes.value;
     }
+  } else {
+    const firstRes = advanceForwardWeekStep(state, session.iso_week_key);
+    if (!firstRes.ok) {
+      return firstRes;
+    }
+    nextState = firstRes.value;
   }
-
-  let activeFreezeMonth = state.active_freeze_month;
-  let freezesRemaining = state.freezes_remaining_in_month;
-  if (activeFreezeMonth === null || eventMonth > activeFreezeMonth) {
-    activeFreezeMonth = eventMonth;
-    freezesRemaining = usedFreezeMonth === eventMonth ? 0 : 1;
-  } else if (usedFreezeMonth === activeFreezeMonth) {
-    freezesRemaining = 0;
-  }
-
-  const completedWeeks = [
-    ...new Set([...state.completed_prep_week_keys, session.iso_week_key]),
-  ].sort();
 
   return ok({
-    streak_state: {
-      current_streak_weeks: currentStreak,
-      longest_streak_weeks: Math.max(state.longest_streak_weeks, currentStreak),
-      last_prep_week_key: lastPrepWeek,
-      active_freeze_month: activeFreezeMonth,
-      freezes_remaining_in_month: freezesRemaining,
-      last_freeze_used_week_key: lastFreezeUsedWeek,
-      completed_prep_week_keys: completedWeeks,
-    },
+    streak_state: nextState,
     mastery_counts: nextCounts,
     seen_session_ids: nextSeen,
     duplicate_ignored: false,

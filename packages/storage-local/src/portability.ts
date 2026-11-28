@@ -8,7 +8,7 @@ import {
   type SavedWeeklyPlanRecord,
   type WorkspaceExportSnapshot,
 } from "food-core";
-import { getMasteryProgress } from "./retention.js";
+import { getMasteryProgress, validateIsoWeekKey } from "./retention.js";
 
 export const FORBIDDEN_ANTI_FEATURE_KEYS: readonly string[] = [
   "calorie_diary",
@@ -33,12 +33,40 @@ const SLOT_RANK: Readonly<Record<MealSlot, number>> = {
   DESSERT: 3,
 };
 
+const VALID_CURRENCIES: ReadonlySet<string> = new Set(["EGP", "USD", "EUR"]);
+const VALID_SHELF_TYPES: ReadonlySet<string> = new Set(["PERISHABLE", "STABLE"]);
+const VALID_AISLES: ReadonlySet<string> = new Set([
+  "PRODUCE",
+  "DAIRY_AND_EGGS",
+  "MEAT_POULTRY_FISH",
+  "PANTRY_DRY_GOODS",
+  "SPICES_AND_OILS",
+]);
+const VALID_EQUIPMENT_CATS: ReadonlySet<string> = new Set(["HEAT", "VESSEL", "PREP", "COLD"]);
+const VALID_COMP_ROLES: ReadonlySet<string> = new Set(["PROTEIN", "GRAIN", "SAUCE"]);
+const VALID_SLOTS: ReadonlySet<string> = new Set(["BREAKFAST", "LUNCH", "DINNER", "DESSERT"]);
+const VALID_TEMP_CLASSES: ReadonlySet<string> = new Set(["HOT", "WARM", "COLD", "MIXED"]);
+const VALID_WAVES: ReadonlySet<string> = new Set(["WAVE_A", "WAVE_B"]);
+const VALID_PLAYABILITY: ReadonlySet<string> = new Set([
+  "UNLOCKED",
+  "WORKAROUND_UNLOCKED",
+  "LOCKED",
+]);
+
 function compareAscii(a: string, b: string): number {
   return a < b ? -1 : a > b ? 1 : 0;
 }
 
+function normalizeZero(n: number): number {
+  return Object.is(n, -0) ? 0 : n;
+}
+
 function isPlainRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function isStringArray(value: unknown): value is readonly string[] {
+  return Array.isArray(value) && value.every((x) => typeof x === "string");
 }
 
 function findForbiddenAntiFeatureKey(value: unknown): string | null {
@@ -93,6 +121,23 @@ function assertAllNumbersFinite(value: unknown, path: string): Result<void> {
   return ok(undefined);
 }
 
+function normalizeZeroDeep<T>(value: T): T {
+  if (typeof value === "number") {
+    return normalizeZero(value) as T;
+  }
+  if (Array.isArray(value)) {
+    return value.map((item) => normalizeZeroDeep(item)) as T;
+  }
+  if (isPlainRecord(value)) {
+    const out: Record<string, unknown> = {};
+    for (const key of Object.keys(value)) {
+      out[key] = normalizeZeroDeep(value[key]);
+    }
+    return out as T;
+  }
+  return value;
+}
+
 function collectUniqueIds(items: readonly unknown[], label: string): Result<Set<string>> {
   const ids = new Set<string>();
   for (const item of items) {
@@ -111,6 +156,7 @@ function validateUsages(
   usages: unknown,
   knownIngredientIds: ReadonlySet<string>,
   ownerId: string,
+  allowCatalogFallback: boolean,
 ): Result<void> {
   if (usages === undefined) {
     return ok(undefined);
@@ -122,13 +168,16 @@ function validateUsages(
     if (!isPlainRecord(u) || typeof u.ingredient_id !== "string") {
       return err("INVALID_IMPORT_BUNDLE", `Malformed ingredient usage on "${ownerId}"`);
     }
-    if (typeof u.grams_per_serving !== "number" || !Number.isFinite(u.grams_per_serving)) {
-      return err("INVALID_IMPORT_BUNDLE", `Invalid grams_per_serving on "${ownerId}"`);
-    }
     if (
-      !knownIngredientIds.has(u.ingredient_id) &&
-      !Object.hasOwn(EGYPT_NOV_2026_STAPLE_CATALOG, u.ingredient_id)
+      typeof u.grams_per_serving !== "number" ||
+      !Number.isFinite(u.grams_per_serving) ||
+      u.grams_per_serving <= 0
     ) {
+      return err("INVALID_IMPORT_BUNDLE", `grams_per_serving must be > 0 on "${ownerId}"`);
+    }
+    const inCatalog =
+      allowCatalogFallback && Object.hasOwn(EGYPT_NOV_2026_STAPLE_CATALOG, u.ingredient_id);
+    if (!knownIngredientIds.has(u.ingredient_id) && !inCatalog) {
       return err(
         "INVALID_IMPORT_BUNDLE",
         `Unknown ingredient_id "${u.ingredient_id}" referenced by "${ownerId}"`,
@@ -139,10 +188,55 @@ function validateUsages(
   return ok(undefined);
 }
 
+function validateWorkaroundsArray(workarounds: unknown, ownerId: string): Result<void> {
+  if (!Array.isArray(workarounds)) {
+    return err("INVALID_IMPORT_BUNDLE", `Missing or invalid workarounds array on "${ownerId}"`);
+  }
+  for (const w of workarounds) {
+    if (
+      !isPlainRecord(w) ||
+      typeof w.replaces_cap !== "string" ||
+      !isStringArray(w.alt_caps) ||
+      w.alt_caps.length === 0 ||
+      typeof w.method_note !== "string" ||
+      typeof w.time_delta_min !== "number" ||
+      w.time_delta_min < 0
+    ) {
+      return err("INVALID_IMPORT_BUNDLE", `Malformed workaround entry on "${ownerId}"`);
+    }
+  }
+  return ok(undefined);
+}
+
+function validateEquipmentCatalogArray(items: readonly unknown[]): Result<void> {
+  const eqRes = collectUniqueIds(items, "equipment_catalog");
+  if (!eqRes.ok) {
+    return eqRes;
+  }
+  for (const item of items) {
+    if (
+      !isPlainRecord(item) ||
+      typeof item.id !== "string" ||
+      typeof item.name !== "string" ||
+      typeof item.category !== "string" ||
+      !VALID_EQUIPMENT_CATS.has(item.category) ||
+      !isStringArray(item.capabilities) ||
+      typeof item.heat_lanes !== "number" ||
+      item.heat_lanes < 0 ||
+      (item.est_price_egp !== undefined &&
+        (typeof item.est_price_egp !== "number" || item.est_price_egp < 0))
+    ) {
+      return err("INVALID_IMPORT_BUNDLE", "Invalid equipment_catalog item");
+    }
+  }
+  return ok(undefined);
+}
+
 function validateCatalogArrays(
   ingredients: readonly unknown[],
   components: readonly unknown[],
   meals: readonly unknown[],
+  allowCatalogFallback: boolean,
 ): Result<void> {
   const ingIdsRes = collectUniqueIds(ingredients, "ingredients");
   if (!ingIdsRes.ok) {
@@ -161,20 +255,59 @@ function validateCatalogArrays(
     if (
       !isPlainRecord(ing) ||
       typeof ing.name !== "string" ||
+      typeof ing.shelf_type !== "string" ||
+      !VALID_SHELF_TYPES.has(ing.shelf_type) ||
+      typeof ing.aisle !== "string" ||
+      !VALID_AISLES.has(ing.aisle) ||
       typeof ing.std_pack_g !== "number" ||
       ing.std_pack_g <= 0 ||
       typeof ing.region_price_per_kg !== "number" ||
-      ing.region_price_per_kg < 0
+      ing.region_price_per_kg < 0 ||
+      typeof ing.protein_100g !== "number" ||
+      ing.protein_100g < 0 ||
+      typeof ing.fat_100g !== "number" ||
+      ing.fat_100g < 0 ||
+      typeof ing.kcal_100g !== "number" ||
+      ing.kcal_100g < 0 ||
+      (ing.currency !== undefined &&
+        (typeof ing.currency !== "string" || !VALID_CURRENCIES.has(ing.currency))) ||
+      (ing.tolerance_g !== undefined &&
+        (typeof ing.tolerance_g !== "number" || ing.tolerance_g < 0))
     ) {
       return err("INVALID_IMPORT_BUNDLE", "Invalid ingredient specification in import payload");
     }
   }
 
   for (const comp of components) {
-    if (!isPlainRecord(comp) || typeof comp.id !== "string" || typeof comp.role !== "string") {
+    if (
+      !isPlainRecord(comp) ||
+      typeof comp.id !== "string" ||
+      typeof comp.role !== "string" ||
+      !VALID_COMP_ROLES.has(comp.role) ||
+      !isStringArray(comp.required_caps) ||
+      !isStringArray(comp.accelerator_caps) ||
+      typeof comp.active_prep_min !== "number" ||
+      comp.active_prep_min < 0 ||
+      typeof comp.passive_cook_min !== "number" ||
+      comp.passive_cook_min < 0 ||
+      typeof comp.fridge_life_days !== "number" ||
+      comp.fridge_life_days <= 0 ||
+      typeof comp.freezer_safe !== "boolean" ||
+      typeof comp.dish_count !== "number" ||
+      comp.dish_count < 0
+    ) {
       return err("INVALID_IMPORT_BUNDLE", "Invalid batch component in import payload");
     }
-    const usageCheck = validateUsages(comp.ingredient_usages, ingIdsRes.value, comp.id);
+    const waCheck = validateWorkaroundsArray(comp.workarounds, comp.id);
+    if (!waCheck.ok) {
+      return waCheck;
+    }
+    const usageCheck = validateUsages(
+      comp.ingredient_usages,
+      ingIdsRes.value,
+      comp.id,
+      allowCatalogFallback,
+    );
     if (!usageCheck.ok) {
       return usageCheck;
     }
@@ -185,16 +318,28 @@ function validateCatalogArrays(
       !isPlainRecord(meal) ||
       typeof meal.id !== "string" ||
       typeof meal.slot !== "string" ||
-      !Array.isArray(meal.component_ids)
+      !VALID_SLOTS.has(meal.slot) ||
+      !isStringArray(meal.component_ids) ||
+      typeof meal.flavor_profile !== "string" ||
+      typeof meal.texture_class !== "string" ||
+      typeof meal.temp_class !== "string" ||
+      !VALID_TEMP_CLASSES.has(meal.temp_class) ||
+      typeof meal.sensory_contrasts_count !== "number" ||
+      meal.sensory_contrasts_count < 0 ||
+      typeof meal.assembly_min !== "number" ||
+      meal.assembly_min < 0 ||
+      typeof meal.dish_count !== "number" ||
+      meal.dish_count < 0 ||
+      typeof meal.no_chop_eligible !== "boolean"
     ) {
       return err("INVALID_IMPORT_BUNDLE", "Invalid meal specification in import payload");
     }
     for (const cid of meal.component_ids) {
-      if (typeof cid !== "string" || !compIdsRes.value.has(cid)) {
+      if (!compIdsRes.value.has(cid)) {
         return err(
           "INVALID_IMPORT_BUNDLE",
-          `Meal "${meal.id}" references unknown component "${String(cid)}"`,
-          { meal_id: meal.id, component_id: String(cid) },
+          `Meal "${meal.id}" references unknown component "${cid}"`,
+          { meal_id: meal.id, component_id: cid },
         );
       }
     }
@@ -207,7 +352,24 @@ function validateCatalogArrays(
         );
       }
     }
-    const finisherCheck = validateUsages(meal.finisher_usages, ingIdsRes.value, meal.id);
+    if (meal.required_caps !== undefined && !isStringArray(meal.required_caps)) {
+      return err("INVALID_IMPORT_BUNDLE", `Invalid required_caps on meal "${meal.id}"`);
+    }
+    if (meal.accelerator_caps !== undefined && !isStringArray(meal.accelerator_caps)) {
+      return err("INVALID_IMPORT_BUNDLE", `Invalid accelerator_caps on meal "${meal.id}"`);
+    }
+    if (meal.workarounds !== undefined) {
+      const mealWaCheck = validateWorkaroundsArray(meal.workarounds, meal.id);
+      if (!mealWaCheck.ok) {
+        return mealWaCheck;
+      }
+    }
+    const finisherCheck = validateUsages(
+      meal.finisher_usages,
+      ingIdsRes.value,
+      meal.id,
+      allowCatalogFallback,
+    );
     if (!finisherCheck.ok) {
       return finisherCheck;
     }
@@ -216,11 +378,209 @@ function validateCatalogArrays(
   return ok(undefined);
 }
 
+function validateProfileRecord(profile: unknown): Result<void> {
+  if (
+    !isPlainRecord(profile) ||
+    !isStringArray(profile.owned_equipment_ids) ||
+    typeof profile.daily_protein_floor_g !== "number" ||
+    profile.daily_protein_floor_g < 0 ||
+    typeof profile.daily_fat_cap_g !== "number" ||
+    profile.daily_fat_cap_g < 0 ||
+    typeof profile.weekly_budget_cap !== "number" ||
+    profile.weekly_budget_cap < 0 ||
+    typeof profile.currency !== "string" ||
+    !VALID_CURRENCIES.has(profile.currency)
+  ) {
+    return err("INVALID_IMPORT_BUNDLE", "Invalid user profile fields");
+  }
+  if (
+    profile.dessert_timing !== undefined &&
+    profile.dessert_timing !== "MORNING" &&
+    profile.dessert_timing !== "EVENING"
+  ) {
+    return err("INVALID_IMPORT_BUNDLE", "Invalid profile dessert_timing");
+  }
+  if (profile.zen_mode_bool !== undefined && typeof profile.zen_mode_bool !== "boolean") {
+    return err("INVALID_IMPORT_BUNDLE", "Invalid profile zen_mode_bool");
+  }
+  if (profile.mastery_counts !== undefined) {
+    if (!isPlainRecord(profile.mastery_counts)) {
+      return err("INVALID_IMPORT_BUNDLE", "Invalid profile mastery_counts");
+    }
+    for (const [k, v] of Object.entries(profile.mastery_counts)) {
+      if (typeof v !== "number" || v < 0) {
+        return err("INVALID_IMPORT_BUNDLE", `Invalid mastery count for "${k}"`);
+      }
+    }
+  }
+  if (
+    profile.streak_freezes_remaining !== undefined &&
+    (typeof profile.streak_freezes_remaining !== "number" || profile.streak_freezes_remaining < 0)
+  ) {
+    return err("INVALID_IMPORT_BUNDLE", "Invalid profile streak_freezes_remaining");
+  }
+  return ok(undefined);
+}
+
+function validateStreakRecord(streak: unknown): Result<void> {
+  if (
+    !isPlainRecord(streak) ||
+    typeof streak.current_streak_weeks !== "number" ||
+    streak.current_streak_weeks < 0 ||
+    typeof streak.longest_streak_weeks !== "number" ||
+    streak.longest_streak_weeks < 0 ||
+    (streak.last_prep_week_key !== null && typeof streak.last_prep_week_key !== "string") ||
+    (streak.active_freeze_month !== null && typeof streak.active_freeze_month !== "string") ||
+    typeof streak.freezes_remaining_in_month !== "number" ||
+    streak.freezes_remaining_in_month < 0 ||
+    (streak.last_freeze_used_week_key !== null &&
+      typeof streak.last_freeze_used_week_key !== "string") ||
+    !isStringArray(streak.completed_prep_week_keys)
+  ) {
+    return err("INVALID_IMPORT_BUNDLE", "Invalid streak_state structure");
+  }
+  return ok(undefined);
+}
+
+function validateBatchSessionsAndHistory(
+  sessions: readonly unknown[],
+  history: readonly unknown[],
+): Result<void> {
+  const seenIds = new Set<string>();
+  for (const s of sessions) {
+    if (
+      !isPlainRecord(s) ||
+      typeof s.session_id !== "string" ||
+      s.session_id.trim().length === 0 ||
+      typeof s.completed_at_iso !== "string" ||
+      typeof s.iso_week_key !== "string" ||
+      !isStringArray(s.completed_component_ids)
+    ) {
+      return err("INVALID_IMPORT_BUNDLE", "Invalid batch_sessions record");
+    }
+    if (seenIds.has(s.session_id)) {
+      return err("INVALID_IMPORT_BUNDLE", `Duplicate batch session_id "${s.session_id}"`);
+    }
+    seenIds.add(s.session_id);
+    if (!validateIsoWeekKey(s.iso_week_key).ok) {
+      return err("INVALID_IMPORT_BUNDLE", `Invalid iso_week_key "${s.iso_week_key}"`);
+    }
+  }
+
+  for (const h of history) {
+    if (
+      !isPlainRecord(h) ||
+      typeof h.day_index !== "number" ||
+      !Number.isInteger(h.day_index) ||
+      h.day_index < 0 ||
+      typeof h.slot !== "string" ||
+      !VALID_SLOTS.has(h.slot) ||
+      typeof h.meal_id !== "string" ||
+      !isStringArray(h.component_ids) ||
+      typeof h.flavor_profile !== "string" ||
+      typeof h.texture_class !== "string" ||
+      typeof h.temp_class !== "string" ||
+      !VALID_TEMP_CLASSES.has(h.temp_class) ||
+      typeof h.sensory_contrasts_count !== "number" ||
+      h.sensory_contrasts_count < 0
+    ) {
+      return err("INVALID_IMPORT_BUNDLE", "Invalid meal_history entry");
+    }
+  }
+  return ok(undefined);
+}
+
+function validateActivePlanRecord(planRec: unknown): Result<void> {
+  if (planRec === null) {
+    return ok(undefined);
+  }
+  if (
+    !isPlainRecord(planRec) ||
+    typeof planRec.id !== "string" ||
+    planRec.id.trim().length === 0 ||
+    typeof planRec.week_key !== "string" ||
+    typeof planRec.saved_at_iso !== "string" ||
+    !isPlainRecord(planRec.plan)
+  ) {
+    return err("INVALID_IMPORT_BUNDLE", "Invalid active_plan wrapper fields");
+  }
+  if (planRec.locked_slots !== undefined && !isStringArray(planRec.locked_slots)) {
+    return err("INVALID_IMPORT_BUNDLE", "Invalid active_plan locked_slots");
+  }
+  if (
+    planRec.checked_ingredient_ids !== undefined &&
+    !isStringArray(planRec.checked_ingredient_ids)
+  ) {
+    return err("INVALID_IMPORT_BUNDLE", "Invalid active_plan checked_ingredient_ids");
+  }
+  if (planRec.price_overrides_egp !== undefined) {
+    if (!isPlainRecord(planRec.price_overrides_egp)) {
+      return err("INVALID_IMPORT_BUNDLE", "Invalid active_plan price_overrides_egp");
+    }
+    for (const val of Object.values(planRec.price_overrides_egp)) {
+      if (typeof val !== "number" || val < 0) {
+        return err("INVALID_IMPORT_BUNDLE", "Invalid price override value in active_plan");
+      }
+    }
+  }
+
+  const plan = planRec.plan;
+  if (
+    typeof plan.seed !== "number" ||
+    !Array.isArray(plan.entries) ||
+    !isPlainRecord(plan.economics_summary) ||
+    typeof plan.economics_summary.currency !== "string" ||
+    !VALID_CURRENCIES.has(plan.economics_summary.currency) ||
+    typeof plan.economics_summary.grocery_purchase_cost !== "number" ||
+    !Array.isArray(plan.economics_summary.shopping_list)
+  ) {
+    return err("INVALID_IMPORT_BUNDLE", "Invalid active_plan WeeklyPlanResult payload");
+  }
+
+  for (const entry of plan.entries) {
+    if (
+      !isPlainRecord(entry) ||
+      typeof entry.day_index !== "number" ||
+      !isPlainRecord(entry.meal) ||
+      typeof entry.meal.id !== "string" ||
+      typeof entry.meal.slot !== "string" ||
+      !VALID_SLOTS.has(entry.meal.slot) ||
+      typeof entry.meal.dish_count !== "number" ||
+      typeof entry.wave !== "string" ||
+      !VALID_WAVES.has(entry.wave) ||
+      typeof entry.timing_period !== "string" ||
+      typeof entry.effective_assembly_min !== "number" ||
+      typeof entry.playability_status !== "string" ||
+      !VALID_PLAYABILITY.has(entry.playability_status)
+    ) {
+      return err("INVALID_IMPORT_BUNDLE", "Invalid active_plan schedule entry");
+    }
+  }
+
+  for (const item of plan.economics_summary.shopping_list) {
+    if (
+      !isPlainRecord(item) ||
+      typeof item.ingredient_id !== "string" ||
+      typeof item.name !== "string" ||
+      typeof item.aisle !== "string" ||
+      typeof item.currency !== "string" ||
+      typeof item.std_pack_g !== "number" ||
+      typeof item.packs_to_buy !== "number" ||
+      typeof item.estimated_spend !== "number" ||
+      typeof item.already_have !== "boolean"
+    ) {
+      return err("INVALID_IMPORT_BUNDLE", "Invalid active_plan shopping_list item");
+    }
+  }
+
+  return ok(undefined);
+}
+
 /**
- * Normalizes collection arrays deterministically by primary key across adapters.
+ * Normalizes collection arrays deterministically by primary key across adapters and `-0 -> +0`.
  */
 export function normalizeSnapshotOrder(snapshot: WorkspaceExportSnapshot): WorkspaceExportSnapshot {
-  const cloned = structuredClone(snapshot);
+  const cloned = normalizeZeroDeep(structuredClone(snapshot));
   const equipmentCatalog = [...cloned.equipment_catalog].sort((a, b) => compareAscii(a.id, b.id));
   const ingredients = [...cloned.ingredients].sort((a, b) => compareAscii(a.id, b.id));
   const components = [...cloned.components].sort((a, b) => compareAscii(a.id, b.id));
@@ -302,31 +662,44 @@ export function validateWorkspaceSnapshot(raw: unknown): Result<WorkspaceExportS
   }
 
   if (
-    !isPlainRecord(raw.profile) ||
-    !Array.isArray(raw.profile.owned_equipment_ids) ||
-    typeof raw.profile.daily_protein_floor_g !== "number" ||
-    typeof raw.profile.daily_fat_cap_g !== "number" ||
-    typeof raw.profile.weekly_budget_cap !== "number" ||
     !Array.isArray(raw.equipment_catalog) ||
     !Array.isArray(raw.ingredients) ||
     !Array.isArray(raw.components) ||
     !Array.isArray(raw.meals) ||
     !Array.isArray(raw.batch_sessions) ||
     !Array.isArray(raw.meal_history) ||
-    !isPlainRecord(raw.streak_state) ||
-    typeof raw.exported_at_iso !== "string"
+    typeof raw.exported_at_iso !== "string" ||
+    raw.active_plan === undefined
   ) {
     return err("INVALID_IMPORT_BUNDLE", "Workspace snapshot is missing required top-level tables");
   }
 
-  const eqRes = collectUniqueIds(raw.equipment_catalog, "equipment_catalog");
-  if (!eqRes.ok) {
-    return eqRes;
+  const profileCheck = validateProfileRecord(raw.profile);
+  if (!profileCheck.ok) {
+    return profileCheck;
   }
-
-  const catalogRes = validateCatalogArrays(raw.ingredients, raw.components, raw.meals);
-  if (!catalogRes.ok) {
-    return catalogRes;
+  const streakCheck = validateStreakRecord(raw.streak_state);
+  if (!streakCheck.ok) {
+    return streakCheck;
+  }
+  const eqCheck = validateEquipmentCatalogArray(raw.equipment_catalog);
+  if (!eqCheck.ok) {
+    return eqCheck;
+  }
+  const catalogCheck = validateCatalogArrays(raw.ingredients, raw.components, raw.meals, false);
+  if (!catalogCheck.ok) {
+    return catalogCheck;
+  }
+  const sessionsHistoryCheck = validateBatchSessionsAndHistory(
+    raw.batch_sessions,
+    raw.meal_history,
+  );
+  if (!sessionsHistoryCheck.ok) {
+    return sessionsHistoryCheck;
+  }
+  const activePlanCheck = validateActivePlanRecord(raw.active_plan);
+  if (!activePlanCheck.ok) {
+    return activePlanCheck;
   }
 
   return ok(normalizeSnapshotOrder(raw as unknown as WorkspaceExportSnapshot));
@@ -374,21 +747,24 @@ export function validateRecipeBundle(raw: unknown): Result<RecipeBundle> {
     if (!Array.isArray(raw.equipment_catalog)) {
       return err("INVALID_IMPORT_BUNDLE", "RecipeBundle equipment_catalog must be an array");
     }
-    const eqCheck = collectUniqueIds(raw.equipment_catalog, "equipment_catalog");
+    const eqCheck = validateEquipmentCatalogArray(raw.equipment_catalog);
     if (!eqCheck.ok) {
       return eqCheck;
     }
   }
 
-  const catalogRes = validateCatalogArrays(raw.ingredients, raw.components, raw.meals);
+  const catalogRes = validateCatalogArrays(raw.ingredients, raw.components, raw.meals, true);
   if (!catalogRes.ok) {
     return catalogRes;
   }
 
-  return ok(structuredClone(raw as unknown as RecipeBundle));
+  return ok(normalizeZeroDeep(structuredClone(raw as unknown as RecipeBundle)));
 }
 
 function canonicalizeValue(value: unknown): unknown {
+  if (typeof value === "number") {
+    return normalizeZero(value);
+  }
   if (Array.isArray(value)) {
     return value.map(canonicalizeValue);
   }
@@ -449,9 +825,9 @@ export function parseRecipeBundleJson(jsonText: string): Result<RecipeBundle> {
 }
 
 function formatNum(value: number): string {
-  const rounded = Math.round(value * 100) / 100;
+  const rounded = normalizeZero(Math.round(value * 100) / 100);
   if (Math.abs(rounded - Math.round(rounded)) < 1e-9) {
-    return String(Math.round(rounded));
+    return String(normalizeZero(Math.round(rounded)));
   }
   return rounded.toFixed(2).replace(/0+$/, "").replace(/\.$/, "");
 }
@@ -635,7 +1011,7 @@ export function applyPriceOverrideUpdate(
         ingredient_id: ingredientId,
       });
     }
-    overrides[ingredientId] = pricePerKgEgp;
+    overrides[ingredientId] = normalizeZero(pricePerKgEgp);
   }
   return ok({
     ...nextPlan,

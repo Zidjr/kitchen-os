@@ -32,6 +32,20 @@ import {
 } from "./retention.js";
 import { createDefaultWorkspaceSeed, DEFAULT_STARTER_PROFILE } from "./seed.js";
 
+function sortSessions(sessions: readonly BatchSessionRecord[]): BatchSessionRecord[] {
+  return [...sessions].sort((a, b) =>
+    a.completed_at_iso < b.completed_at_iso
+      ? -1
+      : a.completed_at_iso > b.completed_at_iso
+        ? 1
+        : a.session_id < b.session_id
+          ? -1
+          : a.session_id > b.session_id
+            ? 1
+            : 0,
+  );
+}
+
 /**
  * Deterministic in-memory `StoragePort` implementation isolated via structured cloning.
  */
@@ -42,7 +56,8 @@ export class InMemoryStorageAdapter implements StoragePort {
   private ingredients: Ingredient[] = [];
   private components: BatchComponent[] = [];
   private meals: AssemblyMeal[] = [];
-  private activePlan: SavedWeeklyPlanRecord | null = null;
+  private weeklyPlans = new Map<string, SavedWeeklyPlanRecord>();
+  private activePlanKey: string | null = null;
   private batchSessions: BatchSessionRecord[] = [];
   private mealHistory: MealHistoryEntry[] = [];
   private streakState: PrepStreakState = createInitialStreakState();
@@ -51,7 +66,7 @@ export class InMemoryStorageAdapter implements StoragePort {
     if (this.initialized) {
       return ok(false);
     }
-    const baseSeed = seed ? seed : createDefaultWorkspaceSeed();
+    const baseSeed = seed ?? createDefaultWorkspaceSeed();
     const imp = await this.importSnapshot(baseSeed);
     if (!imp.ok) {
       return imp;
@@ -67,7 +82,8 @@ export class InMemoryStorageAdapter implements StoragePort {
     this.ingredients = [];
     this.components = [];
     this.meals = [];
-    this.activePlan = null;
+    this.weeklyPlans.clear();
+    this.activePlanKey = null;
     this.batchSessions = [];
     this.mealHistory = [];
     this.streakState = createInitialStreakState();
@@ -121,15 +137,15 @@ export class InMemoryStorageAdapter implements StoragePort {
   }
 
   async getActivePlan(planId: string = "active"): Promise<Result<SavedWeeklyPlanRecord | null>> {
-    if (this.activePlan === null || this.activePlan.id !== planId) {
-      return ok(null);
-    }
-    return ok(structuredClone(this.activePlan));
+    const rec = this.weeklyPlans.get(planId);
+    return ok(rec ? structuredClone(rec) : null);
   }
 
   async saveWeeklyPlan(record: SavedWeeklyPlanRecord): Promise<Result<SavedWeeklyPlanRecord>> {
-    this.activePlan = structuredClone(record);
-    return ok(structuredClone(this.activePlan));
+    const copy = structuredClone(record);
+    this.weeklyPlans.set(copy.id, copy);
+    this.activePlanKey = copy.id;
+    return ok(structuredClone(copy));
   }
 
   async setShoppingItemChecked(
@@ -137,11 +153,13 @@ export class InMemoryStorageAdapter implements StoragePort {
     checked: boolean,
     planId: string = "active",
   ): Promise<Result<SavedWeeklyPlanRecord>> {
-    if (this.activePlan === null || this.activePlan.id !== planId) {
+    const current = this.weeklyPlans.get(planId);
+    if (!current) {
       return err("SLOT_NOT_FOUND", `No active plan "${planId}" to update shopping checklist`);
     }
-    this.activePlan = applyShoppingCheckUpdate(this.activePlan, ingredientId, checked);
-    return ok(structuredClone(this.activePlan));
+    const updated = applyShoppingCheckUpdate(current, ingredientId, checked);
+    this.weeklyPlans.set(planId, updated);
+    return ok(structuredClone(updated));
   }
 
   async setIngredientPriceOverride(
@@ -149,41 +167,52 @@ export class InMemoryStorageAdapter implements StoragePort {
     pricePerKgEgp: number | null,
     planId: string = "active",
   ): Promise<Result<SavedWeeklyPlanRecord>> {
-    if (this.activePlan === null || this.activePlan.id !== planId) {
+    const current = this.weeklyPlans.get(planId);
+    if (!current) {
       return err("SLOT_NOT_FOUND", `No active plan "${planId}" to set price override`);
     }
-    const updated = applyPriceOverrideUpdate(this.activePlan, ingredientId, pricePerKgEgp);
+    const updated = applyPriceOverrideUpdate(current, ingredientId, pricePerKgEgp);
     if (!updated.ok) {
       return updated;
     }
-    this.activePlan = updated.value;
-    return ok(structuredClone(this.activePlan));
+    this.weeklyPlans.set(planId, updated.value);
+    return ok(structuredClone(updated.value));
   }
 
   async listBatchSessions(): Promise<Result<readonly BatchSessionRecord[]>> {
-    return ok(structuredClone(this.batchSessions));
+    return ok(structuredClone(sortSessions(this.batchSessions)));
   }
 
   async recordBatchCompletion(
     session: BatchCompletionInput,
   ): Promise<Result<BatchCompletionResult>> {
     const seenIds = new Set(this.batchSessions.map((s) => s.session_id));
+    if (seenIds.has(session.session_id)) {
+      return ok({
+        streak_state: structuredClone(this.streakState),
+        profile: structuredClone(this.profile),
+        duplicate_ignored: true,
+      });
+    }
+
+    const resolvedRes = resolveBatchSessionRecord(session);
+    if (!resolvedRes.ok) {
+      return resolvedRes;
+    }
+    const resolved = resolvedRes.value;
+
     const applied = applyBatchSessionRetention(
       this.streakState,
       this.profile.mastery_counts ?? {},
       seenIds,
-      session,
+      resolved,
     );
     if (!applied.ok) {
       return applied;
     }
 
     if (!applied.value.duplicate_ignored) {
-      const resolved = resolveBatchSessionRecord(session);
-      if (!resolved.ok) {
-        return resolved;
-      }
-      this.batchSessions = [...this.batchSessions, resolved.value];
+      this.batchSessions = sortSessions([...this.batchSessions, resolved]);
     }
 
     this.streakState = structuredClone(applied.value.streak_state);
@@ -237,6 +266,12 @@ export class InMemoryStorageAdapter implements StoragePort {
   async exportSnapshot(
     exportedAtIso: string = new Date().toISOString(),
   ): Promise<Result<WorkspaceExportSnapshot>> {
+    const resolvedActivePlan =
+      this.weeklyPlans.get("active") ??
+      (this.activePlanKey !== null ? (this.weeklyPlans.get(this.activePlanKey) ?? null) : null) ??
+      [...this.weeklyPlans.values()][0] ??
+      null;
+
     const raw: WorkspaceExportSnapshot = {
       schema_version: "1.0",
       exported_at_iso: exportedAtIso,
@@ -245,7 +280,7 @@ export class InMemoryStorageAdapter implements StoragePort {
       ingredients: this.ingredients,
       components: this.components,
       meals: this.meals,
-      active_plan: this.activePlan,
+      active_plan: resolvedActivePlan,
       batch_sessions: this.batchSessions,
       meal_history: this.mealHistory,
       streak_state: this.streakState,
@@ -265,7 +300,13 @@ export class InMemoryStorageAdapter implements StoragePort {
     this.ingredients = [...clean.ingredients];
     this.components = [...clean.components];
     this.meals = [...clean.meals];
-    this.activePlan = clean.active_plan ? structuredClone(clean.active_plan) : null;
+    this.weeklyPlans.clear();
+    if (clean.active_plan !== null) {
+      this.weeklyPlans.set(clean.active_plan.id, structuredClone(clean.active_plan));
+      this.activePlanKey = clean.active_plan.id;
+    } else {
+      this.activePlanKey = null;
+    }
     this.batchSessions = [...clean.batch_sessions];
     this.mealHistory = [...clean.meal_history];
     this.streakState = structuredClone(clean.streak_state);

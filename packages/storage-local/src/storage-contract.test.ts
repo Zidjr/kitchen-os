@@ -247,6 +247,94 @@ describe("SLICE-05 StoragePort Dual-Adapter Contract Suite", () => {
         await ctx.close?.();
       }
     });
+
+    it("enforces contract parity on CRUD upserts, mealHistory, streakState, clearAll, custom plan IDs, and error codes", async () => {
+      const ctx = harness.create();
+      try {
+        await ctx.port.initialize(starterSnapshot);
+
+        // Missing active plan -> SLOT_NOT_FOUND
+        const customCheck = await ctx.port.setShoppingItemChecked(
+          "ing_foul_dry",
+          true,
+          "missing_id",
+        );
+        expect(customCheck.ok).toBe(false);
+        if (!customCheck.ok) {
+          expect(customCheck.error.code).toBe("SLOT_NOT_FOUND");
+        }
+
+        // Invalid price override -> INVALID_PRICE
+        const badPrice = await ctx.port.setIngredientPriceOverride("ing_foul_dry", -5);
+        expect(badPrice.ok).toBe(false);
+        if (!badPrice.ok) {
+          expect(badPrice.error.code).toBe("INVALID_PRICE");
+        }
+
+        // Custom plan ID parity across getActivePlan & exportSnapshot
+        const customPlan: SavedWeeklyPlanRecord = {
+          ...(starterSnapshot.active_plan as SavedWeeklyPlanRecord),
+          id: "2026-W50",
+          week_key: "2026-W50",
+        };
+        await ctx.port.clearAll();
+        await ctx.port.saveWeeklyPlan(customPlan);
+        expect((await ctx.port.getActivePlan("2026-W50")).ok).toBe(true);
+        const expCustom = await ctx.port.exportSnapshot("2026-12-10T10:00:00Z");
+        expect(expCustom.ok).toBe(true);
+        if (expCustom.ok) {
+          expect(expCustom.value.active_plan?.id).toBe("2026-W50");
+        }
+
+        // MealHistory, upserts, streakState, clearAll, and listBatchSessions ordering parity
+        await ctx.port.appendMealHistory(starterSnapshot.meal_history);
+        const hist = await ctx.port.listMealHistory();
+        expect(hist.ok).toBe(true);
+        if (hist.ok) {
+          expect(hist.value.length).toBe(starterSnapshot.meal_history.length);
+        }
+
+        await ctx.port.upsertEquipment([starterSnapshot.equipment_catalog[0]!]);
+        await ctx.port.upsertIngredients([starterSnapshot.ingredients[0]!]);
+        await ctx.port.upsertComponents([starterSnapshot.components[0]!]);
+        await ctx.port.upsertMeals([starterSnapshot.meals[0]!]);
+        await ctx.port.saveStreakState(starterSnapshot.streak_state);
+        const st = await ctx.port.getStreakState();
+        expect(st).toEqual({ ok: true, value: starterSnapshot.streak_state });
+
+        // Concurrent initialize / batch sorting parity
+        await ctx.port.clearAll();
+        await ctx.port.initialize();
+        await ctx.port.recordBatchCompletion({
+          session_id: "z_later",
+          completed_at_iso: "2026-11-25T10:00:00Z",
+          completed_component_ids: ["comp_baneh_pan_sear_neutral"],
+        });
+        await ctx.port.recordBatchCompletion({
+          session_id: "a_earlier",
+          completed_at_iso: "2026-11-18T10:00:00Z",
+          completed_component_ids: ["comp_baneh_pan_sear_neutral"],
+        });
+        const sessions = await ctx.port.listBatchSessions();
+        expect(sessions.ok).toBe(true);
+        if (sessions.ok) {
+          expect(sessions.value.map((s) => s.session_id)).toEqual(["a_earlier", "z_later"]);
+        }
+
+        // Duplicate session_id replay short-circuits before date validation across both adapters
+        const dupBadDate = await ctx.port.recordBatchCompletion({
+          session_id: "a_earlier",
+          completed_at_iso: "bad-date",
+          completed_component_ids: ["comp_baneh_pan_sear_neutral"],
+        });
+        expect(dupBadDate.ok).toBe(true);
+        if (dupBadDate.ok) {
+          expect(dupBadDate.value.duplicate_ignored).toBe(true);
+        }
+      } finally {
+        await ctx.close?.();
+      }
+    });
   });
 
   it("verifies Spy seam call logging and translated STORAGE_WRITE_FAILED / STORAGE_READ_FAILED recovery", async () => {
@@ -322,5 +410,37 @@ describe("SLICE-05 StoragePort Dual-Adapter Contract Suite", () => {
     } finally {
       adapter2.close();
     }
+  });
+
+  it("translates real Dexie IndexedDB failures into STORAGE_READ_FAILED / STORAGE_WRITE_FAILED", async () => {
+    const brokenFactory = {
+      open() {
+        throw new Error("QuotaExceededError: disk full");
+      },
+      deleteDatabase() {
+        throw new Error("QuotaExceededError: delete blocked");
+      },
+      cmp() {
+        return 0;
+      },
+      databases: async () => [],
+    } as unknown as IDBFactory;
+
+    const broken = new DexieStorageAdapter({
+      dbName: "broken_db",
+      indexedDB: brokenFactory,
+      IDBKeyRange,
+    });
+    const readRes = await broken.getProfile();
+    expect(readRes.ok).toBe(false);
+    if (!readRes.ok) {
+      expect(readRes.error.code).toBe("STORAGE_READ_FAILED");
+    }
+    const writeRes = await broken.saveProfile(starterSnapshot.profile);
+    expect(writeRes.ok).toBe(false);
+    if (!writeRes.ok) {
+      expect(writeRes.error.code).toBe("STORAGE_WRITE_FAILED");
+    }
+    broken.close();
   });
 });

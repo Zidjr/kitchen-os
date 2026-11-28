@@ -195,5 +195,81 @@ describe("SLICE-05 Lossless JSON & Bilingual Markdown Portability + Seed Validat
         ],
       }).ok,
     ).toBe(false);
+
+    // Malformed nested structures, duplicate sessions, invalid grams, Infinity, and missing snapshot ingredients
+    expect(
+      validateWorkspaceSnapshot({
+        ...starterSnapshot,
+        active_plan: {},
+      }).ok,
+    ).toBe(false);
+
+    expect(
+      validateWorkspaceSnapshot({
+        ...starterSnapshot,
+        streak_state: { current_streak_weeks: 1 },
+      }).ok,
+    ).toBe(false);
+
+    expect(
+      validateWorkspaceSnapshot({
+        ...starterSnapshot,
+        components: [
+          {
+            ...starterSnapshot.components[0],
+            workarounds: undefined,
+          },
+        ],
+      }).ok,
+    ).toBe(false);
+
+    expect(
+      validateWorkspaceSnapshot({
+        ...starterSnapshot,
+        batch_sessions: [starterSnapshot.batch_sessions[0], starterSnapshot.batch_sessions[0]],
+      }).ok,
+    ).toBe(false);
+
+    expect(
+      validateWorkspaceSnapshot({
+        ...starterSnapshot,
+        profile: { ...starterSnapshot.profile, weekly_budget_cap: Number.POSITIVE_INFINITY },
+      }).ok,
+    ).toBe(false);
+
+    // Self-contained WorkspaceExportSnapshot must include referenced ingredient in snapshot.ingredients
+    expect(
+      validateWorkspaceSnapshot({
+        ...starterSnapshot,
+        ingredients: starterSnapshot.ingredients.filter((i) => i.id !== "ing_chicken_breast_baneh"),
+      }).ok,
+    ).toBe(false);
+
+    expect(
+      validateRecipeBundle({
+        ...EGYPT_STARTER_BUNDLE,
+        components: [
+          {
+            ...EGYPT_STARTER_BUNDLE.components[0],
+            ingredient_usages: [
+              { ingredient_id: "ing_chicken_breast_baneh", grams_per_serving: 0 },
+            ],
+          },
+        ],
+      }).ok,
+    ).toBe(false);
+
+    // Normalizes -0 cleanly during validation & JSON round-trip
+    const withNegZero = validateWorkspaceSnapshot({
+      ...starterSnapshot,
+      profile: {
+        ...starterSnapshot.profile,
+        daily_fat_cap_g: -0,
+      },
+    });
+    expect(withNegZero.ok).toBe(true);
+    if (withNegZero.ok) {
+      expect(Object.is(withNegZero.value.profile.daily_fat_cap_g, -0)).toBe(false);
+    }
   });
 });
