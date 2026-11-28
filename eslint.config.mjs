@@ -1,9 +1,17 @@
 import js from "@eslint/js";
+import reactHooks from "eslint-plugin-react-hooks";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
   {
-    ignores: ["**/dist/**", "**/node_modules/**", "**/coverage/**", "fixtures/**"],
+    ignores: [
+      "**/dist/**",
+      "**/node_modules/**",
+      "**/coverage/**",
+      "fixtures/**",
+      "**/playwright-report/**",
+      "**/test-results/**",
+    ],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,
@@ -74,6 +82,36 @@ export default tseslint.config(
               ],
               message:
                 "packages/ingest-tools may only depend on packages/food-core and Node/Python CLI utilities.",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: ["packages/ui-app/src/**/*.{ts,tsx}"],
+    plugins: {
+      "react-hooks": reactHooks,
+    },
+    rules: {
+      ...reactHooks.configs.recommended.rules,
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: [
+                "dexie",
+                "ingest-tools",
+                "*ingest-tools*",
+                "node:*",
+                "fs",
+                "path",
+                "os",
+                "child_process",
+              ],
+              message:
+                "packages/ui-app may only import from packages/food-core and packages/storage-local.",
             },
           ],
         },
