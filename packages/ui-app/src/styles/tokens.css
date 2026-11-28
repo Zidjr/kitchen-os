@@ -67,6 +67,8 @@
   --shadow-raised: 0px 4px 12px 0px #1e1b1714;
   --size-container-desktop: 1080px;
   --size-container-mobile: 390px;
+  --size-drawer-max-height: 82vh;
+  --size-drawer-width-desktop: 420px;
   --size-focus-offset: 2px;
   --size-icon-md: 22px;
   --size-icon-sm: 18px;
@@ -86,4 +88,6 @@
   --space-5: 20px;
   --space-6: 24px;
   --space-8: 32px;
+  --z-index-drawer: 40;
+  --z-index-overlay: 30;
 }

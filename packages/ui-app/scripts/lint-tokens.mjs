@@ -297,12 +297,20 @@ function runCli() {
       content: fs.readFileSync(designLayout, "utf8"),
     });
   }
-  const specPath = path.join(REPO_ROOT, "specs", "SLICE-07", "SPEC.md");
-  if (fs.existsSync(specPath)) {
-    sourceFiles.push({
-      path: "specs/SLICE-07/SPEC.md",
-      content: fs.readFileSync(specPath, "utf8"),
-    });
+  const specsRoot = path.join(REPO_ROOT, "specs");
+  if (fs.existsSync(specsRoot)) {
+    for (const entry of fs.readdirSync(specsRoot, { withFileTypes: true })) {
+      if (!entry.isDirectory() || !entry.name.startsWith("SLICE-")) {
+        continue;
+      }
+      const specFile = path.join(specsRoot, entry.name, "SPEC.md");
+      if (fs.existsSync(specFile)) {
+        sourceFiles.push({
+          path: `specs/${entry.name}/SPEC.md`,
+          content: fs.readFileSync(specFile, "utf8"),
+        });
+      }
+    }
   }
 
   issues.push(...lintUiSources(sourceFiles, definedVars));
