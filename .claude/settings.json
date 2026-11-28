@@ -4,7 +4,9 @@
       "Edit(fixtures/**)",
       "Write(fixtures/**)",
       "Edit(packages/**/generated/**)",
-      "Write(packages/**/generated/**)"
+      "Write(packages/**/generated/**)",
+      "Edit(.env*)",
+      "Write(.env*)"
     ]
   },
   "hooks": {
@@ -14,7 +16,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/guard-immutable.sh"
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/guard-immutable.sh",
+            "timeout": 10
           }
         ]
       }
@@ -25,7 +28,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "f=$(jq -r '.tool_input.file_path // empty') && [ -n \"$f\" ] && case \"$f\" in */fixtures/*|fixtures/*) exit 0;; esac && ./node_modules/.bin/prettier --write --ignore-unknown \"$f\" >/dev/null 2>&1 || true"
+            "command": "f=$(jq -r '.tool_input.file_path // empty') && [ -n \"$f\" ] && case \"$f\" in */fixtures/*|fixtures/*|packages/*/generated/*|*/packages/*/generated/*) exit 0;; esac && { [ -x \"$CLAUDE_PROJECT_DIR/node_modules/.bin/prettier\" ] && \"$CLAUDE_PROJECT_DIR/node_modules/.bin/prettier\" --write --ignore-unknown \"$f\" || npx prettier --write --ignore-unknown \"$f\"; } >/dev/null 2>&1 || true",
+            "timeout": 15
           }
         ]
       }
@@ -47,7 +51,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "echo 'POST-COMPACT INVARIANTS: Re-read .harness/PROGRESS.md and active specs/<slice>/SPEC.md. Never edit fixtures/. Run pnpm -r typecheck before stopping.'"
+            "command": "echo 'POST-COMPACT INVARIANTS: Re-read .harness/PROGRESS.md and active specs/<SLICE-ID>/SPEC.md. Never edit fixtures/. Run pnpm -r typecheck before stopping.'"
           }
         ]
       }

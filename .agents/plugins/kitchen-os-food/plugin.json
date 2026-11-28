@@ -1,0 +1,12 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "kitchen-os-food",
+  "displayName": "Kitchen OS — Food System",
+  "version": "1.0.0",
+  "description": "Spec-anchored guardrails, source ingestion tools, tactile UI workflows, and read-only slice auditing for the Kitchen OS offline-first meal planner.",
+  "suggestedPrompts": [
+    "Run spec-slice-runner on the next incomplete slice in .harness/feature_list.json",
+    "Ingest recipes from a local cookbook PDF or YouTube URL with food-source-ingest",
+    "Extract design/tokens.json and design/LAYOUT_SPECS.md using tactile-ui-deconstructor"
+  ]
+}

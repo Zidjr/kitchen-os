@@ -1,0 +1,43 @@
+{
+  "kitchen-os-food": {
+    "enabled": true,
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|Bash|run_command|write_to_file|replace_file_content|multi_replace_file_content|write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "./scripts/guard-immutable.sh",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|write_to_file|replace_file_content|multi_replace_file_content|write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "./scripts/post-format.sh",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "./scripts/stop-verify.sh",
+        "timeout": 180
+      }
+    ],
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "./scripts/session-start.sh",
+        "timeout": 10
+      }
+    ]
+  }
+}
