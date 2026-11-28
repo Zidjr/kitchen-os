@@ -56,17 +56,17 @@ Additive-only extensions preserving backwards compatibility with `SLICE-01` and 
 
 ## 5. Edge Cases & Failure Modes
 
-| Case                         | Input Condition                                                    | Required Behavior                                          |
-| :--------------------------- | :----------------------------------------------------------------- | :--------------------------------------------------------- |
-| Zero-Protein Staple          | Ingredient `protein_100g === 0` (e.g., olive oil)                  | `cost_per_30g_protein`/ratios return `null`; `computeMonthlySingleProteinCost` returns `Err('INVALID_INGREDIENT_SPEC')` for `dailyProteinTargetG > 0` |
-| Invalid Ingredient Spec      | `std_pack_g <= 0`, negative price/macro/tolerance, `P + F > 100`   | Return `Err('INVALID_INGREDIENT_SPEC')`                    |
-| Non-Finite Numeric Input     | `NaN` / `Infinity` in macros, prices, quantities, targets, days    | Return `Err('NON_FINITE_NUMBER')`                          |
-| Missing Reference ID         | Missing component (`UNKNOWN_COMPONENT_ID`) or ingredient (`UNKNOWN_INGREDIENT_ID`) | Return matching typed `Err(...)`           |
-| Negative Usage Quantity      | `grams_per_serving < 0` or `dailyProteinTargetG < 0` / `days <= 0` | Return `Err('INVALID_QUANTITY')`                           |
-| Invalid Profile Target       | Negative `daily_protein_floor_g`, `daily_fat_cap_g`, `weekly_budget_cap` | Return `Err('INVALID_PROFILE_TARGET')`             |
-| Invalid Currency FX Rate     | Currency missing or FX rate `<= 0` / non-finite                    | Return `Err('INVALID_FX_RATE')`                            |
-| Invalid Day / Duplicate Slot | Negative/float `day_index` or duplicate `(day_index, slot)`        | Return `Err('INVALID_DAY_INDEX' / 'DUPLICATE_SLOT_ASSIGNMENT')` |
-| Zero-Pack Snapping Guard     | `q_i = 15g` vs `250g` pack within `±20g` flex                      | Never snap down to `0` packs (`adjusted_packs = 1`)        |
+| Case                         | Input Condition                                                                    | Required Behavior                                                                                                                                     |
+| :--------------------------- | :--------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Zero-Protein Staple          | Ingredient `protein_100g === 0` (e.g., olive oil)                                  | `cost_per_30g_protein`/ratios return `null`; `computeMonthlySingleProteinCost` returns `Err('INVALID_INGREDIENT_SPEC')` for `dailyProteinTargetG > 0` |
+| Invalid Ingredient Spec      | `std_pack_g <= 0`, negative price/macro/tolerance, `P + F > 100`                   | Return `Err('INVALID_INGREDIENT_SPEC')`                                                                                                               |
+| Non-Finite Numeric Input     | `NaN` / `Infinity` in macros, prices, quantities, targets, days                    | Return `Err('NON_FINITE_NUMBER')`                                                                                                                     |
+| Missing Reference ID         | Missing component (`UNKNOWN_COMPONENT_ID`) or ingredient (`UNKNOWN_INGREDIENT_ID`) | Return matching typed `Err(...)`                                                                                                                      |
+| Negative Usage Quantity      | `grams_per_serving < 0` or `dailyProteinTargetG < 0` / `days <= 0`                 | Return `Err('INVALID_QUANTITY')`                                                                                                                      |
+| Invalid Profile Target       | Negative `daily_protein_floor_g`, `daily_fat_cap_g`, `weekly_budget_cap`           | Return `Err('INVALID_PROFILE_TARGET')`                                                                                                                |
+| Invalid Currency FX Rate     | Currency missing or FX rate `<= 0` / non-finite                                    | Return `Err('INVALID_FX_RATE')`                                                                                                                       |
+| Invalid Day / Duplicate Slot | Negative/float `day_index` or duplicate `(day_index, slot)`                        | Return `Err('INVALID_DAY_INDEX' / 'DUPLICATE_SLOT_ASSIGNMENT')`                                                                                       |
+| Zero-Pack Snapping Guard     | `q_i = 15g` vs `250g` pack within `±20g` flex                                      | Never snap down to `0` packs (`adjusted_packs = 1`)                                                                                                   |
 
 ## 6. Testable Acceptance Criteria
 

@@ -40,7 +40,7 @@
       "Implement aisle-grouped consolidated shopping list generator with >=2-use perishable overlap metrics",
       "Verify Egypt Nov-2026 staple economics (Quraish, foul, lentils, tuna, eggs, baneh) against oracle.json"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "SLICE-04",

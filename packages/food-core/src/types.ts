@@ -44,6 +44,11 @@ export interface Workaround {
 
 export type ComponentRole = "PROTEIN" | "GRAIN" | "SAUCE";
 
+export interface IngredientUsage {
+  readonly ingredient_id: string;
+  readonly grams_per_serving: number;
+}
+
 export interface BatchComponent {
   readonly id: string;
   readonly role: ComponentRole;
@@ -56,6 +61,7 @@ export interface BatchComponent {
   readonly fridge_life_days: number;
   readonly freezer_safe: boolean;
   readonly dish_count: number;
+  readonly ingredient_usages?: readonly IngredientUsage[];
 }
 
 export type MealSlot = "BREAKFAST" | "LUNCH" | "DINNER" | "DESSERT";
@@ -77,6 +83,7 @@ export interface AssemblyMeal {
   readonly required_caps?: readonly Capability[];
   readonly accelerator_caps?: readonly Capability[];
   readonly workarounds?: readonly Workaround[];
+  readonly finisher_usages?: readonly IngredientUsage[];
 }
 
 export type PlayabilityStatus = "UNLOCKED" | "WORKAROUND_UNLOCKED" | "LOCKED";
@@ -168,6 +175,142 @@ export interface ScheduleBoredomSummary {
   readonly all_dinners_under_half: boolean;
 }
 
+export type CurrencyCode = "EGP" | "USD" | "EUR";
+
+export type ShelfType = "PERISHABLE" | "STABLE";
+
+export type ShoppingAisle =
+  "PRODUCE" | "DAIRY_AND_EGGS" | "MEAT_POULTRY_FISH" | "PANTRY_DRY_GOODS" | "SPICES_AND_OILS";
+
+export interface Ingredient {
+  readonly id: string;
+  readonly name: string;
+  readonly name_ar?: string;
+  readonly shelf_type: ShelfType;
+  readonly aisle: ShoppingAisle;
+  readonly std_pack_g: number;
+  readonly region_price_per_kg: number;
+  readonly currency?: CurrencyCode;
+  readonly protein_100g: number;
+  readonly fat_100g: number;
+  readonly kcal_100g: number;
+  readonly tolerance_g?: number;
+}
+
+export interface UserProfile {
+  readonly owned_equipment_ids: readonly string[];
+  readonly daily_protein_floor_g: number;
+  readonly daily_fat_cap_g: number;
+  readonly weekly_budget_cap: number;
+  readonly currency: CurrencyCode;
+  readonly tolerance_g?: number;
+}
+
+export interface IngredientProteinEconomics {
+  readonly ingredient_id: string;
+  readonly name: string;
+  readonly name_ar?: string;
+  readonly currency: CurrencyCode;
+  readonly price_per_kg: number;
+  readonly pack_price: number;
+  readonly protein_per_pack_g: number;
+  readonly cost_per_30g_protein: number | null;
+  readonly fat_per_30g_protein_g: number | null;
+  readonly kcal_per_30g_protein: number | null;
+}
+
+export interface IngredientTotalUsage {
+  readonly ingredient_id: string;
+  readonly grams: number;
+  readonly consumed_cost: number;
+}
+
+export interface MealEconomicsEvaluation {
+  readonly meal_id: string;
+  readonly slot: MealSlot;
+  readonly currency: CurrencyCode;
+  readonly protein_g: number;
+  readonly fat_g: number;
+  readonly kcal: number;
+  readonly consumed_cost: number;
+  readonly ingredients: readonly IngredientTotalUsage[];
+}
+
+export interface DailyEconomicsSummary {
+  readonly day_index: number;
+  readonly meal_count: number;
+  readonly protein_g: number;
+  readonly fat_g: number;
+  readonly kcal: number;
+  readonly consumed_cost: number;
+  readonly meets_protein_floor: boolean;
+  readonly within_fat_cap: boolean;
+  readonly protein_deficit_g: number;
+  readonly fat_excess_g: number;
+  readonly meals: readonly MealEconomicsEvaluation[];
+}
+
+export interface ShoppingListItem {
+  readonly ingredient_id: string;
+  readonly name: string;
+  readonly name_ar?: string;
+  readonly aisle: ShoppingAisle;
+  readonly shelf_type: ShelfType;
+  readonly currency: CurrencyCode;
+  readonly std_pack_g: number;
+  readonly pack_price: number;
+  readonly total_raw_grams: number;
+  readonly adjusted_grams: number;
+  readonly tolerance_delta_g: number;
+  readonly meal_use_count: number;
+  readonly raw_packs: number;
+  readonly adjusted_packs: number;
+  readonly already_have: boolean;
+  readonly packs_to_buy: number;
+  readonly raw_leftover_g: number;
+  readonly adjusted_leftover_g: number;
+  readonly raw_waste_g: number;
+  readonly adjusted_waste_g: number;
+  readonly tolerance_waste_saved_g: number;
+  readonly unpooled_raw_waste_g: number;
+  readonly consumed_cost: number;
+  readonly estimated_spend: number;
+  readonly perishable_overlap_ok: boolean;
+}
+
+export interface PlanEconomicsInput {
+  readonly entries: readonly ScheduledMealEntry[];
+  readonly profile: UserProfile;
+  readonly componentsById: ReadonlyMap<string, BatchComponent>;
+  readonly ingredientsById: ReadonlyMap<string, Ingredient>;
+  readonly already_have_ingredient_ids?: readonly string[];
+  readonly apply_tolerance?: boolean;
+  readonly fx_rates?: Readonly<Record<CurrencyCode, number>>;
+}
+
+export interface PlanEconomicsSummary {
+  readonly currency: CurrencyCode;
+  readonly daily_summaries: readonly DailyEconomicsSummary[];
+  readonly total_protein_g: number;
+  readonly total_fat_g: number;
+  readonly total_kcal: number;
+  readonly days_meeting_protein_floor: number;
+  readonly days_within_fat_cap: number;
+  readonly total_consumed_cost: number;
+  readonly grocery_purchase_cost: number;
+  readonly weekly_budget_cap: number;
+  readonly budget_delta: number;
+  readonly within_budget: boolean;
+  readonly package_waste_raw_g: number;
+  readonly package_waste_adjusted_g: number;
+  readonly tolerance_waste_saved_g: number;
+  readonly unpooled_package_waste_raw_g: number;
+  readonly waste_avoided_g: number;
+  readonly all_perishables_overlap_ok: boolean;
+  readonly flagged_single_use_perishable_ids: readonly string[];
+  readonly shopping_list: readonly ShoppingListItem[];
+}
+
 export type DomainErrorCode =
   | "UNKNOWN_EQUIPMENT_ID"
   | "DUPLICATE_CATALOG_ID"
@@ -178,7 +321,12 @@ export type DomainErrorCode =
   | "NON_FINITE_NUMBER"
   | "INVALID_DAY_INDEX"
   | "INVALID_FEATURE_VALUE"
-  | "DUPLICATE_SLOT_ASSIGNMENT";
+  | "DUPLICATE_SLOT_ASSIGNMENT"
+  | "UNKNOWN_INGREDIENT_ID"
+  | "INVALID_INGREDIENT_SPEC"
+  | "INVALID_QUANTITY"
+  | "INVALID_FX_RATE"
+  | "INVALID_PROFILE_TARGET";
 
 export interface DomainError {
   readonly code: DomainErrorCode;

@@ -40,9 +40,7 @@ export function calculateMealEconomics(
   fxRates?: Readonly<Record<CurrencyCode, number>>,
 ): Result<MealEconomicsEvaluation>;
 
-export function evaluatePlanEconomics(
-  input: PlanEconomicsInput,
-): Result<PlanEconomicsSummary>;
+export function evaluatePlanEconomics(input: PlanEconomicsInput): Result<PlanEconomicsSummary>;
 ```
 
 ## 3. Layer & Purity Check
