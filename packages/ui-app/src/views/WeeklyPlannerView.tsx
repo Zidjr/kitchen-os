@@ -89,6 +89,7 @@ function WeeklyPlannerSession({ storagePort, locale, onNavigateGear }: WeeklyPla
   const [busy, setBusy] = useState(false);
   const [storageError, setStorageError] = useState<string | null>(null);
   const [actionNotice, setActionNotice] = useState<string | null>(null);
+  const [priceSyncNonce, setPriceSyncNonce] = useState(0);
   const inFlightRef = useRef(false);
 
   const isAr = locale === "ar";
@@ -299,6 +300,7 @@ function WeeklyPlannerSession({ storagePort, locale, onNavigateGear }: WeeklyPla
       });
       if (!res.ok) {
         setStorageError(`${res.error.code}: ${res.error.message}`);
+        setPriceSyncNonce((n) => n + 1);
         const reloaded = await loadWorkspaceSnapshotData(storagePort);
         if (reloaded.ok) {
           setWorkspace(reloaded.value);
@@ -321,6 +323,7 @@ function WeeklyPlannerSession({ storagePort, locale, onNavigateGear }: WeeklyPla
       });
       if (!res.ok) {
         setStorageError(`${res.error.code}: ${res.error.message}`);
+        setPriceSyncNonce((n) => n + 1);
         const reloaded = await loadWorkspaceSnapshotData(storagePort);
         if (reloaded.ok) {
           setWorkspace(reloaded.value);
@@ -617,8 +620,8 @@ function WeeklyPlannerSession({ storagePort, locale, onNavigateGear }: WeeklyPla
                                   </strong>
                                   <span className={styles.slotMeta} dir="auto">
                                     {isAr
-                                      ? `${entry.effective_assembly_min} د · ${entry.meal.dish_count} أواني · ${Math.round(mealEval?.protein_g ?? 0)} جم بروتين`
-                                      : `${entry.effective_assembly_min}m · ${entry.meal.dish_count} dish(es) · ${Math.round(mealEval?.protein_g ?? 0)}g P`}
+                                      ? `${entry.effective_assembly_min} د · ${entry.meal.dish_count} أواني · ${Math.round(mealEval?.protein_g ?? 0)} جم بروتين · ${Math.round(mealEval?.consumed_cost ?? 0)} ${currencyUnit}`
+                                      : `${entry.effective_assembly_min}m · ${entry.meal.dish_count} dish(es) · ${Math.round(mealEval?.protein_g ?? 0)}g P · ${Math.round(mealEval?.consumed_cost ?? 0)} ${currencyUnit}`}
                                   </span>
                                 </div>
 
@@ -674,6 +677,7 @@ function WeeklyPlannerSession({ storagePort, locale, onNavigateGear }: WeeklyPla
         priceOverridesEgp={viewModel.priceOverridesEgp}
         ingredientsById={ingredientsById}
         locale={locale}
+        priceSyncNonce={priceSyncNonce}
         busy={busy}
         onToggleChecked={handleToggleChecked}
         onApplyPriceOverride={handleApplyPriceOverride}

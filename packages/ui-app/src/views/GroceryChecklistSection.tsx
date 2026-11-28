@@ -16,6 +16,7 @@ export interface GroceryChecklistSectionProps {
   readonly priceOverridesEgp: Readonly<Record<string, number>>;
   readonly ingredientsById: ReadonlyMap<string, Ingredient>;
   readonly locale: "en" | "ar";
+  readonly priceSyncNonce?: number;
   readonly busy?: boolean;
   readonly onToggleChecked: (ingredientId: string, nextChecked: boolean) => void;
   readonly onApplyPriceOverride: (ingredientId: string, pricePerKgEgp: number | null) => void;
@@ -62,6 +63,7 @@ interface IngredientChecklistRowProps {
   readonly basePricePerKg: number;
   readonly overridePriceEgp: number | undefined;
   readonly locale: "en" | "ar";
+  readonly priceSyncNonce: number;
   readonly busy: boolean;
   readonly onToggleChecked: (ingredientId: string, nextChecked: boolean) => void;
   readonly onApplyPriceOverride: (ingredientId: string, pricePerKgEgp: number | null) => void;
@@ -72,13 +74,31 @@ function IngredientChecklistRow({
   basePricePerKg,
   overridePriceEgp,
   locale,
+  priceSyncNonce,
   busy,
   onToggleChecked,
   onApplyPriceOverride,
 }: IngredientChecklistRowProps) {
   const effectivePricePerKg = overridePriceEgp ?? basePricePerKg;
-  const [draftPrice, setDraftPrice] = useState<string>(() => String(effectivePricePerKg));
-  const [validationError, setValidationError] = useState<string | null>(null);
+  const syncKey = `${effectivePricePerKg}:${priceSyncNonce}`;
+  const [draftState, setDraftState] = useState<{
+    readonly syncedKey: string;
+    readonly raw: string;
+  }>(() => ({
+    syncedKey: syncKey,
+    raw: String(effectivePricePerKg),
+  }));
+  const [validationState, setValidationState] = useState<{
+    readonly syncedKey: string;
+    readonly message: string | null;
+  }>({
+    syncedKey: syncKey,
+    message: null,
+  });
+
+  const draftPrice =
+    draftState.syncedKey === syncKey ? draftState.raw : String(effectivePricePerKg);
+  const validationError = validationState.syncedKey === syncKey ? validationState.message : null;
 
   const isAr = locale === "ar";
   const displayName = isAr && item.name_ar ? item.name_ar : item.name;
@@ -88,12 +108,16 @@ function IngredientChecklistRow({
     event.preventDefault();
     const res = validateLocalEgpPrice(draftPrice);
     if (!res.ok) {
-      setValidationError(
-        isAr ? "أدخل سعراً صحيحاً لا يقل عن ٠ ج.م/كجم" : "Enter a valid non-negative price (EGP/kg).",
-      );
+      setValidationState({
+        syncedKey: syncKey,
+        message: isAr
+          ? "أدخل سعراً صحيحاً لا يقل عن ٠ ج.م/كجم"
+          : "Enter a valid non-negative price (EGP/kg).",
+      });
       return;
     }
-    setValidationError(null);
+    setValidationState({ syncedKey: syncKey, message: null });
+    setDraftState({ syncedKey: syncKey, raw: draftPrice });
     onApplyPriceOverride(item.ingredient_id, res.value);
   };
 
@@ -131,11 +155,14 @@ function IngredientChecklistRow({
 
       <div className={styles.checklistControls}>
         <span
-          className={`${styles.spendTag} ${styles.numericValue}`}
-          dir="ltr"
+          className={styles.spendTag}
+          dir="auto"
           data-testid={`grocery-spend-${item.ingredient_id}`}
         >
-          {item.estimated_spend.toFixed(1)} {currencyUnit}
+          <span className={styles.numericValue} dir="ltr">
+            {item.estimated_spend.toFixed(1)}
+          </span>{" "}
+          {currencyUnit}
         </span>
 
         <form
@@ -160,8 +187,10 @@ function IngredientChecklistRow({
               disabled={busy}
               data-testid={`price-input-${item.ingredient_id}`}
               onChange={(event) => {
-                setDraftPrice(event.target.value);
-                if (validationError) setValidationError(null);
+                setDraftState({ syncedKey: syncKey, raw: event.target.value });
+                if (validationError) {
+                  setValidationState({ syncedKey: syncKey, message: null });
+                }
               }}
             />
           </label>
@@ -185,7 +214,7 @@ function IngredientChecklistRow({
               disabled={busy}
               data-testid={`price-reset-${item.ingredient_id}`}
               onClick={() => {
-                setValidationError(null);
+                setValidationState({ syncedKey: syncKey, message: null });
                 onApplyPriceOverride(item.ingredient_id, null);
               }}
             >
@@ -220,6 +249,7 @@ export function GroceryChecklistSection({
   priceOverridesEgp,
   ingredientsById,
   locale,
+  priceSyncNonce = 0,
   busy = false,
   onToggleChecked,
   onApplyPriceOverride,
@@ -246,7 +276,9 @@ export function GroceryChecklistSection({
             value={
               telemetry.allPerishablesOverlapOk
                 ? "100%"
-                : `${telemetry.flaggedSingleUsePerishableIds.length} flagged`
+                : isAr
+                  ? `${telemetry.flaggedSingleUsePerishableIds.length} منفرد`
+                  : `${telemetry.flaggedSingleUsePerishableIds.length} flagged`
             }
             tone={telemetry.allPerishablesOverlapOk ? "sage" : "amber"}
           />
@@ -289,14 +321,14 @@ export function GroceryChecklistSection({
               {group.items.map((item) => {
                 const basePrice = ingredientsById.get(item.ingredient_id)?.region_price_per_kg ?? 0;
                 const overridePrice = priceOverridesEgp[item.ingredient_id];
-                const effectivePrice = overridePrice ?? basePrice;
                 return (
                   <IngredientChecklistRow
-                    key={`${item.ingredient_id}:${effectivePrice}`}
+                    key={item.ingredient_id}
                     item={item}
                     basePricePerKg={basePrice}
                     overridePriceEgp={overridePrice}
                     locale={locale}
+                    priceSyncNonce={priceSyncNonce}
                     busy={busy}
                     onToggleChecked={onToggleChecked}
                     onApplyPriceOverride={onApplyPriceOverride}

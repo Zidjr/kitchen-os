@@ -299,6 +299,8 @@
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-bold);
   color: var(--color-accent-cobalt);
+  align-self: flex-start;
+  text-align: start;
 }
 
 .priceForm {

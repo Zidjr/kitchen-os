@@ -1,7 +1,6 @@
 import "@testing-library/jest-dom/vitest";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import {
-  err,
   generateWeeklyPlan,
   ok,
   simulateScheduleBoredom,
@@ -11,11 +10,16 @@ import {
   createDefaultWorkspaceSeed,
   createSpyStoragePort,
   InMemoryStorageAdapter,
-  type StoragePort,
 } from "storage-local";
 import { afterEach, describe, expect, it } from "vitest";
 import { App } from "../App.js";
-import { makeSlotLockKey } from "../state/weeklyPlannerModel.js";
+import {
+  buildWeeklyPlannerViewModel,
+  makeSlotLockKey,
+  shuffleUnlockedSchedule,
+  validateLocalEgpPrice,
+} from "../state/weeklyPlannerModel.js";
+import { loadWorkspaceSnapshotData } from "../storage/workspaceStorage.js";
 
 afterEach(() => {
   cleanup();
@@ -331,10 +335,8 @@ describe("SLICE-09 Weekly Planner Grid, Lock & Shuffle, Marginal Swap & Pre-Shop
   });
 
   it("rolls back storage and renders inline/modal errors cleanly on STORAGE_WRITE_FAILED and STORAGE_READ_FAILED", async () => {
-    const failReadPort: StoragePort = {
-      ...new InMemoryStorageAdapter(),
-      initialize: async () => err("STORAGE_READ_FAILED", "Simulated IndexedDB read failure"),
-    };
+    const failReadPort = createSpyStoragePort(new InMemoryStorageAdapter());
+    failReadPort.setFaultOn("initialize", "STORAGE_READ_FAILED");
 
     render(<App storagePort={failReadPort} initialView="planner" initialLocale="en" />);
     const readErr = await screen.findByTestId("storage-error-banner");
@@ -345,47 +347,15 @@ describe("SLICE-09 Weekly Planner Grid, Lock & Shuffle, Marginal Swap & Pre-Shop
     await port.initialize();
     await port.saveWeeklyPlan(savedRecord);
 
-    // Faulty port where saveWeeklyPlan fails after setShoppingItemChecked succeeds -> must roll back checkbox
-    let failSavePlan = false;
-    const flakyPort: StoragePort = {
-      initialize: () => port.initialize(),
-      getProfile: () => port.getProfile(),
-      saveProfile: (p) => port.saveProfile(p),
-      listEquipment: () => port.listEquipment(),
-      upsertEquipment: (i) => port.upsertEquipment(i),
-      listIngredients: () => port.listIngredients(),
-      upsertIngredients: (i) => port.upsertIngredients(i),
-      listComponents: () => port.listComponents(),
-      upsertComponents: (c) => port.upsertComponents(c),
-      listMeals: () => port.listMeals(),
-      upsertMeals: (m) => port.upsertMeals(m),
-      getActivePlan: (id) => port.getActivePlan(id),
-      saveWeeklyPlan: async (rec) =>
-        failSavePlan
-          ? err("STORAGE_WRITE_FAILED", "Simulated quota exhausted")
-          : port.saveWeeklyPlan(rec),
-      setShoppingItemChecked: (id, chk, planId) => port.setShoppingItemChecked(id, chk, planId),
-      setIngredientPriceOverride: (id, price, planId) =>
-        port.setIngredientPriceOverride(id, price, planId),
-      listBatchSessions: () => port.listBatchSessions(),
-      recordBatchCompletion: (s) => port.recordBatchCompletion(s),
-      listMealHistory: () => port.listMealHistory(),
-      appendMealHistory: (h) => port.appendMealHistory(h),
-      getStreakState: () => port.getStreakState(),
-      exportWorkspaceSnapshot: () => port.exportWorkspaceSnapshot(),
-      importWorkspaceSnapshot: (s) => port.importWorkspaceSnapshot(s),
-      importRecipeBundle: (b) => port.importRecipeBundle(b),
-    };
-
-    render(<App storagePort={flakyPort} initialView="planner" initialLocale="en" />);
+    render(<App storagePort={port} initialView="planner" initialLocale="en" />);
     await screen.findByTestId("weekly-planner-view");
 
-    failSavePlan = true;
+    // Trigger STORAGE_WRITE_FAILED on saveWeeklyPlan after setShoppingItemChecked -> must roll back checkbox
+    port.setFaultOn("saveWeeklyPlan", "STORAGE_WRITE_FAILED");
     fireEvent.click(screen.getByTestId("cross-off-ing_foul_dry"));
 
     const banner = await screen.findByTestId("storage-error-banner");
     expect(banner).toHaveTextContent(/STORAGE_WRITE_FAILED/);
-    // Rolled back in storage AND DOM
     const activeAfter = await port.getActivePlan();
     if (!activeAfter.ok || !activeAfter.value) throw new Error("Expected active plan");
     expect(activeAfter.value.checked_ingredient_ids ?? []).not.toContain("ing_foul_dry");
@@ -399,6 +369,7 @@ describe("SLICE-09 Weekly Planner Grid, Lock & Shuffle, Marginal Swap & Pre-Shop
     const modalErr = await within(drawer).findByTestId("swap-drawer-error");
     expect(modalErr).toHaveTextContent(/STORAGE_WRITE_FAILED/);
     expect(screen.queryByTestId("storage-error-banner")).not.toBeInTheDocument();
+    port.setFaultOn(null);
   });
 
   it("audits loaded schedules against owned gear, flags any LOCKED slot, and rebuilds cleanly", async () => {
@@ -455,5 +426,126 @@ describe("SLICE-09 Weekly Planner Grid, Lock & Shuffle, Marginal Swap & Pre-Shop
     expect(view).toHaveTextContent(/الموجة ب/);
     expect(view).toHaveTextContent(/قائمة المشتريات/);
     expect(view.textContent ?? "").not.toMatch(/health score|calorie diary|leaderboard/i);
+
+    const spendEl = screen.getByTestId("grocery-spend-ing_foul_dry");
+    expect(spendEl.className).not.toMatch(/numericValue/);
+    expect(spendEl).toHaveAttribute("dir", "auto");
+    expect(spendEl).toHaveTextContent(/ج\.م/);
+
+    const day0Card = screen.getByTestId("day-card-0");
+    for (const proteinSpan of within(day0Card).getAllByText(/بروتين/)) {
+      expect(proteinSpan.className).not.toMatch(/numericValue/);
+    }
+    expect(screen.getByTestId("slot-row-0-DINNER")).toHaveTextContent(/ج\.م/);
+  });
+
+  it("handles price validation edge boundaries (0, -0, empty, NaN, Infinity) and rolls back EGP override on write failure", async () => {
+    expect(validateLocalEgpPrice("0")).toEqual({ ok: true, value: 0 });
+    expect(validateLocalEgpPrice("-0")).toEqual({ ok: true, value: 0 });
+    expect(Object.is((validateLocalEgpPrice("-0") as { ok: true; value: number }).value, -0)).toBe(
+      false,
+    );
+    expect(validateLocalEgpPrice("").ok).toBe(false);
+    expect(validateLocalEgpPrice("   ").ok).toBe(false);
+    expect(validateLocalEgpPrice("NaN").ok).toBe(false);
+    expect(validateLocalEgpPrice("Infinity").ok).toBe(false);
+    expect(validateLocalEgpPrice("-1e-6").ok).toBe(false);
+
+    const { port, savedRecord } = createPlannerPortWithSeedPlan(42);
+    await port.initialize();
+    await port.saveWeeklyPlan(savedRecord);
+
+    render(<App storagePort={port} initialView="planner" initialLocale="en" />);
+    await screen.findByTestId("weekly-planner-view");
+
+    // Empty / non-finite / Infinity rejected in DOM form without touching storage
+    const priceInput = screen.getByTestId("price-input-ing_foul_dry") as HTMLInputElement;
+    const priceForm = screen.getByTestId("price-form-ing_foul_dry");
+    for (const badVal of ["", "Infinity", "NaN"]) {
+      fireEvent.change(priceInput, { target: { value: badVal } });
+      fireEvent.submit(priceForm);
+      expect(await screen.findByTestId("price-error-ing_foul_dry")).toBeInTheDocument();
+    }
+    expect(port.calls.filter((c) => c.method === "setIngredientPriceOverride")).toHaveLength(0);
+
+    // Valid "0" EGP/kg override updates spend to 0.0 EGP
+    fireEvent.change(priceInput, { target: { value: "0" } });
+    fireEvent.submit(priceForm);
+    await waitFor(() => {
+      expect(screen.getByTestId("grocery-spend-ing_foul_dry")).toHaveTextContent(
+        /^0(\.0+)?\s*EGP/i,
+      );
+    });
+
+    // Inject saveWeeklyPlan failure during price override -> rolls back previous override cleanly in storage & DOM
+    port.setFaultOn("saveWeeklyPlan", "STORAGE_WRITE_FAILED");
+    fireEvent.change(priceInput, { target: { value: "180" } });
+    fireEvent.submit(priceForm);
+
+    const banner = await screen.findByTestId("storage-error-banner");
+    expect(banner).toHaveTextContent(/STORAGE_WRITE_FAILED/);
+    port.setFaultOn(null);
+
+    const storedAfter = await port.getActivePlan();
+    if (!storedAfter.ok || !storedAfter.value) throw new Error("Expected active plan");
+    expect(storedAfter.value.price_overrides_egp?.ing_foul_dry).toBe(0);
+    expect(screen.getByTestId("price-input-ing_foul_dry")).toHaveValue(0);
+  });
+
+  it("dismisses Swap Drawer via backdrop click with focus restoration, displays fat/boredom metrics, and handles empty/all-locked boundaries", async () => {
+    const { port, savedRecord } = createPlannerPortWithSeedPlan(42);
+    await port.initialize();
+    await port.saveWeeklyPlan(savedRecord);
+
+    render(<App storagePort={port} initialView="planner" initialLocale="en" />);
+    await screen.findByTestId("weekly-planner-view");
+
+    // Slot card displays consumed cost cleanly alongside protein & prep time
+    expect(screen.getByTestId("slot-row-0-DINNER")).toHaveTextContent(/EGP/i);
+
+    const swapBtn = screen.getByTestId("swap-slot-3-LUNCH");
+    swapBtn.focus();
+    fireEvent.click(swapBtn);
+
+    const drawer = await screen.findByTestId("meal-swap-drawer");
+    expect(drawer).toHaveTextContent(/Fat/i);
+    expect(drawer).toHaveTextContent(/Boredom delta/i);
+
+    // Backdrop click dismisses cleanly with 0 storage mutations and restores trigger focus
+    const savesBefore = port.calls.filter((c) => c.method === "saveWeeklyPlan").length;
+    fireEvent.click(screen.getByTestId("swap-drawer-backdrop"));
+    await waitFor(() => {
+      expect(screen.queryByTestId("meal-swap-drawer")).not.toBeInTheDocument();
+    });
+    expect(document.activeElement).toBe(swapBtn);
+    expect(port.calls.filter((c) => c.method === "saveWeeklyPlan")).toHaveLength(savesBefore);
+
+    // Model boundary: entries: [] and all-locked shuffle preserve cleanly without crash
+    const snapRes = await loadWorkspaceSnapshotData(port);
+    if (!snapRes.ok) throw new Error("Missing snapshot");
+    const emptyPlanRec: SavedWeeklyPlanRecord = {
+      ...savedRecord,
+      plan: { ...savedRecord.plan, entries: [] },
+    };
+    const emptyVmRes = buildWeeklyPlannerViewModel(snapRes.value, emptyPlanRec);
+    expect(emptyVmRes.ok).toBe(true);
+    if (emptyVmRes.ok) {
+      expect(emptyVmRes.value.aisleGroups).toEqual([]);
+      expect(emptyVmRes.value.totalShoppingItems).toBe(0);
+    }
+
+    const allLockedRec: SavedWeeklyPlanRecord = {
+      ...savedRecord,
+      locked_slots: savedRecord.plan.entries.map((e) => makeSlotLockKey(e.day_index, e.meal.slot)),
+    };
+    const shuffleAllLocked = await shuffleUnlockedSchedule({
+      port,
+      snapshot: snapRes.value,
+      activePlan: allLockedRec,
+    });
+    expect(shuffleAllLocked.ok).toBe(true);
+    if (shuffleAllLocked.ok) {
+      expect(shuffleAllLocked.value).toEqual(allLockedRec);
+    }
   });
 });

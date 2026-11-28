@@ -260,6 +260,12 @@ export function MealSwapDrawer({
                         tone="sage"
                       />
                       <MetricPill
+                        label={isAr ? "دهون" : "Fat"}
+                        value={Math.round(option.fatG).toString()}
+                        unit={isAr ? "جم" : "g"}
+                        tone="neutral"
+                      />
+                      <MetricPill
                         label={isAr ? "التحضير" : "Prep"}
                         value={String(option.effectiveAssemblyMin)}
                         unit={isAr ? "د" : "min"}
@@ -272,6 +278,11 @@ export function MealSwapDrawer({
                         value={`${candidate.waste_delta_g > 0 ? "+" : ""}${Math.round(candidate.waste_delta_g)}`}
                         unit={isAr ? "جم" : "g"}
                         tone="neutral"
+                      />
+                      <MetricPill
+                        label={isAr ? "تغير التكرار" : "Boredom delta"}
+                        value={`${candidate.boredom_delta > 0 ? "+" : ""}${candidate.boredom_delta.toFixed(2)}`}
+                        tone={candidate.boredom_delta <= 0 ? "sage" : "neutral"}
                       />
                     </div>
 
