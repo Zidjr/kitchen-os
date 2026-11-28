@@ -1,9 +1,18 @@
-import { useEffect, useState } from "react";
-import { DEFAULT_EQUIPMENT_CATALOG } from "storage-local";
+import { useEffect, useMemo, useState } from "react";
+import { DEFAULT_EQUIPMENT_CATALOG, type StoragePort } from "storage-local";
 import { Button, Card, GearTile, MetricPill, ProgressBar } from "./components/index.js";
+import { getDefaultBrowserStoragePort } from "./storage/workspaceStorage.js";
+import { GearLockerView } from "./views/GearLockerView.js";
 import styles from "./App.module.css";
 
-type Locale = "en" | "ar";
+export type Locale = "en" | "ar";
+export type AppView = "specimen" | "gear";
+
+export interface AppProps {
+  readonly storagePort?: StoragePort;
+  readonly initialView?: AppView;
+  readonly initialLocale?: Locale;
+}
 
 const BASELINE_EQUIPPED_IDS = [
   "single_hotplate",
@@ -22,7 +31,10 @@ const UPGRADE_RECIPE_DELTAS: Readonly<
   microwave: { en: "+2 reheat", ar: "+٢ تسخين" },
 };
 
-function readInitialLocale(): Locale {
+function readInitialLocale(explicit?: Locale): Locale {
+  if (explicit) {
+    return explicit;
+  }
   if (typeof window === "undefined") {
     return "en";
   }
@@ -30,17 +42,59 @@ function readInitialLocale(): Locale {
   return param === "ar" ? "ar" : "en";
 }
 
-export function App() {
-  const [locale, setLocale] = useState<Locale>(readInitialLocale);
+function readInitialView(explicit?: AppView): AppView {
+  if (explicit) {
+    return explicit;
+  }
+  if (typeof window === "undefined") {
+    return "specimen";
+  }
+  const param = new URLSearchParams(window.location.search).get("view");
+  return param === "gear" ? "gear" : "specimen";
+}
+
+export function App({ storagePort, initialView, initialLocale }: AppProps = {}) {
+  const [view, setView] = useState<AppView>(() => readInitialView(initialView));
+  const [locale, setLocale] = useState<Locale>(() => readInitialLocale(initialLocale));
   const [equippedIds, setEquippedIds] = useState<ReadonlySet<string>>(
     () => new Set(BASELINE_EQUIPPED_IDS),
   );
   const [actionStatus, setActionStatus] = useState<"idle" | "ate" | "low_battery">("idle");
 
+  const resolvedStoragePort = useMemo(
+    () => storagePort ?? getDefaultBrowserStoragePort(),
+    [storagePort],
+  );
+
   useEffect(() => {
     document.documentElement.lang = locale;
     document.documentElement.dir = locale === "ar" ? "rtl" : "ltr";
   }, [locale]);
+
+  const handleToggleLocale = () => {
+    setLocale((prev) => {
+      const next = prev === "en" ? "ar" : "en";
+      if (typeof window !== "undefined") {
+        const url = new URL(window.location.href);
+        url.searchParams.set("lang", next);
+        window.history.replaceState(null, "", url.toString());
+      }
+      return next;
+    });
+  };
+
+  const handleSwitchView = (nextView: AppView) => {
+    setView(nextView);
+    if (typeof window !== "undefined") {
+      const url = new URL(window.location.href);
+      if (nextView === "specimen") {
+        url.searchParams.delete("view");
+      } else {
+        url.searchParams.set("view", nextView);
+      }
+      window.history.replaceState(null, "", url.toString());
+    }
+  };
 
   const toggleEquipment = (id: string) => {
     setEquippedIds((prev) => {
@@ -55,6 +109,48 @@ export function App() {
   };
 
   const isAr = locale === "ar";
+
+  if (view === "gear") {
+    return (
+      <div className={styles.shell}>
+        <header className={styles.topBar}>
+          <div className={styles.headingGroup}>
+            <span className={styles.workspaceKicker} dir="auto">
+              {isAr ? "مطبخ بدون تعقيد · إعداد المطبخ" : "Kitchen OS · SLICE-08"}
+            </span>
+            <h1 className={styles.pageTitle} dir="auto">
+              {isAr ? "خزانة أدوات المطبخ" : "Kitchen Gear Locker"}
+            </h1>
+          </div>
+          <div className={styles.topActions}>
+            <nav className={styles.navGroup} aria-label={isAr ? "التنقل" : "Workspace views"}>
+              <Button
+                variant="primary"
+                size="md"
+                data-testid="nav-view-gear"
+                onClick={() => handleSwitchView("gear")}
+              >
+                {isAr ? "خزانة الأدوات" : "Gear Locker"}
+              </Button>
+              <Button
+                variant="quiet"
+                size="md"
+                data-testid="nav-view-specimen"
+                onClick={() => handleSwitchView("specimen")}
+              >
+                {isAr ? "مختبر التصميم" : "Specimen"}
+              </Button>
+            </nav>
+            <Button variant="secondary" data-testid="locale-toggle" onClick={handleToggleLocale}>
+              {isAr ? "English (LTR)" : "العربية (RTL)"}
+            </Button>
+          </div>
+        </header>
+
+        <GearLockerView storagePort={resolvedStoragePort} locale={locale} />
+      </div>
+    );
+  }
 
   return (
     <div className={styles.shell}>

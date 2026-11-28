@@ -3,10 +3,10 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-li
 import {
   deriveLoadout,
   evaluateMealPlayability,
+  generateWeeklyPlan,
   type AssemblyMeal,
   type BatchComponent,
   type Capability,
-  type WeeklyPlanResult,
 } from "food-core";
 import {
   createDefaultWorkspaceSeed,
@@ -100,7 +100,7 @@ describe("SLICE-08 Gear Locker Grid, What-If Unlock Drawer & Live Profile Sync",
 
     expect(screen.getByTestId("equipped-count")).toHaveTextContent("5/9");
     expect(screen.getByTestId("heat-lanes-count")).toHaveTextContent("1");
-    expect(screen.getByTestId("playable-meals-count")).toHaveTextContent("12/12");
+    expect(screen.getByTestId("playable-meals-count")).toHaveTextContent("14/14");
     expect(screen.getByTestId("schedule-guard-pill")).toHaveTextContent("0%");
   });
 
@@ -115,7 +115,7 @@ describe("SLICE-08 Gear Locker Grid, What-If Unlock Drawer & Live Profile Sync",
     await waitFor(() => {
       expect(screen.getByTestId("equipped-count")).toHaveTextContent("4/9");
     });
-    expect(screen.getByTestId("playable-meals-count")).toHaveTextContent("10/12");
+    expect(screen.getByTestId("playable-meals-count")).toHaveTextContent("12/14");
 
     const unownedMixer = within(screen.getByTestId("unowned-upgrade-grid")).getByTestId(
       "gear-tile-hand_mixer",
@@ -149,7 +149,7 @@ describe("SLICE-08 Gear Locker Grid, What-If Unlock Drawer & Live Profile Sync",
     await waitFor(() => {
       expect(screen.getByTestId("equipped-count")).toHaveTextContent("5/9");
     });
-    expect(screen.getByTestId("playable-meals-count")).toHaveTextContent("12/12");
+    expect(screen.getByTestId("playable-meals-count")).toHaveTextContent("14/14");
     expect(spyPort.calls.filter((c) => c.method === "saveProfile" && c.ok)).toHaveLength(1);
   });
 
@@ -167,88 +167,34 @@ describe("SLICE-08 Gear Locker Grid, What-If Unlock Drawer & Live Profile Sync",
       throw new Error("Unexpected seed error");
     }
 
-    // Build a valid baseline plan then swap Day 0 DINNER to require CRISP_AIR_FRY
-    const stubWeeklyResult: WeeklyPlanResult = {
+    // Build a valid baseline plan then force Day 0 DINNER to require CRISP_AIR_FRY
+    const extraMeal = mealsRes.value.find((m) => m.id === "meal_airfryer_baneh_potato_plate");
+    if (!extraMeal) throw new Error("Expected meal_airfryer_baneh_potato_plate");
+
+    const generated = generateWeeklyPlan({
+      components: baseSeedPlan.value,
+      meals: mealsRes.value,
+      ingredients: ingsRes.value,
+      equipment_catalog: eqRes.value,
+      profile: profRes.value,
       seed: 42,
-      dessert_timing: "EVENING",
-      entries: [
-        {
-          day_index: 0,
-          wave: "WAVE_A",
-          slot: "DINNER",
-          meal_id: "meal_airfryer_baneh_potato_plate",
-          effective_status: "UNLOCKED",
-          applied_workaround_notes: [],
-          resolved_primary_protein: "CHICKEN",
-          flavor_profile: "ZAATAR_CRISP_AIRFRY",
-          texture_class: "CRISP_TENDER",
-          temp_class: "WARM",
-          sensory_contrasts_count: 3,
-          assembly_min: 6,
-          dish_count: 2,
-        },
-      ],
-      waves: [],
-      wave_timelines: {
-        WAVE_A: {
-          wave: "WAVE_A",
-          total_heat_lanes: 2,
-          component_ids: [],
-          steps: [],
-          total_wall_clock_min: 20,
-          uninterleaved_serial_min: 20,
-          interleaved_time_saved_min: 0,
-          max_concurrent_heat_lanes: 1,
-          heat_lane_violations: 0,
-        },
-        WAVE_B: {
-          wave: "WAVE_B",
-          total_heat_lanes: 2,
-          component_ids: [],
-          steps: [],
-          total_wall_clock_min: 20,
-          uninterleaved_serial_min: 20,
-          interleaved_time_saved_min: 0,
-          max_concurrent_heat_lanes: 1,
-          heat_lane_violations: 0,
-        },
-      },
-      boredom_summary: {
-        average_score: 0.1,
-        max_day_score: 0.2,
-        daily_scores: [],
-        cooldown_violations: [],
-        sensory_contrast_violations: [],
-      },
-      economics_summary: {
-        currency: "EGP",
-        weekly_purchased_grocery_cost: 700,
-        weekly_consumed_cost: 650,
-        weekly_package_waste_g: 0,
-        avg_daily_protein_g: 125,
-        avg_daily_fat_g: 42,
-        avg_daily_kcal: 1500,
-        daily_summaries: [],
-        shopping_list: [],
-        single_use_warning_ingredients: [],
-        budget_cap: 1000,
-        budget_utilization: 0.7,
-        protein_floor_met_days: 7,
-      },
-      score_breakdown: {
-        total_score: 0.2,
-        cost_component: 0.2,
-        waste_component: 0,
-        boredom_component: 0.1,
-        macro_component: 0.1,
-      },
+    });
+    if (!generated.ok) throw new Error(generated.error.message);
+
+    const seededWithAirFryer = {
+      ...generated.value,
+      entries: generated.value.entries.map((entry, idx) =>
+        idx === generated.value.entries.findIndex((e) => e.meal.slot === "DINNER")
+          ? { ...entry, meal: extraMeal }
+          : entry,
+      ),
     };
 
     await adapter.saveWeeklyPlan({
-      id: "plan_slice08_test",
+      id: "active",
       week_key: "2026-W48",
       saved_at_iso: "2026-11-28T12:00:00Z",
-      plan: stubWeeklyResult,
+      plan: seededWithAirFryer,
       checked_ingredient_ids: ["ing_foul_dry"],
       price_overrides_egp: { ing_lentils_dry: 70 },
     });
@@ -283,8 +229,8 @@ describe("SLICE-08 Gear Locker Grid, What-If Unlock Drawer & Live Profile Sync",
     const mealsMap = new Map(mealsRes.value.map((m) => [m.id, m]));
 
     for (const entry of updatedPlanRes.value.plan.entries) {
-      const meal = mealsMap.get(entry.meal_id);
-      if (!meal) throw new Error(`Missing meal ${entry.meal_id}`);
+      const meal = mealsMap.get(entry.meal.id);
+      if (!meal) throw new Error(`Missing meal ${entry.meal.id}`);
       const playRes = evaluateMealPlayability(meal, compMap, caps);
       expect(playRes.ok).toBe(true);
       if (playRes.ok) {

@@ -97,7 +97,7 @@ test("SLICE-08 What-If Unlock Drawer and IndexedDB reload persistence work end-t
   await equippedRack.getByTestId("gear-tile-hand_mixer").click();
 
   await expect(page.getByTestId("equipped-count")).toContainText("4/9");
-  await expect(page.getByTestId("playable-meals-count")).toContainText("10/12");
+  await expect(page.getByTestId("playable-meals-count")).toContainText("12/14");
 
   const unownedGrid = page.getByTestId("unowned-upgrade-grid");
   const unownedMixer = unownedGrid.getByTestId("gear-tile-hand_mixer");
@@ -123,7 +123,7 @@ test("SLICE-08 What-If Unlock Drawer and IndexedDB reload persistence work end-t
   await drawer.getByTestId("drawer-equip-button").click();
   await expect(drawer).toBeHidden();
   await expect(page.getByTestId("equipped-count")).toContainText("5/9");
-  await expect(page.getByTestId("playable-meals-count")).toContainText("12/12");
+  await expect(page.getByTestId("playable-meals-count")).toContainText("14/14");
 
   await page.reload();
   await waitForGearLockerCleanLoad(page, errors);
