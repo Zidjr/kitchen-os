@@ -75,6 +75,17 @@ declare module "node:module" {
   export function registerHooks(hooks: RegisterHooksOptions): void;
 }
 
+interface ImportMeta {
+  readonly url: string;
+}
+
+interface URL {
+  readonly href: string;
+  toString(): string;
+}
+
+declare function structuredClone<T>(value: T): T;
+
 declare const process: {
   readonly argv: readonly string[];
   readonly cwd: () => string;

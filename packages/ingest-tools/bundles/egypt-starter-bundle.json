@@ -1,0 +1,1105 @@
+{
+  "bundle_version": "1.0",
+  "components": [
+    {
+      "accelerator_caps": [
+        "PRESSURE_COOK"
+      ],
+      "active_prep_min": 5,
+      "dish_count": 1,
+      "freezer_safe": true,
+      "fridge_life_days": 4,
+      "id": "comp_adas_simmer_base",
+      "ingredient_usages": [
+        {
+          "grams_per_serving": 65,
+          "ingredient_id": "ing_lentils_dry"
+        },
+        {
+          "grams_per_serving": 40,
+          "ingredient_id": "ing_tomato_fresh"
+        }
+      ],
+      "name": "Simmered Golden Lentil Base (Adas)",
+      "name_ar": "عدس أصفر مطبوخ سادة",
+      "passive_cook_min": 18,
+      "primary_protein": "LENTILS",
+      "required_caps": [
+        "BOIL_SIMMER",
+        "DEEP_PAN"
+      ],
+      "role": "GRAIN",
+      "workarounds": []
+    },
+    {
+      "accelerator_caps": [],
+      "active_prep_min": 8,
+      "dish_count": 1,
+      "freezer_safe": true,
+      "fridge_life_days": 3,
+      "id": "comp_baneh_citrus_skillet",
+      "ingredient_usages": [
+        {
+          "grams_per_serving": 155,
+          "ingredient_id": "ing_chicken_breast_baneh"
+        }
+      ],
+      "name": "Citrus Garlic Skillet Chicken Baneh",
+      "name_ar": "صدور بانية بالثوم والليمون في الطاسة",
+      "passive_cook_min": 12,
+      "primary_protein": "CHICKEN",
+      "required_caps": [
+        "SEAR_SAUTE",
+        "DEEP_PAN",
+        "COVERED_SKILLET"
+      ],
+      "role": "PROTEIN",
+      "workarounds": []
+    },
+    {
+      "accelerator_caps": [],
+      "active_prep_min": 10,
+      "dish_count": 1,
+      "freezer_safe": true,
+      "fridge_life_days": 3,
+      "id": "comp_baneh_pan_sear_neutral",
+      "ingredient_usages": [
+        {
+          "grams_per_serving": 160,
+          "ingredient_id": "ing_chicken_breast_baneh"
+        }
+      ],
+      "name": "Neutral Covered-Skillet Chicken Baneh",
+      "name_ar": "صدور بانية مشوية متبلة في الطاسة بغطاء",
+      "passive_cook_min": 14,
+      "primary_protein": "CHICKEN",
+      "required_caps": [
+        "OVEN_BAKE",
+        "DEEP_PAN"
+      ],
+      "role": "PROTEIN",
+      "workarounds": [
+        {
+          "alt_caps": [
+            "SEAR_SAUTE",
+            "COVERED_SKILLET"
+          ],
+          "method_note": "Sear cutlets 3 min per side on medium hotplate, cover deep pan with lid 4 min on low.",
+          "method_note_ar": "شوح صدور البانية ٣ دقائق لكل جانب ثم غطِ الطاسة على نار هادئة ٤ دقائق.",
+          "replaces_cap": "OVEN_BAKE",
+          "time_delta_min": 3
+        }
+      ]
+    },
+    {
+      "accelerator_caps": [
+        "BOIL_WATER_FAST"
+      ],
+      "active_prep_min": 3,
+      "dish_count": 1,
+      "freezer_safe": false,
+      "fridge_life_days": 4,
+      "id": "comp_boiled_eggs_batch",
+      "ingredient_usages": [
+        {
+          "grams_per_serving": 100,
+          "ingredient_id": "ing_eggs_carton"
+        }
+      ],
+      "name": "Hard-Boiled Batch Eggs",
+      "name_ar": "بيض مسلوق جاهز للأسبوع",
+      "passive_cook_min": 10,
+      "primary_protein": "EGGS",
+      "required_caps": [
+        "BOIL_SIMMER",
+        "DEEP_PAN"
+      ],
+      "role": "PROTEIN",
+      "workarounds": []
+    },
+    {
+      "accelerator_caps": [
+        "PRESSURE_COOK"
+      ],
+      "active_prep_min": 5,
+      "dish_count": 1,
+      "freezer_safe": true,
+      "fridge_life_days": 4,
+      "id": "comp_foul_batch_pot",
+      "ingredient_usages": [
+        {
+          "grams_per_serving": 85,
+          "ingredient_id": "ing_foul_dry"
+        },
+        {
+          "grams_per_serving": 60,
+          "ingredient_id": "ing_tomato_fresh"
+        }
+      ],
+      "name": "Batch Simmered Foul Pot with Tomato",
+      "name_ar": "قدرة فول مدمس جاهز بالطماطم",
+      "passive_cook_min": 25,
+      "primary_protein": "FOUL",
+      "required_caps": [
+        "BOIL_SIMMER",
+        "DEEP_PAN",
+        "COVERED_SKILLET"
+      ],
+      "role": "PROTEIN",
+      "workarounds": []
+    },
+    {
+      "accelerator_caps": [],
+      "active_prep_min": 4,
+      "dish_count": 1,
+      "freezer_safe": false,
+      "fridge_life_days": 4,
+      "id": "comp_quraish_yogurt_whipped_base",
+      "ingredient_usages": [
+        {
+          "grams_per_serving": 125,
+          "ingredient_id": "ing_quraish_tub"
+        },
+        {
+          "grams_per_serving": 85,
+          "ingredient_id": "ing_greek_yogurt"
+        }
+      ],
+      "name": "Aerated Quraish & Yogurt Tiramisu Cream",
+      "name_ar": "كريمة قريش وزبادي يوناني مخفوقة",
+      "passive_cook_min": 0,
+      "primary_protein": "DAIRY",
+      "required_caps": [
+        "CHOP_MINCE",
+        "WHIP_EMULSIFY",
+        "REFRIGERATION"
+      ],
+      "role": "SAUCE",
+      "workarounds": []
+    },
+    {
+      "accelerator_caps": [],
+      "active_prep_min": 3,
+      "dish_count": 1,
+      "freezer_safe": false,
+      "fridge_life_days": 5,
+      "id": "comp_spiced_yogurt_garlic_sauce",
+      "ingredient_usages": [
+        {
+          "grams_per_serving": 85,
+          "ingredient_id": "ing_greek_yogurt"
+        }
+      ],
+      "name": "Spiced Greek Yogurt Garlic Sauce",
+      "name_ar": "صوص زبادي يوناني بالثوم والكمون",
+      "passive_cook_min": 0,
+      "primary_protein": "DAIRY",
+      "required_caps": [
+        "CHOP_MINCE"
+      ],
+      "role": "SAUCE",
+      "workarounds": []
+    },
+    {
+      "accelerator_caps": [],
+      "active_prep_min": 3,
+      "dish_count": 1,
+      "freezer_safe": false,
+      "fridge_life_days": 5,
+      "id": "comp_tahini_quraish_sauce",
+      "ingredient_usages": [
+        {
+          "grams_per_serving": 75,
+          "ingredient_id": "ing_quraish_tub"
+        },
+        {
+          "grams_per_serving": 6,
+          "ingredient_id": "ing_tahini"
+        }
+      ],
+      "name": "Whipped Quraish Tahini Sauce",
+      "name_ar": "صلصة قريش بالطحينة والليمون",
+      "passive_cook_min": 0,
+      "primary_protein": "DAIRY",
+      "required_caps": [
+        "CHOP_MINCE",
+        "PUREE_SOFT"
+      ],
+      "role": "SAUCE",
+      "workarounds": []
+    }
+  ],
+  "equipment_catalog": [
+    {
+      "capabilities": [
+        "DRY_CONVECTION",
+        "CRISP_AIR_FRY"
+      ],
+      "category": "HEAT",
+      "est_price_egp": 3200,
+      "heat_lanes": 1,
+      "id": "air_fryer",
+      "name": "Air Fryer",
+      "name_ar": "إير فراير"
+    },
+    {
+      "capabilities": [
+        "DEEP_PAN",
+        "COVERED_SKILLET"
+      ],
+      "category": "VESSEL",
+      "est_price_egp": 650,
+      "heat_lanes": 0,
+      "id": "deep_nonstick_pan",
+      "name": "Deep Non-Stick Pan with Lid",
+      "name_ar": "طاسة غويطة تيفال بغطاء"
+    },
+    {
+      "capabilities": [
+        "CHOP_MINCE",
+        "PUREE_SOFT"
+      ],
+      "category": "PREP",
+      "est_price_egp": 1100,
+      "heat_lanes": 0,
+      "id": "electric_chopper",
+      "name": "Electric Chopper",
+      "name_ar": "كبة كهرباء"
+    },
+    {
+      "capabilities": [
+        "REFRIGERATION",
+        "FREEZER"
+      ],
+      "category": "COLD",
+      "est_price_egp": 0,
+      "heat_lanes": 0,
+      "id": "fridge_freezer",
+      "name": "Fridge + Freezer",
+      "name_ar": "ثلاجة وفريزر"
+    },
+    {
+      "capabilities": [
+        "WHIP_EMULSIFY"
+      ],
+      "category": "PREP",
+      "est_price_egp": 950,
+      "heat_lanes": 0,
+      "id": "hand_mixer",
+      "name": "Hand Mixer",
+      "name_ar": "مضرب بيض كهربائي"
+    },
+    {
+      "capabilities": [
+        "BOIL_WATER_FAST"
+      ],
+      "category": "HEAT",
+      "est_price_egp": 650,
+      "heat_lanes": 1,
+      "id": "kettle",
+      "name": "Electric Kettle",
+      "name_ar": "كاتل مياه"
+    },
+    {
+      "capabilities": [
+        "MICROWAVE_REHEAT"
+      ],
+      "category": "HEAT",
+      "est_price_egp": 4200,
+      "heat_lanes": 1,
+      "id": "microwave",
+      "name": "Microwave",
+      "name_ar": "ميكروويف"
+    },
+    {
+      "capabilities": [
+        "OVEN_BAKE",
+        "BROIL"
+      ],
+      "category": "HEAT",
+      "est_price_egp": 7500,
+      "heat_lanes": 1,
+      "id": "oven",
+      "name": "Standard Oven",
+      "name_ar": "فرن تقليدي"
+    },
+    {
+      "capabilities": [
+        "SEAR_SAUTE",
+        "BOIL_SIMMER"
+      ],
+      "category": "HEAT",
+      "est_price_egp": 900,
+      "heat_lanes": 1,
+      "id": "single_hotplate",
+      "name": "Single Electric Hotplate",
+      "name_ar": "شعلة كهرباء واحدة"
+    }
+  ],
+  "ingredients": [
+    {
+      "aisle": "MEAT_POULTRY_FISH",
+      "currency": "EGP",
+      "fat_100g": 2.6,
+      "id": "ing_chicken_breast_baneh",
+      "kcal_100g": 120,
+      "name": "Boneless Chicken Breast (Baneh)",
+      "name_ar": "صدور دجاج مخلية (بانية)",
+      "protein_100g": 22.5,
+      "region_price_per_kg": 215,
+      "shelf_type": "PERISHABLE",
+      "std_pack_g": 500,
+      "tolerance_g": 10
+    },
+    {
+      "aisle": "PANTRY_DRY_GOODS",
+      "currency": "EGP",
+      "fat_100g": 13.7,
+      "id": "ing_cocoa_powder",
+      "kcal_100g": 228,
+      "name": "Unsweetened Cocoa Powder",
+      "name_ar": "كاكاو خام غير محلى",
+      "protein_100g": 19.6,
+      "region_price_per_kg": 300,
+      "shelf_type": "STABLE",
+      "std_pack_g": 200,
+      "tolerance_g": 10
+    },
+    {
+      "aisle": "DAIRY_AND_EGGS",
+      "currency": "EGP",
+      "fat_100g": 9.5,
+      "id": "ing_eggs_carton",
+      "kcal_100g": 143,
+      "name": "Eggs (30-Egg Carton)",
+      "name_ar": "بيض (طبق ٣٠ بيضة)",
+      "protein_100g": 12.6,
+      "region_price_per_kg": 88.34,
+      "shelf_type": "PERISHABLE",
+      "std_pack_g": 1500,
+      "tolerance_g": 10
+    },
+    {
+      "aisle": "PANTRY_DRY_GOODS",
+      "currency": "EGP",
+      "fat_100g": 1.5,
+      "id": "ing_foul_dry",
+      "kcal_100g": 341,
+      "name": "Dry Fava Beans (Foul)",
+      "name_ar": "فول تدميس جاف",
+      "protein_100g": 26.1,
+      "region_price_per_kg": 63,
+      "shelf_type": "STABLE",
+      "std_pack_g": 500,
+      "tolerance_g": 10
+    },
+    {
+      "aisle": "DAIRY_AND_EGGS",
+      "currency": "EGP",
+      "fat_100g": 2,
+      "id": "ing_greek_yogurt",
+      "kcal_100g": 75,
+      "name": "Branded Greek Yogurt (170g cup)",
+      "name_ar": "زبادي يوناني علبة ١٧٠ جم",
+      "protein_100g": 9,
+      "region_price_per_kg": 200,
+      "shelf_type": "PERISHABLE",
+      "std_pack_g": 170,
+      "tolerance_g": 10
+    },
+    {
+      "aisle": "PANTRY_DRY_GOODS",
+      "currency": "EGP",
+      "fat_100g": 1.1,
+      "id": "ing_lentils_dry",
+      "kcal_100g": 352,
+      "name": "Dry Red Lentils (Adas)",
+      "name_ar": "عدس أصفر جاف",
+      "protein_100g": 24.6,
+      "region_price_per_kg": 67,
+      "shelf_type": "STABLE",
+      "std_pack_g": 500,
+      "tolerance_g": 10
+    },
+    {
+      "aisle": "DAIRY_AND_EGGS",
+      "currency": "EGP",
+      "fat_100g": 1.5,
+      "id": "ing_quraish_loose",
+      "kcal_100g": 98,
+      "name": "Loose Quraish Cheese",
+      "name_ar": "جبنة قريش سايبة",
+      "protein_100g": 17,
+      "region_price_per_kg": 85,
+      "shelf_type": "PERISHABLE",
+      "std_pack_g": 250,
+      "tolerance_g": 10
+    },
+    {
+      "aisle": "DAIRY_AND_EGGS",
+      "currency": "EGP",
+      "fat_100g": 1.5,
+      "id": "ing_quraish_tub",
+      "kcal_100g": 98,
+      "name": "Packaged Quraish Cheese (250g tub)",
+      "name_ar": "جبنة قريش علبة ٢٥٠ جم",
+      "protein_100g": 17,
+      "region_price_per_kg": 130,
+      "shelf_type": "PERISHABLE",
+      "std_pack_g": 250,
+      "tolerance_g": 10
+    },
+    {
+      "aisle": "PANTRY_DRY_GOODS",
+      "currency": "EGP",
+      "fat_100g": 2.8,
+      "id": "ing_rice_cakes",
+      "kcal_100g": 387,
+      "name": "Puffed Rice Cakes (Unsalted)",
+      "name_ar": "كيك أرز مقرمش سادة",
+      "protein_100g": 8,
+      "region_price_per_kg": 185,
+      "shelf_type": "STABLE",
+      "std_pack_g": 130,
+      "tolerance_g": 10
+    },
+    {
+      "aisle": "PANTRY_DRY_GOODS",
+      "currency": "EGP",
+      "fat_100g": 6.5,
+      "id": "ing_rolled_oats",
+      "kcal_100g": 379,
+      "name": "Rolled Oats",
+      "name_ar": "شوفان كامل",
+      "protein_100g": 13.5,
+      "region_price_per_kg": 90,
+      "shelf_type": "STABLE",
+      "std_pack_g": 500,
+      "tolerance_g": 10
+    },
+    {
+      "aisle": "DAIRY_AND_EGGS",
+      "currency": "EGP",
+      "fat_100g": 0.2,
+      "id": "ing_skim_milk",
+      "kcal_100g": 35,
+      "name": "Skim / Low-Fat Milk",
+      "name_ar": "حليب خالي الدسم",
+      "protein_100g": 3.4,
+      "region_price_per_kg": 45,
+      "shelf_type": "PERISHABLE",
+      "std_pack_g": 1000,
+      "tolerance_g": 10
+    },
+    {
+      "aisle": "SPICES_AND_OILS",
+      "currency": "EGP",
+      "fat_100g": 53,
+      "id": "ing_tahini",
+      "kcal_100g": 595,
+      "name": "Pure Sesame Tahini",
+      "name_ar": "طحينة سمسم صافية",
+      "protein_100g": 17,
+      "region_price_per_kg": 220,
+      "shelf_type": "STABLE",
+      "std_pack_g": 250,
+      "tolerance_g": 10
+    },
+    {
+      "aisle": "PRODUCE",
+      "currency": "EGP",
+      "fat_100g": 0.2,
+      "id": "ing_tomato_fresh",
+      "kcal_100g": 18,
+      "name": "Fresh Roma Tomatoes",
+      "name_ar": "طماطم طازجة",
+      "protein_100g": 0.9,
+      "region_price_per_kg": 18,
+      "shelf_type": "PERISHABLE",
+      "std_pack_g": 500,
+      "tolerance_g": 10
+    },
+    {
+      "aisle": "PANTRY_DRY_GOODS",
+      "currency": "EGP",
+      "fat_100g": 1,
+      "id": "ing_tuna_shredded",
+      "kcal_100g": 100,
+      "name": "Value Shredded Canned Tuna (140g)",
+      "name_ar": "تونة مفتتة علبة ١٤٠ جم",
+      "protein_100g": 21,
+      "region_price_per_kg": 150,
+      "shelf_type": "STABLE",
+      "std_pack_g": 140,
+      "tolerance_g": 10
+    }
+  ],
+  "meals": [
+    {
+      "accelerator_caps": [],
+      "assembly_min": 4,
+      "component_ids": [
+        "comp_boiled_eggs_batch"
+      ],
+      "dish_count": 1,
+      "finisher_usages": [
+        {
+          "grams_per_serving": 27,
+          "ingredient_id": "ing_rice_cakes"
+        },
+        {
+          "grams_per_serving": 80,
+          "ingredient_id": "ing_tomato_fresh"
+        }
+      ],
+      "flavor_profile": "SAVORY_DILL_EGG_BREAKFAST",
+      "id": "meal_bf_quraish_egg_rice_cakes",
+      "name": "Crisp Rice Cakes with Boiled Egg & Whipped Quraish",
+      "name_ar": "كيك أرز مقرمش بالبيض المسلوق وكريمة القريش",
+      "no_chop_eligible": true,
+      "primary_protein": "EGGS",
+      "required_caps": [],
+      "sauce_id": "comp_tahini_quraish_sauce",
+      "sensory_contrasts_count": 3,
+      "slot": "BREAKFAST",
+      "temp_class": "COLD",
+      "texture_class": "CRISP_AND_CREAMY",
+      "workarounds": []
+    },
+    {
+      "accelerator_caps": [],
+      "assembly_min": 5,
+      "component_ids": [
+        "comp_foul_batch_pot"
+      ],
+      "dish_count": 2,
+      "finisher_usages": [
+        {
+          "grams_per_serving": 90,
+          "ingredient_id": "ing_quraish_loose"
+        },
+        {
+          "grams_per_serving": 18,
+          "ingredient_id": "ing_rice_cakes"
+        }
+      ],
+      "flavor_profile": "EGYPT_CUMIN_MORNING",
+      "id": "meal_bf_quraish_foul_cumin_plate",
+      "name": "Warm Foul & Loose Quraish Cumin Morning Plate",
+      "name_ar": "فول دافئ بالكمون والجبنة القريش والطماطم",
+      "no_chop_eligible": true,
+      "primary_protein": "FOUL",
+      "required_caps": [
+        "SEAR_SAUTE",
+        "DEEP_PAN"
+      ],
+      "sensory_contrasts_count": 3,
+      "slot": "BREAKFAST",
+      "temp_class": "WARM",
+      "texture_class": "CREAMY_FRESH",
+      "workarounds": []
+    },
+    {
+      "accelerator_caps": [],
+      "assembly_min": 5,
+      "component_ids": [],
+      "dish_count": 2,
+      "finisher_usages": [
+        {
+          "grams_per_serving": 100,
+          "ingredient_id": "ing_eggs_carton"
+        },
+        {
+          "grams_per_serving": 35,
+          "ingredient_id": "ing_rolled_oats"
+        },
+        {
+          "grams_per_serving": 85,
+          "ingredient_id": "ing_greek_yogurt"
+        },
+        {
+          "grams_per_serving": 60,
+          "ingredient_id": "ing_skim_milk"
+        }
+      ],
+      "flavor_profile": "CINNAMON_VANILLA_OAT_BREAKFAST",
+      "id": "meal_bf_skillet_oat_egg_flatcake",
+      "name": "Covered-Skillet Warm Oat & Cinnamon Protein Flatcake",
+      "name_ar": "بانكيك الشوفان والبيض بالقرفة في الطاسة بغطاء",
+      "no_chop_eligible": true,
+      "primary_protein": "EGGS",
+      "required_caps": [
+        "MICROWAVE_REHEAT"
+      ],
+      "sensory_contrasts_count": 3,
+      "slot": "BREAKFAST",
+      "temp_class": "WARM",
+      "texture_class": "FLUFFY_WARM_PAN",
+      "workarounds": [
+        {
+          "alt_caps": [
+            "SEAR_SAUTE",
+            "COVERED_SKILLET"
+          ],
+          "method_note": "Whisk eggs, oats, and milk; cook covered on medium-low deep nonstick pan 2 min per side instead of microwaving.",
+          "method_note_ar": "اخلط البيض والشوفان والحليب واطهه في طاسة تيفال مغطاة دقيقتين لكل جانب بدلاً من الميكروويف.",
+          "replaces_cap": "MICROWAVE_REHEAT",
+          "time_delta_min": 2
+        }
+      ]
+    },
+    {
+      "accelerator_caps": [],
+      "assembly_min": 7,
+      "component_ids": [
+        "comp_baneh_pan_sear_neutral",
+        "comp_adas_simmer_base"
+      ],
+      "dish_count": 2,
+      "finisher_usages": [],
+      "flavor_profile": "ROASTED_CUMIN_TAHINI",
+      "id": "meal_dn_baneh_adas_warm_bowl",
+      "name": "Covered-Skillet Chicken Baneh & Golden Lentil Bowl",
+      "name_ar": "دجاج بانية مطهو بغطاء مع عدس أصفر وصلصة القريش",
+      "no_chop_eligible": true,
+      "primary_protein": "CHICKEN",
+      "required_caps": [
+        "SEAR_SAUTE",
+        "DEEP_PAN"
+      ],
+      "sauce_id": "comp_tahini_quraish_sauce",
+      "sensory_contrasts_count": 3,
+      "slot": "DINNER",
+      "temp_class": "WARM",
+      "texture_class": "SEARED_VELVETY",
+      "workarounds": []
+    },
+    {
+      "accelerator_caps": [],
+      "assembly_min": 6,
+      "component_ids": [
+        "comp_baneh_citrus_skillet",
+        "comp_adas_simmer_base"
+      ],
+      "dish_count": 2,
+      "finisher_usages": [
+        {
+          "grams_per_serving": 18,
+          "ingredient_id": "ing_rice_cakes"
+        }
+      ],
+      "flavor_profile": "CITRUS_GARLIC_GLAZE",
+      "id": "meal_dn_citrus_garlic_baneh_skillet",
+      "name": "Citrus-Garlic Skillet Baneh over Lentils & Yogurt",
+      "name_ar": "دجاج بانية بالليمون والثوم مع عدس وزبادي",
+      "no_chop_eligible": true,
+      "primary_protein": "CHICKEN",
+      "required_caps": [
+        "SEAR_SAUTE",
+        "DEEP_PAN"
+      ],
+      "sauce_id": "comp_spiced_yogurt_garlic_sauce",
+      "sensory_contrasts_count": 3,
+      "slot": "DINNER",
+      "temp_class": "WARM",
+      "texture_class": "TENDER_SAUCY",
+      "workarounds": []
+    },
+    {
+      "accelerator_caps": [],
+      "assembly_min": 4,
+      "component_ids": [
+        "comp_boiled_eggs_batch"
+      ],
+      "dish_count": 1,
+      "finisher_usages": [
+        {
+          "grams_per_serving": 100,
+          "ingredient_id": "ing_quraish_loose"
+        },
+        {
+          "grams_per_serving": 18,
+          "ingredient_id": "ing_rice_cakes"
+        }
+      ],
+      "flavor_profile": "HERB_SESAME_CHILLED_DINNER",
+      "id": "meal_dn_eggs_quraish_no_chop_plate",
+      "name": "No-Chop Herb Eggs, Quraish Tahini & Crisp Rice-Cake Plate",
+      "name_ar": "بيض مسلوق مع صلصة القريش والطحينة بدون تقطيع",
+      "no_chop_eligible": true,
+      "primary_protein": "EGGS",
+      "required_caps": [],
+      "sauce_id": "comp_tahini_quraish_sauce",
+      "sensory_contrasts_count": 3,
+      "slot": "DINNER",
+      "temp_class": "COLD",
+      "texture_class": "FIRM_VELVETY_CRISP",
+      "workarounds": []
+    },
+    {
+      "accelerator_caps": [],
+      "assembly_min": 5,
+      "component_ids": [
+        "comp_foul_batch_pot",
+        "comp_boiled_eggs_batch"
+      ],
+      "dish_count": 2,
+      "finisher_usages": [],
+      "flavor_profile": "SHAKSHUKA_CUMIN_TOMATO",
+      "id": "meal_dn_foul_egg_shakshuka_pan",
+      "name": "Warm Foul & Boiled Egg Tomato Garlic Skillet",
+      "name_ar": "فول بالطماطم والبيض المسلوق وصوص الزبادي",
+      "no_chop_eligible": true,
+      "primary_protein": "FOUL",
+      "required_caps": [
+        "BOIL_SIMMER",
+        "DEEP_PAN"
+      ],
+      "sauce_id": "comp_spiced_yogurt_garlic_sauce",
+      "sensory_contrasts_count": 3,
+      "slot": "DINNER",
+      "temp_class": "WARM",
+      "texture_class": "HEARTY_CREAMY",
+      "workarounds": []
+    },
+    {
+      "accelerator_caps": [],
+      "assembly_min": 5,
+      "component_ids": [
+        "comp_baneh_pan_sear_neutral"
+      ],
+      "dish_count": 1,
+      "finisher_usages": [
+        {
+          "grams_per_serving": 36,
+          "ingredient_id": "ing_rice_cakes"
+        },
+        {
+          "grams_per_serving": 80,
+          "ingredient_id": "ing_tomato_fresh"
+        }
+      ],
+      "flavor_profile": "SPICY_HARISSA_YOGURT",
+      "id": "meal_dn_spicy_baneh_rice_cakes",
+      "name": "Shredded Chicken Baneh on Crisp Rice Cakes with Garlic Yogurt",
+      "name_ar": "صدور دجاج مفتتة حارة على كيك أرز بصوص الزبادي",
+      "no_chop_eligible": true,
+      "primary_protein": "CHICKEN",
+      "required_caps": [],
+      "sauce_id": "comp_spiced_yogurt_garlic_sauce",
+      "sensory_contrasts_count": 3,
+      "slot": "DINNER",
+      "temp_class": "MIXED",
+      "texture_class": "CRUNCHY_SHREDDED",
+      "workarounds": []
+    },
+    {
+      "accelerator_caps": [],
+      "assembly_min": 4,
+      "component_ids": [
+        "comp_foul_batch_pot"
+      ],
+      "dish_count": 1,
+      "finisher_usages": [
+        {
+          "grams_per_serving": 140,
+          "ingredient_id": "ing_tuna_shredded"
+        }
+      ],
+      "flavor_profile": "SMOKY_LEMON_TUNA",
+      "id": "meal_dn_tuna_foul_tahini_plate",
+      "name": "Shredded Tuna & Warm Foul Tahini Quraish Plate",
+      "name_ar": "تونة مع فول دافئ وصوص طحينة القريش",
+      "no_chop_eligible": true,
+      "primary_protein": "TUNA",
+      "required_caps": [],
+      "sauce_id": "comp_tahini_quraish_sauce",
+      "sensory_contrasts_count": 3,
+      "slot": "DINNER",
+      "temp_class": "MIXED",
+      "texture_class": "FLAKY_CREAMY",
+      "workarounds": []
+    },
+    {
+      "accelerator_caps": [],
+      "assembly_min": 5,
+      "component_ids": [
+        "comp_adas_simmer_base"
+      ],
+      "dish_count": 2,
+      "finisher_usages": [
+        {
+          "grams_per_serving": 140,
+          "ingredient_id": "ing_tuna_shredded"
+        }
+      ],
+      "flavor_profile": "DUKKHA_HERB_LENTIL",
+      "id": "meal_dn_tuna_lentil_herb_bowl",
+      "name": "Tuna & Warm Lentil Dukkha Yogurt Bowl",
+      "name_ar": "تونة بالعدس الأصفر والدقة وصوص الزبادي",
+      "no_chop_eligible": true,
+      "primary_protein": "TUNA",
+      "required_caps": [],
+      "sauce_id": "comp_spiced_yogurt_garlic_sauce",
+      "sensory_contrasts_count": 3,
+      "slot": "DINNER",
+      "temp_class": "MIXED",
+      "texture_class": "FLAKY_WARM",
+      "workarounds": []
+    },
+    {
+      "accelerator_caps": [],
+      "assembly_min": 7,
+      "component_ids": [
+        "comp_baneh_pan_sear_neutral",
+        "comp_adas_simmer_base"
+      ],
+      "dish_count": 2,
+      "finisher_usages": [],
+      "flavor_profile": "SUMAC_GARLIC_POULTRY_LUNCH",
+      "id": "meal_ln_baneh_lentil_yogurt_lunch",
+      "name": "Seared Baneh & Golden Lentil Garlic Yogurt Bowl",
+      "name_ar": "صدور بانية مشوية مع عدس أصفر وصوص زبادي",
+      "no_chop_eligible": true,
+      "primary_protein": "CHICKEN",
+      "required_caps": [
+        "SEAR_SAUTE",
+        "DEEP_PAN"
+      ],
+      "sauce_id": "comp_spiced_yogurt_garlic_sauce",
+      "sensory_contrasts_count": 3,
+      "slot": "LUNCH",
+      "temp_class": "WARM",
+      "texture_class": "SEARED_CREAMY",
+      "workarounds": []
+    },
+    {
+      "accelerator_caps": [],
+      "assembly_min": 5,
+      "component_ids": [
+        "comp_foul_batch_pot",
+        "comp_boiled_eggs_batch"
+      ],
+      "dish_count": 2,
+      "finisher_usages": [],
+      "flavor_profile": "CUMIN_TAHINI_LUNCH",
+      "id": "meal_ln_foul_tahini_egg_bowl",
+      "name": "Warm Foul, Boiled Egg & Quraish Tahini Lunch Bowl",
+      "name_ar": "بول فول دافئ مع بيض مسلوق وصلصة طحينة القريش",
+      "no_chop_eligible": true,
+      "primary_protein": "FOUL",
+      "required_caps": [
+        "BOIL_SIMMER",
+        "DEEP_PAN"
+      ],
+      "sauce_id": "comp_tahini_quraish_sauce",
+      "sensory_contrasts_count": 3,
+      "slot": "LUNCH",
+      "temp_class": "WARM",
+      "texture_class": "HEARTY_VELVETY",
+      "workarounds": []
+    },
+    {
+      "accelerator_caps": [],
+      "assembly_min": 6,
+      "component_ids": [
+        "comp_adas_simmer_base",
+        "comp_boiled_eggs_batch"
+      ],
+      "dish_count": 2,
+      "finisher_usages": [],
+      "flavor_profile": "GARLIC_HERB_LENTIL_LUNCH",
+      "id": "meal_ln_lentil_yogurt_egg_plate",
+      "name": "Golden Lentils & Boiled Egg Garlic Yogurt Lunch",
+      "name_ar": "عدس أصفر بالبيض المسلوق وصوص الزبادي بالثوم",
+      "no_chop_eligible": true,
+      "primary_protein": "LENTILS",
+      "required_caps": [],
+      "sauce_id": "comp_spiced_yogurt_garlic_sauce",
+      "sensory_contrasts_count": 3,
+      "slot": "LUNCH",
+      "temp_class": "WARM",
+      "texture_class": "CREAMY_FIRM",
+      "workarounds": []
+    },
+    {
+      "accelerator_caps": [],
+      "assembly_min": 5,
+      "component_ids": [
+        "comp_foul_batch_pot"
+      ],
+      "dish_count": 1,
+      "finisher_usages": [
+        {
+          "grams_per_serving": 140,
+          "ingredient_id": "ing_tuna_shredded"
+        },
+        {
+          "grams_per_serving": 18,
+          "ingredient_id": "ing_rice_cakes"
+        }
+      ],
+      "flavor_profile": "CITRUS_SPICE_TUNA_LUNCH",
+      "id": "meal_ln_tuna_foul_citrus_lunch",
+      "name": "Chilled Tuna & Cumin Foul Tomato Crunch Lunch",
+      "name_ar": "سلطة تونة وفول بالكمون والطماطم ومقرمشات الأرز",
+      "no_chop_eligible": true,
+      "primary_protein": "TUNA",
+      "required_caps": [],
+      "sauce_id": "comp_spiced_yogurt_garlic_sauce",
+      "sensory_contrasts_count": 3,
+      "slot": "LUNCH",
+      "temp_class": "MIXED",
+      "texture_class": "FLAKY_HEARTY_CRISP",
+      "workarounds": []
+    },
+    {
+      "accelerator_caps": [],
+      "assembly_min": 4,
+      "component_ids": [],
+      "dish_count": 1,
+      "finisher_usages": [
+        {
+          "grams_per_serving": 140,
+          "ingredient_id": "ing_tuna_shredded"
+        },
+        {
+          "grams_per_serving": 27,
+          "ingredient_id": "ing_rice_cakes"
+        },
+        {
+          "grams_per_serving": 70,
+          "ingredient_id": "ing_tomato_fresh"
+        }
+      ],
+      "flavor_profile": "DILL_LEMON_BRINE_LUNCH",
+      "id": "meal_ln_tuna_rice_cakes_open",
+      "name": "Open-Face Shredded Tuna & Whipped Quraish Rice Cakes",
+      "name_ar": "تونة مفتتة بصوص القريش على كيك أرز مقرمش",
+      "no_chop_eligible": true,
+      "primary_protein": "TUNA",
+      "required_caps": [],
+      "sauce_id": "comp_tahini_quraish_sauce",
+      "sensory_contrasts_count": 3,
+      "slot": "LUNCH",
+      "temp_class": "COLD",
+      "texture_class": "CRISP_FLAKY",
+      "workarounds": []
+    },
+    {
+      "accelerator_caps": [],
+      "assembly_min": 4,
+      "component_ids": [],
+      "dish_count": 1,
+      "finisher_usages": [
+        {
+          "grams_per_serving": 120,
+          "ingredient_id": "ing_quraish_loose"
+        },
+        {
+          "grams_per_serving": 85,
+          "ingredient_id": "ing_greek_yogurt"
+        },
+        {
+          "grams_per_serving": 18,
+          "ingredient_id": "ing_rolled_oats"
+        },
+        {
+          "grams_per_serving": 30,
+          "ingredient_id": "ing_skim_milk"
+        }
+      ],
+      "flavor_profile": "CINNAMON_CHEESECAKE_OAT",
+      "id": "meal_quraish_cinnamon_oat_parfait",
+      "name": "No-Bake Cinnamon Oat & Quraish Cheesecake Parfait",
+      "name_ar": "بارفيه القريش بالشوفان والقرفة بدون فرن",
+      "no_chop_eligible": true,
+      "primary_protein": "DAIRY",
+      "required_caps": [
+        "CHOP_MINCE",
+        "WHIP_EMULSIFY",
+        "REFRIGERATION"
+      ],
+      "sensory_contrasts_count": 3,
+      "slot": "DESSERT",
+      "temp_class": "COLD",
+      "texture_class": "AERATED_CHEWY_COLD",
+      "workarounds": []
+    },
+    {
+      "accelerator_caps": [],
+      "assembly_min": 4,
+      "component_ids": [],
+      "dish_count": 1,
+      "finisher_usages": [
+        {
+          "grams_per_serving": 135,
+          "ingredient_id": "ing_quraish_tub"
+        },
+        {
+          "grams_per_serving": 60,
+          "ingredient_id": "ing_greek_yogurt"
+        },
+        {
+          "grams_per_serving": 40,
+          "ingredient_id": "ing_skim_milk"
+        },
+        {
+          "grams_per_serving": 8,
+          "ingredient_id": "ing_cocoa_powder"
+        }
+      ],
+      "flavor_profile": "DARK_COCOA_VANILLA_SILK",
+      "id": "meal_quraish_cocoa_protein_mousse",
+      "name": "No-Bake Whipped Quraish & Dark Cocoa Protein Mousse",
+      "name_ar": "موس الكاكاو والقريش المخفوق عالي البروتين بدون فرن",
+      "no_chop_eligible": true,
+      "primary_protein": "DAIRY",
+      "required_caps": [
+        "CHOP_MINCE",
+        "WHIP_EMULSIFY",
+        "REFRIGERATION"
+      ],
+      "sensory_contrasts_count": 3,
+      "slot": "DESSERT",
+      "temp_class": "COLD",
+      "texture_class": "WHIPPED_SILKY_COLD",
+      "workarounds": []
+    },
+    {
+      "accelerator_caps": [],
+      "assembly_min": 4,
+      "component_ids": [
+        "comp_quraish_yogurt_whipped_base"
+      ],
+      "dish_count": 2,
+      "finisher_usages": [
+        {
+          "grams_per_serving": 18,
+          "ingredient_id": "ing_rice_cakes"
+        },
+        {
+          "grams_per_serving": 5,
+          "ingredient_id": "ing_cocoa_powder"
+        }
+      ],
+      "flavor_profile": "ESPRESSO_COCOA_VANILLA",
+      "id": "meal_quraish_espresso_tiramisu",
+      "name": "No-Bake Quraish Espresso Protein Tiramisu",
+      "name_ar": "تراميسو القهوة بالقريش عالي البروتين بدون فرن",
+      "no_chop_eligible": true,
+      "primary_protein": "DAIRY",
+      "required_caps": [
+        "CHOP_MINCE",
+        "WHIP_EMULSIFY",
+        "REFRIGERATION"
+      ],
+      "sensory_contrasts_count": 3,
+      "slot": "DESSERT",
+      "temp_class": "COLD",
+      "texture_class": "CRISP_DIPPED_AERATED",
+      "workarounds": []
+    }
+  ],
+  "region": "EGYPT_NOV_2026"
+}
