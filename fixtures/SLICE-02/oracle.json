@@ -1,0 +1,1858 @@
+{
+  "constants": {
+    "window_days": 14,
+    "dinner_exact_cooldown_days": 10,
+    "sensory_contrast_threshold": 3,
+    "sensory_complexity_bonus": 0.15,
+    "circadian_slot_multipliers": {
+      "BREAKFAST": 0.35,
+      "DESSERT": 0.5,
+      "LUNCH": 0.85,
+      "DINNER": 1.0
+    },
+    "feature_weights": {
+      "recipe_id": {
+        "weight": 1.0,
+        "tau_days": 5.0
+      },
+      "flavor_profile": {
+        "weight": 0.75,
+        "tau_days": 2.5
+      },
+      "texture_class": {
+        "weight": 0.35,
+        "tau_days": 1.5
+      },
+      "primary_protein": {
+        "weight": 0.25,
+        "tau_days": 1.5
+      },
+      "temp_class": {
+        "weight": 0.2,
+        "tau_days": 1.0
+      }
+    }
+  },
+  "components_catalog": [
+    {
+      "id": "comp_chicken_wave_a",
+      "role": "PROTEIN",
+      "primary_protein": "chicken",
+      "required_caps": [
+        "SEAR_SAUTE",
+        "DEEP_PAN"
+      ],
+      "accelerator_caps": [],
+      "workarounds": [],
+      "active_prep_min": 15,
+      "passive_cook_min": 20,
+      "fridge_life_days": 3,
+      "freezer_safe": true,
+      "dish_count": 1
+    },
+    {
+      "id": "comp_chicken_wave_b",
+      "role": "PROTEIN",
+      "primary_protein": "chicken",
+      "required_caps": [
+        "SEAR_SAUTE",
+        "DEEP_PAN"
+      ],
+      "accelerator_caps": [],
+      "workarounds": [],
+      "active_prep_min": 15,
+      "passive_cook_min": 20,
+      "fridge_life_days": 3,
+      "freezer_safe": true,
+      "dish_count": 1
+    },
+    {
+      "id": "comp_quraish_whipped",
+      "role": "PROTEIN",
+      "primary_protein": "quraish",
+      "required_caps": [
+        "WHIP_EMULSIFY"
+      ],
+      "accelerator_caps": [],
+      "workarounds": [],
+      "active_prep_min": 5,
+      "passive_cook_min": 0,
+      "fridge_life_days": 4,
+      "freezer_safe": false,
+      "dish_count": 1
+    },
+    {
+      "id": "comp_eggs_boiled",
+      "role": "PROTEIN",
+      "primary_protein": "eggs",
+      "required_caps": [
+        "BOIL_SIMMER"
+      ],
+      "accelerator_caps": [],
+      "workarounds": [],
+      "active_prep_min": 5,
+      "passive_cook_min": 10,
+      "fridge_life_days": 4,
+      "freezer_safe": false,
+      "dish_count": 1
+    },
+    {
+      "id": "comp_foul_pot",
+      "role": "PROTEIN",
+      "required_caps": [
+        "BOIL_SIMMER"
+      ],
+      "accelerator_caps": [],
+      "workarounds": [],
+      "active_prep_min": 5,
+      "passive_cook_min": 30,
+      "fridge_life_days": 4,
+      "freezer_safe": true,
+      "dish_count": 1
+    },
+    {
+      "id": "comp_rice_basmati",
+      "role": "GRAIN",
+      "required_caps": [
+        "BOIL_SIMMER",
+        "DEEP_PAN"
+      ],
+      "accelerator_caps": [],
+      "workarounds": [],
+      "active_prep_min": 5,
+      "passive_cook_min": 15,
+      "fridge_life_days": 4,
+      "freezer_safe": true,
+      "dish_count": 1
+    }
+  ],
+  "benchmark_monolithic_5day": {
+    "scheduled_meals": [
+      {
+        "day_index": 0,
+        "meal": {
+          "id": "meal_mono_chicken_rice",
+          "slot": "DINNER",
+          "component_ids": [
+            "comp_chicken_wave_a",
+            "comp_rice_basmati"
+          ],
+          "flavor_profile": "plain_garlic",
+          "texture_class": "soft_steamed",
+          "temp_class": "HOT",
+          "sensory_contrasts_count": 2,
+          "assembly_min": 5,
+          "dish_count": 2,
+          "no_chop_eligible": false
+        }
+      },
+      {
+        "day_index": 1,
+        "meal": {
+          "id": "meal_mono_chicken_rice",
+          "slot": "DINNER",
+          "component_ids": [
+            "comp_chicken_wave_a",
+            "comp_rice_basmati"
+          ],
+          "flavor_profile": "plain_garlic",
+          "texture_class": "soft_steamed",
+          "temp_class": "HOT",
+          "sensory_contrasts_count": 2,
+          "assembly_min": 5,
+          "dish_count": 2,
+          "no_chop_eligible": false
+        }
+      },
+      {
+        "day_index": 2,
+        "meal": {
+          "id": "meal_mono_chicken_rice",
+          "slot": "DINNER",
+          "component_ids": [
+            "comp_chicken_wave_a",
+            "comp_rice_basmati"
+          ],
+          "flavor_profile": "plain_garlic",
+          "texture_class": "soft_steamed",
+          "temp_class": "HOT",
+          "sensory_contrasts_count": 2,
+          "assembly_min": 5,
+          "dish_count": 2,
+          "no_chop_eligible": false
+        }
+      },
+      {
+        "day_index": 3,
+        "meal": {
+          "id": "meal_mono_chicken_rice",
+          "slot": "DINNER",
+          "component_ids": [
+            "comp_chicken_wave_a",
+            "comp_rice_basmati"
+          ],
+          "flavor_profile": "plain_garlic",
+          "texture_class": "soft_steamed",
+          "temp_class": "HOT",
+          "sensory_contrasts_count": 2,
+          "assembly_min": 5,
+          "dish_count": 2,
+          "no_chop_eligible": false
+        }
+      },
+      {
+        "day_index": 4,
+        "meal": {
+          "id": "meal_mono_chicken_rice",
+          "slot": "DINNER",
+          "component_ids": [
+            "comp_chicken_wave_a",
+            "comp_rice_basmati"
+          ],
+          "flavor_profile": "plain_garlic",
+          "texture_class": "soft_steamed",
+          "temp_class": "HOT",
+          "sensory_contrasts_count": 2,
+          "assembly_min": 5,
+          "dish_count": 2,
+          "no_chop_eligible": false
+        }
+      }
+    ],
+    "expected": {
+      "evaluations": [
+        {
+          "meal_id": "meal_mono_chicken_rice",
+          "day_index": 0,
+          "slot": "DINNER",
+          "alpha_m": 1.0,
+          "raw_penalty": 0.0,
+          "sensory_bonus": 0.0,
+          "total_penalty": 0.0,
+          "feature_contributions": {
+            "recipe_id": 0.0,
+            "flavor_profile": 0.0,
+            "texture_class": 0.0,
+            "primary_protein": 0.0,
+            "temp_class": 0.0
+          },
+          "cooldown_violations": [],
+          "blocked": false,
+          "meets_sensory_complexity_target": false
+        },
+        {
+          "meal_id": "meal_mono_chicken_rice",
+          "day_index": 1,
+          "slot": "DINNER",
+          "alpha_m": 1.0,
+          "raw_penalty": 1.703096947258555,
+          "sensory_bonus": 0.0,
+          "total_penalty": 1.703096947258555,
+          "feature_contributions": {
+            "recipe_id": 0.8187307530779818,
+            "flavor_profile": 0.5027400345267294,
+            "texture_class": 0.1796959916614072,
+            "primary_protein": 0.128354279758148,
+            "temp_class": 0.07357588823428847
+          },
+          "cooldown_violations": [
+            {
+              "type": "DINNER_EXACT_REPEAT",
+              "meal_id": "meal_mono_chicken_rice",
+              "conflicting_day_index": 0,
+              "conflicting_slot": "DINNER",
+              "days_since": 1,
+              "min_required_gap_days": 10
+            },
+            {
+              "type": "FLAVOR_CONSECUTIVE_REPEAT",
+              "meal_id": "meal_mono_chicken_rice",
+              "flavor_profile": "plain_garlic",
+              "conflicting_day_index": 0,
+              "conflicting_slot": "DINNER",
+              "days_since": 1,
+              "min_required_gap_days": 2
+            }
+          ],
+          "blocked": true,
+          "meets_sensory_complexity_target": false
+        },
+        {
+          "meal_id": "meal_mono_chicken_rice",
+          "day_index": 2,
+          "slot": "DINNER",
+          "alpha_m": 1.0,
+          "raw_penalty": 2.8956390558988687,
+          "sensory_bonus": 0.0,
+          "total_penalty": 2.8956390558988687,
+          "feature_contributions": {
+            "recipe_id": 1.4890507991136213,
+            "flavor_profile": 0.8397367576146456,
+            "texture_class": 0.2719549900019116,
+            "primary_protein": 0.19425356428707968,
+            "temp_class": 0.10064294488161102
+          },
+          "cooldown_violations": [
+            {
+              "type": "DINNER_EXACT_REPEAT",
+              "meal_id": "meal_mono_chicken_rice",
+              "conflicting_day_index": 1,
+              "conflicting_slot": "DINNER",
+              "days_since": 1,
+              "min_required_gap_days": 10
+            },
+            {
+              "type": "FLAVOR_CONSECUTIVE_REPEAT",
+              "meal_id": "meal_mono_chicken_rice",
+              "flavor_profile": "plain_garlic",
+              "conflicting_day_index": 1,
+              "conflicting_slot": "DINNER",
+              "days_since": 1,
+              "min_required_gap_days": 2
+            },
+            {
+              "type": "DINNER_EXACT_REPEAT",
+              "meal_id": "meal_mono_chicken_rice",
+              "conflicting_day_index": 0,
+              "conflicting_slot": "DINNER",
+              "days_since": 2,
+              "min_required_gap_days": 10
+            }
+          ],
+          "blocked": true,
+          "meets_sensory_complexity_target": false
+        },
+        {
+          "meal_id": "meal_mono_chicken_rice",
+          "day_index": 3,
+          "slot": "DINNER",
+          "alpha_m": 1.0,
+          "raw_penalty": 3.7615049345425877,
+          "sensory_bonus": 0.0,
+          "total_penalty": 3.7615049345425877,
+          "feature_contributions": {
+            "recipe_id": 2.0378624352076473,
+            "flavor_profile": 1.0656324165487971,
+            "texture_class": 0.319322339134726,
+            "primary_protein": 0.2280873850962329,
+            "temp_class": 0.1106003585551838
+          },
+          "cooldown_violations": [
+            {
+              "type": "DINNER_EXACT_REPEAT",
+              "meal_id": "meal_mono_chicken_rice",
+              "conflicting_day_index": 2,
+              "conflicting_slot": "DINNER",
+              "days_since": 1,
+              "min_required_gap_days": 10
+            },
+            {
+              "type": "FLAVOR_CONSECUTIVE_REPEAT",
+              "meal_id": "meal_mono_chicken_rice",
+              "flavor_profile": "plain_garlic",
+              "conflicting_day_index": 2,
+              "conflicting_slot": "DINNER",
+              "days_since": 1,
+              "min_required_gap_days": 2
+            },
+            {
+              "type": "DINNER_EXACT_REPEAT",
+              "meal_id": "meal_mono_chicken_rice",
+              "conflicting_day_index": 1,
+              "conflicting_slot": "DINNER",
+              "days_since": 2,
+              "min_required_gap_days": 10
+            },
+            {
+              "type": "DINNER_EXACT_REPEAT",
+              "meal_id": "meal_mono_chicken_rice",
+              "conflicting_day_index": 0,
+              "conflicting_slot": "DINNER",
+              "days_since": 3,
+              "min_required_gap_days": 10
+            }
+          ],
+          "blocked": true,
+          "meets_sensory_complexity_target": false
+        },
+        {
+          "meal_id": "meal_mono_chicken_rice",
+          "day_index": 4,
+          "slot": "DINNER",
+          "alpha_m": 1.0,
+          "raw_penalty": 4.407609485667228,
+          "sensory_bonus": 0.0,
+          "total_penalty": 4.407609485667228,
+          "feature_contributions": {
+            "recipe_id": 2.487191399324869,
+            "flavor_profile": 1.2170548050447887,
+            "texture_class": 0.34364154706270655,
+            "primary_protein": 0.24545824790193327,
+            "temp_class": 0.11426348633293064
+          },
+          "cooldown_violations": [
+            {
+              "type": "DINNER_EXACT_REPEAT",
+              "meal_id": "meal_mono_chicken_rice",
+              "conflicting_day_index": 3,
+              "conflicting_slot": "DINNER",
+              "days_since": 1,
+              "min_required_gap_days": 10
+            },
+            {
+              "type": "FLAVOR_CONSECUTIVE_REPEAT",
+              "meal_id": "meal_mono_chicken_rice",
+              "flavor_profile": "plain_garlic",
+              "conflicting_day_index": 3,
+              "conflicting_slot": "DINNER",
+              "days_since": 1,
+              "min_required_gap_days": 2
+            },
+            {
+              "type": "DINNER_EXACT_REPEAT",
+              "meal_id": "meal_mono_chicken_rice",
+              "conflicting_day_index": 2,
+              "conflicting_slot": "DINNER",
+              "days_since": 2,
+              "min_required_gap_days": 10
+            },
+            {
+              "type": "DINNER_EXACT_REPEAT",
+              "meal_id": "meal_mono_chicken_rice",
+              "conflicting_day_index": 1,
+              "conflicting_slot": "DINNER",
+              "days_since": 3,
+              "min_required_gap_days": 10
+            },
+            {
+              "type": "DINNER_EXACT_REPEAT",
+              "meal_id": "meal_mono_chicken_rice",
+              "conflicting_day_index": 0,
+              "conflicting_slot": "DINNER",
+              "days_since": 4,
+              "min_required_gap_days": 10
+            }
+          ],
+          "blocked": true,
+          "meets_sensory_complexity_target": false
+        }
+      ],
+      "max_dinner_raw_penalty": 4.407609485667228,
+      "max_dinner_total_penalty": 4.407609485667228,
+      "max_total_penalty": 4.407609485667228,
+      "blocked_count": 4,
+      "all_dinners_under_half": false
+    }
+  },
+  "benchmark_component_prep_7day": {
+    "scheduled_meals": [
+      {
+        "day_index": 0,
+        "meal": {
+          "id": "meal_cp_shawarma_warm_wrap",
+          "slot": "DINNER",
+          "component_ids": [
+            "comp_chicken_wave_a",
+            "comp_rice_basmati"
+          ],
+          "flavor_profile": "shawarma_garlic",
+          "texture_class": "crisp_toasted_wrap",
+          "temp_class": "HOT",
+          "sensory_contrasts_count": 3,
+          "assembly_min": 8,
+          "dish_count": 2,
+          "no_chop_eligible": false
+        }
+      },
+      {
+        "day_index": 1,
+        "meal": {
+          "id": "meal_cp_lemon_tahini_salad",
+          "slot": "DINNER",
+          "component_ids": [
+            "comp_chicken_wave_a",
+            "comp_rice_basmati"
+          ],
+          "flavor_profile": "tahini_citrus",
+          "texture_class": "cool_crunchy_salad",
+          "temp_class": "COLD",
+          "sensory_contrasts_count": 3,
+          "assembly_min": 8,
+          "dish_count": 2,
+          "no_chop_eligible": false
+        }
+      },
+      {
+        "day_index": 2,
+        "meal": {
+          "id": "meal_cp_spicy_harissa_bowl",
+          "slot": "DINNER",
+          "component_ids": [
+            "comp_chicken_wave_a",
+            "comp_rice_basmati"
+          ],
+          "flavor_profile": "smoky_harissa",
+          "texture_class": "warm_creamy_bowl",
+          "temp_class": "WARM",
+          "sensory_contrasts_count": 3,
+          "assembly_min": 8,
+          "dish_count": 2,
+          "no_chop_eligible": false
+        }
+      },
+      {
+        "day_index": 3,
+        "meal": {
+          "id": "meal_cp_herbed_yogurt_plate",
+          "slot": "DINNER",
+          "component_ids": [
+            "comp_chicken_wave_b",
+            "comp_rice_basmati"
+          ],
+          "flavor_profile": "mint_dill_yogurt",
+          "texture_class": "cool_delicate_plate",
+          "temp_class": "MIXED",
+          "sensory_contrasts_count": 3,
+          "assembly_min": 8,
+          "dish_count": 2,
+          "no_chop_eligible": false
+        }
+      },
+      {
+        "day_index": 4,
+        "meal": {
+          "id": "meal_cp_peri_skillet_crisp",
+          "slot": "DINNER",
+          "component_ids": [
+            "comp_chicken_wave_b",
+            "comp_rice_basmati"
+          ],
+          "flavor_profile": "peri_chili_lime",
+          "texture_class": "seared_char_crisp",
+          "temp_class": "HOT",
+          "sensory_contrasts_count": 3,
+          "assembly_min": 8,
+          "dish_count": 2,
+          "no_chop_eligible": false
+        }
+      },
+      {
+        "day_index": 5,
+        "meal": {
+          "id": "meal_cp_balsamic_fennel_slaw",
+          "slot": "DINNER",
+          "component_ids": [
+            "comp_chicken_wave_b",
+            "comp_rice_basmati"
+          ],
+          "flavor_profile": "balsamic_mustard",
+          "texture_class": "snappy_slaw_crunch",
+          "temp_class": "COLD",
+          "sensory_contrasts_count": 3,
+          "assembly_min": 8,
+          "dish_count": 2,
+          "no_chop_eligible": false
+        }
+      },
+      {
+        "day_index": 6,
+        "meal": {
+          "id": "meal_cp_zaatar_sumac_couscous",
+          "slot": "DINNER",
+          "component_ids": [
+            "comp_chicken_wave_b",
+            "comp_rice_basmati"
+          ],
+          "flavor_profile": "zaatar_sumac",
+          "texture_class": "fluffy_warm_grain",
+          "temp_class": "WARM",
+          "sensory_contrasts_count": 3,
+          "assembly_min": 8,
+          "dish_count": 2,
+          "no_chop_eligible": false
+        }
+      }
+    ],
+    "expected": {
+      "evaluations": [
+        {
+          "meal_id": "meal_cp_shawarma_warm_wrap",
+          "day_index": 0,
+          "slot": "DINNER",
+          "alpha_m": 1.0,
+          "raw_penalty": 0.0,
+          "sensory_bonus": -0.15,
+          "total_penalty": -0.15,
+          "feature_contributions": {
+            "recipe_id": 0.0,
+            "flavor_profile": 0.0,
+            "texture_class": 0.0,
+            "primary_protein": 0.0,
+            "temp_class": 0.0
+          },
+          "cooldown_violations": [],
+          "blocked": false,
+          "meets_sensory_complexity_target": true
+        },
+        {
+          "meal_id": "meal_cp_lemon_tahini_salad",
+          "day_index": 1,
+          "slot": "DINNER",
+          "alpha_m": 1.0,
+          "raw_penalty": 0.128354279758148,
+          "sensory_bonus": -0.15,
+          "total_penalty": -0.02164572024185199,
+          "feature_contributions": {
+            "recipe_id": 0.0,
+            "flavor_profile": 0.0,
+            "texture_class": 0.0,
+            "primary_protein": 0.128354279758148,
+            "temp_class": 0.0
+          },
+          "cooldown_violations": [],
+          "blocked": false,
+          "meets_sensory_complexity_target": true
+        },
+        {
+          "meal_id": "meal_cp_spicy_harissa_bowl",
+          "day_index": 2,
+          "slot": "DINNER",
+          "alpha_m": 1.0,
+          "raw_penalty": 0.19425356428707968,
+          "sensory_bonus": -0.15,
+          "total_penalty": 0.04425356428707969,
+          "feature_contributions": {
+            "recipe_id": 0.0,
+            "flavor_profile": 0.0,
+            "texture_class": 0.0,
+            "primary_protein": 0.19425356428707968,
+            "temp_class": 0.0
+          },
+          "cooldown_violations": [],
+          "blocked": false,
+          "meets_sensory_complexity_target": true
+        },
+        {
+          "meal_id": "meal_cp_herbed_yogurt_plate",
+          "day_index": 3,
+          "slot": "DINNER",
+          "alpha_m": 1.0,
+          "raw_penalty": 0.2280873850962329,
+          "sensory_bonus": -0.15,
+          "total_penalty": 0.07808738509623289,
+          "feature_contributions": {
+            "recipe_id": 0.0,
+            "flavor_profile": 0.0,
+            "texture_class": 0.0,
+            "primary_protein": 0.2280873850962329,
+            "temp_class": 0.0
+          },
+          "cooldown_violations": [],
+          "blocked": false,
+          "meets_sensory_complexity_target": true
+        },
+        {
+          "meal_id": "meal_cp_peri_skillet_crisp",
+          "day_index": 4,
+          "slot": "DINNER",
+          "alpha_m": 1.0,
+          "raw_penalty": 0.2491213756796801,
+          "sensory_bonus": -0.15,
+          "total_penalty": 0.0991213756796801,
+          "feature_contributions": {
+            "recipe_id": 0.0,
+            "flavor_profile": 0.0,
+            "texture_class": 0.0,
+            "primary_protein": 0.24545824790193327,
+            "temp_class": 0.003663127777746836
+          },
+          "cooldown_violations": [],
+          "blocked": false,
+          "meets_sensory_complexity_target": true
+        },
+        {
+          "meal_id": "meal_cp_balsamic_fennel_slaw",
+          "day_index": 5,
+          "slot": "DINNER",
+          "alpha_m": 1.0,
+          "raw_penalty": 0.2580398740164932,
+          "sensory_bonus": -0.15,
+          "total_penalty": 0.1080398740164932,
+          "feature_contributions": {
+            "recipe_id": 0.0,
+            "flavor_profile": 0.0,
+            "texture_class": 0.0,
+            "primary_protein": 0.25437674623874634,
+            "temp_class": 0.003663127777746836
+          },
+          "cooldown_violations": [],
+          "blocked": false,
+          "meets_sensory_complexity_target": true
+        },
+        {
+          "meal_id": "meal_cp_zaatar_sumac_couscous",
+          "day_index": 6,
+          "slot": "DINNER",
+          "alpha_m": 1.0,
+          "raw_penalty": 0.26261878373867675,
+          "sensory_bonus": -0.15,
+          "total_penalty": 0.11261878373867676,
+          "feature_contributions": {
+            "recipe_id": 0.0,
+            "flavor_profile": 0.0,
+            "texture_class": 0.0,
+            "primary_protein": 0.2589556559609299,
+            "temp_class": 0.003663127777746836
+          },
+          "cooldown_violations": [],
+          "blocked": false,
+          "meets_sensory_complexity_target": true
+        }
+      ],
+      "max_dinner_raw_penalty": 0.26261878373867675,
+      "max_dinner_total_penalty": 0.11261878373867676,
+      "max_total_penalty": 0.11261878373867676,
+      "blocked_count": 0,
+      "all_dinners_under_half": true
+    }
+  },
+  "circadian_slot_cases": [
+    {
+      "name": "BREAKFAST_c2",
+      "candidate": {
+        "id": "meal_slot_breakfast_c2",
+        "slot": "BREAKFAST",
+        "component_ids": [
+          "comp_quraish_whipped"
+        ],
+        "primary_protein": "quraish",
+        "flavor_profile": "cinnamon_vanilla",
+        "texture_class": "whipped_creamy",
+        "temp_class": "COLD",
+        "sensory_contrasts_count": 2,
+        "assembly_min": 4,
+        "dish_count": 1,
+        "no_chop_eligible": true
+      },
+      "day_index": 1,
+      "history": [
+        {
+          "day_index": 0,
+          "slot": "BREAKFAST",
+          "meal_id": "meal_slot_breakfast_c2",
+          "flavor_profile": "cinnamon_vanilla",
+          "texture_class": "whipped_creamy",
+          "temp_class": "COLD",
+          "primary_protein": "quraish"
+        }
+      ],
+      "expected": {
+        "meal_id": "meal_slot_breakfast_c2",
+        "day_index": 1,
+        "slot": "BREAKFAST",
+        "alpha_m": 0.35,
+        "raw_penalty": 0.5960839315404942,
+        "sensory_bonus": 0.0,
+        "total_penalty": 0.5960839315404942,
+        "feature_contributions": {
+          "recipe_id": 0.2865557635772936,
+          "flavor_profile": 0.1759590120843553,
+          "texture_class": 0.06289359708149252,
+          "primary_protein": 0.0449239979153518,
+          "temp_class": 0.02575156088200096
+        },
+        "cooldown_violations": [],
+        "blocked": false,
+        "meets_sensory_complexity_target": false
+      }
+    },
+    {
+      "name": "BREAKFAST_c3",
+      "candidate": {
+        "id": "meal_slot_breakfast_c3",
+        "slot": "BREAKFAST",
+        "component_ids": [
+          "comp_quraish_whipped"
+        ],
+        "primary_protein": "quraish",
+        "flavor_profile": "cinnamon_vanilla",
+        "texture_class": "whipped_creamy",
+        "temp_class": "COLD",
+        "sensory_contrasts_count": 3,
+        "assembly_min": 4,
+        "dish_count": 1,
+        "no_chop_eligible": true
+      },
+      "day_index": 1,
+      "history": [
+        {
+          "day_index": 0,
+          "slot": "BREAKFAST",
+          "meal_id": "meal_slot_breakfast_c3",
+          "flavor_profile": "cinnamon_vanilla",
+          "texture_class": "whipped_creamy",
+          "temp_class": "COLD",
+          "primary_protein": "quraish"
+        }
+      ],
+      "expected": {
+        "meal_id": "meal_slot_breakfast_c3",
+        "day_index": 1,
+        "slot": "BREAKFAST",
+        "alpha_m": 0.35,
+        "raw_penalty": 0.5960839315404942,
+        "sensory_bonus": -0.15,
+        "total_penalty": 0.4460839315404942,
+        "feature_contributions": {
+          "recipe_id": 0.2865557635772936,
+          "flavor_profile": 0.1759590120843553,
+          "texture_class": 0.06289359708149252,
+          "primary_protein": 0.0449239979153518,
+          "temp_class": 0.02575156088200096
+        },
+        "cooldown_violations": [],
+        "blocked": false,
+        "meets_sensory_complexity_target": true
+      }
+    },
+    {
+      "name": "DESSERT_c2",
+      "candidate": {
+        "id": "meal_slot_dessert_c2",
+        "slot": "DESSERT",
+        "component_ids": [
+          "comp_quraish_whipped"
+        ],
+        "primary_protein": "quraish",
+        "flavor_profile": "cinnamon_vanilla",
+        "texture_class": "whipped_creamy",
+        "temp_class": "COLD",
+        "sensory_contrasts_count": 2,
+        "assembly_min": 4,
+        "dish_count": 1,
+        "no_chop_eligible": true
+      },
+      "day_index": 1,
+      "history": [
+        {
+          "day_index": 0,
+          "slot": "DESSERT",
+          "meal_id": "meal_slot_dessert_c2",
+          "flavor_profile": "cinnamon_vanilla",
+          "texture_class": "whipped_creamy",
+          "temp_class": "COLD",
+          "primary_protein": "quraish"
+        }
+      ],
+      "expected": {
+        "meal_id": "meal_slot_dessert_c2",
+        "day_index": 1,
+        "slot": "DESSERT",
+        "alpha_m": 0.5,
+        "raw_penalty": 0.8515484736292775,
+        "sensory_bonus": 0.0,
+        "total_penalty": 0.8515484736292775,
+        "feature_contributions": {
+          "recipe_id": 0.4093653765389909,
+          "flavor_profile": 0.2513700172633647,
+          "texture_class": 0.0898479958307036,
+          "primary_protein": 0.064177139879074,
+          "temp_class": 0.036787944117144235
+        },
+        "cooldown_violations": [],
+        "blocked": false,
+        "meets_sensory_complexity_target": false
+      }
+    },
+    {
+      "name": "DESSERT_c3",
+      "candidate": {
+        "id": "meal_slot_dessert_c3",
+        "slot": "DESSERT",
+        "component_ids": [
+          "comp_quraish_whipped"
+        ],
+        "primary_protein": "quraish",
+        "flavor_profile": "cinnamon_vanilla",
+        "texture_class": "whipped_creamy",
+        "temp_class": "COLD",
+        "sensory_contrasts_count": 3,
+        "assembly_min": 4,
+        "dish_count": 1,
+        "no_chop_eligible": true
+      },
+      "day_index": 1,
+      "history": [
+        {
+          "day_index": 0,
+          "slot": "DESSERT",
+          "meal_id": "meal_slot_dessert_c3",
+          "flavor_profile": "cinnamon_vanilla",
+          "texture_class": "whipped_creamy",
+          "temp_class": "COLD",
+          "primary_protein": "quraish"
+        }
+      ],
+      "expected": {
+        "meal_id": "meal_slot_dessert_c3",
+        "day_index": 1,
+        "slot": "DESSERT",
+        "alpha_m": 0.5,
+        "raw_penalty": 0.8515484736292775,
+        "sensory_bonus": -0.15,
+        "total_penalty": 0.7015484736292775,
+        "feature_contributions": {
+          "recipe_id": 0.4093653765389909,
+          "flavor_profile": 0.2513700172633647,
+          "texture_class": 0.0898479958307036,
+          "primary_protein": 0.064177139879074,
+          "temp_class": 0.036787944117144235
+        },
+        "cooldown_violations": [],
+        "blocked": false,
+        "meets_sensory_complexity_target": true
+      }
+    },
+    {
+      "name": "LUNCH_c2",
+      "candidate": {
+        "id": "meal_slot_lunch_c2",
+        "slot": "LUNCH",
+        "component_ids": [
+          "comp_quraish_whipped"
+        ],
+        "primary_protein": "quraish",
+        "flavor_profile": "cinnamon_vanilla",
+        "texture_class": "whipped_creamy",
+        "temp_class": "COLD",
+        "sensory_contrasts_count": 2,
+        "assembly_min": 4,
+        "dish_count": 1,
+        "no_chop_eligible": true
+      },
+      "day_index": 1,
+      "history": [
+        {
+          "day_index": 0,
+          "slot": "LUNCH",
+          "meal_id": "meal_slot_lunch_c2",
+          "flavor_profile": "cinnamon_vanilla",
+          "texture_class": "whipped_creamy",
+          "temp_class": "COLD",
+          "primary_protein": "quraish"
+        }
+      ],
+      "expected": {
+        "meal_id": "meal_slot_lunch_c2",
+        "day_index": 1,
+        "slot": "LUNCH",
+        "alpha_m": 0.85,
+        "raw_penalty": 1.4476324051697715,
+        "sensory_bonus": 0.0,
+        "total_penalty": 1.4476324051697715,
+        "feature_contributions": {
+          "recipe_id": 0.6959211401162845,
+          "flavor_profile": 0.42732902934772005,
+          "texture_class": 0.1527415929121961,
+          "primary_protein": 0.1091011377944258,
+          "temp_class": 0.0625395049991452
+        },
+        "cooldown_violations": [
+          {
+            "type": "FLAVOR_CONSECUTIVE_REPEAT",
+            "meal_id": "meal_slot_lunch_c2",
+            "flavor_profile": "cinnamon_vanilla",
+            "conflicting_day_index": 0,
+            "conflicting_slot": "LUNCH",
+            "days_since": 1,
+            "min_required_gap_days": 2
+          }
+        ],
+        "blocked": true,
+        "meets_sensory_complexity_target": false
+      }
+    },
+    {
+      "name": "LUNCH_c3",
+      "candidate": {
+        "id": "meal_slot_lunch_c3",
+        "slot": "LUNCH",
+        "component_ids": [
+          "comp_quraish_whipped"
+        ],
+        "primary_protein": "quraish",
+        "flavor_profile": "cinnamon_vanilla",
+        "texture_class": "whipped_creamy",
+        "temp_class": "COLD",
+        "sensory_contrasts_count": 3,
+        "assembly_min": 4,
+        "dish_count": 1,
+        "no_chop_eligible": true
+      },
+      "day_index": 1,
+      "history": [
+        {
+          "day_index": 0,
+          "slot": "LUNCH",
+          "meal_id": "meal_slot_lunch_c3",
+          "flavor_profile": "cinnamon_vanilla",
+          "texture_class": "whipped_creamy",
+          "temp_class": "COLD",
+          "primary_protein": "quraish"
+        }
+      ],
+      "expected": {
+        "meal_id": "meal_slot_lunch_c3",
+        "day_index": 1,
+        "slot": "LUNCH",
+        "alpha_m": 0.85,
+        "raw_penalty": 1.4476324051697715,
+        "sensory_bonus": -0.15,
+        "total_penalty": 1.2976324051697716,
+        "feature_contributions": {
+          "recipe_id": 0.6959211401162845,
+          "flavor_profile": 0.42732902934772005,
+          "texture_class": 0.1527415929121961,
+          "primary_protein": 0.1091011377944258,
+          "temp_class": 0.0625395049991452
+        },
+        "cooldown_violations": [
+          {
+            "type": "FLAVOR_CONSECUTIVE_REPEAT",
+            "meal_id": "meal_slot_lunch_c3",
+            "flavor_profile": "cinnamon_vanilla",
+            "conflicting_day_index": 0,
+            "conflicting_slot": "LUNCH",
+            "days_since": 1,
+            "min_required_gap_days": 2
+          }
+        ],
+        "blocked": true,
+        "meets_sensory_complexity_target": true
+      }
+    },
+    {
+      "name": "DINNER_c2",
+      "candidate": {
+        "id": "meal_slot_dinner_c2",
+        "slot": "DINNER",
+        "component_ids": [
+          "comp_quraish_whipped"
+        ],
+        "primary_protein": "quraish",
+        "flavor_profile": "cinnamon_vanilla",
+        "texture_class": "whipped_creamy",
+        "temp_class": "COLD",
+        "sensory_contrasts_count": 2,
+        "assembly_min": 4,
+        "dish_count": 1,
+        "no_chop_eligible": true
+      },
+      "day_index": 1,
+      "history": [
+        {
+          "day_index": 0,
+          "slot": "DINNER",
+          "meal_id": "meal_slot_dinner_c2",
+          "flavor_profile": "cinnamon_vanilla",
+          "texture_class": "whipped_creamy",
+          "temp_class": "COLD",
+          "primary_protein": "quraish"
+        }
+      ],
+      "expected": {
+        "meal_id": "meal_slot_dinner_c2",
+        "day_index": 1,
+        "slot": "DINNER",
+        "alpha_m": 1.0,
+        "raw_penalty": 1.703096947258555,
+        "sensory_bonus": 0.0,
+        "total_penalty": 1.703096947258555,
+        "feature_contributions": {
+          "recipe_id": 0.8187307530779818,
+          "flavor_profile": 0.5027400345267294,
+          "texture_class": 0.1796959916614072,
+          "primary_protein": 0.128354279758148,
+          "temp_class": 0.07357588823428847
+        },
+        "cooldown_violations": [
+          {
+            "type": "DINNER_EXACT_REPEAT",
+            "meal_id": "meal_slot_dinner_c2",
+            "conflicting_day_index": 0,
+            "conflicting_slot": "DINNER",
+            "days_since": 1,
+            "min_required_gap_days": 10
+          },
+          {
+            "type": "FLAVOR_CONSECUTIVE_REPEAT",
+            "meal_id": "meal_slot_dinner_c2",
+            "flavor_profile": "cinnamon_vanilla",
+            "conflicting_day_index": 0,
+            "conflicting_slot": "DINNER",
+            "days_since": 1,
+            "min_required_gap_days": 2
+          }
+        ],
+        "blocked": true,
+        "meets_sensory_complexity_target": false
+      }
+    },
+    {
+      "name": "DINNER_c3",
+      "candidate": {
+        "id": "meal_slot_dinner_c3",
+        "slot": "DINNER",
+        "component_ids": [
+          "comp_quraish_whipped"
+        ],
+        "primary_protein": "quraish",
+        "flavor_profile": "cinnamon_vanilla",
+        "texture_class": "whipped_creamy",
+        "temp_class": "COLD",
+        "sensory_contrasts_count": 3,
+        "assembly_min": 4,
+        "dish_count": 1,
+        "no_chop_eligible": true
+      },
+      "day_index": 1,
+      "history": [
+        {
+          "day_index": 0,
+          "slot": "DINNER",
+          "meal_id": "meal_slot_dinner_c3",
+          "flavor_profile": "cinnamon_vanilla",
+          "texture_class": "whipped_creamy",
+          "temp_class": "COLD",
+          "primary_protein": "quraish"
+        }
+      ],
+      "expected": {
+        "meal_id": "meal_slot_dinner_c3",
+        "day_index": 1,
+        "slot": "DINNER",
+        "alpha_m": 1.0,
+        "raw_penalty": 1.703096947258555,
+        "sensory_bonus": -0.15,
+        "total_penalty": 1.5530969472585552,
+        "feature_contributions": {
+          "recipe_id": 0.8187307530779818,
+          "flavor_profile": 0.5027400345267294,
+          "texture_class": 0.1796959916614072,
+          "primary_protein": 0.128354279758148,
+          "temp_class": 0.07357588823428847
+        },
+        "cooldown_violations": [
+          {
+            "type": "DINNER_EXACT_REPEAT",
+            "meal_id": "meal_slot_dinner_c3",
+            "conflicting_day_index": 0,
+            "conflicting_slot": "DINNER",
+            "days_since": 1,
+            "min_required_gap_days": 10
+          },
+          {
+            "type": "FLAVOR_CONSECUTIVE_REPEAT",
+            "meal_id": "meal_slot_dinner_c3",
+            "flavor_profile": "cinnamon_vanilla",
+            "conflicting_day_index": 0,
+            "conflicting_slot": "DINNER",
+            "days_since": 1,
+            "min_required_gap_days": 2
+          }
+        ],
+        "blocked": true,
+        "meets_sensory_complexity_target": true
+      }
+    }
+  ],
+  "cooldown_and_window_cases": [
+    {
+      "name": "dinner_exact_repeat_day9_blocked",
+      "candidate": {
+        "id": "meal_anchor_baneh_pan",
+        "slot": "DINNER",
+        "component_ids": [
+          "comp_chicken_wave_a"
+        ],
+        "primary_protein": "chicken",
+        "flavor_profile": "lemon_oregano",
+        "texture_class": "seared_tender",
+        "temp_class": "HOT",
+        "sensory_contrasts_count": 3,
+        "assembly_min": 9,
+        "dish_count": 2,
+        "no_chop_eligible": false
+      },
+      "day_index": 9,
+      "history": [
+        {
+          "day_index": 0,
+          "slot": "DINNER",
+          "meal_id": "meal_anchor_baneh_pan",
+          "flavor_profile": "lemon_oregano",
+          "texture_class": "seared_tender",
+          "temp_class": "HOT",
+          "primary_protein": "chicken"
+        }
+      ],
+      "expected": {
+        "meal_id": "meal_anchor_baneh_pan",
+        "day_index": 9,
+        "slot": "DINNER",
+        "alpha_m": 1.0,
+        "raw_penalty": 0.18730361332387313,
+        "sensory_bonus": -0.15,
+        "total_penalty": 0.037303613323873136,
+        "feature_contributions": {
+          "recipe_id": 0.16529888822158653,
+          "flavor_profile": 0.02049279183546942,
+          "texture_class": 0.0008675632618332254,
+          "primary_protein": 0.0006196880441665896,
+          "temp_class": 2.4681960817335914e-05
+        },
+        "cooldown_violations": [
+          {
+            "type": "DINNER_EXACT_REPEAT",
+            "meal_id": "meal_anchor_baneh_pan",
+            "conflicting_day_index": 0,
+            "conflicting_slot": "DINNER",
+            "days_since": 9,
+            "min_required_gap_days": 10
+          }
+        ],
+        "blocked": true,
+        "meets_sensory_complexity_target": true
+      }
+    },
+    {
+      "name": "dinner_exact_repeat_day10_allowed",
+      "candidate": {
+        "id": "meal_anchor_baneh_pan",
+        "slot": "DINNER",
+        "component_ids": [
+          "comp_chicken_wave_a"
+        ],
+        "primary_protein": "chicken",
+        "flavor_profile": "lemon_oregano",
+        "texture_class": "seared_tender",
+        "temp_class": "HOT",
+        "sensory_contrasts_count": 3,
+        "assembly_min": 9,
+        "dish_count": 2,
+        "no_chop_eligible": false
+      },
+      "day_index": 10,
+      "history": [
+        {
+          "day_index": 0,
+          "slot": "DINNER",
+          "meal_id": "meal_anchor_baneh_pan",
+          "flavor_profile": "lemon_oregano",
+          "texture_class": "seared_tender",
+          "temp_class": "HOT",
+          "primary_protein": "chicken"
+        }
+      ],
+      "expected": {
+        "meal_id": "meal_anchor_baneh_pan",
+        "day_index": 10,
+        "slot": "DINNER",
+        "alpha_m": 1.0,
+        "raw_penalty": 0.14984467266991974,
+        "sensory_bonus": -0.15,
+        "total_penalty": -0.00015532733008025157,
+        "feature_contributions": {
+          "recipe_id": 0.1353352832366127,
+          "flavor_profile": 0.013736729166550634,
+          "texture_class": 0.0004454218304689327,
+          "primary_protein": 0.00031815845033495197,
+          "temp_class": 9.07998595249697e-06
+        },
+        "cooldown_violations": [],
+        "blocked": false,
+        "meets_sensory_complexity_target": true
+      }
+    },
+    {
+      "name": "decay_window_d14_included",
+      "candidate": {
+        "id": "meal_anchor_baneh_pan",
+        "slot": "DINNER",
+        "component_ids": [
+          "comp_chicken_wave_a"
+        ],
+        "primary_protein": "chicken",
+        "flavor_profile": "lemon_oregano",
+        "texture_class": "seared_tender",
+        "temp_class": "HOT",
+        "sensory_contrasts_count": 3,
+        "assembly_min": 9,
+        "dish_count": 2,
+        "no_chop_eligible": false
+      },
+      "day_index": 14,
+      "history": [
+        {
+          "day_index": 0,
+          "slot": "DINNER",
+          "meal_id": "meal_anchor_baneh_pan",
+          "flavor_profile": "lemon_oregano",
+          "texture_class": "seared_tender",
+          "temp_class": "HOT",
+          "primary_protein": "chicken"
+        }
+      ],
+      "expected": {
+        "meal_id": "meal_anchor_baneh_pan",
+        "day_index": 14,
+        "slot": "DINNER",
+        "alpha_m": 1.0,
+        "raw_penalty": 0.06363668291151993,
+        "sensory_bonus": -0.15,
+        "total_penalty": -0.08636331708848007,
+        "feature_contributions": {
+          "recipe_id": 0.06081006262521797,
+          "flavor_profile": 0.0027733977873621992,
+          "texture_class": 3.094944603095905e-05,
+          "primary_protein": 2.2106747164970754e-05,
+          "temp_class": 1.663057438207136e-07
+        },
+        "cooldown_violations": [],
+        "blocked": false,
+        "meets_sensory_complexity_target": true
+      }
+    },
+    {
+      "name": "decay_window_d15_excluded",
+      "candidate": {
+        "id": "meal_anchor_baneh_pan",
+        "slot": "DINNER",
+        "component_ids": [
+          "comp_chicken_wave_a"
+        ],
+        "primary_protein": "chicken",
+        "flavor_profile": "lemon_oregano",
+        "texture_class": "seared_tender",
+        "temp_class": "HOT",
+        "sensory_contrasts_count": 3,
+        "assembly_min": 9,
+        "dish_count": 2,
+        "no_chop_eligible": false
+      },
+      "day_index": 15,
+      "history": [
+        {
+          "day_index": 0,
+          "slot": "DINNER",
+          "meal_id": "meal_anchor_baneh_pan",
+          "flavor_profile": "lemon_oregano",
+          "texture_class": "seared_tender",
+          "temp_class": "HOT",
+          "primary_protein": "chicken"
+        }
+      ],
+      "expected": {
+        "meal_id": "meal_anchor_baneh_pan",
+        "day_index": 15,
+        "slot": "DINNER",
+        "alpha_m": 1.0,
+        "raw_penalty": 0.0,
+        "sensory_bonus": -0.15,
+        "total_penalty": -0.15,
+        "feature_contributions": {
+          "recipe_id": 0.0,
+          "flavor_profile": 0.0,
+          "texture_class": 0.0,
+          "primary_protein": 0.0,
+          "temp_class": 0.0
+        },
+        "cooldown_violations": [],
+        "blocked": false,
+        "meets_sensory_complexity_target": true
+      }
+    },
+    {
+      "name": "cross_slot_same_day_lunch_to_dinner_blocked",
+      "candidate": {
+        "id": "meal_shawarma_dinner_bowl",
+        "slot": "DINNER",
+        "component_ids": [
+          "comp_quraish_whipped"
+        ],
+        "primary_protein": "quraish",
+        "flavor_profile": "Shawarma_Garlic",
+        "texture_class": "cool_salad",
+        "temp_class": "COLD",
+        "sensory_contrasts_count": 3,
+        "assembly_min": 5,
+        "dish_count": 1,
+        "no_chop_eligible": true
+      },
+      "day_index": 4,
+      "history": [
+        {
+          "day_index": 4,
+          "slot": "LUNCH",
+          "meal_id": "meal_shawarma_lunch",
+          "flavor_profile": "shawarma_garlic",
+          "texture_class": "crunchy_wrap",
+          "temp_class": "WARM",
+          "primary_protein": "chicken"
+        }
+      ],
+      "expected": {
+        "meal_id": "meal_shawarma_dinner_bowl",
+        "day_index": 4,
+        "slot": "DINNER",
+        "alpha_m": 1.0,
+        "raw_penalty": 0.0,
+        "sensory_bonus": -0.15,
+        "total_penalty": -0.15,
+        "feature_contributions": {
+          "recipe_id": 0.0,
+          "flavor_profile": 0.0,
+          "texture_class": 0.0,
+          "primary_protein": 0.0,
+          "temp_class": 0.0
+        },
+        "cooldown_violations": [
+          {
+            "type": "FLAVOR_CONSECUTIVE_REPEAT",
+            "meal_id": "meal_shawarma_dinner_bowl",
+            "flavor_profile": "Shawarma_Garlic",
+            "conflicting_day_index": 4,
+            "conflicting_slot": "LUNCH",
+            "days_since": 0,
+            "min_required_gap_days": 2
+          }
+        ],
+        "blocked": true,
+        "meets_sensory_complexity_target": true
+      }
+    },
+    {
+      "name": "cross_slot_next_day_lunch_to_dinner_blocked",
+      "candidate": {
+        "id": "meal_shawarma_dinner_bowl",
+        "slot": "DINNER",
+        "component_ids": [
+          "comp_quraish_whipped"
+        ],
+        "primary_protein": "quraish",
+        "flavor_profile": "Shawarma_Garlic",
+        "texture_class": "cool_salad",
+        "temp_class": "COLD",
+        "sensory_contrasts_count": 3,
+        "assembly_min": 5,
+        "dish_count": 1,
+        "no_chop_eligible": true
+      },
+      "day_index": 5,
+      "history": [
+        {
+          "day_index": 4,
+          "slot": "LUNCH",
+          "meal_id": "meal_shawarma_lunch",
+          "flavor_profile": "shawarma_garlic",
+          "texture_class": "crunchy_wrap",
+          "temp_class": "WARM",
+          "primary_protein": "chicken"
+        }
+      ],
+      "expected": {
+        "meal_id": "meal_shawarma_dinner_bowl",
+        "day_index": 5,
+        "slot": "DINNER",
+        "alpha_m": 1.0,
+        "raw_penalty": 0.0,
+        "sensory_bonus": -0.15,
+        "total_penalty": -0.15,
+        "feature_contributions": {
+          "recipe_id": 0.0,
+          "flavor_profile": 0.0,
+          "texture_class": 0.0,
+          "primary_protein": 0.0,
+          "temp_class": 0.0
+        },
+        "cooldown_violations": [
+          {
+            "type": "FLAVOR_CONSECUTIVE_REPEAT",
+            "meal_id": "meal_shawarma_dinner_bowl",
+            "flavor_profile": "Shawarma_Garlic",
+            "conflicting_day_index": 4,
+            "conflicting_slot": "LUNCH",
+            "days_since": 1,
+            "min_required_gap_days": 2
+          }
+        ],
+        "blocked": true,
+        "meets_sensory_complexity_target": true
+      }
+    },
+    {
+      "name": "cross_slot_day_plus2_dinner_allowed",
+      "candidate": {
+        "id": "meal_shawarma_dinner_bowl",
+        "slot": "DINNER",
+        "component_ids": [
+          "comp_quraish_whipped"
+        ],
+        "primary_protein": "quraish",
+        "flavor_profile": "Shawarma_Garlic",
+        "texture_class": "cool_salad",
+        "temp_class": "COLD",
+        "sensory_contrasts_count": 3,
+        "assembly_min": 5,
+        "dish_count": 1,
+        "no_chop_eligible": true
+      },
+      "day_index": 6,
+      "history": [
+        {
+          "day_index": 4,
+          "slot": "LUNCH",
+          "meal_id": "meal_shawarma_lunch",
+          "flavor_profile": "shawarma_garlic",
+          "texture_class": "crunchy_wrap",
+          "temp_class": "WARM",
+          "primary_protein": "chicken"
+        }
+      ],
+      "expected": {
+        "meal_id": "meal_shawarma_dinner_bowl",
+        "day_index": 6,
+        "slot": "DINNER",
+        "alpha_m": 1.0,
+        "raw_penalty": 0.0,
+        "sensory_bonus": -0.15,
+        "total_penalty": -0.15,
+        "feature_contributions": {
+          "recipe_id": 0.0,
+          "flavor_profile": 0.0,
+          "texture_class": 0.0,
+          "primary_protein": 0.0,
+          "temp_class": 0.0
+        },
+        "cooldown_violations": [],
+        "blocked": false,
+        "meets_sensory_complexity_target": true
+      }
+    },
+    {
+      "name": "dessert_ignores_savory_flavor_cooldown",
+      "candidate": {
+        "id": "meal_spiced_cocoa_dessert",
+        "slot": "DESSERT",
+        "component_ids": [
+          "comp_quraish_whipped"
+        ],
+        "primary_protein": "quraish",
+        "flavor_profile": "shawarma_garlic",
+        "texture_class": "mousse",
+        "temp_class": "COLD",
+        "sensory_contrasts_count": 3,
+        "assembly_min": 4,
+        "dish_count": 1,
+        "no_chop_eligible": true
+      },
+      "day_index": 5,
+      "history": [
+        {
+          "day_index": 4,
+          "slot": "LUNCH",
+          "meal_id": "meal_shawarma_lunch",
+          "flavor_profile": "shawarma_garlic",
+          "texture_class": "crunchy_wrap",
+          "temp_class": "WARM",
+          "primary_protein": "chicken"
+        }
+      ],
+      "expected": {
+        "meal_id": "meal_spiced_cocoa_dessert",
+        "day_index": 5,
+        "slot": "DESSERT",
+        "alpha_m": 0.5,
+        "raw_penalty": 0.0,
+        "sensory_bonus": -0.15,
+        "total_penalty": -0.15,
+        "feature_contributions": {
+          "recipe_id": 0.0,
+          "flavor_profile": 0.0,
+          "texture_class": 0.0,
+          "primary_protein": 0.0,
+          "temp_class": 0.0
+        },
+        "cooldown_violations": [],
+        "blocked": false,
+        "meets_sensory_complexity_target": true
+      }
+    }
+  ],
+  "protein_resolution_cases": [
+    {
+      "name": "protein_free_null_does_not_match_null",
+      "candidate": {
+        "id": "meal_grain_salad_2",
+        "slot": "DINNER",
+        "component_ids": [
+          "comp_rice_basmati"
+        ],
+        "flavor_profile": "tomato_sumac",
+        "texture_class": "crunchy",
+        "temp_class": "WARM",
+        "sensory_contrasts_count": 3,
+        "assembly_min": 6,
+        "dish_count": 1,
+        "no_chop_eligible": true
+      },
+      "day_index": 1,
+      "history": [
+        {
+          "day_index": 0,
+          "slot": "DINNER",
+          "meal_id": "meal_grain_salad_1",
+          "flavor_profile": "mint_lemon",
+          "texture_class": "fluffy",
+          "temp_class": "COLD"
+        }
+      ],
+      "expected": {
+        "meal_id": "meal_grain_salad_2",
+        "day_index": 1,
+        "slot": "DINNER",
+        "alpha_m": 1.0,
+        "raw_penalty": 0.0,
+        "sensory_bonus": -0.15,
+        "total_penalty": -0.15,
+        "feature_contributions": {
+          "recipe_id": 0.0,
+          "flavor_profile": 0.0,
+          "texture_class": 0.0,
+          "primary_protein": 0.0,
+          "temp_class": 0.0
+        },
+        "cooldown_violations": [],
+        "blocked": false,
+        "meets_sensory_complexity_target": true
+      }
+    },
+    {
+      "name": "component_id_fallback_when_primary_protein_omitted",
+      "candidate": {
+        "id": "meal_foul_2",
+        "slot": "DINNER",
+        "component_ids": [
+          "comp_foul_pot"
+        ],
+        "flavor_profile": "tahini_garlic",
+        "texture_class": "crispy_bowl",
+        "temp_class": "WARM",
+        "sensory_contrasts_count": 3,
+        "assembly_min": 5,
+        "dish_count": 1,
+        "no_chop_eligible": true
+      },
+      "day_index": 1,
+      "history": [
+        {
+          "day_index": 0,
+          "slot": "DINNER",
+          "meal_id": "meal_foul_1",
+          "flavor_profile": "cumin_lemon",
+          "texture_class": "creamy",
+          "temp_class": "HOT",
+          "primary_protein": "comp_foul_pot"
+        }
+      ],
+      "expected": {
+        "meal_id": "meal_foul_2",
+        "day_index": 1,
+        "slot": "DINNER",
+        "alpha_m": 1.0,
+        "raw_penalty": 0.128354279758148,
+        "sensory_bonus": -0.15,
+        "total_penalty": -0.02164572024185199,
+        "feature_contributions": {
+          "recipe_id": 0.0,
+          "flavor_profile": 0.0,
+          "texture_class": 0.0,
+          "primary_protein": 0.128354279758148,
+          "temp_class": 0.0
+        },
+        "cooldown_violations": [],
+        "blocked": false,
+        "meets_sensory_complexity_target": true
+      }
+    }
+  ],
+  "ranking_case": {
+    "candidates": [
+      {
+        "id": "meal_rank_z_blocked_flavor",
+        "slot": "DINNER",
+        "component_ids": [
+          "comp_quraish_whipped"
+        ],
+        "primary_protein": "quraish",
+        "flavor_profile": "shawarma_garlic",
+        "texture_class": "new_tex",
+        "temp_class": "COLD",
+        "sensory_contrasts_count": 3,
+        "assembly_min": 5,
+        "dish_count": 1,
+        "no_chop_eligible": true
+      },
+      {
+        "id": "meal_rank_a_fresh_low_contrast",
+        "slot": "DINNER",
+        "component_ids": [
+          "comp_eggs_boiled"
+        ],
+        "primary_protein": "eggs",
+        "flavor_profile": "dill_mustard",
+        "texture_class": "soft",
+        "temp_class": "COLD",
+        "sensory_contrasts_count": 2,
+        "assembly_min": 5,
+        "dish_count": 1,
+        "no_chop_eligible": true
+      },
+      {
+        "id": "meal_rank_b_fresh_high_contrast",
+        "slot": "DINNER",
+        "component_ids": [
+          "comp_eggs_boiled"
+        ],
+        "primary_protein": "eggs",
+        "flavor_profile": "sumac_sesame",
+        "texture_class": "crisp_soft",
+        "temp_class": "WARM",
+        "sensory_contrasts_count": 4,
+        "assembly_min": 5,
+        "dish_count": 1,
+        "no_chop_eligible": true
+      },
+      {
+        "id": "meal_rank_c_protein_repeat_high_contrast",
+        "slot": "DINNER",
+        "component_ids": [
+          "comp_chicken_wave_a"
+        ],
+        "flavor_profile": "citrus_pepper",
+        "texture_class": "cool_crisp",
+        "temp_class": "COLD",
+        "sensory_contrasts_count": 3,
+        "assembly_min": 6,
+        "dish_count": 2,
+        "no_chop_eligible": false
+      }
+    ],
+    "day_index": 1,
+    "history": [
+      {
+        "day_index": 0,
+        "slot": "DINNER",
+        "meal_id": "meal_cp_shawarma_warm_wrap",
+        "flavor_profile": "shawarma_garlic",
+        "texture_class": "crisp_toasted_wrap",
+        "temp_class": "HOT",
+        "primary_protein": "chicken"
+      }
+    ],
+    "expected_order": [
+      "meal_rank_b_fresh_high_contrast",
+      "meal_rank_c_protein_repeat_high_contrast",
+      "meal_rank_a_fresh_low_contrast",
+      "meal_rank_z_blocked_flavor"
+    ],
+    "expected_evaluations": [
+      {
+        "meal_id": "meal_rank_b_fresh_high_contrast",
+        "day_index": 1,
+        "slot": "DINNER",
+        "alpha_m": 1.0,
+        "raw_penalty": 0.0,
+        "sensory_bonus": -0.15,
+        "total_penalty": -0.15,
+        "feature_contributions": {
+          "recipe_id": 0.0,
+          "flavor_profile": 0.0,
+          "texture_class": 0.0,
+          "primary_protein": 0.0,
+          "temp_class": 0.0
+        },
+        "cooldown_violations": [],
+        "blocked": false,
+        "meets_sensory_complexity_target": true
+      },
+      {
+        "meal_id": "meal_rank_c_protein_repeat_high_contrast",
+        "day_index": 1,
+        "slot": "DINNER",
+        "alpha_m": 1.0,
+        "raw_penalty": 0.128354279758148,
+        "sensory_bonus": -0.15,
+        "total_penalty": -0.02164572024185199,
+        "feature_contributions": {
+          "recipe_id": 0.0,
+          "flavor_profile": 0.0,
+          "texture_class": 0.0,
+          "primary_protein": 0.128354279758148,
+          "temp_class": 0.0
+        },
+        "cooldown_violations": [],
+        "blocked": false,
+        "meets_sensory_complexity_target": true
+      },
+      {
+        "meal_id": "meal_rank_a_fresh_low_contrast",
+        "day_index": 1,
+        "slot": "DINNER",
+        "alpha_m": 1.0,
+        "raw_penalty": 0.0,
+        "sensory_bonus": 0.0,
+        "total_penalty": 0.0,
+        "feature_contributions": {
+          "recipe_id": 0.0,
+          "flavor_profile": 0.0,
+          "texture_class": 0.0,
+          "primary_protein": 0.0,
+          "temp_class": 0.0
+        },
+        "cooldown_violations": [],
+        "blocked": false,
+        "meets_sensory_complexity_target": false
+      },
+      {
+        "meal_id": "meal_rank_z_blocked_flavor",
+        "day_index": 1,
+        "slot": "DINNER",
+        "alpha_m": 1.0,
+        "raw_penalty": 0.5027400345267294,
+        "sensory_bonus": -0.15,
+        "total_penalty": 0.3527400345267294,
+        "feature_contributions": {
+          "recipe_id": 0.0,
+          "flavor_profile": 0.5027400345267294,
+          "texture_class": 0.0,
+          "primary_protein": 0.0,
+          "temp_class": 0.0
+        },
+        "cooldown_violations": [
+          {
+            "type": "FLAVOR_CONSECUTIVE_REPEAT",
+            "meal_id": "meal_rank_z_blocked_flavor",
+            "flavor_profile": "shawarma_garlic",
+            "conflicting_day_index": 0,
+            "conflicting_slot": "DINNER",
+            "days_since": 1,
+            "min_required_gap_days": 2
+          }
+        ],
+        "blocked": true,
+        "meets_sensory_complexity_target": true
+      }
+    ]
+  }
+}
