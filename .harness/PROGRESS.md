@@ -1,5 +1,14 @@
 # Kitchen OS — Session Handoff Log
 
+### 2026-11-28 Slice SLICE-07 — COMPLETED
+
+- **Commit(s):** `041c594` (Stage 1 tokens/specs/scaffold), `34e7c25` (RED token/DOM/Playwright tests), `9517885` + `87e7758` + `6017a09` + `bf51fd6` (GREEN + multi-line linter & boundary fixes merged to `main`)
+- **Verified Commands:** `bash .harness/init.sh` (exit 0, `121/121` Vitest tests across 14 files), `pnpm --filter ui-app lint` (ESLint + 18-file token lint), `pnpm --filter ui-app test` (`13/13` passed across `token-linter.test.ts` [5], `primitives.test.tsx` [5], `boundary-edges.test.tsx` [3]), `pnpm --filter ui-app build` (exit 0), `pnpm --filter ui-app test:visual src/components/primitives.spec.ts` (`5/5` passed at `390x844` & `1280x800` EN/AR)
+- **Files Touched:** `.claude/rules/ui-app.md`, `eslint.config.mjs`, `package.json`, `pnpm-lock.yaml`, `specs/SLICE-07/{SPEC,PLAN}.md`, `packages/ui-app/{.gitignore,index.html,package.json,playwright.config.ts,tsconfig.json,vite.config.ts,vitest.config.ts}`, `packages/ui-app/design/{tokens.json,LAYOUT_SPECS.md}`, `packages/ui-app/scripts/{compile-tokens,lint-tokens}.mjs`, `packages/ui-app/src/{App*,main.tsx,scripts-types.d.ts,styles/*,components/*}`
+- **Key Decisions / Gotchas:** Installed React 19 + Vite 8 + `@playwright/test@1.65.1` (reusing cached `chromium-1255`) + self-hosted `@fontsource-variable/*` offline fonts (zero `vite-plugin-pwa`, deferred to `SLICE-10`); compiled CSS emits to `src/styles/tokens.css` (not `generated/`) to stay compatible with `guard-immutable.sh`; Vitest excludes `*.spec.ts` so `init.sh`/`stop-verify.sh` don't run Playwright in Vitest; fixed Arabic cursive glyph breaking by avoiding monospace font on Arabic text runs and multi-line CSS continuation scanning in `lint-tokens.mjs`; `spec-auditor` (`df44bdb3` -> 2 Majors, `6a3ea308` -> `AUDIT PASSED`).
+- **Dead Ends (Do Not Retry):** Do NOT apply `--font-family-mono` to Arabic labels (`"بدون تسخين"` breaks cursive joining); do NOT emit `@fontsource` external CDN links or place mutable token outputs under `packages/*/generated/`.
+- **Next Exact Step:** `/clear`, inspect `.harness/feature_list.json` `SLICE-08` (Gear Locker Grid & What-If Unlock Drawer), reuse Stage 1 `LAYOUT_SPECS.md` & the 5 canonical primitives (`Card`, `MetricPill`, `ProgressBar`, `GearTile`, `Button`), and run `/plan` for `SLICE-08`.
+
 ### 2026-11-28 Slice SLICE-06 — COMPLETED
 
 - **Commit(s):** `d43e5c8` (Phase 0 SPEC/PLAN/oracle/scaffold), `bd8e134` (RED oracle/CLI tests), `c2f5d24` + `8bc7de5` (GREEN + audit fixes merged to `main`)

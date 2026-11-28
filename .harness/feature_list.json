@@ -96,7 +96,7 @@
       "Configure static token linter blocking raw hex colors and off-scale font/spacing literals",
       "Verify visual baselines at 390px and 1280px with disabled animations and loaded fonts"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "SLICE-08",
