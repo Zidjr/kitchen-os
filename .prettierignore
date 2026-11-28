@@ -1,0 +1,6 @@
+fixtures/
+node_modules/
+dist/
+coverage/
+*.pdf
+*.docx
