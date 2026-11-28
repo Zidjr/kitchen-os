@@ -1,4 +1,4 @@
-declare module "../../scripts/compile-tokens.mjs" {
+declare module "*compile-tokens.mjs" {
   export function compileTokensCss(tokensJson: unknown): string;
   export function loadAndCompileTokens(tokensPath?: string): {
     readonly tokensJson: unknown;
@@ -6,7 +6,7 @@ declare module "../../scripts/compile-tokens.mjs" {
   };
 }
 
-declare module "../../scripts/lint-tokens.mjs" {
+declare module "*lint-tokens.mjs" {
   export interface TokenLintIssue {
     readonly file: string;
     readonly line: number;

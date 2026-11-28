@@ -1,0 +1,78 @@
+.pill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  max-width: 100%;
+  padding-block: var(--space-1);
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-pill);
+  border: var(--border-width-hairline) solid transparent;
+  font-size: var(--font-size-xs);
+  line-height: var(--font-leading-snug);
+}
+
+.compact {
+  padding-block: var(--space-1);
+  padding-inline: var(--space-2);
+  gap: var(--space-1);
+}
+
+.valueGroup {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  font-family: var(--font-family-mono);
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.value {
+  letter-spacing: var(--font-tracking-normal);
+}
+
+.unit {
+  font-family: inherit;
+  font-weight: var(--font-weight-medium);
+}
+
+.label {
+  font-weight: var(--font-weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.toneNeutral {
+  background-color: var(--color-surface-inset);
+  border-color: var(--color-border-subtle);
+  color: var(--color-text-secondary);
+}
+
+.toneSage {
+  background-color: var(--color-accent-sage-bg);
+  border-color: var(--color-accent-sage);
+  color: var(--color-accent-sage);
+}
+
+.toneAmber {
+  background-color: var(--color-accent-amber-bg);
+  border-color: var(--color-accent-amber);
+  color: var(--color-accent-amber);
+}
+
+.toneTerracotta {
+  background-color: var(--color-accent-terracotta-bg);
+  border-color: var(--color-accent-terracotta);
+  color: var(--color-accent-terracotta);
+}
+
+.toneDessert {
+  background-color: var(--color-accent-dessert-bg);
+  border-color: var(--color-accent-dessert);
+  color: var(--color-accent-dessert);
+}
+
+.toneCobalt {
+  background-color: var(--color-accent-cobalt-bg);
+  border-color: var(--color-accent-cobalt);
+  color: var(--color-accent-cobalt);
+}

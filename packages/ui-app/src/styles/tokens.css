@@ -35,10 +35,13 @@
   --duration-normal: 200ms;
   --ease-linear: cubic-bezier(0, 0, 1, 1);
   --ease-tactile: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --font-family-arabic: "Cairo Variable", "Geeza Pro", "SF Arabic", "Source Sans 3 Variable", sans-serif;
-  --font-family-display: "Bricolage Grotesque Variable", "Cairo Variable", "Geeza Pro", "SF Arabic", sans-serif;
+  --font-family-arabic:
+    "Cairo Variable", "Geeza Pro", "SF Arabic", "Source Sans 3 Variable", sans-serif;
+  --font-family-display:
+    "Bricolage Grotesque Variable", "Cairo Variable", "Geeza Pro", "SF Arabic", sans-serif;
   --font-family-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", monospace;
-  --font-family-sans: "Source Sans 3 Variable", "Cairo Variable", "Geeza Pro", "SF Arabic", sans-serif;
+  --font-family-sans:
+    "Source Sans 3 Variable", "Cairo Variable", "Geeza Pro", "SF Arabic", sans-serif;
   --font-leading-normal: 1.5;
   --font-leading-relaxed: 1.65;
   --font-leading-snug: 1.35;
