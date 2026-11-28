@@ -55,4 +55,29 @@ export default tseslint.config(
       ],
     },
   },
+  {
+    files: ["packages/ingest-tools/src/**/*.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: [
+                "react",
+                "react-dom",
+                "dexie",
+                "ui-app",
+                "storage-local",
+                "*ui-app*",
+                "*storage-local*",
+              ],
+              message:
+                "packages/ingest-tools may only depend on packages/food-core and Node/Python CLI utilities.",
+            },
+          ],
+        },
+      ],
+    },
+  },
 );

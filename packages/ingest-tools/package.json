@@ -1,0 +1,18 @@
+{
+  "name": "ingest-tools",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src bin",
+    "test": "vitest run",
+    "validate:starter": "node ./bin/validate-bundle.mjs --input ./bundles/egypt-starter-bundle.json --check-weekly-plan --out ./bundles/egypt-starter-bundle.json"
+  },
+  "dependencies": {
+    "food-core": "workspace:*"
+  }
+}

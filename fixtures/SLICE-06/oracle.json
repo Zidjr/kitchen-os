@@ -1,0 +1,360 @@
+{
+  "slice_id": "SLICE-06",
+  "abs_tol": 1e-06,
+  "default_constrained_loadout_ids": [
+    "single_hotplate",
+    "deep_nonstick_pan",
+    "electric_chopper",
+    "hand_mixer",
+    "fridge_freezer"
+  ],
+  "equipment_catalog": [
+    {
+      "id": "single_hotplate",
+      "name": "Single Electric Hotplate",
+      "name_ar": "شعلة كهرباء واحدة",
+      "category": "HEAT",
+      "capabilities": [
+        "SEAR_SAUTE",
+        "BOIL_SIMMER"
+      ],
+      "heat_lanes": 1,
+      "est_price_egp": 900
+    },
+    {
+      "id": "deep_nonstick_pan",
+      "name": "Deep Non-Stick Pan with Lid",
+      "name_ar": "طاسة غويطة تيفال بغطاء",
+      "category": "VESSEL",
+      "capabilities": [
+        "DEEP_PAN",
+        "COVERED_SKILLET"
+      ],
+      "heat_lanes": 0,
+      "est_price_egp": 650
+    },
+    {
+      "id": "electric_chopper",
+      "name": "Electric Chopper",
+      "name_ar": "كبة كهرباء",
+      "category": "PREP",
+      "capabilities": [
+        "CHOP_MINCE",
+        "PUREE_SOFT"
+      ],
+      "heat_lanes": 0,
+      "est_price_egp": 1100
+    },
+    {
+      "id": "hand_mixer",
+      "name": "Hand Mixer",
+      "name_ar": "مضرب بيض كهربائي",
+      "category": "PREP",
+      "capabilities": [
+        "WHIP_EMULSIFY"
+      ],
+      "heat_lanes": 0,
+      "est_price_egp": 950
+    },
+    {
+      "id": "fridge_freezer",
+      "name": "Fridge + Freezer",
+      "name_ar": "ثلاجة وفريزر",
+      "category": "COLD",
+      "capabilities": [
+        "REFRIGERATION",
+        "FREEZER"
+      ],
+      "heat_lanes": 0,
+      "est_price_egp": 0
+    },
+    {
+      "id": "kettle",
+      "name": "Electric Kettle",
+      "name_ar": "كاتل مياه",
+      "category": "HEAT",
+      "capabilities": [
+        "BOIL_WATER_FAST"
+      ],
+      "heat_lanes": 1,
+      "est_price_egp": 650
+    },
+    {
+      "id": "air_fryer",
+      "name": "Air Fryer",
+      "name_ar": "إير فراير",
+      "category": "HEAT",
+      "capabilities": [
+        "DRY_CONVECTION",
+        "CRISP_AIR_FRY"
+      ],
+      "heat_lanes": 1,
+      "est_price_egp": 3200
+    },
+    {
+      "id": "oven",
+      "name": "Standard Oven",
+      "name_ar": "فرن تقليدي",
+      "category": "HEAT",
+      "capabilities": [
+        "OVEN_BAKE",
+        "BROIL"
+      ],
+      "heat_lanes": 1,
+      "est_price_egp": 7500
+    },
+    {
+      "id": "microwave",
+      "name": "Microwave",
+      "name_ar": "ميكروويف",
+      "category": "HEAT",
+      "capabilities": [
+        "MICROWAVE_REHEAT"
+      ],
+      "heat_lanes": 1,
+      "est_price_egp": 4200
+    }
+  ],
+  "forbidden_anti_feature_keys": [
+    "calorie_diary",
+    "manual_calories",
+    "barcode",
+    "pantry_grams",
+    "live_pantry",
+    "health_score",
+    "hp_loss",
+    "punitive_hp",
+    "leaderboard",
+    "public_leaderboard",
+    "retailer_checkout_token"
+  ],
+  "macro_checksum_cases": [
+    {
+      "id": "valid_tiramisu_267",
+      "protein_g": 31.32,
+      "carbs_g": 24.75,
+      "fat_g": 4.764,
+      "reported_kcal": 267.31,
+      "expected_kcal": 267.156,
+      "tolerance_ratio": 0.15,
+      "expected_ok": true
+    },
+    {
+      "id": "corrupted_pdf_glyph_digits",
+      "protein_g": 45.0,
+      "carbs_g": 35.0,
+      "fat_g": 4.0,
+      "reported_kcal": 660.0,
+      "expected_kcal": 356.0,
+      "tolerance_ratio": 0.15,
+      "expected_ok": false
+    }
+  ],
+  "cookbook_checks": {
+    "anabolic_pdf": {
+      "path": "The Anabolic Cookbook 2.0.pdf",
+      "toc_source": "outline",
+      "min_total_pages": 200,
+      "sample_recipe_page": 89,
+      "expected_title_substr": "Spicy Shredded Chicken on",
+      "expected_has_glyph_distortion": false
+    },
+    "fit_foodie_pdf": {
+      "path": "FIT FOODIE.pdf",
+      "toc_source": "heuristic_scan",
+      "total_pages": 71,
+      "sample_recipe_page": 19,
+      "expected_title_substr": "Korean Popcorn Chicken",
+      "expected_has_glyph_distortion": true
+    }
+  },
+  "expected_starter_bundle": {
+    "region": "EGYPT_NOV_2026",
+    "bundle_version": "1.0",
+    "ingredient_count": 14,
+    "component_count": 8,
+    "meal_count": 18,
+    "slot_counts": {
+      "BREAKFAST": 3,
+      "LUNCH": 5,
+      "DINNER": 7,
+      "DESSERT": 3
+    },
+    "locked_meal_count": 0,
+    "workaround_meal_ids": [
+      "meal_bf_skillet_oat_egg_flatcake",
+      "meal_dn_baneh_adas_warm_bowl",
+      "meal_dn_spicy_baneh_rice_cakes",
+      "meal_ln_baneh_lentil_yogurt_lunch"
+    ],
+    "compliant_dessert_ids": [
+      "meal_quraish_cinnamon_oat_parfait",
+      "meal_quraish_cocoa_protein_mousse",
+      "meal_quraish_espresso_tiramisu"
+    ],
+    "meal_economics": {
+      "meal_bf_quraish_egg_rice_cakes": {
+        "slot": "BREAKFAST",
+        "status": "UNLOCKED",
+        "effective_assembly_min": 4,
+        "protein_g": 29.25,
+        "fat_g": 14.721,
+        "kcal": 371.09,
+        "cost_egp": 26.339
+      },
+      "meal_bf_skillet_oat_egg_flatcake": {
+        "slot": "BREAKFAST",
+        "status": "WORKAROUND_UNLOCKED",
+        "effective_assembly_min": 7,
+        "protein_g": 27.015,
+        "fat_g": 13.595,
+        "kcal": 360.4,
+        "cost_egp": 31.684
+      },
+      "meal_bf_quraish_foul_cumin_plate": {
+        "slot": "BREAKFAST",
+        "status": "UNLOCKED",
+        "effective_assembly_min": 5,
+        "protein_g": 39.465,
+        "fat_g": 3.249,
+        "kcal": 458.51,
+        "cost_egp": 17.415
+      },
+      "meal_ln_tuna_rice_cakes_open": {
+        "slot": "LUNCH",
+        "status": "UNLOCKED",
+        "effective_assembly_min": 4,
+        "protein_g": 45.96,
+        "fat_g": 6.601,
+        "kcal": 366.29,
+        "cost_egp": 38.325
+      },
+      "meal_ln_foul_tahini_egg_bowl": {
+        "slot": "LUNCH",
+        "status": "UNLOCKED",
+        "effective_assembly_min": 5,
+        "protein_g": 49.095,
+        "fat_g": 15.2,
+        "kcal": 552.85,
+        "cost_egp": 26.339
+      },
+      "meal_ln_lentil_yogurt_egg_plate": {
+        "slot": "LUNCH",
+        "status": "UNLOCKED",
+        "effective_assembly_min": 6,
+        "protein_g": 36.6,
+        "fat_g": 11.995,
+        "kcal": 442.75,
+        "cost_egp": 30.909
+      },
+      "meal_ln_baneh_lentil_yogurt_lunch": {
+        "slot": "LUNCH",
+        "status": "WORKAROUND_UNLOCKED",
+        "effective_assembly_min": 7,
+        "protein_g": 60.0,
+        "fat_g": 6.655,
+        "kcal": 491.75,
+        "cost_egp": 56.475
+      },
+      "meal_ln_tuna_foul_citrus_lunch": {
+        "slot": "LUNCH",
+        "status": "UNLOCKED",
+        "effective_assembly_min": 5,
+        "protein_g": 61.215,
+        "fat_g": 4.999,
+        "kcal": 574.06,
+        "cost_egp": 47.765
+      },
+      "meal_dn_baneh_adas_warm_bowl": {
+        "slot": "DINNER",
+        "status": "WORKAROUND_UNLOCKED",
+        "effective_assembly_min": 7,
+        "protein_g": 66.12,
+        "fat_g": 9.26,
+        "kcal": 537.2,
+        "cost_egp": 50.545
+      },
+      "meal_dn_citrus_garlic_baneh_skillet": {
+        "slot": "DINNER",
+        "status": "UNLOCKED",
+        "effective_assembly_min": 6,
+        "protein_g": 60.315,
+        "fat_g": 7.029,
+        "kcal": 555.41,
+        "cost_egp": 58.73
+      },
+      "meal_dn_spicy_baneh_rice_cakes": {
+        "slot": "DINNER",
+        "status": "WORKAROUND_UNLOCKED",
+        "effective_assembly_min": 5,
+        "protein_g": 47.25,
+        "fat_g": 7.028,
+        "kcal": 409.47,
+        "cost_egp": 59.5
+      },
+      "meal_dn_foul_egg_shakshuka_pan": {
+        "slot": "DINNER",
+        "status": "UNLOCKED",
+        "effective_assembly_min": 5,
+        "protein_g": 42.975,
+        "fat_g": 12.595,
+        "kcal": 507.4,
+        "cost_egp": 32.269
+      },
+      "meal_dn_tuna_foul_tahini_plate": {
+        "slot": "DINNER",
+        "status": "UNLOCKED",
+        "effective_assembly_min": 4,
+        "protein_g": 65.895,
+        "fat_g": 7.1,
+        "kcal": 549.85,
+        "cost_egp": 38.505
+      },
+      "meal_dn_tuna_lentil_herb_bowl": {
+        "slot": "DINNER",
+        "status": "UNLOCKED",
+        "effective_assembly_min": 5,
+        "protein_g": 53.4,
+        "fat_g": 3.895,
+        "kcal": 439.75,
+        "cost_egp": 43.075
+      },
+      "meal_dn_eggs_quraish_no_chop_plate": {
+        "slot": "DINNER",
+        "status": "UNLOCKED",
+        "effective_assembly_min": 4,
+        "protein_g": 44.81,
+        "fat_g": 15.809,
+        "kcal": 419.86,
+        "cost_egp": 31.734
+      },
+      "meal_quraish_espresso_tiramisu": {
+        "slot": "DESSERT",
+        "status": "UNLOCKED",
+        "effective_assembly_min": 4,
+        "protein_g": 31.32,
+        "fat_g": 4.764,
+        "kcal": 267.31,
+        "cost_egp": 38.08
+      },
+      "meal_quraish_cocoa_protein_mousse": {
+        "slot": "DESSERT",
+        "status": "UNLOCKED",
+        "effective_assembly_min": 4,
+        "protein_g": 31.278,
+        "fat_g": 4.401,
+        "kcal": 209.54,
+        "cost_egp": 33.75
+      },
+      "meal_quraish_cinnamon_oat_parfait": {
+        "slot": "DESSERT",
+        "status": "UNLOCKED",
+        "effective_assembly_min": 4,
+        "protein_g": 31.5,
+        "fat_g": 4.73,
+        "kcal": 260.07,
+        "cost_egp": 30.17
+      }
+    }
+  }
+}

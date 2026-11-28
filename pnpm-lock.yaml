@@ -29,6 +29,12 @@ importers:
 
   packages/food-core: {}
 
+  packages/ingest-tools:
+    dependencies:
+      food-core:
+        specifier: workspace:*
+        version: link:../food-core
+
   packages/storage-local:
     dependencies:
       dexie:
