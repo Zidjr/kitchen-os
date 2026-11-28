@@ -70,6 +70,59 @@ function scanSharedCopyRules(filePath, lines, issues) {
   scanAntiFeatures(filePath, lines, issues);
 }
 
+function scanCssValue(filePath, lineNo, declValue, definedVars, issues) {
+  HEX_COLOR_RE.lastIndex = 0;
+  let hexMatch;
+  while ((hexMatch = HEX_COLOR_RE.exec(declValue)) !== null) {
+    issues.push({
+      file: filePath,
+      line: lineNo,
+      rule: "raw-hex",
+      message: `Raw hex color '${hexMatch[0]}' forbidden outside tokens.json/tokens.css.`,
+    });
+  }
+
+  COLOR_FN_RE.lastIndex = 0;
+  let fnMatch;
+  while ((fnMatch = COLOR_FN_RE.exec(declValue)) !== null) {
+    issues.push({
+      file: filePath,
+      line: lineNo,
+      rule: "raw-color-fn",
+      message: `Raw functional color '${fnMatch[0]}' forbidden; reference a semantic CSS custom property.`,
+    });
+  }
+
+  CSS_VAR_USE_RE.lastIndex = 0;
+  let varMatch;
+  while ((varMatch = CSS_VAR_USE_RE.exec(declValue)) !== null) {
+    const varName = varMatch[1];
+    if (!definedVars.has(varName)) {
+      issues.push({
+        file: filePath,
+        line: lineNo,
+        rule: "unknown-var",
+        message: `Undefined semantic CSS variable '${varName}' not emitted by design/tokens.json.`,
+      });
+    }
+  }
+
+  NONZERO_DIMENSION_RE.lastIndex = 0;
+  let dimMatch;
+  while ((dimMatch = NONZERO_DIMENSION_RE.exec(declValue)) !== null) {
+    const num = Number.parseFloat(dimMatch[2]);
+    const literal = `${dimMatch[2]}${dimMatch[3]}`;
+    if (num !== 0) {
+      issues.push({
+        file: filePath,
+        line: lineNo,
+        rule: "magic-dimension",
+        message: `Magic dimension literal '${literal}' forbidden in component styles; use semantic tokens.`,
+      });
+    }
+  }
+}
+
 function lintCssFile(filePath, content, definedVars, issues) {
   const rawLines = content.split(/\r?\n/);
   scanSharedCopyRules(filePath, rawLines, issues);
@@ -77,6 +130,7 @@ function lintCssFile(filePath, content, definedVars, issues) {
   const stripped = stripCssCommentsPreservingLines(content);
   const lines = stripped.split(/\r?\n/);
   let inAtMediaHeader = false;
+  let inDeclaration = false;
 
   lines.forEach((rawLine, idx) => {
     const lineNo = idx + 1;
@@ -87,6 +141,7 @@ function lintCssFile(filePath, content, definedVars, issues) {
 
     if (trimmed.startsWith("@media")) {
       inAtMediaHeader = !trimmed.includes("{");
+      inDeclaration = false;
       return;
     }
     if (inAtMediaHeader) {
@@ -96,64 +151,27 @@ function lintCssFile(filePath, content, definedVars, issues) {
       return;
     }
     if (trimmed.startsWith("@") || trimmed === "}" || trimmed.endsWith("{")) {
+      inDeclaration = false;
       return;
     }
 
-    const colonIndex = trimmed.indexOf(":");
-    if (colonIndex === -1) {
-      return;
-    }
-    const declValue = trimmed.slice(colonIndex + 1);
-
-    HEX_COLOR_RE.lastIndex = 0;
-    let hexMatch;
-    while ((hexMatch = HEX_COLOR_RE.exec(declValue)) !== null) {
-      issues.push({
-        file: filePath,
-        line: lineNo,
-        rule: "raw-hex",
-        message: `Raw hex color '${hexMatch[0]}' forbidden outside tokens.json/tokens.css.`,
-      });
-    }
-
-    COLOR_FN_RE.lastIndex = 0;
-    let fnMatch;
-    while ((fnMatch = COLOR_FN_RE.exec(declValue)) !== null) {
-      issues.push({
-        file: filePath,
-        line: lineNo,
-        rule: "raw-color-fn",
-        message: `Raw functional color '${fnMatch[0]}' forbidden; reference a semantic CSS custom property.`,
-      });
-    }
-
-    CSS_VAR_USE_RE.lastIndex = 0;
-    let varMatch;
-    while ((varMatch = CSS_VAR_USE_RE.exec(declValue)) !== null) {
-      const varName = varMatch[1];
-      if (!definedVars.has(varName)) {
-        issues.push({
-          file: filePath,
-          line: lineNo,
-          rule: "unknown-var",
-          message: `Undefined semantic CSS variable '${varName}' not emitted by design/tokens.json.`,
-        });
+    let declValue = "";
+    if (!inDeclaration) {
+      if (!/^(?:--|[a-z])[a-z0-9-]*\s*:/i.test(trimmed)) {
+        return;
+      }
+      const colonIndex = trimmed.indexOf(":");
+      declValue = trimmed.slice(colonIndex + 1);
+      inDeclaration = !trimmed.includes(";") && !trimmed.includes("}");
+    } else {
+      declValue = trimmed;
+      if (trimmed.includes(";") || trimmed.includes("}")) {
+        inDeclaration = false;
       }
     }
 
-    NONZERO_DIMENSION_RE.lastIndex = 0;
-    let dimMatch;
-    while ((dimMatch = NONZERO_DIMENSION_RE.exec(declValue)) !== null) {
-      const num = Number.parseFloat(dimMatch[2]);
-      const literal = `${dimMatch[2]}${dimMatch[3]}`;
-      if (num !== 0) {
-        issues.push({
-          file: filePath,
-          line: lineNo,
-          rule: "magic-dimension",
-          message: `Magic dimension literal '${literal}' forbidden in component styles; use semantic tokens.`,
-        });
-      }
+    if (declValue.trim().length > 0) {
+      scanCssValue(filePath, lineNo, declValue, definedVars, issues);
     }
   });
 }
@@ -191,17 +209,22 @@ function lintTsxFile(filePath, content, issues) {
       });
     }
 
-    const quotedDimRe = /["'`](-?\d*\.?\d+)(px|rem|em)["'`]/g;
-    let dimMatch;
-    while ((dimMatch = quotedDimRe.exec(lineText)) !== null) {
-      const num = Number.parseFloat(dimMatch[1]);
-      if (num !== 0) {
-        issues.push({
-          file: filePath,
-          line: lineNo,
-          rule: "magic-dimension",
-          message: `Magic dimension literal '${dimMatch[1]}${dimMatch[2]}' forbidden in TSX code.`,
-        });
+    const stringLitRe = /(["'`])((?:\\.|(?!\1).)*)\1/g;
+    let strMatch;
+    while ((strMatch = stringLitRe.exec(lineText)) !== null) {
+      const inner = strMatch[2];
+      NONZERO_DIMENSION_RE.lastIndex = 0;
+      let dimMatch;
+      while ((dimMatch = NONZERO_DIMENSION_RE.exec(inner)) !== null) {
+        const num = Number.parseFloat(dimMatch[2]);
+        if (num !== 0) {
+          issues.push({
+            file: filePath,
+            line: lineNo,
+            rule: "magic-dimension",
+            message: `Magic dimension literal '${dimMatch[2]}${dimMatch[3]}' forbidden in TSX code.`,
+          });
+        }
       }
     }
   });

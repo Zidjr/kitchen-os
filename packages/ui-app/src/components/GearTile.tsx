@@ -88,8 +88,8 @@ export function GearTile({
   onToggle,
   "data-testid": testId,
 }: GearTileProps) {
-  const displayName = locale === "ar" ? item.name_ar : item.name;
-  const secondaryName = locale === "ar" ? item.name : item.name_ar;
+  const displayName = locale === "ar" ? (item.name_ar ?? item.name) : item.name;
+  const secondaryName = locale === "ar" ? (item.name_ar ? item.name : undefined) : item.name_ar;
 
   return (
     <button
@@ -111,9 +111,11 @@ export function GearTile({
         <span className={styles.primaryName} dir="auto">
           {displayName}
         </span>
-        <span className={styles.secondaryName} dir="auto">
-          {secondaryName}
-        </span>
+        {secondaryName ? (
+          <span className={styles.secondaryName} dir="auto">
+            {secondaryName}
+          </span>
+        ) : null}
       </div>
       <div className={styles.metaRow}>
         <span className={styles.lanesMeta} dir="auto">

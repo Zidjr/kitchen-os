@@ -11,10 +11,10 @@
 7. `packages/ui-app/scripts/lint-tokens.mjs` — Static CSS & TSX token/anti-feature/prose-adjective linter invoked by `pnpm --filter ui-app lint`.
 8. `packages/ui-app/src/styles/tokens.css` — Deterministically compiled semantic CSS custom properties.
 9. `packages/ui-app/src/styles/global.css` — Tokenized base typography, RTL rules, and layout shell grid matching `LAYOUT_SPECS.md`.
-10. `packages/ui-app/package.json`, `pnpm-lock.yaml`, `tsconfig.json`, `vite.config.ts`, `vitest.config.ts`, `playwright.config.ts`, `index.html`.
+10. `packages/ui-app/package.json`, `.gitignore`, `pnpm-lock.yaml`, `tsconfig.json`, `vite.config.ts`, `vitest.config.ts`, `playwright.config.ts`, `index.html`.
 11. `packages/ui-app/src/components/{Card,MetricPill,ProgressBar,GearTile,Button}.{tsx,module.css}` & `src/components/index.ts` — The 5 One-Component-per-Job canonical primitives.
 12. `packages/ui-app/src/App.tsx`, `src/App.module.css`, `src/main.tsx` — Bilingual EN/AR Primitive Specimen Workbench using `storage-local` seed hardware catalog and `food-core` types.
-13. `packages/ui-app/src/styles/token-linter.test.ts`, `src/components/primitives.test.tsx`, `src/components/primitives.spec.ts` (+ Playwright PNG baselines under `src/components/primitives.spec.ts-snapshots/`).
+13. `packages/ui-app/src/styles/token-linter.test.ts`, `src/components/{primitives,boundary-edges}.test.tsx`, `src/components/primitives.spec.ts` (+ Playwright PNG baselines under `src/components/primitives.spec.ts-snapshots/`).
 14. `.harness/feature_list.json`, `.harness/PROGRESS.md` — Flip `SLICE-07` pass flag and record handoff after `spec-auditor` sign-off.
 
 ## 2. Exported Primitive Contracts (`packages/ui-app/src/components/`)
