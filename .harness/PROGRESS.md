@@ -1,5 +1,14 @@
 # Kitchen OS — Session Handoff Log
 
+### 2026-11-28 Slice SLICE-06 — COMPLETED
+
+- **Commit(s):** `d43e5c8` (Phase 0 SPEC/PLAN/oracle/scaffold), `bd8e134` (RED oracle/CLI tests), `c2f5d24` + `8bc7de5` (GREEN + audit fixes merged to `main`)
+- **Verified Commands:** `bash .harness/init.sh` (exit 0), `pnpm --filter ingest-tools test` (22/22 passed across 4 test files), `pnpm --filter ingest-tools validate:starter` (18 meals, 0 LOCKED, `weekly_plan_ok=true`), `pnpm --filter storage-local test` (26/26), `pnpm --filter food-core test` (60/60), `pnpm -r typecheck` (exit 0), `pnpm -r lint` (exit 0), `pnpm test -- --run` (108/108 passed)
+- **Files Touched:** `specs/SLICE-06/{SPEC,PLAN}.md`, `fixtures/SLICE-06/oracle.json`, `eslint.config.mjs`, `pnpm-lock.yaml`, `.agents/plugins/kitchen-os-food/skills/food-source-ingest/scripts/{audit_cookbook,fetch_yt_transcript}.py`, `packages/ingest-tools/{package.json,tsconfig.json,vitest.config.ts,bin/validate-bundle.mjs,scripts/*,src/*,bundles/egypt-starter-bundle.json}`, `.harness/{feature_list.json,PROGRESS.md}`
+- **Key Decisions / Gotchas:** Zero new npm/pip packages (`pymupdf` + stdlib ZIP/OPF/HTML EPUB fallback + offline `--vtt`/`--transcript-file`); plugin scripts thin-wrap `packages/ingest-tools/scripts/`; `audit_cookbook.py` scans empty-TOC PDFs (`FIT FOODIE.pdf`) heuristically and flags custom glyph distortion (`has_glyph_distortion`); `domain-audit.ts` reuses `food-core` playability, dessert checks, poultry/fish `<=3d` vs grain/egg `<=4d` vs sauce `<=5d` shelf caps, and `generateWeeklyPlan`; curated 18-meal Egypt Nov-2026 bundle (3B/5L/7D/3 Dessert) passes full 7-day plan; `spec-auditor` (`a895fec2` -> 4 Majors, `024cb8db` -> `AUDIT PASSED`).
+- **Dead Ends (Do Not Retry):** Wait — do NOT emit `Number.POSITIVE_INFINITY` in `checkMacroChecksum.deviation_ratio` (use `null` when `expected === 0 && deviation > 0`); do NOT allow `>3d` `fridge_life_days` on poultry/fish components.
+- **Next Exact Step:** `/clear`, mirror `.agents/plugins/kitchen-os-food/rules/ui-app.md` -> `.claude/rules/ui-app.md`, inspect `.harness/feature_list.json` `SLICE-07` (`packages/ui-app`), load `tactile-ui-deconstructor`, and run `/plan` for `SLICE-07`.
+
 ### 2026-11-28 Slice SLICE-05 — COMPLETED
 
 - **Commit(s):** `07881f7` (Phase 0 SPEC/PLAN/oracle/scaffold), `2f4bb19` (RED contract/oracle tests), `5f0a67e` + `cbb6c0f` + `58e6d8b` (GREEN + audit fixes merged to `main`)

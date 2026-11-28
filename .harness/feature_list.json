@@ -82,7 +82,7 @@
       "Build schema validator outputting clean RecipeBundle JSON compliant with food-core types",
       "Seed initial 15-20 verified Egypt high-protein low-fat savory + Tiramisu/dessert recipes"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "SLICE-07",
