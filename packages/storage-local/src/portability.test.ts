@@ -3,6 +3,7 @@ import oracle from "../../../fixtures/SLICE-05/oracle.json" with { type: "json" 
 import {
   generateWeeklyPlan,
   isDessertSlotCompliant,
+  toMealHistoryEntry,
   type Capability,
   type WorkspaceExportSnapshot,
 } from "food-core";
@@ -271,5 +272,39 @@ describe("SLICE-05 Lossless JSON & Bilingual Markdown Portability + Seed Validat
     if (withNegZero.ok) {
       expect(Object.is(withNegZero.value.profile.daily_fat_cap_g, -0)).toBe(false);
     }
+
+    // Accepts canonical food-core MealHistoryEntry (without component_ids/sensory_contrasts_count) + negative history day_index
+    const compsById = new Map(starterSnapshot.components.map((c) => [c.id, c]));
+    const histRes = toMealHistoryEntry(starterSnapshot.meals[0]!, 0, compsById);
+    expect(histRes.ok).toBe(true);
+    if (histRes.ok) {
+      const withCanonicalHistory: WorkspaceExportSnapshot = {
+        ...starterSnapshot,
+        meal_history: [{ ...histRes.value, day_index: -2 }],
+      };
+      const serializedHist = serializeWorkspaceJson(withCanonicalHistory);
+      expect(serializedHist.ok).toBe(true);
+      if (serializedHist.ok) {
+        const reparsedHist = parseWorkspaceJson(serializedHist.value);
+        expect(reparsedHist).toEqual({ ok: true, value: withCanonicalHistory });
+      }
+    }
+
+    expect(
+      validateWorkspaceSnapshot({
+        ...starterSnapshot,
+        meal_history: [
+          {
+            day_index: 0,
+            slot: "DINNER",
+            meal_id: "meal_1",
+            flavor_profile: "garlic",
+            texture_class: "crisp",
+            temp_class: "WARM",
+            primary_protein: 123,
+          },
+        ],
+      }).ok,
+    ).toBe(false);
   });
 });

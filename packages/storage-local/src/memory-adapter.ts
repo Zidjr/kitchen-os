@@ -215,6 +215,7 @@ export class InMemoryStorageAdapter implements StoragePort {
       this.batchSessions = sortSessions([...this.batchSessions, resolved]);
     }
 
+    this.initialized = true;
     this.streakState = structuredClone(applied.value.streak_state);
     this.profile = {
       ...structuredClone(this.profile),

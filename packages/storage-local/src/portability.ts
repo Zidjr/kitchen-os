@@ -472,17 +472,19 @@ function validateBatchSessionsAndHistory(
       !isPlainRecord(h) ||
       typeof h.day_index !== "number" ||
       !Number.isInteger(h.day_index) ||
-      h.day_index < 0 ||
       typeof h.slot !== "string" ||
       !VALID_SLOTS.has(h.slot) ||
       typeof h.meal_id !== "string" ||
-      !isStringArray(h.component_ids) ||
+      h.meal_id.trim().length === 0 ||
       typeof h.flavor_profile !== "string" ||
       typeof h.texture_class !== "string" ||
       typeof h.temp_class !== "string" ||
       !VALID_TEMP_CLASSES.has(h.temp_class) ||
-      typeof h.sensory_contrasts_count !== "number" ||
-      h.sensory_contrasts_count < 0
+      (h.primary_protein !== undefined && typeof h.primary_protein !== "string") ||
+      (h.component_ids !== undefined && !isStringArray(h.component_ids)) ||
+      (h.sauce_id !== undefined && typeof h.sauce_id !== "string") ||
+      (h.sensory_contrasts_count !== undefined &&
+        (typeof h.sensory_contrasts_count !== "number" || h.sensory_contrasts_count < 0))
     ) {
       return err("INVALID_IMPORT_BUNDLE", "Invalid meal_history entry");
     }

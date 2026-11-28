@@ -335,6 +335,29 @@ describe("SLICE-05 StoragePort Dual-Adapter Contract Suite", () => {
         await ctx.close?.();
       }
     });
+
+    it("preserves prior recordBatchCompletion state when initialize runs afterward across both adapters", async () => {
+      const ctx = harness.create();
+      try {
+        const pre = await ctx.port.recordBatchCompletion({
+          session_id: "pre_init_session",
+          completed_at_iso: "2026-11-28T10:00:00Z",
+          completed_component_ids: ["comp_baneh_pan_sear_neutral"],
+        });
+        expect(pre.ok).toBe(true);
+
+        const subsequentInit = await ctx.port.initialize();
+        expect(subsequentInit).toEqual({ ok: true, value: false });
+
+        const mastery = await ctx.port.getMasteryMap();
+        expect(mastery.ok).toBe(true);
+        if (mastery.ok) {
+          expect(mastery.value.comp_baneh_pan_sear_neutral?.cook_count).toBe(1);
+        }
+      } finally {
+        await ctx.close?.();
+      }
+    });
   });
 
   it("verifies Spy seam call logging and translated STORAGE_WRITE_FAILED / STORAGE_READ_FAILED recovery", async () => {
