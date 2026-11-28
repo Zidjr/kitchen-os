@@ -1,0 +1,484 @@
+.viewRoot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.loadingPanel {
+  display: block;
+}
+
+.telemetryStrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.actionRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.statusText {
+  font-size: var(--font-size-sm);
+  line-height: var(--font-leading-normal);
+  color: var(--color-text-secondary);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.plannerBudgetSummary {
+  margin: 0;
+  font-size: var(--font-size-xs);
+  line-height: var(--font-leading-normal);
+  color: var(--color-text-muted);
+  text-align: start;
+}
+
+.actionNotice {
+  margin: 0;
+  padding-block: var(--space-2);
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-accent-sage-bg);
+  color: var(--color-accent-sage);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-align: start;
+}
+
+.wavesGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.waveBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.waveComponentsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.componentChip {
+  padding-block: var(--space-1);
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-pill);
+  border: var(--border-width-hairline) solid var(--color-border-subtle);
+  background-color: var(--color-surface-inset);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  text-align: start;
+}
+
+.daysColumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.dayGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border: var(--border-width-hairline) solid var(--color-border-subtle);
+  background-color: var(--color-surface-elevated);
+  min-width: 0;
+}
+
+.dayHeaderRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.dayHeading {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  text-align: start;
+}
+
+.dayProteinReadout {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-accent-cobalt);
+}
+
+.numericValue {
+  font-family: var(--font-family-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.slotList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.slotCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  border: var(--border-width-hairline) solid var(--color-border-subtle);
+  background-color: var(--color-surface-card);
+  min-width: 0;
+}
+
+.slotCardDessert {
+  background-color: var(--color-accent-dessert-bg);
+  border-color: var(--color-border-strong);
+}
+
+.slotInfo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  flex: 1;
+  min-width: 0;
+}
+
+.slotTitleLine {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.slotBadge {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-accent-primary);
+  text-align: start;
+}
+
+.workaroundBadge {
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent-amber-bg);
+  color: var(--color-accent-amber);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.slotTitle {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-leading-snug);
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+
+.slotMeta {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  text-align: start;
+}
+
+.slotActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.checklistSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.checklistHeaderStats {
+  display: block;
+}
+
+.aisleGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.aisleRows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.checklistRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  border: var(--border-width-hairline) solid var(--color-border-subtle);
+  background-color: var(--color-surface-elevated);
+  min-width: 0;
+}
+
+.checklistRowChecked {
+  background-color: var(--color-surface-inset);
+}
+
+.checkboxTarget {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--size-touch-min);
+  cursor: pointer;
+  min-width: 0;
+}
+
+.checkboxControl {
+  width: var(--size-icon-md);
+  height: var(--size-icon-md);
+  accent-color: var(--color-accent-primary);
+  flex-shrink: 0;
+}
+
+.checklistItemBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  flex: 1;
+}
+
+.checklistName {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+
+.struckText {
+  text-decoration: line-through;
+  color: var(--color-text-muted);
+}
+
+.checklistMeta {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  text-align: start;
+}
+
+.checklistControls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.spendTag {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-accent-cobalt);
+}
+
+.priceForm {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.priceInputLabel {
+  display: inline-flex;
+  align-items: center;
+}
+
+.priceInput {
+  width: var(--size-price-input);
+  min-height: var(--size-touch-min);
+  padding-block: var(--space-1);
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-sm);
+  border: var(--border-width-hairline) solid var(--color-border-strong);
+  background-color: var(--color-surface-card);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+}
+
+.priceInput:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--size-focus-offset);
+}
+
+.priceSuffix {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.srOnly {
+  position: absolute;
+  inset-inline-start: 0;
+  width: var(--border-width-hairline);
+  height: var(--border-width-hairline);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.inlineValidationError {
+  margin: 0;
+  padding-block: var(--space-1);
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-accent-terracotta-bg);
+  color: var(--color-accent-terracotta);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-align: start;
+}
+
+.drawerBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-index-overlay);
+  background-color: var(--color-surface-overlay);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+}
+
+.drawerContainer {
+  position: relative;
+  z-index: var(--z-index-drawer);
+  width: 100%;
+  max-height: var(--size-drawer-max-height);
+  overflow-y: auto;
+}
+
+.drawerHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.drawerTitle {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-leading-tight);
+  color: var(--color-text-primary);
+  text-align: start;
+  margin: 0;
+}
+
+.drawerSubtitle {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  text-align: start;
+  margin: 0;
+}
+
+.emptyNotice {
+  font-size: var(--font-size-sm);
+  line-height: var(--font-leading-normal);
+  color: var(--color-text-secondary);
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-inset);
+  text-align: start;
+  margin: 0;
+}
+
+.candidateList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.candidateCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border: var(--border-width-hairline) solid var(--color-border-subtle);
+  background-color: var(--color-surface-card);
+}
+
+.candidateHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.candidateTitle {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+
+.pillRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.drawerActions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+@media (min-width: 1024px) {
+  .wavesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  .aisleGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  .drawerBackdrop {
+    align-items: stretch;
+    justify-content: flex-end;
+    padding: var(--space-4);
+  }
+
+  .drawerContainer {
+    width: var(--size-drawer-width-desktop);
+    max-height: 100%;
+  }
+
+  .drawerActions {
+    flex-direction: row;
+  }
+}

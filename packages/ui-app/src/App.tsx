@@ -3,10 +3,11 @@ import { DEFAULT_EQUIPMENT_CATALOG, type StoragePort } from "storage-local";
 import { Button, Card, GearTile, MetricPill, ProgressBar } from "./components/index.js";
 import { getDefaultBrowserStoragePort } from "./storage/workspaceStorage.js";
 import { GearLockerView } from "./views/GearLockerView.js";
+import { WeeklyPlannerView } from "./views/WeeklyPlannerView.js";
 import styles from "./App.module.css";
 
 export type Locale = "en" | "ar";
-export type AppView = "specimen" | "gear";
+export type AppView = "specimen" | "gear" | "planner";
 
 export interface AppProps {
   readonly storagePort?: StoragePort;
@@ -50,7 +51,13 @@ function readInitialView(explicit?: AppView): AppView {
     return "specimen";
   }
   const param = new URLSearchParams(window.location.search).get("view");
-  return param === "gear" ? "gear" : "specimen";
+  if (param === "gear") {
+    return "gear";
+  }
+  if (param === "planner") {
+    return "planner";
+  }
+  return "specimen";
 }
 
 export function App({ storagePort, initialView, initialLocale }: AppProps = {}) {
@@ -148,6 +155,60 @@ export function App({ storagePort, initialView, initialLocale }: AppProps = {}) 
         </header>
 
         <GearLockerView storagePort={resolvedStoragePort} locale={locale} />
+      </div>
+    );
+  }
+
+  if (view === "planner") {
+    return (
+      <div className={styles.shell}>
+        <header className={styles.topBar}>
+          <div className={styles.headingGroup}>
+            <span className={styles.workspaceKicker} dir="auto">
+              {isAr ? "مطبخ بدون تعقيد · مخطط الأسبوع" : "Kitchen OS · SLICE-09"}
+            </span>
+            <h1 className={styles.pageTitle} dir="auto">
+              {isAr ? "مخطط الأسبوع وقائمة المشتريات" : "Weekly Planner & Grocery List"}
+            </h1>
+          </div>
+          <div className={styles.topActions}>
+            <nav className={styles.navGroup} aria-label={isAr ? "التنقل" : "Workspace views"}>
+              <Button
+                variant="primary"
+                size="md"
+                data-testid="nav-view-planner"
+                onClick={() => handleSwitchView("planner")}
+              >
+                {isAr ? "خطة الأسبوع" : "Weekly Planner"}
+              </Button>
+              <Button
+                variant="quiet"
+                size="md"
+                data-testid="nav-view-gear"
+                onClick={() => handleSwitchView("gear")}
+              >
+                {isAr ? "خزانة الأدوات" : "Gear Locker"}
+              </Button>
+              <Button
+                variant="quiet"
+                size="md"
+                data-testid="nav-view-specimen"
+                onClick={() => handleSwitchView("specimen")}
+              >
+                {isAr ? "مختبر التصميم" : "Specimen"}
+              </Button>
+            </nav>
+            <Button variant="secondary" data-testid="locale-toggle" onClick={handleToggleLocale}>
+              {isAr ? "English (LTR)" : "العربية (RTL)"}
+            </Button>
+          </div>
+        </header>
+
+        <WeeklyPlannerView
+          storagePort={resolvedStoragePort}
+          locale={locale}
+          onNavigateGear={() => handleSwitchView("gear")}
+        />
       </div>
     );
   }
