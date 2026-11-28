@@ -1,0 +1,405 @@
+{
+  "equipment_catalog": [
+    {
+      "id": "single_hotplate",
+      "name": "Single Electric Hotplate",
+      "name_ar": "شعلة كهرباء واحدة",
+      "category": "HEAT",
+      "capabilities": ["SEAR_SAUTE", "BOIL_SIMMER"],
+      "heat_lanes": 1,
+      "est_price_egp": 900
+    },
+    {
+      "id": "deep_nonstick_pan",
+      "name": "Deep Non-Stick Pan with Lid",
+      "name_ar": "طاسة غويطة تيفال بغطاء",
+      "category": "VESSEL",
+      "capabilities": ["DEEP_PAN", "COVERED_SKILLET"],
+      "heat_lanes": 0,
+      "est_price_egp": 650
+    },
+    {
+      "id": "electric_chopper",
+      "name": "Electric Chopper",
+      "name_ar": "كبة كهرباء",
+      "category": "PREP",
+      "capabilities": ["CHOP_MINCE", "PUREE_SOFT"],
+      "heat_lanes": 0,
+      "est_price_egp": 1100
+    },
+    {
+      "id": "hand_mixer",
+      "name": "Hand Mixer",
+      "name_ar": "مضرب بيض كهربائي",
+      "category": "PREP",
+      "capabilities": ["WHIP_EMULSIFY"],
+      "heat_lanes": 0,
+      "est_price_egp": 950
+    },
+    {
+      "id": "fridge_freezer",
+      "name": "Fridge + Freezer",
+      "name_ar": "ثلاجة وفريزر",
+      "category": "COLD",
+      "capabilities": ["REFRIGERATION", "FREEZER"],
+      "heat_lanes": 0,
+      "est_price_egp": 0
+    },
+    {
+      "id": "kettle",
+      "name": "Electric Kettle",
+      "name_ar": "كاتل مياه",
+      "category": "HEAT",
+      "capabilities": ["BOIL_WATER_FAST"],
+      "heat_lanes": 1,
+      "est_price_egp": 650
+    },
+    {
+      "id": "air_fryer",
+      "name": "Air Fryer",
+      "name_ar": "إير فراير",
+      "category": "HEAT",
+      "capabilities": ["DRY_CONVECTION", "CRISP_AIR_FRY"],
+      "heat_lanes": 1,
+      "est_price_egp": 3200
+    },
+    {
+      "id": "microwave",
+      "name": "Microwave",
+      "name_ar": "ميكروويف",
+      "category": "HEAT",
+      "capabilities": ["MICROWAVE_REHEAT"],
+      "heat_lanes": 1,
+      "est_price_egp": 4500
+    },
+    {
+      "id": "builtin_oven",
+      "name": "Full Baking Oven",
+      "name_ar": "فرن كامل",
+      "category": "HEAT",
+      "capabilities": ["OVEN_BAKE", "DRY_CONVECTION", "BROIL"],
+      "heat_lanes": 1,
+      "est_price_egp": 14000
+    }
+  ],
+  "egypt_baseline_owned_ids": [
+    "single_hotplate",
+    "deep_nonstick_pan",
+    "electric_chopper",
+    "hand_mixer",
+    "fridge_freezer"
+  ],
+  "components": [
+    {
+      "id": "comp_baneh_seared",
+      "role": "PROTEIN",
+      "required_caps": ["SEAR_SAUTE", "DEEP_PAN"],
+      "accelerator_caps": ["CHOP_MINCE"],
+      "workarounds": [],
+      "active_prep_min": 12,
+      "passive_cook_min": 15,
+      "fridge_life_days": 3,
+      "freezer_safe": true,
+      "dish_count": 1
+    },
+    {
+      "id": "comp_skillet_kofta",
+      "role": "PROTEIN",
+      "required_caps": ["OVEN_BAKE"],
+      "accelerator_caps": ["CHOP_MINCE"],
+      "workarounds": [
+        {
+          "replaces_cap": "OVEN_BAKE",
+          "alt_caps": ["SEAR_SAUTE", "COVERED_SKILLET"],
+          "method_note": "Steam-bake in covered nonstick skillet on low heat",
+          "method_note_ar": "تسوية بالبخار في طاسة تيفال متغطية على نار هادية",
+          "time_delta_min": 6
+        }
+      ],
+      "active_prep_min": 15,
+      "passive_cook_min": 18,
+      "fridge_life_days": 3,
+      "freezer_safe": true,
+      "dish_count": 1
+    },
+    {
+      "id": "comp_quraish_tiramisu_cream",
+      "role": "SAUCE",
+      "required_caps": ["WHIP_EMULSIFY", "REFRIGERATION"],
+      "accelerator_caps": ["PUREE_SOFT"],
+      "workarounds": [],
+      "active_prep_min": 4,
+      "passive_cook_min": 0,
+      "fridge_life_days": 4,
+      "freezer_safe": false,
+      "dish_count": 1
+    },
+    {
+      "id": "comp_baked_yogurt_custard",
+      "role": "PROTEIN",
+      "required_caps": ["OVEN_BAKE", "WHIP_EMULSIFY"],
+      "accelerator_caps": [],
+      "workarounds": [
+        {
+          "replaces_cap": "OVEN_BAKE",
+          "alt_caps": ["WHIP_EMULSIFY", "REFRIGERATION"],
+          "method_note": "No-bake chilled Quraish whip set in fridge",
+          "method_note_ar": "تحلية باردة بدون فرن بالخفق والتبريد",
+          "time_delta_min": 0
+        }
+      ],
+      "active_prep_min": 5,
+      "passive_cook_min": 0,
+      "fridge_life_days": 4,
+      "freezer_safe": false,
+      "dish_count": 1
+    },
+    {
+      "id": "comp_crispy_hash_browns",
+      "role": "GRAIN",
+      "required_caps": ["DRY_CONVECTION"],
+      "accelerator_caps": [],
+      "workarounds": [],
+      "active_prep_min": 15,
+      "passive_cook_min": 20,
+      "fridge_life_days": 4,
+      "freezer_safe": true,
+      "dish_count": 2
+    },
+    {
+      "id": "comp_airfry_chicken_tenders",
+      "role": "PROTEIN",
+      "required_caps": ["DRY_CONVECTION", "CRISP_AIR_FRY"],
+      "accelerator_caps": [],
+      "workarounds": [],
+      "active_prep_min": 10,
+      "passive_cook_min": 14,
+      "fridge_life_days": 3,
+      "freezer_safe": true,
+      "dish_count": 2
+    },
+    {
+      "id": "comp_mug_cake_base",
+      "role": "GRAIN",
+      "required_caps": ["MICROWAVE_REHEAT"],
+      "accelerator_caps": [],
+      "workarounds": [],
+      "active_prep_min": 3,
+      "passive_cook_min": 2,
+      "fridge_life_days": 3,
+      "freezer_safe": false,
+      "dish_count": 1
+    },
+    {
+      "id": "comp_partial_workaround_grill",
+      "role": "PROTEIN",
+      "required_caps": ["OVEN_BAKE", "BROIL"],
+      "accelerator_caps": [],
+      "workarounds": [
+        {
+          "replaces_cap": "OVEN_BAKE",
+          "alt_caps": ["SEAR_SAUTE", "COVERED_SKILLET"],
+          "method_note": "Covered skillet sear",
+          "time_delta_min": 5
+        }
+      ],
+      "active_prep_min": 10,
+      "passive_cook_min": 16,
+      "fridge_life_days": 3,
+      "freezer_safe": true,
+      "dish_count": 1
+    },
+    {
+      "id": "comp_unmet_workaround_alt",
+      "role": "PROTEIN",
+      "required_caps": ["OVEN_BAKE"],
+      "accelerator_caps": [],
+      "workarounds": [
+        {
+          "replaces_cap": "OVEN_BAKE",
+          "alt_caps": ["CRISP_AIR_FRY"],
+          "method_note": "Air fry conversion",
+          "time_delta_min": 0
+        }
+      ],
+      "active_prep_min": 8,
+      "passive_cook_min": 12,
+      "fridge_life_days": 3,
+      "freezer_safe": true,
+      "dish_count": 1
+    }
+  ],
+  "meals": [
+    {
+      "id": "meal_baneh_bowl",
+      "slot": "DINNER",
+      "component_ids": ["comp_baneh_seared"],
+      "flavor_profile": "garlic_lemon_herb",
+      "texture_class": "tender_crisp",
+      "temp_class": "WARM",
+      "sensory_contrasts_count": 3,
+      "assembly_min": 6,
+      "dish_count": 2,
+      "no_chop_eligible": false
+    },
+    {
+      "id": "meal_skillet_kofta_plate",
+      "slot": "DINNER",
+      "component_ids": ["comp_skillet_kofta"],
+      "flavor_profile": "spiced_cumin_sumac",
+      "texture_class": "juicy_crunchy",
+      "temp_class": "HOT",
+      "sensory_contrasts_count": 3,
+      "assembly_min": 7,
+      "dish_count": 2,
+      "no_chop_eligible": false
+    },
+    {
+      "id": "meal_tiramisu_cup",
+      "slot": "DESSERT",
+      "component_ids": ["comp_quraish_tiramisu_cream"],
+      "flavor_profile": "espresso_cocoa_sweet",
+      "texture_class": "whipped_crisp",
+      "temp_class": "COLD",
+      "sensory_contrasts_count": 3,
+      "assembly_min": 4,
+      "dish_count": 1,
+      "no_chop_eligible": true
+    },
+    {
+      "id": "meal_hash_brown_plate",
+      "slot": "BREAKFAST",
+      "component_ids": ["comp_crispy_hash_browns"],
+      "flavor_profile": "savory_garlic_paprika",
+      "texture_class": "crispy",
+      "temp_class": "HOT",
+      "sensory_contrasts_count": 3,
+      "assembly_min": 8,
+      "dish_count": 2,
+      "no_chop_eligible": false
+    },
+    {
+      "id": "meal_mug_cake_snack",
+      "slot": "DESSERT",
+      "component_ids": ["comp_mug_cake_base"],
+      "flavor_profile": "chocolate_rich",
+      "texture_class": "spongy_warm",
+      "temp_class": "WARM",
+      "sensory_contrasts_count": 2,
+      "assembly_min": 4,
+      "dish_count": 1,
+      "no_chop_eligible": true
+    },
+    {
+      "id": "meal_mixed_skillet_and_hash",
+      "slot": "LUNCH",
+      "component_ids": ["comp_skillet_kofta", "comp_crispy_hash_browns"],
+      "flavor_profile": "spiced_savory",
+      "texture_class": "crispy_juicy",
+      "temp_class": "HOT",
+      "sensory_contrasts_count": 3,
+      "assembly_min": 9,
+      "dish_count": 2,
+      "no_chop_eligible": false
+    }
+  ],
+  "expected": {
+    "loadout": {
+      "total_heat_lanes": 1,
+      "capabilities": [
+        "BOIL_SIMMER",
+        "CHOP_MINCE",
+        "COVERED_SKILLET",
+        "DEEP_PAN",
+        "FREEZER",
+        "PUREE_SOFT",
+        "REFRIGERATION",
+        "SEAR_SAUTE",
+        "WHIP_EMULSIFY"
+      ]
+    },
+    "component_statuses": {
+      "comp_baneh_seared": "UNLOCKED",
+      "comp_skillet_kofta": "WORKAROUND_UNLOCKED",
+      "comp_quraish_tiramisu_cream": "UNLOCKED",
+      "comp_baked_yogurt_custard": "WORKAROUND_UNLOCKED",
+      "comp_crispy_hash_browns": "LOCKED",
+      "comp_airfry_chicken_tenders": "LOCKED",
+      "comp_mug_cake_base": "LOCKED",
+      "comp_partial_workaround_grill": "LOCKED",
+      "comp_unmet_workaround_alt": "LOCKED"
+    },
+    "component_time_deltas": {
+      "comp_baneh_seared": 0,
+      "comp_skillet_kofta": 6,
+      "comp_baked_yogurt_custard": 0,
+      "comp_partial_workaround_grill": 0
+    },
+    "meal_statuses": {
+      "meal_baneh_bowl": "UNLOCKED",
+      "meal_skillet_kofta_plate": "WORKAROUND_UNLOCKED",
+      "meal_tiramisu_cup": "UNLOCKED",
+      "meal_hash_brown_plate": "LOCKED",
+      "meal_mug_cake_snack": "LOCKED",
+      "meal_mixed_skillet_and_hash": "LOCKED"
+    },
+    "playable_meal_ids": [
+      "meal_baneh_bowl",
+      "meal_skillet_kofta_plate",
+      "meal_tiramisu_cup"
+    ],
+    "single_upgrade_previews_components": [
+      {
+        "missing_cap": "DRY_CONVECTION",
+        "recommended_equipment_id": "air_fryer",
+        "unlocked_target_ids": ["comp_crispy_hash_browns"],
+        "workaround_upgrade_ids": []
+      },
+      {
+        "missing_cap": "MICROWAVE_REHEAT",
+        "recommended_equipment_id": "microwave",
+        "unlocked_target_ids": ["comp_mug_cake_base"],
+        "workaround_upgrade_ids": []
+      },
+      {
+        "missing_cap": "OVEN_BAKE",
+        "recommended_equipment_id": "builtin_oven",
+        "unlocked_target_ids": ["comp_unmet_workaround_alt"],
+        "workaround_upgrade_ids": ["comp_baked_yogurt_custard", "comp_skillet_kofta"]
+      }
+    ],
+    "what_if_unlocks": {
+      "air_fryer": {
+        "newly_unlocked_component_ids": [
+          "comp_airfry_chicken_tenders",
+          "comp_crispy_hash_browns",
+          "comp_unmet_workaround_alt"
+        ],
+        "newly_unlocked_meal_ids": [
+          "meal_hash_brown_plate",
+          "meal_mixed_skillet_and_hash"
+        ],
+        "upgraded_component_ids": [],
+        "upgraded_meal_ids": []
+      },
+      "builtin_oven": {
+        "newly_unlocked_component_ids": [
+          "comp_crispy_hash_browns",
+          "comp_partial_workaround_grill",
+          "comp_unmet_workaround_alt"
+        ],
+        "newly_unlocked_meal_ids": [
+          "meal_hash_brown_plate",
+          "meal_mixed_skillet_and_hash"
+        ],
+        "upgraded_component_ids": [
+          "comp_baked_yogurt_custard",
+          "comp_skillet_kofta"
+        ],
+        "upgraded_meal_ids": [
+          "meal_skillet_kofta_plate"
+        ]
+      }
+    }
+  }
+}
