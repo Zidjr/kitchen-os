@@ -163,7 +163,10 @@ export function compileTokensCss(tokensJson) {
     "/* Auto-generated from packages/ui-app/design/tokens.json via scripts/compile-tokens.mjs. */",
     "/* Do not edit directly; run `pnpm --filter ui-app tokens:build` after updating tokens.json. */",
     ":root {",
-    ...semanticEntries.map(([name, val]) => `  ${name}: ${val};`),
+    ...semanticEntries.map(([name, val]) => {
+      const singleLine = `  ${name}: ${val};`;
+      return singleLine.length > 100 ? `  ${name}:\n    ${val};` : singleLine;
+    }),
     "}",
     "",
   ];
