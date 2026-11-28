@@ -1,0 +1,4952 @@
+{
+  "slice": "SLICE-05",
+  "iso_week_cases": [
+    {
+      "date_iso": "2026-01-01",
+      "expected_week_key": "2026-W01",
+      "expected_month": "2026-01"
+    },
+    {
+      "date_iso": "2026-11-28T23:59:59Z",
+      "expected_week_key": "2026-W48",
+      "expected_month": "2026-11"
+    },
+    {
+      "date_iso": "2026-12-31",
+      "expected_week_key": "2026-W53",
+      "expected_month": "2026-12"
+    },
+    {
+      "date_iso": "2027-01-01",
+      "expected_week_key": "2026-W53",
+      "expected_month": "2027-01"
+    }
+  ],
+  "mastery_threshold_cases": [
+    {
+      "target_id": "comp_test",
+      "cook_count": 0,
+      "level": 1,
+      "is_mastered": false,
+      "card_mode": "GUIDED_FULL",
+      "remaining_to_mastery": 3
+    },
+    {
+      "target_id": "comp_test",
+      "cook_count": 1,
+      "level": 1,
+      "is_mastered": false,
+      "card_mode": "GUIDED_FULL",
+      "remaining_to_mastery": 2
+    },
+    {
+      "target_id": "comp_test",
+      "cook_count": 2,
+      "level": 2,
+      "is_mastered": false,
+      "card_mode": "ASSISTED_QUICK",
+      "remaining_to_mastery": 1
+    },
+    {
+      "target_id": "comp_test",
+      "cook_count": 3,
+      "level": 3,
+      "is_mastered": true,
+      "card_mode": "PRO_CARD",
+      "remaining_to_mastery": 0
+    },
+    {
+      "target_id": "comp_test",
+      "cook_count": 5,
+      "level": 3,
+      "is_mastered": true,
+      "card_mode": "PRO_CARD",
+      "remaining_to_mastery": 0
+    }
+  ],
+  "retention_progression": [
+    {
+      "session": {
+        "session_id": "sess_01",
+        "completed_at_iso": "2026-10-28T14:00:00Z",
+        "iso_week_key": "2026-W44",
+        "completed_component_ids": [
+          "comp_baneh",
+          "comp_sauce"
+        ]
+      },
+      "streak_state": {
+        "current_streak_weeks": 1,
+        "longest_streak_weeks": 1,
+        "last_prep_week_key": "2026-W44",
+        "active_freeze_month": "2026-10",
+        "freezes_remaining_in_month": 1,
+        "last_freeze_used_week_key": null,
+        "completed_prep_week_keys": [
+          "2026-W44"
+        ]
+      },
+      "mastery_counts": {
+        "comp_baneh": 1,
+        "comp_sauce": 1
+      },
+      "mastery_progress": {
+        "comp_baneh": {
+          "target_id": "comp_baneh",
+          "cook_count": 1,
+          "level": 1,
+          "is_mastered": false,
+          "card_mode": "GUIDED_FULL",
+          "remaining_to_mastery": 2
+        },
+        "comp_sauce": {
+          "target_id": "comp_sauce",
+          "cook_count": 1,
+          "level": 1,
+          "is_mastered": false,
+          "card_mode": "GUIDED_FULL",
+          "remaining_to_mastery": 2
+        }
+      }
+    },
+    {
+      "session": {
+        "session_id": "sess_02",
+        "completed_at_iso": "2026-10-30T15:00:00Z",
+        "iso_week_key": "2026-W44",
+        "completed_component_ids": [
+          "comp_baneh"
+        ]
+      },
+      "streak_state": {
+        "current_streak_weeks": 1,
+        "longest_streak_weeks": 1,
+        "last_prep_week_key": "2026-W44",
+        "active_freeze_month": "2026-10",
+        "freezes_remaining_in_month": 1,
+        "last_freeze_used_week_key": null,
+        "completed_prep_week_keys": [
+          "2026-W44"
+        ]
+      },
+      "mastery_counts": {
+        "comp_baneh": 2,
+        "comp_sauce": 1
+      },
+      "mastery_progress": {
+        "comp_baneh": {
+          "target_id": "comp_baneh",
+          "cook_count": 2,
+          "level": 2,
+          "is_mastered": false,
+          "card_mode": "ASSISTED_QUICK",
+          "remaining_to_mastery": 1
+        },
+        "comp_sauce": {
+          "target_id": "comp_sauce",
+          "cook_count": 1,
+          "level": 1,
+          "is_mastered": false,
+          "card_mode": "GUIDED_FULL",
+          "remaining_to_mastery": 2
+        }
+      }
+    },
+    {
+      "session": {
+        "session_id": "sess_02",
+        "completed_at_iso": "2026-10-30T15:00:00Z",
+        "iso_week_key": "2026-W44",
+        "completed_component_ids": [
+          "comp_baneh"
+        ]
+      },
+      "streak_state": {
+        "current_streak_weeks": 1,
+        "longest_streak_weeks": 1,
+        "last_prep_week_key": "2026-W44",
+        "active_freeze_month": "2026-10",
+        "freezes_remaining_in_month": 1,
+        "last_freeze_used_week_key": null,
+        "completed_prep_week_keys": [
+          "2026-W44"
+        ]
+      },
+      "mastery_counts": {
+        "comp_baneh": 2,
+        "comp_sauce": 1
+      },
+      "mastery_progress": {
+        "comp_baneh": {
+          "target_id": "comp_baneh",
+          "cook_count": 2,
+          "level": 2,
+          "is_mastered": false,
+          "card_mode": "ASSISTED_QUICK",
+          "remaining_to_mastery": 1
+        },
+        "comp_sauce": {
+          "target_id": "comp_sauce",
+          "cook_count": 1,
+          "level": 1,
+          "is_mastered": false,
+          "card_mode": "GUIDED_FULL",
+          "remaining_to_mastery": 2
+        }
+      }
+    },
+    {
+      "session": {
+        "session_id": "sess_03",
+        "completed_at_iso": "2026-11-04T16:00:00Z",
+        "iso_week_key": "2026-W45",
+        "completed_component_ids": [
+          "comp_baneh",
+          "comp_adas"
+        ]
+      },
+      "streak_state": {
+        "current_streak_weeks": 2,
+        "longest_streak_weeks": 2,
+        "last_prep_week_key": "2026-W45",
+        "active_freeze_month": "2026-11",
+        "freezes_remaining_in_month": 1,
+        "last_freeze_used_week_key": null,
+        "completed_prep_week_keys": [
+          "2026-W44",
+          "2026-W45"
+        ]
+      },
+      "mastery_counts": {
+        "comp_baneh": 3,
+        "comp_sauce": 1,
+        "comp_adas": 1
+      },
+      "mastery_progress": {
+        "comp_adas": {
+          "target_id": "comp_adas",
+          "cook_count": 1,
+          "level": 1,
+          "is_mastered": false,
+          "card_mode": "GUIDED_FULL",
+          "remaining_to_mastery": 2
+        },
+        "comp_baneh": {
+          "target_id": "comp_baneh",
+          "cook_count": 3,
+          "level": 3,
+          "is_mastered": true,
+          "card_mode": "PRO_CARD",
+          "remaining_to_mastery": 0
+        },
+        "comp_sauce": {
+          "target_id": "comp_sauce",
+          "cook_count": 1,
+          "level": 1,
+          "is_mastered": false,
+          "card_mode": "GUIDED_FULL",
+          "remaining_to_mastery": 2
+        }
+      }
+    },
+    {
+      "session": {
+        "session_id": "sess_04",
+        "completed_at_iso": "2026-11-18T16:00:00Z",
+        "iso_week_key": "2026-W47",
+        "completed_component_ids": [
+          "comp_baneh"
+        ]
+      },
+      "streak_state": {
+        "current_streak_weeks": 3,
+        "longest_streak_weeks": 3,
+        "last_prep_week_key": "2026-W47",
+        "active_freeze_month": "2026-11",
+        "freezes_remaining_in_month": 0,
+        "last_freeze_used_week_key": "2026-W46",
+        "completed_prep_week_keys": [
+          "2026-W44",
+          "2026-W45",
+          "2026-W47"
+        ]
+      },
+      "mastery_counts": {
+        "comp_baneh": 4,
+        "comp_sauce": 1,
+        "comp_adas": 1
+      },
+      "mastery_progress": {
+        "comp_adas": {
+          "target_id": "comp_adas",
+          "cook_count": 1,
+          "level": 1,
+          "is_mastered": false,
+          "card_mode": "GUIDED_FULL",
+          "remaining_to_mastery": 2
+        },
+        "comp_baneh": {
+          "target_id": "comp_baneh",
+          "cook_count": 4,
+          "level": 3,
+          "is_mastered": true,
+          "card_mode": "PRO_CARD",
+          "remaining_to_mastery": 0
+        },
+        "comp_sauce": {
+          "target_id": "comp_sauce",
+          "cook_count": 1,
+          "level": 1,
+          "is_mastered": false,
+          "card_mode": "GUIDED_FULL",
+          "remaining_to_mastery": 2
+        }
+      }
+    },
+    {
+      "session": {
+        "session_id": "sess_05",
+        "completed_at_iso": "2026-12-02T16:00:00Z",
+        "iso_week_key": "2026-W49",
+        "completed_component_ids": [
+          "comp_foul"
+        ]
+      },
+      "streak_state": {
+        "current_streak_weeks": 1,
+        "longest_streak_weeks": 3,
+        "last_prep_week_key": "2026-W49",
+        "active_freeze_month": "2026-12",
+        "freezes_remaining_in_month": 1,
+        "last_freeze_used_week_key": "2026-W46",
+        "completed_prep_week_keys": [
+          "2026-W44",
+          "2026-W45",
+          "2026-W47",
+          "2026-W49"
+        ]
+      },
+      "mastery_counts": {
+        "comp_baneh": 4,
+        "comp_sauce": 1,
+        "comp_adas": 1,
+        "comp_foul": 1
+      },
+      "mastery_progress": {
+        "comp_adas": {
+          "target_id": "comp_adas",
+          "cook_count": 1,
+          "level": 1,
+          "is_mastered": false,
+          "card_mode": "GUIDED_FULL",
+          "remaining_to_mastery": 2
+        },
+        "comp_baneh": {
+          "target_id": "comp_baneh",
+          "cook_count": 4,
+          "level": 3,
+          "is_mastered": true,
+          "card_mode": "PRO_CARD",
+          "remaining_to_mastery": 0
+        },
+        "comp_foul": {
+          "target_id": "comp_foul",
+          "cook_count": 1,
+          "level": 1,
+          "is_mastered": false,
+          "card_mode": "GUIDED_FULL",
+          "remaining_to_mastery": 2
+        },
+        "comp_sauce": {
+          "target_id": "comp_sauce",
+          "cook_count": 1,
+          "level": 1,
+          "is_mastered": false,
+          "card_mode": "GUIDED_FULL",
+          "remaining_to_mastery": 2
+        }
+      }
+    }
+  ],
+  "cross_month_unused_freeze_case": {
+    "initial": {
+      "current_streak_weeks": 2,
+      "longest_streak_weeks": 2,
+      "last_prep_week_key": "2026-W47",
+      "active_freeze_month": "2026-11",
+      "freezes_remaining_in_month": 1,
+      "last_freeze_used_week_key": null,
+      "completed_prep_week_keys": [
+        "2026-W46",
+        "2026-W47"
+      ]
+    },
+    "after_w49": {
+      "current_streak_weeks": 3,
+      "longest_streak_weeks": 3,
+      "last_prep_week_key": "2026-W49",
+      "active_freeze_month": "2026-12",
+      "freezes_remaining_in_month": 1,
+      "last_freeze_used_week_key": "2026-W48",
+      "completed_prep_week_keys": [
+        "2026-W46",
+        "2026-W47",
+        "2026-W49"
+      ]
+    }
+  },
+  "year_boundary_rollover_freeze": {
+    "after_w53": {
+      "current_streak_weeks": 3,
+      "longest_streak_weeks": 3,
+      "last_prep_week_key": "2026-W53",
+      "active_freeze_month": "2026-12",
+      "freezes_remaining_in_month": 0,
+      "last_freeze_used_week_key": "2026-W51",
+      "completed_prep_week_keys": [
+        "2026-W52",
+        "2026-W53"
+      ]
+    },
+    "after_w02_2027": {
+      "current_streak_weeks": 4,
+      "longest_streak_weeks": 4,
+      "last_prep_week_key": "2027-W02",
+      "active_freeze_month": "2027-01",
+      "freezes_remaining_in_month": 0,
+      "last_freeze_used_week_key": "2027-W01",
+      "completed_prep_week_keys": [
+        "2026-W52",
+        "2026-W53",
+        "2027-W02"
+      ]
+    },
+    "counts_after_w02": {
+      "comp_foul": 3
+    }
+  },
+  "starter_workspace": {
+    "schema_version": "1.0",
+    "exported_at_iso": "2026-11-28T12:00:00Z",
+    "profile": {
+      "owned_equipment_ids": [
+        "single_hotplate",
+        "deep_nonstick_pan",
+        "electric_chopper",
+        "hand_mixer",
+        "fridge_freezer"
+      ],
+      "daily_protein_floor_g": 120,
+      "daily_fat_cap_g": 55,
+      "weekly_budget_cap": 1000,
+      "currency": "EGP",
+      "dessert_timing": "EVENING",
+      "weekday_day_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "prep_days": [
+        0,
+        3
+      ],
+      "tolerance_g": 10,
+      "zen_mode_bool": false,
+      "mastery_counts": {
+        "comp_baneh_pan_sear_neutral": 3,
+        "comp_adas_simmer_base": 2,
+        "comp_quraish_yogurt_whipped_base": 1
+      },
+      "streak_freezes_remaining": 1
+    },
+    "equipment_catalog": [
+      {
+        "id": "air_fryer",
+        "name": "Air Fryer",
+        "name_ar": "إير فراير",
+        "category": "HEAT",
+        "capabilities": [
+          "DRY_CONVECTION",
+          "CRISP_AIR_FRY"
+        ],
+        "heat_lanes": 1,
+        "est_price_egp": 3200
+      },
+      {
+        "id": "deep_nonstick_pan",
+        "name": "Deep Non-Stick Pan with Lid",
+        "name_ar": "طاسة غويطة تيفال بغطاء",
+        "category": "VESSEL",
+        "capabilities": [
+          "DEEP_PAN",
+          "COVERED_SKILLET"
+        ],
+        "heat_lanes": 0,
+        "est_price_egp": 650
+      },
+      {
+        "id": "electric_chopper",
+        "name": "Electric Chopper",
+        "name_ar": "كبة كهرباء",
+        "category": "PREP",
+        "capabilities": [
+          "CHOP_MINCE",
+          "PUREE_SOFT"
+        ],
+        "heat_lanes": 0,
+        "est_price_egp": 1100
+      },
+      {
+        "id": "fridge_freezer",
+        "name": "Fridge + Freezer",
+        "name_ar": "ثلاجة وفريزر",
+        "category": "COLD",
+        "capabilities": [
+          "REFRIGERATION",
+          "FREEZER"
+        ],
+        "heat_lanes": 0,
+        "est_price_egp": 0
+      },
+      {
+        "id": "hand_mixer",
+        "name": "Hand Mixer",
+        "name_ar": "مضرب بيض كهربائي",
+        "category": "PREP",
+        "capabilities": [
+          "WHIP_EMULSIFY"
+        ],
+        "heat_lanes": 0,
+        "est_price_egp": 950
+      },
+      {
+        "id": "kettle",
+        "name": "Electric Kettle",
+        "name_ar": "كاتل مياه",
+        "category": "HEAT",
+        "capabilities": [
+          "BOIL_WATER_FAST"
+        ],
+        "heat_lanes": 1,
+        "est_price_egp": 650
+      },
+      {
+        "id": "microwave",
+        "name": "Microwave",
+        "name_ar": "ميكروويف",
+        "category": "HEAT",
+        "capabilities": [
+          "MICROWAVE_REHEAT"
+        ],
+        "heat_lanes": 1,
+        "est_price_egp": 4200
+      },
+      {
+        "id": "oven",
+        "name": "Standard Oven",
+        "name_ar": "فرن تقليدي",
+        "category": "HEAT",
+        "capabilities": [
+          "OVEN_BAKE",
+          "BROIL"
+        ],
+        "heat_lanes": 1,
+        "est_price_egp": 7500
+      },
+      {
+        "id": "single_hotplate",
+        "name": "Single Electric Hotplate",
+        "name_ar": "شعلة كهرباء واحدة",
+        "category": "HEAT",
+        "capabilities": [
+          "SEAR_SAUTE",
+          "BOIL_SIMMER"
+        ],
+        "heat_lanes": 1,
+        "est_price_egp": 900
+      }
+    ],
+    "ingredients": [
+      {
+        "id": "ing_chicken_breast_baneh",
+        "name": "Boneless Chicken Breast (Baneh)",
+        "name_ar": "صدور دجاج مخلية (بانية)",
+        "shelf_type": "PERISHABLE",
+        "aisle": "MEAT_POULTRY_FISH",
+        "std_pack_g": 500,
+        "region_price_per_kg": 215,
+        "currency": "EGP",
+        "protein_100g": 22.5,
+        "fat_100g": 2.6,
+        "kcal_100g": 120,
+        "tolerance_g": 10
+      },
+      {
+        "id": "ing_cocoa_powder",
+        "name": "Unsweetened Cocoa Powder",
+        "name_ar": "كاكاو خام غير محلى",
+        "shelf_type": "STABLE",
+        "aisle": "PANTRY_DRY_GOODS",
+        "std_pack_g": 200,
+        "region_price_per_kg": 300,
+        "currency": "EGP",
+        "protein_100g": 19.6,
+        "fat_100g": 13.7,
+        "kcal_100g": 228,
+        "tolerance_g": 10
+      },
+      {
+        "id": "ing_eggs_carton",
+        "name": "Eggs (30-Egg Carton)",
+        "name_ar": "بيض (طبق ٣٠ بيضة)",
+        "shelf_type": "PERISHABLE",
+        "aisle": "DAIRY_AND_EGGS",
+        "std_pack_g": 1500,
+        "region_price_per_kg": 88.34,
+        "currency": "EGP",
+        "protein_100g": 12.6,
+        "fat_100g": 9.5,
+        "kcal_100g": 143,
+        "tolerance_g": 10
+      },
+      {
+        "id": "ing_foul_dry",
+        "name": "Dry Fava Beans (Foul)",
+        "name_ar": "فول تدميس جاف",
+        "shelf_type": "STABLE",
+        "aisle": "PANTRY_DRY_GOODS",
+        "std_pack_g": 500,
+        "region_price_per_kg": 63,
+        "currency": "EGP",
+        "protein_100g": 26.1,
+        "fat_100g": 1.5,
+        "kcal_100g": 341,
+        "tolerance_g": 10
+      },
+      {
+        "id": "ing_greek_yogurt",
+        "name": "Branded Greek Yogurt (170g cup)",
+        "name_ar": "زبادي يوناني علبة ١٧٠ جم",
+        "shelf_type": "PERISHABLE",
+        "aisle": "DAIRY_AND_EGGS",
+        "std_pack_g": 170,
+        "region_price_per_kg": 200,
+        "currency": "EGP",
+        "protein_100g": 9,
+        "fat_100g": 2,
+        "kcal_100g": 75,
+        "tolerance_g": 10
+      },
+      {
+        "id": "ing_lentils_dry",
+        "name": "Dry Red Lentils (Adas)",
+        "name_ar": "عدس أصفر جاف",
+        "shelf_type": "STABLE",
+        "aisle": "PANTRY_DRY_GOODS",
+        "std_pack_g": 500,
+        "region_price_per_kg": 67,
+        "currency": "EGP",
+        "protein_100g": 24.6,
+        "fat_100g": 1.1,
+        "kcal_100g": 352,
+        "tolerance_g": 10
+      },
+      {
+        "id": "ing_quraish_loose",
+        "name": "Loose Quraish Cheese",
+        "name_ar": "جبنة قريش سايبة",
+        "shelf_type": "PERISHABLE",
+        "aisle": "DAIRY_AND_EGGS",
+        "std_pack_g": 250,
+        "region_price_per_kg": 85,
+        "currency": "EGP",
+        "protein_100g": 17,
+        "fat_100g": 1.5,
+        "kcal_100g": 98,
+        "tolerance_g": 10
+      },
+      {
+        "id": "ing_quraish_tub",
+        "name": "Packaged Quraish Cheese (250g tub)",
+        "name_ar": "جبنة قريش علبة ٢٥٠ جم",
+        "shelf_type": "PERISHABLE",
+        "aisle": "DAIRY_AND_EGGS",
+        "std_pack_g": 250,
+        "region_price_per_kg": 130,
+        "currency": "EGP",
+        "protein_100g": 17,
+        "fat_100g": 1.5,
+        "kcal_100g": 98,
+        "tolerance_g": 10
+      },
+      {
+        "id": "ing_rice_cakes",
+        "name": "Puffed Rice Cakes (Unsalted)",
+        "name_ar": "كيك أرز مقرمش سادة",
+        "shelf_type": "STABLE",
+        "aisle": "PANTRY_DRY_GOODS",
+        "std_pack_g": 130,
+        "region_price_per_kg": 185,
+        "currency": "EGP",
+        "protein_100g": 8,
+        "fat_100g": 2.8,
+        "kcal_100g": 387,
+        "tolerance_g": 10
+      },
+      {
+        "id": "ing_rolled_oats",
+        "name": "Rolled Oats",
+        "name_ar": "شوفان كامل",
+        "shelf_type": "STABLE",
+        "aisle": "PANTRY_DRY_GOODS",
+        "std_pack_g": 500,
+        "region_price_per_kg": 90,
+        "currency": "EGP",
+        "protein_100g": 13.5,
+        "fat_100g": 6.5,
+        "kcal_100g": 379,
+        "tolerance_g": 10
+      },
+      {
+        "id": "ing_skim_milk",
+        "name": "Skim / Low-Fat Milk",
+        "name_ar": "حليب خالي الدسم",
+        "shelf_type": "PERISHABLE",
+        "aisle": "DAIRY_AND_EGGS",
+        "std_pack_g": 1000,
+        "region_price_per_kg": 45,
+        "currency": "EGP",
+        "protein_100g": 3.4,
+        "fat_100g": 0.2,
+        "kcal_100g": 35,
+        "tolerance_g": 10
+      },
+      {
+        "id": "ing_tahini",
+        "name": "Pure Sesame Tahini",
+        "name_ar": "طحينة سمسم صافية",
+        "shelf_type": "STABLE",
+        "aisle": "SPICES_AND_OILS",
+        "std_pack_g": 250,
+        "region_price_per_kg": 220,
+        "currency": "EGP",
+        "protein_100g": 17,
+        "fat_100g": 53,
+        "kcal_100g": 595,
+        "tolerance_g": 10
+      },
+      {
+        "id": "ing_tuna_shredded",
+        "name": "Value Shredded Canned Tuna (140g)",
+        "name_ar": "تونة مفتتة علبة ١٤٠ جم",
+        "shelf_type": "STABLE",
+        "aisle": "PANTRY_DRY_GOODS",
+        "std_pack_g": 140,
+        "region_price_per_kg": 150,
+        "currency": "EGP",
+        "protein_100g": 21,
+        "fat_100g": 1,
+        "kcal_100g": 100,
+        "tolerance_g": 10
+      }
+    ],
+    "components": [
+      {
+        "id": "comp_adas_simmer_base",
+        "name": "Simmered Golden Lentil Base (Adas)",
+        "name_ar": "عدس أصفر مطبوخ سادة",
+        "role": "GRAIN",
+        "primary_protein": "LENTILS",
+        "required_caps": [
+          "BOIL_SIMMER",
+          "DEEP_PAN"
+        ],
+        "accelerator_caps": [
+          "PRESSURE_COOK"
+        ],
+        "workarounds": [],
+        "active_prep_min": 5,
+        "passive_cook_min": 18,
+        "fridge_life_days": 4,
+        "freezer_safe": true,
+        "dish_count": 1,
+        "ingredient_usages": [
+          {
+            "ingredient_id": "ing_lentils_dry",
+            "grams_per_serving": 65
+          }
+        ]
+      },
+      {
+        "id": "comp_baneh_pan_sear_neutral",
+        "name": "Neutral Pan-Seared Chicken Baneh",
+        "name_ar": "صدور بانية مشوية متبلة سادة",
+        "role": "PROTEIN",
+        "primary_protein": "CHICKEN",
+        "required_caps": [
+          "OVEN_BAKE",
+          "DEEP_PAN"
+        ],
+        "accelerator_caps": [],
+        "workarounds": [
+          {
+            "replaces_cap": "OVEN_BAKE",
+            "alt_caps": [
+              "SEAR_SAUTE",
+              "COVERED_SKILLET"
+            ],
+            "method_note": "Sear cutlets 3 min per side on medium hotplate, cover deep pan with lid 4 min on low.",
+            "method_note_ar": "شوح صدور البانية ٣ دقائق لكل جانب ثم غطِ الطاسة على نار هادئة ٤ دقائق.",
+            "time_delta_min": 3
+          }
+        ],
+        "active_prep_min": 10,
+        "passive_cook_min": 14,
+        "fridge_life_days": 3,
+        "freezer_safe": true,
+        "dish_count": 1,
+        "ingredient_usages": [
+          {
+            "ingredient_id": "ing_chicken_breast_baneh",
+            "grams_per_serving": 160
+          }
+        ]
+      },
+      {
+        "id": "comp_foul_batch_pot",
+        "name": "Batch Simmered Foul Pot",
+        "name_ar": "قدرة فول مدمس جاهز",
+        "role": "PROTEIN",
+        "primary_protein": "FOUL",
+        "required_caps": [
+          "BOIL_SIMMER",
+          "DEEP_PAN",
+          "COVERED_SKILLET"
+        ],
+        "accelerator_caps": [
+          "PRESSURE_COOK"
+        ],
+        "workarounds": [],
+        "active_prep_min": 5,
+        "passive_cook_min": 25,
+        "fridge_life_days": 4,
+        "freezer_safe": true,
+        "dish_count": 1,
+        "ingredient_usages": [
+          {
+            "ingredient_id": "ing_foul_dry",
+            "grams_per_serving": 85
+          }
+        ]
+      },
+      {
+        "id": "comp_quraish_yogurt_whipped_base",
+        "name": "Aerated Quraish & Yogurt Tiramisu Cream",
+        "name_ar": "كريمة قريش وزبادي يوناني مخفوقة",
+        "role": "SAUCE",
+        "primary_protein": "DAIRY",
+        "required_caps": [
+          "CHOP_MINCE",
+          "WHIP_EMULSIFY",
+          "REFRIGERATION"
+        ],
+        "accelerator_caps": [],
+        "workarounds": [],
+        "active_prep_min": 4,
+        "passive_cook_min": 0,
+        "fridge_life_days": 3,
+        "freezer_safe": false,
+        "dish_count": 1,
+        "ingredient_usages": [
+          {
+            "ingredient_id": "ing_quraish_tub",
+            "grams_per_serving": 125
+          },
+          {
+            "ingredient_id": "ing_greek_yogurt",
+            "grams_per_serving": 85
+          }
+        ]
+      },
+      {
+        "id": "comp_tahini_quraish_sauce",
+        "name": "Whipped Quraish Tahini Sauce",
+        "name_ar": "صلصة قريش بالطحينة والليمون",
+        "role": "SAUCE",
+        "primary_protein": "DAIRY",
+        "required_caps": [
+          "CHOP_MINCE",
+          "PUREE_SOFT"
+        ],
+        "accelerator_caps": [],
+        "workarounds": [],
+        "active_prep_min": 3,
+        "passive_cook_min": 0,
+        "fridge_life_days": 5,
+        "freezer_safe": false,
+        "dish_count": 1,
+        "ingredient_usages": [
+          {
+            "ingredient_id": "ing_quraish_tub",
+            "grams_per_serving": 60
+          },
+          {
+            "ingredient_id": "ing_tahini",
+            "grams_per_serving": 10
+          }
+        ]
+      }
+    ],
+    "meals": [
+      {
+        "id": "meal_baneh_adas_warm_bowl",
+        "name": "Seared Chicken Baneh & Lentil Warm Bowl",
+        "name_ar": "بول دجاج بانية مشوي مع عدس دافئ",
+        "slot": "DINNER",
+        "component_ids": [
+          "comp_baneh_pan_sear_neutral",
+          "comp_adas_simmer_base"
+        ],
+        "sauce_id": "comp_tahini_quraish_sauce",
+        "primary_protein": "CHICKEN",
+        "flavor_profile": "GARLIC_CUMIN_TAHINI",
+        "texture_class": "SEARED_AND_CREAMY",
+        "temp_class": "WARM",
+        "sensory_contrasts_count": 3,
+        "assembly_min": 6,
+        "dish_count": 2,
+        "no_chop_eligible": true,
+        "required_caps": [
+          "SEAR_SAUTE",
+          "DEEP_PAN"
+        ],
+        "accelerator_caps": [],
+        "workarounds": [],
+        "finisher_usages": []
+      },
+      {
+        "id": "meal_foul_tahini_protein_plate",
+        "name": "Warm Foul & Whipped Quraish Tahini Plate",
+        "name_ar": "طبق فول بالكمون وكريمة القريش بالطحينة",
+        "slot": "LUNCH",
+        "component_ids": [
+          "comp_foul_batch_pot"
+        ],
+        "sauce_id": "comp_tahini_quraish_sauce",
+        "primary_protein": "FOUL",
+        "flavor_profile": "CUMIN_LEMON_TAHINI",
+        "texture_class": "CREAMY_HEARTY",
+        "temp_class": "WARM",
+        "sensory_contrasts_count": 3,
+        "assembly_min": 5,
+        "dish_count": 1,
+        "no_chop_eligible": true,
+        "required_caps": [
+          "BOIL_SIMMER",
+          "DEEP_PAN"
+        ],
+        "accelerator_caps": [],
+        "workarounds": [],
+        "finisher_usages": []
+      },
+      {
+        "id": "meal_quraish_espresso_tiramisu",
+        "name": "No-Bake Quraish Espresso Protein Tiramisu",
+        "name_ar": "تراميسو القهوة بالقريش عالي البروتين بدون فرن",
+        "slot": "DESSERT",
+        "component_ids": [
+          "comp_quraish_yogurt_whipped_base"
+        ],
+        "primary_protein": "DAIRY",
+        "flavor_profile": "ESPRESSO_COCOA_VANILLA",
+        "texture_class": "CRISP_DIPPED_AERATED",
+        "temp_class": "COLD",
+        "sensory_contrasts_count": 3,
+        "assembly_min": 4,
+        "dish_count": 2,
+        "no_chop_eligible": true,
+        "required_caps": [
+          "CHOP_MINCE",
+          "WHIP_EMULSIFY",
+          "REFRIGERATION"
+        ],
+        "accelerator_caps": [],
+        "workarounds": [],
+        "finisher_usages": [
+          {
+            "ingredient_id": "ing_rice_cakes",
+            "grams_per_serving": 18
+          },
+          {
+            "ingredient_id": "ing_cocoa_powder",
+            "grams_per_serving": 5
+          }
+        ]
+      }
+    ],
+    "active_plan": {
+      "id": "active",
+      "week_key": "2026-W48",
+      "saved_at_iso": "2026-11-28T10:00:00Z",
+      "locked_slots": [
+        "0:DINNER"
+      ],
+      "checked_ingredient_ids": [
+        "ing_lentils_dry"
+      ],
+      "price_overrides_egp": {
+        "ing_quraish_tub": 125
+      },
+      "plan": {
+        "seed": 42,
+        "dessert_timing": "EVENING",
+        "entries": [
+          {
+            "day_index": 0,
+            "meal": {
+              "id": "meal_baneh_adas_warm_bowl",
+              "name": "Seared Chicken Baneh & Lentil Warm Bowl",
+              "name_ar": "بول دجاج بانية مشوي مع عدس دافئ",
+              "slot": "DINNER",
+              "component_ids": [
+                "comp_baneh_pan_sear_neutral",
+                "comp_adas_simmer_base"
+              ],
+              "sauce_id": "comp_tahini_quraish_sauce",
+              "primary_protein": "CHICKEN",
+              "flavor_profile": "GARLIC_CUMIN_TAHINI",
+              "texture_class": "SEARED_AND_CREAMY",
+              "temp_class": "WARM",
+              "sensory_contrasts_count": 3,
+              "assembly_min": 6,
+              "dish_count": 2,
+              "no_chop_eligible": true,
+              "required_caps": [
+                "SEAR_SAUTE",
+                "DEEP_PAN"
+              ],
+              "accelerator_caps": [],
+              "workarounds": [],
+              "finisher_usages": []
+            },
+            "wave": "WAVE_A",
+            "timing_period": "DAY",
+            "effective_assembly_min": 6,
+            "playability_status": "WORKAROUND_UNLOCKED"
+          },
+          {
+            "day_index": 0,
+            "meal": {
+              "id": "meal_quraish_espresso_tiramisu",
+              "name": "No-Bake Quraish Espresso Protein Tiramisu",
+              "name_ar": "تراميسو القهوة بالقريش عالي البروتين بدون فرن",
+              "slot": "DESSERT",
+              "component_ids": [
+                "comp_quraish_yogurt_whipped_base"
+              ],
+              "primary_protein": "DAIRY",
+              "flavor_profile": "ESPRESSO_COCOA_VANILLA",
+              "texture_class": "CRISP_DIPPED_AERATED",
+              "temp_class": "COLD",
+              "sensory_contrasts_count": 3,
+              "assembly_min": 4,
+              "dish_count": 2,
+              "no_chop_eligible": true,
+              "required_caps": [
+                "CHOP_MINCE",
+                "WHIP_EMULSIFY",
+                "REFRIGERATION"
+              ],
+              "accelerator_caps": [],
+              "workarounds": [],
+              "finisher_usages": [
+                {
+                  "ingredient_id": "ing_rice_cakes",
+                  "grams_per_serving": 18
+                },
+                {
+                  "ingredient_id": "ing_cocoa_powder",
+                  "grams_per_serving": 5
+                }
+              ]
+            },
+            "wave": "WAVE_A",
+            "timing_period": "EVENING",
+            "effective_assembly_min": 4,
+            "playability_status": "UNLOCKED"
+          },
+          {
+            "day_index": 3,
+            "meal": {
+              "id": "meal_foul_tahini_protein_plate",
+              "name": "Warm Foul & Whipped Quraish Tahini Plate",
+              "name_ar": "طبق فول بالكمون وكريمة القريش بالطحينة",
+              "slot": "LUNCH",
+              "component_ids": [
+                "comp_foul_batch_pot"
+              ],
+              "sauce_id": "comp_tahini_quraish_sauce",
+              "primary_protein": "FOUL",
+              "flavor_profile": "CUMIN_LEMON_TAHINI",
+              "texture_class": "CREAMY_HEARTY",
+              "temp_class": "WARM",
+              "sensory_contrasts_count": 3,
+              "assembly_min": 5,
+              "dish_count": 1,
+              "no_chop_eligible": true,
+              "required_caps": [
+                "BOIL_SIMMER",
+                "DEEP_PAN"
+              ],
+              "accelerator_caps": [],
+              "workarounds": [],
+              "finisher_usages": []
+            },
+            "wave": "WAVE_B",
+            "timing_period": "DAY",
+            "effective_assembly_min": 5,
+            "playability_status": "UNLOCKED"
+          }
+        ],
+        "waves": [
+          {
+            "wave": "WAVE_A",
+            "prep_day_index": 0,
+            "served_day_indices": [
+              0,
+              1,
+              2
+            ],
+            "batch_component_ids": [
+              "comp_baneh_pan_sear_neutral",
+              "comp_adas_simmer_base",
+              "comp_tahini_quraish_sauce",
+              "comp_quraish_yogurt_whipped_base"
+            ]
+          },
+          {
+            "wave": "WAVE_B",
+            "prep_day_index": 3,
+            "served_day_indices": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "batch_component_ids": [
+              "comp_foul_batch_pot",
+              "comp_tahini_quraish_sauce"
+            ]
+          }
+        ],
+        "wave_timelines": {
+          "WAVE_A": {
+            "wave": "WAVE_A",
+            "total_heat_lanes": 1,
+            "component_ids": [
+              "comp_baneh_pan_sear_neutral",
+              "comp_adas_simmer_base"
+            ],
+            "steps": [],
+            "total_wall_clock_min": 50,
+            "uninterleaved_serial_min": 57,
+            "interleaved_time_saved_min": 7,
+            "max_concurrent_heat_lanes": 1,
+            "heat_lane_violations": 0
+          },
+          "WAVE_B": {
+            "wave": "WAVE_B",
+            "total_heat_lanes": 1,
+            "component_ids": [
+              "comp_foul_batch_pot"
+            ],
+            "steps": [],
+            "total_wall_clock_min": 30,
+            "uninterleaved_serial_min": 33,
+            "interleaved_time_saved_min": 3,
+            "max_concurrent_heat_lanes": 1,
+            "heat_lane_violations": 0
+          }
+        },
+        "boredom_summary": {
+          "evaluations": [],
+          "max_dinner_raw_penalty": 0,
+          "max_dinner_total_penalty": 0,
+          "max_total_penalty": 0,
+          "blocked_count": 0,
+          "all_dinners_under_half": true
+        },
+        "economics_summary": {
+          "currency": "EGP",
+          "daily_summaries": [],
+          "total_protein_g": 88.25,
+          "total_fat_g": 14.54,
+          "total_kcal": 850.56,
+          "days_meeting_protein_floor": 0,
+          "days_within_fat_cap": 2,
+          "total_consumed_cost": 94.37,
+          "grocery_purchase_cost": 227.3,
+          "weekly_budget_cap": 1000,
+          "budget_delta": 772.7,
+          "within_budget": true,
+          "package_waste_raw_g": 372,
+          "package_waste_adjusted_g": 372,
+          "tolerance_waste_saved_g": 0,
+          "unpooled_package_waste_raw_g": 457,
+          "waste_avoided_g": 85,
+          "all_perishables_overlap_ok": false,
+          "flagged_single_use_perishable_ids": [
+            "ing_chicken_breast_baneh"
+          ],
+          "shopping_list": [
+            {
+              "ingredient_id": "ing_quraish_tub",
+              "name": "Packaged Quraish Cheese (250g tub)",
+              "name_ar": "جبنة قريش علبة ٢٥٠ جم",
+              "aisle": "DAIRY_AND_EGGS",
+              "shelf_type": "PERISHABLE",
+              "currency": "EGP",
+              "std_pack_g": 250,
+              "pack_price": 32.5,
+              "total_raw_grams": 245,
+              "adjusted_grams": 250,
+              "tolerance_delta_g": 5,
+              "meal_use_count": 3,
+              "raw_packs": 1,
+              "adjusted_packs": 1,
+              "already_have": false,
+              "packs_to_buy": 1,
+              "raw_leftover_g": 5,
+              "adjusted_leftover_g": 0,
+              "raw_waste_g": 5,
+              "adjusted_waste_g": 0,
+              "tolerance_waste_saved_g": 5,
+              "unpooled_raw_waste_g": 510,
+              "consumed_cost": 31.85,
+              "estimated_spend": 32.5,
+              "perishable_overlap_ok": true
+            },
+            {
+              "ingredient_id": "ing_chicken_breast_baneh",
+              "name": "Boneless Chicken Breast (Baneh)",
+              "name_ar": "صدور دجاج مخلية (بانية)",
+              "aisle": "MEAT_POULTRY_FISH",
+              "shelf_type": "PERISHABLE",
+              "currency": "EGP",
+              "std_pack_g": 500,
+              "pack_price": 107.5,
+              "total_raw_grams": 160,
+              "adjusted_grams": 160,
+              "tolerance_delta_g": 0,
+              "meal_use_count": 1,
+              "raw_packs": 1,
+              "adjusted_packs": 1,
+              "already_have": false,
+              "packs_to_buy": 1,
+              "raw_leftover_g": 340,
+              "adjusted_leftover_g": 340,
+              "raw_waste_g": 340,
+              "adjusted_waste_g": 340,
+              "tolerance_waste_saved_g": 0,
+              "unpooled_raw_waste_g": 340,
+              "consumed_cost": 34.4,
+              "estimated_spend": 107.5,
+              "perishable_overlap_ok": false
+            },
+            {
+              "ingredient_id": "ing_lentils_dry",
+              "name": "Dry Red Lentils (Adas)",
+              "name_ar": "عدس أصفر جاف",
+              "aisle": "PANTRY_DRY_GOODS",
+              "shelf_type": "STABLE",
+              "currency": "EGP",
+              "std_pack_g": 500,
+              "pack_price": 33.5,
+              "total_raw_grams": 65,
+              "adjusted_grams": 65,
+              "tolerance_delta_g": 0,
+              "meal_use_count": 1,
+              "raw_packs": 1,
+              "adjusted_packs": 1,
+              "already_have": true,
+              "packs_to_buy": 0,
+              "raw_leftover_g": 435,
+              "adjusted_leftover_g": 435,
+              "raw_waste_g": 0,
+              "adjusted_waste_g": 0,
+              "tolerance_waste_saved_g": 0,
+              "unpooled_raw_waste_g": 0,
+              "consumed_cost": 4.36,
+              "estimated_spend": 0,
+              "perishable_overlap_ok": true
+            }
+          ]
+        },
+        "score_breakdown": {
+          "cost_ratio": 0.2273,
+          "waste_ratio": 0.1,
+          "boredom_score": 0,
+          "macro_deviation_ratio": 0.2,
+          "composite_score": 0.144555,
+          "hard_violations": 0
+        }
+      }
+    },
+    "batch_sessions": [
+      {
+        "session_id": "sess_wave_a_2026_w48",
+        "completed_at_iso": "2026-11-28T09:30:00Z",
+        "iso_week_key": "2026-W48",
+        "wave": "WAVE_A",
+        "completed_component_ids": [
+          "comp_baneh_pan_sear_neutral",
+          "comp_adas_simmer_base"
+        ]
+      }
+    ],
+    "meal_history": [
+      {
+        "day_index": 0,
+        "slot": "DINNER",
+        "meal_id": "meal_baneh_adas_warm_bowl",
+        "component_ids": [
+          "comp_baneh_pan_sear_neutral",
+          "comp_adas_simmer_base"
+        ],
+        "sauce_id": "comp_tahini_quraish_sauce",
+        "primary_protein": "CHICKEN",
+        "flavor_profile": "GARLIC_CUMIN_TAHINI",
+        "texture_class": "SEARED_AND_CREAMY",
+        "temp_class": "WARM",
+        "sensory_contrasts_count": 3
+      }
+    ],
+    "streak_state": {
+      "current_streak_weeks": 2,
+      "longest_streak_weeks": 3,
+      "last_prep_week_key": "2026-W48",
+      "active_freeze_month": "2026-11",
+      "freezes_remaining_in_month": 1,
+      "last_freeze_used_week_key": null,
+      "completed_prep_week_keys": [
+        "2026-W47",
+        "2026-W48"
+      ]
+    }
+  },
+  "portability_cases": {
+    "canonical_json": "{\n  \"active_plan\": {\n    \"checked_ingredient_ids\": [\n      \"ing_lentils_dry\"\n    ],\n    \"id\": \"active\",\n    \"locked_slots\": [\n      \"0:DINNER\"\n    ],\n    \"plan\": {\n      \"boredom_summary\": {\n        \"all_dinners_under_half\": true,\n        \"blocked_count\": 0,\n        \"evaluations\": [],\n        \"max_dinner_raw_penalty\": 0,\n        \"max_dinner_total_penalty\": 0,\n        \"max_total_penalty\": 0\n      },\n      \"dessert_timing\": \"EVENING\",\n      \"economics_summary\": {\n        \"all_perishables_overlap_ok\": false,\n        \"budget_delta\": 772.7,\n        \"currency\": \"EGP\",\n        \"daily_summaries\": [],\n        \"days_meeting_protein_floor\": 0,\n        \"days_within_fat_cap\": 2,\n        \"flagged_single_use_perishable_ids\": [\n          \"ing_chicken_breast_baneh\"\n        ],\n        \"grocery_purchase_cost\": 227.3,\n        \"package_waste_adjusted_g\": 372,\n        \"package_waste_raw_g\": 372,\n        \"shopping_list\": [\n          {\n            \"adjusted_grams\": 250,\n            \"adjusted_leftover_g\": 0,\n            \"adjusted_packs\": 1,\n            \"adjusted_waste_g\": 0,\n            \"aisle\": \"DAIRY_AND_EGGS\",\n            \"already_have\": false,\n            \"consumed_cost\": 31.85,\n            \"currency\": \"EGP\",\n            \"estimated_spend\": 32.5,\n            \"ingredient_id\": \"ing_quraish_tub\",\n            \"meal_use_count\": 3,\n            \"name\": \"Packaged Quraish Cheese (250g tub)\",\n            \"name_ar\": \"جبنة قريش علبة ٢٥٠ جم\",\n            \"pack_price\": 32.5,\n            \"packs_to_buy\": 1,\n            \"perishable_overlap_ok\": true,\n            \"raw_leftover_g\": 5,\n            \"raw_packs\": 1,\n            \"raw_waste_g\": 5,\n            \"shelf_type\": \"PERISHABLE\",\n            \"std_pack_g\": 250,\n            \"tolerance_delta_g\": 5,\n            \"tolerance_waste_saved_g\": 5,\n            \"total_raw_grams\": 245,\n            \"unpooled_raw_waste_g\": 510\n          },\n          {\n            \"adjusted_grams\": 160,\n            \"adjusted_leftover_g\": 340,\n            \"adjusted_packs\": 1,\n            \"adjusted_waste_g\": 340,\n            \"aisle\": \"MEAT_POULTRY_FISH\",\n            \"already_have\": false,\n            \"consumed_cost\": 34.4,\n            \"currency\": \"EGP\",\n            \"estimated_spend\": 107.5,\n            \"ingredient_id\": \"ing_chicken_breast_baneh\",\n            \"meal_use_count\": 1,\n            \"name\": \"Boneless Chicken Breast (Baneh)\",\n            \"name_ar\": \"صدور دجاج مخلية (بانية)\",\n            \"pack_price\": 107.5,\n            \"packs_to_buy\": 1,\n            \"perishable_overlap_ok\": false,\n            \"raw_leftover_g\": 340,\n            \"raw_packs\": 1,\n            \"raw_waste_g\": 340,\n            \"shelf_type\": \"PERISHABLE\",\n            \"std_pack_g\": 500,\n            \"tolerance_delta_g\": 0,\n            \"tolerance_waste_saved_g\": 0,\n            \"total_raw_grams\": 160,\n            \"unpooled_raw_waste_g\": 340\n          },\n          {\n            \"adjusted_grams\": 65,\n            \"adjusted_leftover_g\": 435,\n            \"adjusted_packs\": 1,\n            \"adjusted_waste_g\": 0,\n            \"aisle\": \"PANTRY_DRY_GOODS\",\n            \"already_have\": true,\n            \"consumed_cost\": 4.36,\n            \"currency\": \"EGP\",\n            \"estimated_spend\": 0,\n            \"ingredient_id\": \"ing_lentils_dry\",\n            \"meal_use_count\": 1,\n            \"name\": \"Dry Red Lentils (Adas)\",\n            \"name_ar\": \"عدس أصفر جاف\",\n            \"pack_price\": 33.5,\n            \"packs_to_buy\": 0,\n            \"perishable_overlap_ok\": true,\n            \"raw_leftover_g\": 435,\n            \"raw_packs\": 1,\n            \"raw_waste_g\": 0,\n            \"shelf_type\": \"STABLE\",\n            \"std_pack_g\": 500,\n            \"tolerance_delta_g\": 0,\n            \"tolerance_waste_saved_g\": 0,\n            \"total_raw_grams\": 65,\n            \"unpooled_raw_waste_g\": 0\n          }\n        ],\n        \"tolerance_waste_saved_g\": 0,\n        \"total_consumed_cost\": 94.37,\n        \"total_fat_g\": 14.54,\n        \"total_kcal\": 850.56,\n        \"total_protein_g\": 88.25,\n        \"unpooled_package_waste_raw_g\": 457,\n        \"waste_avoided_g\": 85,\n        \"weekly_budget_cap\": 1000,\n        \"within_budget\": true\n      },\n      \"entries\": [\n        {\n          \"day_index\": 0,\n          \"effective_assembly_min\": 6,\n          \"meal\": {\n            \"accelerator_caps\": [],\n            \"assembly_min\": 6,\n            \"component_ids\": [\n              \"comp_baneh_pan_sear_neutral\",\n              \"comp_adas_simmer_base\"\n            ],\n            \"dish_count\": 2,\n            \"finisher_usages\": [],\n            \"flavor_profile\": \"GARLIC_CUMIN_TAHINI\",\n            \"id\": \"meal_baneh_adas_warm_bowl\",\n            \"name\": \"Seared Chicken Baneh & Lentil Warm Bowl\",\n            \"name_ar\": \"بول دجاج بانية مشوي مع عدس دافئ\",\n            \"no_chop_eligible\": true,\n            \"primary_protein\": \"CHICKEN\",\n            \"required_caps\": [\n              \"SEAR_SAUTE\",\n              \"DEEP_PAN\"\n            ],\n            \"sauce_id\": \"comp_tahini_quraish_sauce\",\n            \"sensory_contrasts_count\": 3,\n            \"slot\": \"DINNER\",\n            \"temp_class\": \"WARM\",\n            \"texture_class\": \"SEARED_AND_CREAMY\",\n            \"workarounds\": []\n          },\n          \"playability_status\": \"WORKAROUND_UNLOCKED\",\n          \"timing_period\": \"DAY\",\n          \"wave\": \"WAVE_A\"\n        },\n        {\n          \"day_index\": 0,\n          \"effective_assembly_min\": 4,\n          \"meal\": {\n            \"accelerator_caps\": [],\n            \"assembly_min\": 4,\n            \"component_ids\": [\n              \"comp_quraish_yogurt_whipped_base\"\n            ],\n            \"dish_count\": 2,\n            \"finisher_usages\": [\n              {\n                \"grams_per_serving\": 18,\n                \"ingredient_id\": \"ing_rice_cakes\"\n              },\n              {\n                \"grams_per_serving\": 5,\n                \"ingredient_id\": \"ing_cocoa_powder\"\n              }\n            ],\n            \"flavor_profile\": \"ESPRESSO_COCOA_VANILLA\",\n            \"id\": \"meal_quraish_espresso_tiramisu\",\n            \"name\": \"No-Bake Quraish Espresso Protein Tiramisu\",\n            \"name_ar\": \"تراميسو القهوة بالقريش عالي البروتين بدون فرن\",\n            \"no_chop_eligible\": true,\n            \"primary_protein\": \"DAIRY\",\n            \"required_caps\": [\n              \"CHOP_MINCE\",\n              \"WHIP_EMULSIFY\",\n              \"REFRIGERATION\"\n            ],\n            \"sensory_contrasts_count\": 3,\n            \"slot\": \"DESSERT\",\n            \"temp_class\": \"COLD\",\n            \"texture_class\": \"CRISP_DIPPED_AERATED\",\n            \"workarounds\": []\n          },\n          \"playability_status\": \"UNLOCKED\",\n          \"timing_period\": \"EVENING\",\n          \"wave\": \"WAVE_A\"\n        },\n        {\n          \"day_index\": 3,\n          \"effective_assembly_min\": 5,\n          \"meal\": {\n            \"accelerator_caps\": [],\n            \"assembly_min\": 5,\n            \"component_ids\": [\n              \"comp_foul_batch_pot\"\n            ],\n            \"dish_count\": 1,\n            \"finisher_usages\": [],\n            \"flavor_profile\": \"CUMIN_LEMON_TAHINI\",\n            \"id\": \"meal_foul_tahini_protein_plate\",\n            \"name\": \"Warm Foul & Whipped Quraish Tahini Plate\",\n            \"name_ar\": \"طبق فول بالكمون وكريمة القريش بالطحينة\",\n            \"no_chop_eligible\": true,\n            \"primary_protein\": \"FOUL\",\n            \"required_caps\": [\n              \"BOIL_SIMMER\",\n              \"DEEP_PAN\"\n            ],\n            \"sauce_id\": \"comp_tahini_quraish_sauce\",\n            \"sensory_contrasts_count\": 3,\n            \"slot\": \"LUNCH\",\n            \"temp_class\": \"WARM\",\n            \"texture_class\": \"CREAMY_HEARTY\",\n            \"workarounds\": []\n          },\n          \"playability_status\": \"UNLOCKED\",\n          \"timing_period\": \"DAY\",\n          \"wave\": \"WAVE_B\"\n        }\n      ],\n      \"score_breakdown\": {\n        \"boredom_score\": 0,\n        \"composite_score\": 0.144555,\n        \"cost_ratio\": 0.2273,\n        \"hard_violations\": 0,\n        \"macro_deviation_ratio\": 0.2,\n        \"waste_ratio\": 0.1\n      },\n      \"seed\": 42,\n      \"wave_timelines\": {\n        \"WAVE_A\": {\n          \"component_ids\": [\n            \"comp_baneh_pan_sear_neutral\",\n            \"comp_adas_simmer_base\"\n          ],\n          \"heat_lane_violations\": 0,\n          \"interleaved_time_saved_min\": 7,\n          \"max_concurrent_heat_lanes\": 1,\n          \"steps\": [],\n          \"total_heat_lanes\": 1,\n          \"total_wall_clock_min\": 50,\n          \"uninterleaved_serial_min\": 57,\n          \"wave\": \"WAVE_A\"\n        },\n        \"WAVE_B\": {\n          \"component_ids\": [\n            \"comp_foul_batch_pot\"\n          ],\n          \"heat_lane_violations\": 0,\n          \"interleaved_time_saved_min\": 3,\n          \"max_concurrent_heat_lanes\": 1,\n          \"steps\": [],\n          \"total_heat_lanes\": 1,\n          \"total_wall_clock_min\": 30,\n          \"uninterleaved_serial_min\": 33,\n          \"wave\": \"WAVE_B\"\n        }\n      },\n      \"waves\": [\n        {\n          \"batch_component_ids\": [\n            \"comp_baneh_pan_sear_neutral\",\n            \"comp_adas_simmer_base\",\n            \"comp_tahini_quraish_sauce\",\n            \"comp_quraish_yogurt_whipped_base\"\n          ],\n          \"prep_day_index\": 0,\n          \"served_day_indices\": [\n            0,\n            1,\n            2\n          ],\n          \"wave\": \"WAVE_A\"\n        },\n        {\n          \"batch_component_ids\": [\n            \"comp_foul_batch_pot\",\n            \"comp_tahini_quraish_sauce\"\n          ],\n          \"prep_day_index\": 3,\n          \"served_day_indices\": [\n            3,\n            4,\n            5,\n            6\n          ],\n          \"wave\": \"WAVE_B\"\n        }\n      ]\n    },\n    \"price_overrides_egp\": {\n      \"ing_quraish_tub\": 125\n    },\n    \"saved_at_iso\": \"2026-11-28T10:00:00Z\",\n    \"week_key\": \"2026-W48\"\n  },\n  \"batch_sessions\": [\n    {\n      \"completed_at_iso\": \"2026-11-28T09:30:00Z\",\n      \"completed_component_ids\": [\n        \"comp_baneh_pan_sear_neutral\",\n        \"comp_adas_simmer_base\"\n      ],\n      \"iso_week_key\": \"2026-W48\",\n      \"session_id\": \"sess_wave_a_2026_w48\",\n      \"wave\": \"WAVE_A\"\n    }\n  ],\n  \"components\": [\n    {\n      \"accelerator_caps\": [\n        \"PRESSURE_COOK\"\n      ],\n      \"active_prep_min\": 5,\n      \"dish_count\": 1,\n      \"freezer_safe\": true,\n      \"fridge_life_days\": 4,\n      \"id\": \"comp_adas_simmer_base\",\n      \"ingredient_usages\": [\n        {\n          \"grams_per_serving\": 65,\n          \"ingredient_id\": \"ing_lentils_dry\"\n        }\n      ],\n      \"name\": \"Simmered Golden Lentil Base (Adas)\",\n      \"name_ar\": \"عدس أصفر مطبوخ سادة\",\n      \"passive_cook_min\": 18,\n      \"primary_protein\": \"LENTILS\",\n      \"required_caps\": [\n        \"BOIL_SIMMER\",\n        \"DEEP_PAN\"\n      ],\n      \"role\": \"GRAIN\",\n      \"workarounds\": []\n    },\n    {\n      \"accelerator_caps\": [],\n      \"active_prep_min\": 10,\n      \"dish_count\": 1,\n      \"freezer_safe\": true,\n      \"fridge_life_days\": 3,\n      \"id\": \"comp_baneh_pan_sear_neutral\",\n      \"ingredient_usages\": [\n        {\n          \"grams_per_serving\": 160,\n          \"ingredient_id\": \"ing_chicken_breast_baneh\"\n        }\n      ],\n      \"name\": \"Neutral Pan-Seared Chicken Baneh\",\n      \"name_ar\": \"صدور بانية مشوية متبلة سادة\",\n      \"passive_cook_min\": 14,\n      \"primary_protein\": \"CHICKEN\",\n      \"required_caps\": [\n        \"OVEN_BAKE\",\n        \"DEEP_PAN\"\n      ],\n      \"role\": \"PROTEIN\",\n      \"workarounds\": [\n        {\n          \"alt_caps\": [\n            \"SEAR_SAUTE\",\n            \"COVERED_SKILLET\"\n          ],\n          \"method_note\": \"Sear cutlets 3 min per side on medium hotplate, cover deep pan with lid 4 min on low.\",\n          \"method_note_ar\": \"شوح صدور البانية ٣ دقائق لكل جانب ثم غطِ الطاسة على نار هادئة ٤ دقائق.\",\n          \"replaces_cap\": \"OVEN_BAKE\",\n          \"time_delta_min\": 3\n        }\n      ]\n    },\n    {\n      \"accelerator_caps\": [\n        \"PRESSURE_COOK\"\n      ],\n      \"active_prep_min\": 5,\n      \"dish_count\": 1,\n      \"freezer_safe\": true,\n      \"fridge_life_days\": 4,\n      \"id\": \"comp_foul_batch_pot\",\n      \"ingredient_usages\": [\n        {\n          \"grams_per_serving\": 85,\n          \"ingredient_id\": \"ing_foul_dry\"\n        }\n      ],\n      \"name\": \"Batch Simmered Foul Pot\",\n      \"name_ar\": \"قدرة فول مدمس جاهز\",\n      \"passive_cook_min\": 25,\n      \"primary_protein\": \"FOUL\",\n      \"required_caps\": [\n        \"BOIL_SIMMER\",\n        \"DEEP_PAN\",\n        \"COVERED_SKILLET\"\n      ],\n      \"role\": \"PROTEIN\",\n      \"workarounds\": []\n    },\n    {\n      \"accelerator_caps\": [],\n      \"active_prep_min\": 4,\n      \"dish_count\": 1,\n      \"freezer_safe\": false,\n      \"fridge_life_days\": 3,\n      \"id\": \"comp_quraish_yogurt_whipped_base\",\n      \"ingredient_usages\": [\n        {\n          \"grams_per_serving\": 125,\n          \"ingredient_id\": \"ing_quraish_tub\"\n        },\n        {\n          \"grams_per_serving\": 85,\n          \"ingredient_id\": \"ing_greek_yogurt\"\n        }\n      ],\n      \"name\": \"Aerated Quraish & Yogurt Tiramisu Cream\",\n      \"name_ar\": \"كريمة قريش وزبادي يوناني مخفوقة\",\n      \"passive_cook_min\": 0,\n      \"primary_protein\": \"DAIRY\",\n      \"required_caps\": [\n        \"CHOP_MINCE\",\n        \"WHIP_EMULSIFY\",\n        \"REFRIGERATION\"\n      ],\n      \"role\": \"SAUCE\",\n      \"workarounds\": []\n    },\n    {\n      \"accelerator_caps\": [],\n      \"active_prep_min\": 3,\n      \"dish_count\": 1,\n      \"freezer_safe\": false,\n      \"fridge_life_days\": 5,\n      \"id\": \"comp_tahini_quraish_sauce\",\n      \"ingredient_usages\": [\n        {\n          \"grams_per_serving\": 60,\n          \"ingredient_id\": \"ing_quraish_tub\"\n        },\n        {\n          \"grams_per_serving\": 10,\n          \"ingredient_id\": \"ing_tahini\"\n        }\n      ],\n      \"name\": \"Whipped Quraish Tahini Sauce\",\n      \"name_ar\": \"صلصة قريش بالطحينة والليمون\",\n      \"passive_cook_min\": 0,\n      \"primary_protein\": \"DAIRY\",\n      \"required_caps\": [\n        \"CHOP_MINCE\",\n        \"PUREE_SOFT\"\n      ],\n      \"role\": \"SAUCE\",\n      \"workarounds\": []\n    }\n  ],\n  \"equipment_catalog\": [\n    {\n      \"capabilities\": [\n        \"DRY_CONVECTION\",\n        \"CRISP_AIR_FRY\"\n      ],\n      \"category\": \"HEAT\",\n      \"est_price_egp\": 3200,\n      \"heat_lanes\": 1,\n      \"id\": \"air_fryer\",\n      \"name\": \"Air Fryer\",\n      \"name_ar\": \"إير فراير\"\n    },\n    {\n      \"capabilities\": [\n        \"DEEP_PAN\",\n        \"COVERED_SKILLET\"\n      ],\n      \"category\": \"VESSEL\",\n      \"est_price_egp\": 650,\n      \"heat_lanes\": 0,\n      \"id\": \"deep_nonstick_pan\",\n      \"name\": \"Deep Non-Stick Pan with Lid\",\n      \"name_ar\": \"طاسة غويطة تيفال بغطاء\"\n    },\n    {\n      \"capabilities\": [\n        \"CHOP_MINCE\",\n        \"PUREE_SOFT\"\n      ],\n      \"category\": \"PREP\",\n      \"est_price_egp\": 1100,\n      \"heat_lanes\": 0,\n      \"id\": \"electric_chopper\",\n      \"name\": \"Electric Chopper\",\n      \"name_ar\": \"كبة كهرباء\"\n    },\n    {\n      \"capabilities\": [\n        \"REFRIGERATION\",\n        \"FREEZER\"\n      ],\n      \"category\": \"COLD\",\n      \"est_price_egp\": 0,\n      \"heat_lanes\": 0,\n      \"id\": \"fridge_freezer\",\n      \"name\": \"Fridge + Freezer\",\n      \"name_ar\": \"ثلاجة وفريزر\"\n    },\n    {\n      \"capabilities\": [\n        \"WHIP_EMULSIFY\"\n      ],\n      \"category\": \"PREP\",\n      \"est_price_egp\": 950,\n      \"heat_lanes\": 0,\n      \"id\": \"hand_mixer\",\n      \"name\": \"Hand Mixer\",\n      \"name_ar\": \"مضرب بيض كهربائي\"\n    },\n    {\n      \"capabilities\": [\n        \"BOIL_WATER_FAST\"\n      ],\n      \"category\": \"HEAT\",\n      \"est_price_egp\": 650,\n      \"heat_lanes\": 1,\n      \"id\": \"kettle\",\n      \"name\": \"Electric Kettle\",\n      \"name_ar\": \"كاتل مياه\"\n    },\n    {\n      \"capabilities\": [\n        \"MICROWAVE_REHEAT\"\n      ],\n      \"category\": \"HEAT\",\n      \"est_price_egp\": 4200,\n      \"heat_lanes\": 1,\n      \"id\": \"microwave\",\n      \"name\": \"Microwave\",\n      \"name_ar\": \"ميكروويف\"\n    },\n    {\n      \"capabilities\": [\n        \"OVEN_BAKE\",\n        \"BROIL\"\n      ],\n      \"category\": \"HEAT\",\n      \"est_price_egp\": 7500,\n      \"heat_lanes\": 1,\n      \"id\": \"oven\",\n      \"name\": \"Standard Oven\",\n      \"name_ar\": \"فرن تقليدي\"\n    },\n    {\n      \"capabilities\": [\n        \"SEAR_SAUTE\",\n        \"BOIL_SIMMER\"\n      ],\n      \"category\": \"HEAT\",\n      \"est_price_egp\": 900,\n      \"heat_lanes\": 1,\n      \"id\": \"single_hotplate\",\n      \"name\": \"Single Electric Hotplate\",\n      \"name_ar\": \"شعلة كهرباء واحدة\"\n    }\n  ],\n  \"exported_at_iso\": \"2026-11-28T12:00:00Z\",\n  \"ingredients\": [\n    {\n      \"aisle\": \"MEAT_POULTRY_FISH\",\n      \"currency\": \"EGP\",\n      \"fat_100g\": 2.6,\n      \"id\": \"ing_chicken_breast_baneh\",\n      \"kcal_100g\": 120,\n      \"name\": \"Boneless Chicken Breast (Baneh)\",\n      \"name_ar\": \"صدور دجاج مخلية (بانية)\",\n      \"protein_100g\": 22.5,\n      \"region_price_per_kg\": 215,\n      \"shelf_type\": \"PERISHABLE\",\n      \"std_pack_g\": 500,\n      \"tolerance_g\": 10\n    },\n    {\n      \"aisle\": \"PANTRY_DRY_GOODS\",\n      \"currency\": \"EGP\",\n      \"fat_100g\": 13.7,\n      \"id\": \"ing_cocoa_powder\",\n      \"kcal_100g\": 228,\n      \"name\": \"Unsweetened Cocoa Powder\",\n      \"name_ar\": \"كاكاو خام غير محلى\",\n      \"protein_100g\": 19.6,\n      \"region_price_per_kg\": 300,\n      \"shelf_type\": \"STABLE\",\n      \"std_pack_g\": 200,\n      \"tolerance_g\": 10\n    },\n    {\n      \"aisle\": \"DAIRY_AND_EGGS\",\n      \"currency\": \"EGP\",\n      \"fat_100g\": 9.5,\n      \"id\": \"ing_eggs_carton\",\n      \"kcal_100g\": 143,\n      \"name\": \"Eggs (30-Egg Carton)\",\n      \"name_ar\": \"بيض (طبق ٣٠ بيضة)\",\n      \"protein_100g\": 12.6,\n      \"region_price_per_kg\": 88.34,\n      \"shelf_type\": \"PERISHABLE\",\n      \"std_pack_g\": 1500,\n      \"tolerance_g\": 10\n    },\n    {\n      \"aisle\": \"PANTRY_DRY_GOODS\",\n      \"currency\": \"EGP\",\n      \"fat_100g\": 1.5,\n      \"id\": \"ing_foul_dry\",\n      \"kcal_100g\": 341,\n      \"name\": \"Dry Fava Beans (Foul)\",\n      \"name_ar\": \"فول تدميس جاف\",\n      \"protein_100g\": 26.1,\n      \"region_price_per_kg\": 63,\n      \"shelf_type\": \"STABLE\",\n      \"std_pack_g\": 500,\n      \"tolerance_g\": 10\n    },\n    {\n      \"aisle\": \"DAIRY_AND_EGGS\",\n      \"currency\": \"EGP\",\n      \"fat_100g\": 2,\n      \"id\": \"ing_greek_yogurt\",\n      \"kcal_100g\": 75,\n      \"name\": \"Branded Greek Yogurt (170g cup)\",\n      \"name_ar\": \"زبادي يوناني علبة ١٧٠ جم\",\n      \"protein_100g\": 9,\n      \"region_price_per_kg\": 200,\n      \"shelf_type\": \"PERISHABLE\",\n      \"std_pack_g\": 170,\n      \"tolerance_g\": 10\n    },\n    {\n      \"aisle\": \"PANTRY_DRY_GOODS\",\n      \"currency\": \"EGP\",\n      \"fat_100g\": 1.1,\n      \"id\": \"ing_lentils_dry\",\n      \"kcal_100g\": 352,\n      \"name\": \"Dry Red Lentils (Adas)\",\n      \"name_ar\": \"عدس أصفر جاف\",\n      \"protein_100g\": 24.6,\n      \"region_price_per_kg\": 67,\n      \"shelf_type\": \"STABLE\",\n      \"std_pack_g\": 500,\n      \"tolerance_g\": 10\n    },\n    {\n      \"aisle\": \"DAIRY_AND_EGGS\",\n      \"currency\": \"EGP\",\n      \"fat_100g\": 1.5,\n      \"id\": \"ing_quraish_loose\",\n      \"kcal_100g\": 98,\n      \"name\": \"Loose Quraish Cheese\",\n      \"name_ar\": \"جبنة قريش سايبة\",\n      \"protein_100g\": 17,\n      \"region_price_per_kg\": 85,\n      \"shelf_type\": \"PERISHABLE\",\n      \"std_pack_g\": 250,\n      \"tolerance_g\": 10\n    },\n    {\n      \"aisle\": \"DAIRY_AND_EGGS\",\n      \"currency\": \"EGP\",\n      \"fat_100g\": 1.5,\n      \"id\": \"ing_quraish_tub\",\n      \"kcal_100g\": 98,\n      \"name\": \"Packaged Quraish Cheese (250g tub)\",\n      \"name_ar\": \"جبنة قريش علبة ٢٥٠ جم\",\n      \"protein_100g\": 17,\n      \"region_price_per_kg\": 130,\n      \"shelf_type\": \"PERISHABLE\",\n      \"std_pack_g\": 250,\n      \"tolerance_g\": 10\n    },\n    {\n      \"aisle\": \"PANTRY_DRY_GOODS\",\n      \"currency\": \"EGP\",\n      \"fat_100g\": 2.8,\n      \"id\": \"ing_rice_cakes\",\n      \"kcal_100g\": 387,\n      \"name\": \"Puffed Rice Cakes (Unsalted)\",\n      \"name_ar\": \"كيك أرز مقرمش سادة\",\n      \"protein_100g\": 8,\n      \"region_price_per_kg\": 185,\n      \"shelf_type\": \"STABLE\",\n      \"std_pack_g\": 130,\n      \"tolerance_g\": 10\n    },\n    {\n      \"aisle\": \"PANTRY_DRY_GOODS\",\n      \"currency\": \"EGP\",\n      \"fat_100g\": 6.5,\n      \"id\": \"ing_rolled_oats\",\n      \"kcal_100g\": 379,\n      \"name\": \"Rolled Oats\",\n      \"name_ar\": \"شوفان كامل\",\n      \"protein_100g\": 13.5,\n      \"region_price_per_kg\": 90,\n      \"shelf_type\": \"STABLE\",\n      \"std_pack_g\": 500,\n      \"tolerance_g\": 10\n    },\n    {\n      \"aisle\": \"DAIRY_AND_EGGS\",\n      \"currency\": \"EGP\",\n      \"fat_100g\": 0.2,\n      \"id\": \"ing_skim_milk\",\n      \"kcal_100g\": 35,\n      \"name\": \"Skim / Low-Fat Milk\",\n      \"name_ar\": \"حليب خالي الدسم\",\n      \"protein_100g\": 3.4,\n      \"region_price_per_kg\": 45,\n      \"shelf_type\": \"PERISHABLE\",\n      \"std_pack_g\": 1000,\n      \"tolerance_g\": 10\n    },\n    {\n      \"aisle\": \"SPICES_AND_OILS\",\n      \"currency\": \"EGP\",\n      \"fat_100g\": 53,\n      \"id\": \"ing_tahini\",\n      \"kcal_100g\": 595,\n      \"name\": \"Pure Sesame Tahini\",\n      \"name_ar\": \"طحينة سمسم صافية\",\n      \"protein_100g\": 17,\n      \"region_price_per_kg\": 220,\n      \"shelf_type\": \"STABLE\",\n      \"std_pack_g\": 250,\n      \"tolerance_g\": 10\n    },\n    {\n      \"aisle\": \"PANTRY_DRY_GOODS\",\n      \"currency\": \"EGP\",\n      \"fat_100g\": 1,\n      \"id\": \"ing_tuna_shredded\",\n      \"kcal_100g\": 100,\n      \"name\": \"Value Shredded Canned Tuna (140g)\",\n      \"name_ar\": \"تونة مفتتة علبة ١٤٠ جم\",\n      \"protein_100g\": 21,\n      \"region_price_per_kg\": 150,\n      \"shelf_type\": \"STABLE\",\n      \"std_pack_g\": 140,\n      \"tolerance_g\": 10\n    }\n  ],\n  \"meal_history\": [\n    {\n      \"component_ids\": [\n        \"comp_baneh_pan_sear_neutral\",\n        \"comp_adas_simmer_base\"\n      ],\n      \"day_index\": 0,\n      \"flavor_profile\": \"GARLIC_CUMIN_TAHINI\",\n      \"meal_id\": \"meal_baneh_adas_warm_bowl\",\n      \"primary_protein\": \"CHICKEN\",\n      \"sauce_id\": \"comp_tahini_quraish_sauce\",\n      \"sensory_contrasts_count\": 3,\n      \"slot\": \"DINNER\",\n      \"temp_class\": \"WARM\",\n      \"texture_class\": \"SEARED_AND_CREAMY\"\n    }\n  ],\n  \"meals\": [\n    {\n      \"accelerator_caps\": [],\n      \"assembly_min\": 6,\n      \"component_ids\": [\n        \"comp_baneh_pan_sear_neutral\",\n        \"comp_adas_simmer_base\"\n      ],\n      \"dish_count\": 2,\n      \"finisher_usages\": [],\n      \"flavor_profile\": \"GARLIC_CUMIN_TAHINI\",\n      \"id\": \"meal_baneh_adas_warm_bowl\",\n      \"name\": \"Seared Chicken Baneh & Lentil Warm Bowl\",\n      \"name_ar\": \"بول دجاج بانية مشوي مع عدس دافئ\",\n      \"no_chop_eligible\": true,\n      \"primary_protein\": \"CHICKEN\",\n      \"required_caps\": [\n        \"SEAR_SAUTE\",\n        \"DEEP_PAN\"\n      ],\n      \"sauce_id\": \"comp_tahini_quraish_sauce\",\n      \"sensory_contrasts_count\": 3,\n      \"slot\": \"DINNER\",\n      \"temp_class\": \"WARM\",\n      \"texture_class\": \"SEARED_AND_CREAMY\",\n      \"workarounds\": []\n    },\n    {\n      \"accelerator_caps\": [],\n      \"assembly_min\": 5,\n      \"component_ids\": [\n        \"comp_foul_batch_pot\"\n      ],\n      \"dish_count\": 1,\n      \"finisher_usages\": [],\n      \"flavor_profile\": \"CUMIN_LEMON_TAHINI\",\n      \"id\": \"meal_foul_tahini_protein_plate\",\n      \"name\": \"Warm Foul & Whipped Quraish Tahini Plate\",\n      \"name_ar\": \"طبق فول بالكمون وكريمة القريش بالطحينة\",\n      \"no_chop_eligible\": true,\n      \"primary_protein\": \"FOUL\",\n      \"required_caps\": [\n        \"BOIL_SIMMER\",\n        \"DEEP_PAN\"\n      ],\n      \"sauce_id\": \"comp_tahini_quraish_sauce\",\n      \"sensory_contrasts_count\": 3,\n      \"slot\": \"LUNCH\",\n      \"temp_class\": \"WARM\",\n      \"texture_class\": \"CREAMY_HEARTY\",\n      \"workarounds\": []\n    },\n    {\n      \"accelerator_caps\": [],\n      \"assembly_min\": 4,\n      \"component_ids\": [\n        \"comp_quraish_yogurt_whipped_base\"\n      ],\n      \"dish_count\": 2,\n      \"finisher_usages\": [\n        {\n          \"grams_per_serving\": 18,\n          \"ingredient_id\": \"ing_rice_cakes\"\n        },\n        {\n          \"grams_per_serving\": 5,\n          \"ingredient_id\": \"ing_cocoa_powder\"\n        }\n      ],\n      \"flavor_profile\": \"ESPRESSO_COCOA_VANILLA\",\n      \"id\": \"meal_quraish_espresso_tiramisu\",\n      \"name\": \"No-Bake Quraish Espresso Protein Tiramisu\",\n      \"name_ar\": \"تراميسو القهوة بالقريش عالي البروتين بدون فرن\",\n      \"no_chop_eligible\": true,\n      \"primary_protein\": \"DAIRY\",\n      \"required_caps\": [\n        \"CHOP_MINCE\",\n        \"WHIP_EMULSIFY\",\n        \"REFRIGERATION\"\n      ],\n      \"sensory_contrasts_count\": 3,\n      \"slot\": \"DESSERT\",\n      \"temp_class\": \"COLD\",\n      \"texture_class\": \"CRISP_DIPPED_AERATED\",\n      \"workarounds\": []\n    }\n  ],\n  \"profile\": {\n    \"currency\": \"EGP\",\n    \"daily_fat_cap_g\": 55,\n    \"daily_protein_floor_g\": 120,\n    \"dessert_timing\": \"EVENING\",\n    \"mastery_counts\": {\n      \"comp_adas_simmer_base\": 2,\n      \"comp_baneh_pan_sear_neutral\": 3,\n      \"comp_quraish_yogurt_whipped_base\": 1\n    },\n    \"owned_equipment_ids\": [\n      \"single_hotplate\",\n      \"deep_nonstick_pan\",\n      \"electric_chopper\",\n      \"hand_mixer\",\n      \"fridge_freezer\"\n    ],\n    \"prep_days\": [\n      0,\n      3\n    ],\n    \"streak_freezes_remaining\": 1,\n    \"tolerance_g\": 10,\n    \"weekday_day_indices\": [\n      0,\n      1,\n      2,\n      3,\n      4\n    ],\n    \"weekly_budget_cap\": 1000,\n    \"zen_mode_bool\": false\n  },\n  \"schema_version\": \"1.0\",\n  \"streak_state\": {\n    \"active_freeze_month\": \"2026-11\",\n    \"completed_prep_week_keys\": [\n      \"2026-W47\",\n      \"2026-W48\"\n    ],\n    \"current_streak_weeks\": 2,\n    \"freezes_remaining_in_month\": 1,\n    \"last_freeze_used_week_key\": null,\n    \"last_prep_week_key\": \"2026-W48\",\n    \"longest_streak_weeks\": 3\n  }\n}\n",
+    "markdown_standard": "# Kitchen OS — Workspace Export\n\n- Exported At: `2026-11-28T12:00:00Z`\n- Currency: `EGP` | Daily Protein Floor: `120g` | Daily Fat Cap: `55g` | Weekly Budget Cap: `1000 EGP`\n- Dessert Slot Timing: `EVENING`\n- Active Hardware: Single Electric Hotplate (شعلة كهرباء واحدة), Deep Non-Stick Pan with Lid (طاسة غويطة تيفال بغطاء), Electric Chopper (كبة كهرباء), Hand Mixer (مضرب بيض كهربائي), Fridge + Freezer (ثلاجة وفريزر)\n- Weekly Prep Streak: `2` weeks (Best: `3`) | Monthly Freezes Left: `1`\n\n## Weekly Plan\n\n- Week Key: `2026-W48` | Grocery Total: `227.3 EGP`\n\n### Wave A (Days 1-3)\n- Day 1 [DINNER] (DAY): **Seared Chicken Baneh & Lentil Warm Bowl / بول دجاج بانية مشوي مع عدس دافئ** — 6 min, 2 dish(es) (`WORKAROUND_UNLOCKED`)\n- Day 1 [DESSERT] (EVENING): **No-Bake Quraish Espresso Protein Tiramisu / تراميسو القهوة بالقريش عالي البروتين بدون فرن** — 4 min, 2 dish(es) (`UNLOCKED`)\n\n### Wave B (Days 4-7)\n- Day 4 [LUNCH] (DAY): **Warm Foul & Whipped Quraish Tahini Plate / طبق فول بالكمون وكريمة القريش بالطحينة** — 5 min, 1 dish(es) (`UNLOCKED`)\n\n## Batch Components & Mastery Cards\n\n- [L2 ASSISTED_QUICK] **Simmered Golden Lentil Base (Adas) / عدس أصفر مطبوخ سادة** (`comp_adas_simmer_base`, 2 cooks) — GRAIN | Fridge: 4d | Active 5m + Passive 18m\n- [L3 PRO_CARD] **Neutral Pan-Seared Chicken Baneh / صدور بانية مشوية متبلة سادة** (`comp_baneh_pan_sear_neutral`, 3 cooks) — PROTEIN | Fridge: 3d | Active 10m + Passive 14m\n  - Workaround (OVEN_BAKE -> SEAR_SAUTE + COVERED_SKILLET): Sear cutlets 3 min per side on medium hotplate, cover deep pan with lid 4 min on low. / شوح صدور البانية ٣ دقائق لكل جانب ثم غطِ الطاسة على نار هادئة ٤ دقائق.\n- [L1 GUIDED_FULL] **Batch Simmered Foul Pot / قدرة فول مدمس جاهز** (`comp_foul_batch_pot`, 0 cooks) — PROTEIN | Fridge: 4d | Active 5m + Passive 25m\n- [L1 GUIDED_FULL] **Aerated Quraish & Yogurt Tiramisu Cream / كريمة قريش وزبادي يوناني مخفوقة** (`comp_quraish_yogurt_whipped_base`, 1 cook) — SAUCE | Fridge: 3d | Active 4m + Passive 0m\n- [L1 GUIDED_FULL] **Whipped Quraish Tahini Sauce / صلصة قريش بالطحينة والليمون** (`comp_tahini_quraish_sauce`, 0 cooks) — SAUCE | Fridge: 5d | Active 3m + Passive 0m\n\n## Grocery Checklist\n\n- [ ] [DAIRY_AND_EGGS] **Packaged Quraish Cheese (250g tub) / جبنة قريش علبة ٢٥٠ جم** — 1 pack(s) x 250g | Est. 32.5 EGP (override: 125 EGP/kg)\n- [ ] [MEAT_POULTRY_FISH] **Boneless Chicken Breast (Baneh) / صدور دجاج مخلية (بانية)** — 1 pack(s) x 500g | Est. 107.5 EGP\n- [x] [PANTRY_DRY_GOODS] **Dry Red Lentils (Adas) / عدس أصفر جاف** — 0 pack(s) x 500g | Est. 0 EGP\n",
+    "markdown_zen": "# Kitchen OS — Workspace Export\n\n- Exported At: `2026-11-28T12:00:00Z`\n- Currency: `EGP` | Daily Protein Floor: `120g` | Daily Fat Cap: `55g` | Weekly Budget Cap: `1000 EGP`\n- Dessert Slot Timing: `EVENING`\n- Active Hardware: Single Electric Hotplate (شعلة كهرباء واحدة), Deep Non-Stick Pan with Lid (طاسة غويطة تيفال بغطاء), Electric Chopper (كبة كهرباء), Hand Mixer (مضرب بيض كهربائي), Fridge + Freezer (ثلاجة وفريزر)\n- Retention View: Zen Mode Active (streak counters hidden)\n\n## Weekly Plan\n\n- Week Key: `2026-W48` | Grocery Total: `227.3 EGP`\n\n### Wave A (Days 1-3)\n- Day 1 [DINNER] (DAY): **Seared Chicken Baneh & Lentil Warm Bowl / بول دجاج بانية مشوي مع عدس دافئ** — 6 min, 2 dish(es) (`WORKAROUND_UNLOCKED`)\n- Day 1 [DESSERT] (EVENING): **No-Bake Quraish Espresso Protein Tiramisu / تراميسو القهوة بالقريش عالي البروتين بدون فرن** — 4 min, 2 dish(es) (`UNLOCKED`)\n\n### Wave B (Days 4-7)\n- Day 4 [LUNCH] (DAY): **Warm Foul & Whipped Quraish Tahini Plate / طبق فول بالكمون وكريمة القريش بالطحينة** — 5 min, 1 dish(es) (`UNLOCKED`)\n\n## Batch Components & Mastery Cards\n\n- [L2 ASSISTED_QUICK] **Simmered Golden Lentil Base (Adas) / عدس أصفر مطبوخ سادة** (`comp_adas_simmer_base`, 2 cooks) — GRAIN | Fridge: 4d | Active 5m + Passive 18m\n- [L3 PRO_CARD] **Neutral Pan-Seared Chicken Baneh / صدور بانية مشوية متبلة سادة** (`comp_baneh_pan_sear_neutral`, 3 cooks) — PROTEIN | Fridge: 3d | Active 10m + Passive 14m\n  - Workaround (OVEN_BAKE -> SEAR_SAUTE + COVERED_SKILLET): Sear cutlets 3 min per side on medium hotplate, cover deep pan with lid 4 min on low. / شوح صدور البانية ٣ دقائق لكل جانب ثم غطِ الطاسة على نار هادئة ٤ دقائق.\n- [L1 GUIDED_FULL] **Batch Simmered Foul Pot / قدرة فول مدمس جاهز** (`comp_foul_batch_pot`, 0 cooks) — PROTEIN | Fridge: 4d | Active 5m + Passive 25m\n- [L1 GUIDED_FULL] **Aerated Quraish & Yogurt Tiramisu Cream / كريمة قريش وزبادي يوناني مخفوقة** (`comp_quraish_yogurt_whipped_base`, 1 cook) — SAUCE | Fridge: 3d | Active 4m + Passive 0m\n- [L1 GUIDED_FULL] **Whipped Quraish Tahini Sauce / صلصة قريش بالطحينة والليمون** (`comp_tahini_quraish_sauce`, 0 cooks) — SAUCE | Fridge: 5d | Active 3m + Passive 0m\n\n## Grocery Checklist\n\n- [ ] [DAIRY_AND_EGGS] **Packaged Quraish Cheese (250g tub) / جبنة قريش علبة ٢٥٠ جم** — 1 pack(s) x 250g | Est. 32.5 EGP (override: 125 EGP/kg)\n- [ ] [MEAT_POULTRY_FISH] **Boneless Chicken Breast (Baneh) / صدور دجاج مخلية (بانية)** — 1 pack(s) x 500g | Est. 107.5 EGP\n- [x] [PANTRY_DRY_GOODS] **Dry Red Lentils (Adas) / عدس أصفر جاف** — 0 pack(s) x 500g | Est. 0 EGP\n"
+  },
+  "invalid_import_payloads": [
+    {
+      "name": "unsupported_schema",
+      "payload": {
+        "schema_version": "2.0",
+        "exported_at_iso": "2026-11-28T12:00:00Z",
+        "profile": {
+          "owned_equipment_ids": [
+            "single_hotplate",
+            "deep_nonstick_pan",
+            "electric_chopper",
+            "hand_mixer",
+            "fridge_freezer"
+          ],
+          "daily_protein_floor_g": 120,
+          "daily_fat_cap_g": 55,
+          "weekly_budget_cap": 1000,
+          "currency": "EGP",
+          "dessert_timing": "EVENING",
+          "weekday_day_indices": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "prep_days": [
+            0,
+            3
+          ],
+          "tolerance_g": 10,
+          "zen_mode_bool": false,
+          "mastery_counts": {
+            "comp_baneh_pan_sear_neutral": 3,
+            "comp_adas_simmer_base": 2,
+            "comp_quraish_yogurt_whipped_base": 1
+          },
+          "streak_freezes_remaining": 1
+        },
+        "equipment_catalog": [
+          {
+            "id": "air_fryer",
+            "name": "Air Fryer",
+            "name_ar": "إير فراير",
+            "category": "HEAT",
+            "capabilities": [
+              "DRY_CONVECTION",
+              "CRISP_AIR_FRY"
+            ],
+            "heat_lanes": 1,
+            "est_price_egp": 3200
+          },
+          {
+            "id": "deep_nonstick_pan",
+            "name": "Deep Non-Stick Pan with Lid",
+            "name_ar": "طاسة غويطة تيفال بغطاء",
+            "category": "VESSEL",
+            "capabilities": [
+              "DEEP_PAN",
+              "COVERED_SKILLET"
+            ],
+            "heat_lanes": 0,
+            "est_price_egp": 650
+          },
+          {
+            "id": "electric_chopper",
+            "name": "Electric Chopper",
+            "name_ar": "كبة كهرباء",
+            "category": "PREP",
+            "capabilities": [
+              "CHOP_MINCE",
+              "PUREE_SOFT"
+            ],
+            "heat_lanes": 0,
+            "est_price_egp": 1100
+          },
+          {
+            "id": "fridge_freezer",
+            "name": "Fridge + Freezer",
+            "name_ar": "ثلاجة وفريزر",
+            "category": "COLD",
+            "capabilities": [
+              "REFRIGERATION",
+              "FREEZER"
+            ],
+            "heat_lanes": 0,
+            "est_price_egp": 0
+          },
+          {
+            "id": "hand_mixer",
+            "name": "Hand Mixer",
+            "name_ar": "مضرب بيض كهربائي",
+            "category": "PREP",
+            "capabilities": [
+              "WHIP_EMULSIFY"
+            ],
+            "heat_lanes": 0,
+            "est_price_egp": 950
+          },
+          {
+            "id": "kettle",
+            "name": "Electric Kettle",
+            "name_ar": "كاتل مياه",
+            "category": "HEAT",
+            "capabilities": [
+              "BOIL_WATER_FAST"
+            ],
+            "heat_lanes": 1,
+            "est_price_egp": 650
+          },
+          {
+            "id": "microwave",
+            "name": "Microwave",
+            "name_ar": "ميكروويف",
+            "category": "HEAT",
+            "capabilities": [
+              "MICROWAVE_REHEAT"
+            ],
+            "heat_lanes": 1,
+            "est_price_egp": 4200
+          },
+          {
+            "id": "oven",
+            "name": "Standard Oven",
+            "name_ar": "فرن تقليدي",
+            "category": "HEAT",
+            "capabilities": [
+              "OVEN_BAKE",
+              "BROIL"
+            ],
+            "heat_lanes": 1,
+            "est_price_egp": 7500
+          },
+          {
+            "id": "single_hotplate",
+            "name": "Single Electric Hotplate",
+            "name_ar": "شعلة كهرباء واحدة",
+            "category": "HEAT",
+            "capabilities": [
+              "SEAR_SAUTE",
+              "BOIL_SIMMER"
+            ],
+            "heat_lanes": 1,
+            "est_price_egp": 900
+          }
+        ],
+        "ingredients": [
+          {
+            "id": "ing_chicken_breast_baneh",
+            "name": "Boneless Chicken Breast (Baneh)",
+            "name_ar": "صدور دجاج مخلية (بانية)",
+            "shelf_type": "PERISHABLE",
+            "aisle": "MEAT_POULTRY_FISH",
+            "std_pack_g": 500,
+            "region_price_per_kg": 215,
+            "currency": "EGP",
+            "protein_100g": 22.5,
+            "fat_100g": 2.6,
+            "kcal_100g": 120,
+            "tolerance_g": 10
+          },
+          {
+            "id": "ing_cocoa_powder",
+            "name": "Unsweetened Cocoa Powder",
+            "name_ar": "كاكاو خام غير محلى",
+            "shelf_type": "STABLE",
+            "aisle": "PANTRY_DRY_GOODS",
+            "std_pack_g": 200,
+            "region_price_per_kg": 300,
+            "currency": "EGP",
+            "protein_100g": 19.6,
+            "fat_100g": 13.7,
+            "kcal_100g": 228,
+            "tolerance_g": 10
+          },
+          {
+            "id": "ing_eggs_carton",
+            "name": "Eggs (30-Egg Carton)",
+            "name_ar": "بيض (طبق ٣٠ بيضة)",
+            "shelf_type": "PERISHABLE",
+            "aisle": "DAIRY_AND_EGGS",
+            "std_pack_g": 1500,
+            "region_price_per_kg": 88.34,
+            "currency": "EGP",
+            "protein_100g": 12.6,
+            "fat_100g": 9.5,
+            "kcal_100g": 143,
+            "tolerance_g": 10
+          },
+          {
+            "id": "ing_foul_dry",
+            "name": "Dry Fava Beans (Foul)",
+            "name_ar": "فول تدميس جاف",
+            "shelf_type": "STABLE",
+            "aisle": "PANTRY_DRY_GOODS",
+            "std_pack_g": 500,
+            "region_price_per_kg": 63,
+            "currency": "EGP",
+            "protein_100g": 26.1,
+            "fat_100g": 1.5,
+            "kcal_100g": 341,
+            "tolerance_g": 10
+          },
+          {
+            "id": "ing_greek_yogurt",
+            "name": "Branded Greek Yogurt (170g cup)",
+            "name_ar": "زبادي يوناني علبة ١٧٠ جم",
+            "shelf_type": "PERISHABLE",
+            "aisle": "DAIRY_AND_EGGS",
+            "std_pack_g": 170,
+            "region_price_per_kg": 200,
+            "currency": "EGP",
+            "protein_100g": 9,
+            "fat_100g": 2,
+            "kcal_100g": 75,
+            "tolerance_g": 10
+          },
+          {
+            "id": "ing_lentils_dry",
+            "name": "Dry Red Lentils (Adas)",
+            "name_ar": "عدس أصفر جاف",
+            "shelf_type": "STABLE",
+            "aisle": "PANTRY_DRY_GOODS",
+            "std_pack_g": 500,
+            "region_price_per_kg": 67,
+            "currency": "EGP",
+            "protein_100g": 24.6,
+            "fat_100g": 1.1,
+            "kcal_100g": 352,
+            "tolerance_g": 10
+          },
+          {
+            "id": "ing_quraish_loose",
+            "name": "Loose Quraish Cheese",
+            "name_ar": "جبنة قريش سايبة",
+            "shelf_type": "PERISHABLE",
+            "aisle": "DAIRY_AND_EGGS",
+            "std_pack_g": 250,
+            "region_price_per_kg": 85,
+            "currency": "EGP",
+            "protein_100g": 17,
+            "fat_100g": 1.5,
+            "kcal_100g": 98,
+            "tolerance_g": 10
+          },
+          {
+            "id": "ing_quraish_tub",
+            "name": "Packaged Quraish Cheese (250g tub)",
+            "name_ar": "جبنة قريش علبة ٢٥٠ جم",
+            "shelf_type": "PERISHABLE",
+            "aisle": "DAIRY_AND_EGGS",
+            "std_pack_g": 250,
+            "region_price_per_kg": 130,
+            "currency": "EGP",
+            "protein_100g": 17,
+            "fat_100g": 1.5,
+            "kcal_100g": 98,
+            "tolerance_g": 10
+          },
+          {
+            "id": "ing_rice_cakes",
+            "name": "Puffed Rice Cakes (Unsalted)",
+            "name_ar": "كيك أرز مقرمش سادة",
+            "shelf_type": "STABLE",
+            "aisle": "PANTRY_DRY_GOODS",
+            "std_pack_g": 130,
+            "region_price_per_kg": 185,
+            "currency": "EGP",
+            "protein_100g": 8,
+            "fat_100g": 2.8,
+            "kcal_100g": 387,
+            "tolerance_g": 10
+          },
+          {
+            "id": "ing_rolled_oats",
+            "name": "Rolled Oats",
+            "name_ar": "شوفان كامل",
+            "shelf_type": "STABLE",
+            "aisle": "PANTRY_DRY_GOODS",
+            "std_pack_g": 500,
+            "region_price_per_kg": 90,
+            "currency": "EGP",
+            "protein_100g": 13.5,
+            "fat_100g": 6.5,
+            "kcal_100g": 379,
+            "tolerance_g": 10
+          },
+          {
+            "id": "ing_skim_milk",
+            "name": "Skim / Low-Fat Milk",
+            "name_ar": "حليب خالي الدسم",
+            "shelf_type": "PERISHABLE",
+            "aisle": "DAIRY_AND_EGGS",
+            "std_pack_g": 1000,
+            "region_price_per_kg": 45,
+            "currency": "EGP",
+            "protein_100g": 3.4,
+            "fat_100g": 0.2,
+            "kcal_100g": 35,
+            "tolerance_g": 10
+          },
+          {
+            "id": "ing_tahini",
+            "name": "Pure Sesame Tahini",
+            "name_ar": "طحينة سمسم صافية",
+            "shelf_type": "STABLE",
+            "aisle": "SPICES_AND_OILS",
+            "std_pack_g": 250,
+            "region_price_per_kg": 220,
+            "currency": "EGP",
+            "protein_100g": 17,
+            "fat_100g": 53,
+            "kcal_100g": 595,
+            "tolerance_g": 10
+          },
+          {
+            "id": "ing_tuna_shredded",
+            "name": "Value Shredded Canned Tuna (140g)",
+            "name_ar": "تونة مفتتة علبة ١٤٠ جم",
+            "shelf_type": "STABLE",
+            "aisle": "PANTRY_DRY_GOODS",
+            "std_pack_g": 140,
+            "region_price_per_kg": 150,
+            "currency": "EGP",
+            "protein_100g": 21,
+            "fat_100g": 1,
+            "kcal_100g": 100,
+            "tolerance_g": 10
+          }
+        ],
+        "components": [
+          {
+            "id": "comp_adas_simmer_base",
+            "name": "Simmered Golden Lentil Base (Adas)",
+            "name_ar": "عدس أصفر مطبوخ سادة",
+            "role": "GRAIN",
+            "primary_protein": "LENTILS",
+            "required_caps": [
+              "BOIL_SIMMER",
+              "DEEP_PAN"
+            ],
+            "accelerator_caps": [
+              "PRESSURE_COOK"
+            ],
+            "workarounds": [],
+            "active_prep_min": 5,
+            "passive_cook_min": 18,
+            "fridge_life_days": 4,
+            "freezer_safe": true,
+            "dish_count": 1,
+            "ingredient_usages": [
+              {
+                "ingredient_id": "ing_lentils_dry",
+                "grams_per_serving": 65
+              }
+            ]
+          },
+          {
+            "id": "comp_baneh_pan_sear_neutral",
+            "name": "Neutral Pan-Seared Chicken Baneh",
+            "name_ar": "صدور بانية مشوية متبلة سادة",
+            "role": "PROTEIN",
+            "primary_protein": "CHICKEN",
+            "required_caps": [
+              "OVEN_BAKE",
+              "DEEP_PAN"
+            ],
+            "accelerator_caps": [],
+            "workarounds": [
+              {
+                "replaces_cap": "OVEN_BAKE",
+                "alt_caps": [
+                  "SEAR_SAUTE",
+                  "COVERED_SKILLET"
+                ],
+                "method_note": "Sear cutlets 3 min per side on medium hotplate, cover deep pan with lid 4 min on low.",
+                "method_note_ar": "شوح صدور البانية ٣ دقائق لكل جانب ثم غطِ الطاسة على نار هادئة ٤ دقائق.",
+                "time_delta_min": 3
+              }
+            ],
+            "active_prep_min": 10,
+            "passive_cook_min": 14,
+            "fridge_life_days": 3,
+            "freezer_safe": true,
+            "dish_count": 1,
+            "ingredient_usages": [
+              {
+                "ingredient_id": "ing_chicken_breast_baneh",
+                "grams_per_serving": 160
+              }
+            ]
+          },
+          {
+            "id": "comp_foul_batch_pot",
+            "name": "Batch Simmered Foul Pot",
+            "name_ar": "قدرة فول مدمس جاهز",
+            "role": "PROTEIN",
+            "primary_protein": "FOUL",
+            "required_caps": [
+              "BOIL_SIMMER",
+              "DEEP_PAN",
+              "COVERED_SKILLET"
+            ],
+            "accelerator_caps": [
+              "PRESSURE_COOK"
+            ],
+            "workarounds": [],
+            "active_prep_min": 5,
+            "passive_cook_min": 25,
+            "fridge_life_days": 4,
+            "freezer_safe": true,
+            "dish_count": 1,
+            "ingredient_usages": [
+              {
+                "ingredient_id": "ing_foul_dry",
+                "grams_per_serving": 85
+              }
+            ]
+          },
+          {
+            "id": "comp_quraish_yogurt_whipped_base",
+            "name": "Aerated Quraish & Yogurt Tiramisu Cream",
+            "name_ar": "كريمة قريش وزبادي يوناني مخفوقة",
+            "role": "SAUCE",
+            "primary_protein": "DAIRY",
+            "required_caps": [
+              "CHOP_MINCE",
+              "WHIP_EMULSIFY",
+              "REFRIGERATION"
+            ],
+            "accelerator_caps": [],
+            "workarounds": [],
+            "active_prep_min": 4,
+            "passive_cook_min": 0,
+            "fridge_life_days": 3,
+            "freezer_safe": false,
+            "dish_count": 1,
+            "ingredient_usages": [
+              {
+                "ingredient_id": "ing_quraish_tub",
+                "grams_per_serving": 125
+              },
+              {
+                "ingredient_id": "ing_greek_yogurt",
+                "grams_per_serving": 85
+              }
+            ]
+          },
+          {
+            "id": "comp_tahini_quraish_sauce",
+            "name": "Whipped Quraish Tahini Sauce",
+            "name_ar": "صلصة قريش بالطحينة والليمون",
+            "role": "SAUCE",
+            "primary_protein": "DAIRY",
+            "required_caps": [
+              "CHOP_MINCE",
+              "PUREE_SOFT"
+            ],
+            "accelerator_caps": [],
+            "workarounds": [],
+            "active_prep_min": 3,
+            "passive_cook_min": 0,
+            "fridge_life_days": 5,
+            "freezer_safe": false,
+            "dish_count": 1,
+            "ingredient_usages": [
+              {
+                "ingredient_id": "ing_quraish_tub",
+                "grams_per_serving": 60
+              },
+              {
+                "ingredient_id": "ing_tahini",
+                "grams_per_serving": 10
+              }
+            ]
+          }
+        ],
+        "meals": [
+          {
+            "id": "meal_baneh_adas_warm_bowl",
+            "name": "Seared Chicken Baneh & Lentil Warm Bowl",
+            "name_ar": "بول دجاج بانية مشوي مع عدس دافئ",
+            "slot": "DINNER",
+            "component_ids": [
+              "comp_baneh_pan_sear_neutral",
+              "comp_adas_simmer_base"
+            ],
+            "sauce_id": "comp_tahini_quraish_sauce",
+            "primary_protein": "CHICKEN",
+            "flavor_profile": "GARLIC_CUMIN_TAHINI",
+            "texture_class": "SEARED_AND_CREAMY",
+            "temp_class": "WARM",
+            "sensory_contrasts_count": 3,
+            "assembly_min": 6,
+            "dish_count": 2,
+            "no_chop_eligible": true,
+            "required_caps": [
+              "SEAR_SAUTE",
+              "DEEP_PAN"
+            ],
+            "accelerator_caps": [],
+            "workarounds": [],
+            "finisher_usages": []
+          },
+          {
+            "id": "meal_foul_tahini_protein_plate",
+            "name": "Warm Foul & Whipped Quraish Tahini Plate",
+            "name_ar": "طبق فول بالكمون وكريمة القريش بالطحينة",
+            "slot": "LUNCH",
+            "component_ids": [
+              "comp_foul_batch_pot"
+            ],
+            "sauce_id": "comp_tahini_quraish_sauce",
+            "primary_protein": "FOUL",
+            "flavor_profile": "CUMIN_LEMON_TAHINI",
+            "texture_class": "CREAMY_HEARTY",
+            "temp_class": "WARM",
+            "sensory_contrasts_count": 3,
+            "assembly_min": 5,
+            "dish_count": 1,
+            "no_chop_eligible": true,
+            "required_caps": [
+              "BOIL_SIMMER",
+              "DEEP_PAN"
+            ],
+            "accelerator_caps": [],
+            "workarounds": [],
+            "finisher_usages": []
+          },
+          {
+            "id": "meal_quraish_espresso_tiramisu",
+            "name": "No-Bake Quraish Espresso Protein Tiramisu",
+            "name_ar": "تراميسو القهوة بالقريش عالي البروتين بدون فرن",
+            "slot": "DESSERT",
+            "component_ids": [
+              "comp_quraish_yogurt_whipped_base"
+            ],
+            "primary_protein": "DAIRY",
+            "flavor_profile": "ESPRESSO_COCOA_VANILLA",
+            "texture_class": "CRISP_DIPPED_AERATED",
+            "temp_class": "COLD",
+            "sensory_contrasts_count": 3,
+            "assembly_min": 4,
+            "dish_count": 2,
+            "no_chop_eligible": true,
+            "required_caps": [
+              "CHOP_MINCE",
+              "WHIP_EMULSIFY",
+              "REFRIGERATION"
+            ],
+            "accelerator_caps": [],
+            "workarounds": [],
+            "finisher_usages": [
+              {
+                "ingredient_id": "ing_rice_cakes",
+                "grams_per_serving": 18
+              },
+              {
+                "ingredient_id": "ing_cocoa_powder",
+                "grams_per_serving": 5
+              }
+            ]
+          }
+        ],
+        "active_plan": {
+          "id": "active",
+          "week_key": "2026-W48",
+          "saved_at_iso": "2026-11-28T10:00:00Z",
+          "locked_slots": [
+            "0:DINNER"
+          ],
+          "checked_ingredient_ids": [
+            "ing_lentils_dry"
+          ],
+          "price_overrides_egp": {
+            "ing_quraish_tub": 125
+          },
+          "plan": {
+            "seed": 42,
+            "dessert_timing": "EVENING",
+            "entries": [
+              {
+                "day_index": 0,
+                "meal": {
+                  "id": "meal_baneh_adas_warm_bowl",
+                  "name": "Seared Chicken Baneh & Lentil Warm Bowl",
+                  "name_ar": "بول دجاج بانية مشوي مع عدس دافئ",
+                  "slot": "DINNER",
+                  "component_ids": [
+                    "comp_baneh_pan_sear_neutral",
+                    "comp_adas_simmer_base"
+                  ],
+                  "sauce_id": "comp_tahini_quraish_sauce",
+                  "primary_protein": "CHICKEN",
+                  "flavor_profile": "GARLIC_CUMIN_TAHINI",
+                  "texture_class": "SEARED_AND_CREAMY",
+                  "temp_class": "WARM",
+                  "sensory_contrasts_count": 3,
+                  "assembly_min": 6,
+                  "dish_count": 2,
+                  "no_chop_eligible": true,
+                  "required_caps": [
+                    "SEAR_SAUTE",
+                    "DEEP_PAN"
+                  ],
+                  "accelerator_caps": [],
+                  "workarounds": [],
+                  "finisher_usages": []
+                },
+                "wave": "WAVE_A",
+                "timing_period": "DAY",
+                "effective_assembly_min": 6,
+                "playability_status": "WORKAROUND_UNLOCKED"
+              },
+              {
+                "day_index": 0,
+                "meal": {
+                  "id": "meal_quraish_espresso_tiramisu",
+                  "name": "No-Bake Quraish Espresso Protein Tiramisu",
+                  "name_ar": "تراميسو القهوة بالقريش عالي البروتين بدون فرن",
+                  "slot": "DESSERT",
+                  "component_ids": [
+                    "comp_quraish_yogurt_whipped_base"
+                  ],
+                  "primary_protein": "DAIRY",
+                  "flavor_profile": "ESPRESSO_COCOA_VANILLA",
+                  "texture_class": "CRISP_DIPPED_AERATED",
+                  "temp_class": "COLD",
+                  "sensory_contrasts_count": 3,
+                  "assembly_min": 4,
+                  "dish_count": 2,
+                  "no_chop_eligible": true,
+                  "required_caps": [
+                    "CHOP_MINCE",
+                    "WHIP_EMULSIFY",
+                    "REFRIGERATION"
+                  ],
+                  "accelerator_caps": [],
+                  "workarounds": [],
+                  "finisher_usages": [
+                    {
+                      "ingredient_id": "ing_rice_cakes",
+                      "grams_per_serving": 18
+                    },
+                    {
+                      "ingredient_id": "ing_cocoa_powder",
+                      "grams_per_serving": 5
+                    }
+                  ]
+                },
+                "wave": "WAVE_A",
+                "timing_period": "EVENING",
+                "effective_assembly_min": 4,
+                "playability_status": "UNLOCKED"
+              },
+              {
+                "day_index": 3,
+                "meal": {
+                  "id": "meal_foul_tahini_protein_plate",
+                  "name": "Warm Foul & Whipped Quraish Tahini Plate",
+                  "name_ar": "طبق فول بالكمون وكريمة القريش بالطحينة",
+                  "slot": "LUNCH",
+                  "component_ids": [
+                    "comp_foul_batch_pot"
+                  ],
+                  "sauce_id": "comp_tahini_quraish_sauce",
+                  "primary_protein": "FOUL",
+                  "flavor_profile": "CUMIN_LEMON_TAHINI",
+                  "texture_class": "CREAMY_HEARTY",
+                  "temp_class": "WARM",
+                  "sensory_contrasts_count": 3,
+                  "assembly_min": 5,
+                  "dish_count": 1,
+                  "no_chop_eligible": true,
+                  "required_caps": [
+                    "BOIL_SIMMER",
+                    "DEEP_PAN"
+                  ],
+                  "accelerator_caps": [],
+                  "workarounds": [],
+                  "finisher_usages": []
+                },
+                "wave": "WAVE_B",
+                "timing_period": "DAY",
+                "effective_assembly_min": 5,
+                "playability_status": "UNLOCKED"
+              }
+            ],
+            "waves": [
+              {
+                "wave": "WAVE_A",
+                "prep_day_index": 0,
+                "served_day_indices": [
+                  0,
+                  1,
+                  2
+                ],
+                "batch_component_ids": [
+                  "comp_baneh_pan_sear_neutral",
+                  "comp_adas_simmer_base",
+                  "comp_tahini_quraish_sauce",
+                  "comp_quraish_yogurt_whipped_base"
+                ]
+              },
+              {
+                "wave": "WAVE_B",
+                "prep_day_index": 3,
+                "served_day_indices": [
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "batch_component_ids": [
+                  "comp_foul_batch_pot",
+                  "comp_tahini_quraish_sauce"
+                ]
+              }
+            ],
+            "wave_timelines": {
+              "WAVE_A": {
+                "wave": "WAVE_A",
+                "total_heat_lanes": 1,
+                "component_ids": [
+                  "comp_baneh_pan_sear_neutral",
+                  "comp_adas_simmer_base"
+                ],
+                "steps": [],
+                "total_wall_clock_min": 50,
+                "uninterleaved_serial_min": 57,
+                "interleaved_time_saved_min": 7,
+                "max_concurrent_heat_lanes": 1,
+                "heat_lane_violations": 0
+              },
+              "WAVE_B": {
+                "wave": "WAVE_B",
+                "total_heat_lanes": 1,
+                "component_ids": [
+                  "comp_foul_batch_pot"
+                ],
+                "steps": [],
+                "total_wall_clock_min": 30,
+                "uninterleaved_serial_min": 33,
+                "interleaved_time_saved_min": 3,
+                "max_concurrent_heat_lanes": 1,
+                "heat_lane_violations": 0
+              }
+            },
+            "boredom_summary": {
+              "evaluations": [],
+              "max_dinner_raw_penalty": 0,
+              "max_dinner_total_penalty": 0,
+              "max_total_penalty": 0,
+              "blocked_count": 0,
+              "all_dinners_under_half": true
+            },
+            "economics_summary": {
+              "currency": "EGP",
+              "daily_summaries": [],
+              "total_protein_g": 88.25,
+              "total_fat_g": 14.54,
+              "total_kcal": 850.56,
+              "days_meeting_protein_floor": 0,
+              "days_within_fat_cap": 2,
+              "total_consumed_cost": 94.37,
+              "grocery_purchase_cost": 227.3,
+              "weekly_budget_cap": 1000,
+              "budget_delta": 772.7,
+              "within_budget": true,
+              "package_waste_raw_g": 372,
+              "package_waste_adjusted_g": 372,
+              "tolerance_waste_saved_g": 0,
+              "unpooled_package_waste_raw_g": 457,
+              "waste_avoided_g": 85,
+              "all_perishables_overlap_ok": false,
+              "flagged_single_use_perishable_ids": [
+                "ing_chicken_breast_baneh"
+              ],
+              "shopping_list": [
+                {
+                  "ingredient_id": "ing_quraish_tub",
+                  "name": "Packaged Quraish Cheese (250g tub)",
+                  "name_ar": "جبنة قريش علبة ٢٥٠ جم",
+                  "aisle": "DAIRY_AND_EGGS",
+                  "shelf_type": "PERISHABLE",
+                  "currency": "EGP",
+                  "std_pack_g": 250,
+                  "pack_price": 32.5,
+                  "total_raw_grams": 245,
+                  "adjusted_grams": 250,
+                  "tolerance_delta_g": 5,
+                  "meal_use_count": 3,
+                  "raw_packs": 1,
+                  "adjusted_packs": 1,
+                  "already_have": false,
+                  "packs_to_buy": 1,
+                  "raw_leftover_g": 5,
+                  "adjusted_leftover_g": 0,
+                  "raw_waste_g": 5,
+                  "adjusted_waste_g": 0,
+                  "tolerance_waste_saved_g": 5,
+                  "unpooled_raw_waste_g": 510,
+                  "consumed_cost": 31.85,
+                  "estimated_spend": 32.5,
+                  "perishable_overlap_ok": true
+                },
+                {
+                  "ingredient_id": "ing_chicken_breast_baneh",
+                  "name": "Boneless Chicken Breast (Baneh)",
+                  "name_ar": "صدور دجاج مخلية (بانية)",
+                  "aisle": "MEAT_POULTRY_FISH",
+                  "shelf_type": "PERISHABLE",
+                  "currency": "EGP",
+                  "std_pack_g": 500,
+                  "pack_price": 107.5,
+                  "total_raw_grams": 160,
+                  "adjusted_grams": 160,
+                  "tolerance_delta_g": 0,
+                  "meal_use_count": 1,
+                  "raw_packs": 1,
+                  "adjusted_packs": 1,
+                  "already_have": false,
+                  "packs_to_buy": 1,
+                  "raw_leftover_g": 340,
+                  "adjusted_leftover_g": 340,
+                  "raw_waste_g": 340,
+                  "adjusted_waste_g": 340,
+                  "tolerance_waste_saved_g": 0,
+                  "unpooled_raw_waste_g": 340,
+                  "consumed_cost": 34.4,
+                  "estimated_spend": 107.5,
+                  "perishable_overlap_ok": false
+                },
+                {
+                  "ingredient_id": "ing_lentils_dry",
+                  "name": "Dry Red Lentils (Adas)",
+                  "name_ar": "عدس أصفر جاف",
+                  "aisle": "PANTRY_DRY_GOODS",
+                  "shelf_type": "STABLE",
+                  "currency": "EGP",
+                  "std_pack_g": 500,
+                  "pack_price": 33.5,
+                  "total_raw_grams": 65,
+                  "adjusted_grams": 65,
+                  "tolerance_delta_g": 0,
+                  "meal_use_count": 1,
+                  "raw_packs": 1,
+                  "adjusted_packs": 1,
+                  "already_have": true,
+                  "packs_to_buy": 0,
+                  "raw_leftover_g": 435,
+                  "adjusted_leftover_g": 435,
+                  "raw_waste_g": 0,
+                  "adjusted_waste_g": 0,
+                  "tolerance_waste_saved_g": 0,
+                  "unpooled_raw_waste_g": 0,
+                  "consumed_cost": 4.36,
+                  "estimated_spend": 0,
+                  "perishable_overlap_ok": true
+                }
+              ]
+            },
+            "score_breakdown": {
+              "cost_ratio": 0.2273,
+              "waste_ratio": 0.1,
+              "boredom_score": 0,
+              "macro_deviation_ratio": 0.2,
+              "composite_score": 0.144555,
+              "hard_violations": 0
+            }
+          }
+        },
+        "batch_sessions": [
+          {
+            "session_id": "sess_wave_a_2026_w48",
+            "completed_at_iso": "2026-11-28T09:30:00Z",
+            "iso_week_key": "2026-W48",
+            "wave": "WAVE_A",
+            "completed_component_ids": [
+              "comp_baneh_pan_sear_neutral",
+              "comp_adas_simmer_base"
+            ]
+          }
+        ],
+        "meal_history": [
+          {
+            "day_index": 0,
+            "slot": "DINNER",
+            "meal_id": "meal_baneh_adas_warm_bowl",
+            "component_ids": [
+              "comp_baneh_pan_sear_neutral",
+              "comp_adas_simmer_base"
+            ],
+            "sauce_id": "comp_tahini_quraish_sauce",
+            "primary_protein": "CHICKEN",
+            "flavor_profile": "GARLIC_CUMIN_TAHINI",
+            "texture_class": "SEARED_AND_CREAMY",
+            "temp_class": "WARM",
+            "sensory_contrasts_count": 3
+          }
+        ],
+        "streak_state": {
+          "current_streak_weeks": 2,
+          "longest_streak_weeks": 3,
+          "last_prep_week_key": "2026-W48",
+          "active_freeze_month": "2026-11",
+          "freezes_remaining_in_month": 1,
+          "last_freeze_used_week_key": null,
+          "completed_prep_week_keys": [
+            "2026-W47",
+            "2026-W48"
+          ]
+        }
+      },
+      "expected_error": "UNSUPPORTED_SCHEMA_VERSION"
+    },
+    {
+      "name": "forbidden_calorie_diary",
+      "payload": {
+        "schema_version": "1.0",
+        "exported_at_iso": "2026-11-28T12:00:00Z",
+        "profile": {
+          "owned_equipment_ids": [
+            "single_hotplate",
+            "deep_nonstick_pan",
+            "electric_chopper",
+            "hand_mixer",
+            "fridge_freezer"
+          ],
+          "daily_protein_floor_g": 120,
+          "daily_fat_cap_g": 55,
+          "weekly_budget_cap": 1000,
+          "currency": "EGP",
+          "dessert_timing": "EVENING",
+          "weekday_day_indices": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "prep_days": [
+            0,
+            3
+          ],
+          "tolerance_g": 10,
+          "zen_mode_bool": false,
+          "mastery_counts": {
+            "comp_baneh_pan_sear_neutral": 3,
+            "comp_adas_simmer_base": 2,
+            "comp_quraish_yogurt_whipped_base": 1
+          },
+          "streak_freezes_remaining": 1
+        },
+        "equipment_catalog": [
+          {
+            "id": "air_fryer",
+            "name": "Air Fryer",
+            "name_ar": "إير فراير",
+            "category": "HEAT",
+            "capabilities": [
+              "DRY_CONVECTION",
+              "CRISP_AIR_FRY"
+            ],
+            "heat_lanes": 1,
+            "est_price_egp": 3200
+          },
+          {
+            "id": "deep_nonstick_pan",
+            "name": "Deep Non-Stick Pan with Lid",
+            "name_ar": "طاسة غويطة تيفال بغطاء",
+            "category": "VESSEL",
+            "capabilities": [
+              "DEEP_PAN",
+              "COVERED_SKILLET"
+            ],
+            "heat_lanes": 0,
+            "est_price_egp": 650
+          },
+          {
+            "id": "electric_chopper",
+            "name": "Electric Chopper",
+            "name_ar": "كبة كهرباء",
+            "category": "PREP",
+            "capabilities": [
+              "CHOP_MINCE",
+              "PUREE_SOFT"
+            ],
+            "heat_lanes": 0,
+            "est_price_egp": 1100
+          },
+          {
+            "id": "fridge_freezer",
+            "name": "Fridge + Freezer",
+            "name_ar": "ثلاجة وفريزر",
+            "category": "COLD",
+            "capabilities": [
+              "REFRIGERATION",
+              "FREEZER"
+            ],
+            "heat_lanes": 0,
+            "est_price_egp": 0
+          },
+          {
+            "id": "hand_mixer",
+            "name": "Hand Mixer",
+            "name_ar": "مضرب بيض كهربائي",
+            "category": "PREP",
+            "capabilities": [
+              "WHIP_EMULSIFY"
+            ],
+            "heat_lanes": 0,
+            "est_price_egp": 950
+          },
+          {
+            "id": "kettle",
+            "name": "Electric Kettle",
+            "name_ar": "كاتل مياه",
+            "category": "HEAT",
+            "capabilities": [
+              "BOIL_WATER_FAST"
+            ],
+            "heat_lanes": 1,
+            "est_price_egp": 650
+          },
+          {
+            "id": "microwave",
+            "name": "Microwave",
+            "name_ar": "ميكروويف",
+            "category": "HEAT",
+            "capabilities": [
+              "MICROWAVE_REHEAT"
+            ],
+            "heat_lanes": 1,
+            "est_price_egp": 4200
+          },
+          {
+            "id": "oven",
+            "name": "Standard Oven",
+            "name_ar": "فرن تقليدي",
+            "category": "HEAT",
+            "capabilities": [
+              "OVEN_BAKE",
+              "BROIL"
+            ],
+            "heat_lanes": 1,
+            "est_price_egp": 7500
+          },
+          {
+            "id": "single_hotplate",
+            "name": "Single Electric Hotplate",
+            "name_ar": "شعلة كهرباء واحدة",
+            "category": "HEAT",
+            "capabilities": [
+              "SEAR_SAUTE",
+              "BOIL_SIMMER"
+            ],
+            "heat_lanes": 1,
+            "est_price_egp": 900
+          }
+        ],
+        "ingredients": [
+          {
+            "id": "ing_chicken_breast_baneh",
+            "name": "Boneless Chicken Breast (Baneh)",
+            "name_ar": "صدور دجاج مخلية (بانية)",
+            "shelf_type": "PERISHABLE",
+            "aisle": "MEAT_POULTRY_FISH",
+            "std_pack_g": 500,
+            "region_price_per_kg": 215,
+            "currency": "EGP",
+            "protein_100g": 22.5,
+            "fat_100g": 2.6,
+            "kcal_100g": 120,
+            "tolerance_g": 10
+          },
+          {
+            "id": "ing_cocoa_powder",
+            "name": "Unsweetened Cocoa Powder",
+            "name_ar": "كاكاو خام غير محلى",
+            "shelf_type": "STABLE",
+            "aisle": "PANTRY_DRY_GOODS",
+            "std_pack_g": 200,
+            "region_price_per_kg": 300,
+            "currency": "EGP",
+            "protein_100g": 19.6,
+            "fat_100g": 13.7,
+            "kcal_100g": 228,
+            "tolerance_g": 10
+          },
+          {
+            "id": "ing_eggs_carton",
+            "name": "Eggs (30-Egg Carton)",
+            "name_ar": "بيض (طبق ٣٠ بيضة)",
+            "shelf_type": "PERISHABLE",
+            "aisle": "DAIRY_AND_EGGS",
+            "std_pack_g": 1500,
+            "region_price_per_kg": 88.34,
+            "currency": "EGP",
+            "protein_100g": 12.6,
+            "fat_100g": 9.5,
+            "kcal_100g": 143,
+            "tolerance_g": 10
+          },
+          {
+            "id": "ing_foul_dry",
+            "name": "Dry Fava Beans (Foul)",
+            "name_ar": "فول تدميس جاف",
+            "shelf_type": "STABLE",
+            "aisle": "PANTRY_DRY_GOODS",
+            "std_pack_g": 500,
+            "region_price_per_kg": 63,
+            "currency": "EGP",
+            "protein_100g": 26.1,
+            "fat_100g": 1.5,
+            "kcal_100g": 341,
+            "tolerance_g": 10
+          },
+          {
+            "id": "ing_greek_yogurt",
+            "name": "Branded Greek Yogurt (170g cup)",
+            "name_ar": "زبادي يوناني علبة ١٧٠ جم",
+            "shelf_type": "PERISHABLE",
+            "aisle": "DAIRY_AND_EGGS",
+            "std_pack_g": 170,
+            "region_price_per_kg": 200,
+            "currency": "EGP",
+            "protein_100g": 9,
+            "fat_100g": 2,
+            "kcal_100g": 75,
+            "tolerance_g": 10
+          },
+          {
+            "id": "ing_lentils_dry",
+            "name": "Dry Red Lentils (Adas)",
+            "name_ar": "عدس أصفر جاف",
+            "shelf_type": "STABLE",
+            "aisle": "PANTRY_DRY_GOODS",
+            "std_pack_g": 500,
+            "region_price_per_kg": 67,
+            "currency": "EGP",
+            "protein_100g": 24.6,
+            "fat_100g": 1.1,
+            "kcal_100g": 352,
+            "tolerance_g": 10
+          },
+          {
+            "id": "ing_quraish_loose",
+            "name": "Loose Quraish Cheese",
+            "name_ar": "جبنة قريش سايبة",
+            "shelf_type": "PERISHABLE",
+            "aisle": "DAIRY_AND_EGGS",
+            "std_pack_g": 250,
+            "region_price_per_kg": 85,
+            "currency": "EGP",
+            "protein_100g": 17,
+            "fat_100g": 1.5,
+            "kcal_100g": 98,
+            "tolerance_g": 10
+          },
+          {
+            "id": "ing_quraish_tub",
+            "name": "Packaged Quraish Cheese (250g tub)",
+            "name_ar": "جبنة قريش علبة ٢٥٠ جم",
+            "shelf_type": "PERISHABLE",
+            "aisle": "DAIRY_AND_EGGS",
+            "std_pack_g": 250,
+            "region_price_per_kg": 130,
+            "currency": "EGP",
+            "protein_100g": 17,
+            "fat_100g": 1.5,
+            "kcal_100g": 98,
+            "tolerance_g": 10
+          },
+          {
+            "id": "ing_rice_cakes",
+            "name": "Puffed Rice Cakes (Unsalted)",
+            "name_ar": "كيك أرز مقرمش سادة",
+            "shelf_type": "STABLE",
+            "aisle": "PANTRY_DRY_GOODS",
+            "std_pack_g": 130,
+            "region_price_per_kg": 185,
+            "currency": "EGP",
+            "protein_100g": 8,
+            "fat_100g": 2.8,
+            "kcal_100g": 387,
+            "tolerance_g": 10
+          },
+          {
+            "id": "ing_rolled_oats",
+            "name": "Rolled Oats",
+            "name_ar": "شوفان كامل",
+            "shelf_type": "STABLE",
+            "aisle": "PANTRY_DRY_GOODS",
+            "std_pack_g": 500,
+            "region_price_per_kg": 90,
+            "currency": "EGP",
+            "protein_100g": 13.5,
+            "fat_100g": 6.5,
+            "kcal_100g": 379,
+            "tolerance_g": 10
+          },
+          {
+            "id": "ing_skim_milk",
+            "name": "Skim / Low-Fat Milk",
+            "name_ar": "حليب خالي الدسم",
+            "shelf_type": "PERISHABLE",
+            "aisle": "DAIRY_AND_EGGS",
+            "std_pack_g": 1000,
+            "region_price_per_kg": 45,
+            "currency": "EGP",
+            "protein_100g": 3.4,
+            "fat_100g": 0.2,
+            "kcal_100g": 35,
+            "tolerance_g": 10
+          },
+          {
+            "id": "ing_tahini",
+            "name": "Pure Sesame Tahini",
+            "name_ar": "طحينة سمسم صافية",
+            "shelf_type": "STABLE",
+            "aisle": "SPICES_AND_OILS",
+            "std_pack_g": 250,
+            "region_price_per_kg": 220,
+            "currency": "EGP",
+            "protein_100g": 17,
+            "fat_100g": 53,
+            "kcal_100g": 595,
+            "tolerance_g": 10
+          },
+          {
+            "id": "ing_tuna_shredded",
+            "name": "Value Shredded Canned Tuna (140g)",
+            "name_ar": "تونة مفتتة علبة ١٤٠ جم",
+            "shelf_type": "STABLE",
+            "aisle": "PANTRY_DRY_GOODS",
+            "std_pack_g": 140,
+            "region_price_per_kg": 150,
+            "currency": "EGP",
+            "protein_100g": 21,
+            "fat_100g": 1,
+            "kcal_100g": 100,
+            "tolerance_g": 10
+          }
+        ],
+        "components": [
+          {
+            "id": "comp_adas_simmer_base",
+            "name": "Simmered Golden Lentil Base (Adas)",
+            "name_ar": "عدس أصفر مطبوخ سادة",
+            "role": "GRAIN",
+            "primary_protein": "LENTILS",
+            "required_caps": [
+              "BOIL_SIMMER",
+              "DEEP_PAN"
+            ],
+            "accelerator_caps": [
+              "PRESSURE_COOK"
+            ],
+            "workarounds": [],
+            "active_prep_min": 5,
+            "passive_cook_min": 18,
+            "fridge_life_days": 4,
+            "freezer_safe": true,
+            "dish_count": 1,
+            "ingredient_usages": [
+              {
+                "ingredient_id": "ing_lentils_dry",
+                "grams_per_serving": 65
+              }
+            ]
+          },
+          {
+            "id": "comp_baneh_pan_sear_neutral",
+            "name": "Neutral Pan-Seared Chicken Baneh",
+            "name_ar": "صدور بانية مشوية متبلة سادة",
+            "role": "PROTEIN",
+            "primary_protein": "CHICKEN",
+            "required_caps": [
+              "OVEN_BAKE",
+              "DEEP_PAN"
+            ],
+            "accelerator_caps": [],
+            "workarounds": [
+              {
+                "replaces_cap": "OVEN_BAKE",
+                "alt_caps": [
+                  "SEAR_SAUTE",
+                  "COVERED_SKILLET"
+                ],
+                "method_note": "Sear cutlets 3 min per side on medium hotplate, cover deep pan with lid 4 min on low.",
+                "method_note_ar": "شوح صدور البانية ٣ دقائق لكل جانب ثم غطِ الطاسة على نار هادئة ٤ دقائق.",
+                "time_delta_min": 3
+              }
+            ],
+            "active_prep_min": 10,
+            "passive_cook_min": 14,
+            "fridge_life_days": 3,
+            "freezer_safe": true,
+            "dish_count": 1,
+            "ingredient_usages": [
+              {
+                "ingredient_id": "ing_chicken_breast_baneh",
+                "grams_per_serving": 160
+              }
+            ]
+          },
+          {
+            "id": "comp_foul_batch_pot",
+            "name": "Batch Simmered Foul Pot",
+            "name_ar": "قدرة فول مدمس جاهز",
+            "role": "PROTEIN",
+            "primary_protein": "FOUL",
+            "required_caps": [
+              "BOIL_SIMMER",
+              "DEEP_PAN",
+              "COVERED_SKILLET"
+            ],
+            "accelerator_caps": [
+              "PRESSURE_COOK"
+            ],
+            "workarounds": [],
+            "active_prep_min": 5,
+            "passive_cook_min": 25,
+            "fridge_life_days": 4,
+            "freezer_safe": true,
+            "dish_count": 1,
+            "ingredient_usages": [
+              {
+                "ingredient_id": "ing_foul_dry",
+                "grams_per_serving": 85
+              }
+            ]
+          },
+          {
+            "id": "comp_quraish_yogurt_whipped_base",
+            "name": "Aerated Quraish & Yogurt Tiramisu Cream",
+            "name_ar": "كريمة قريش وزبادي يوناني مخفوقة",
+            "role": "SAUCE",
+            "primary_protein": "DAIRY",
+            "required_caps": [
+              "CHOP_MINCE",
+              "WHIP_EMULSIFY",
+              "REFRIGERATION"
+            ],
+            "accelerator_caps": [],
+            "workarounds": [],
+            "active_prep_min": 4,
+            "passive_cook_min": 0,
+            "fridge_life_days": 3,
+            "freezer_safe": false,
+            "dish_count": 1,
+            "ingredient_usages": [
+              {
+                "ingredient_id": "ing_quraish_tub",
+                "grams_per_serving": 125
+              },
+              {
+                "ingredient_id": "ing_greek_yogurt",
+                "grams_per_serving": 85
+              }
+            ]
+          },
+          {
+            "id": "comp_tahini_quraish_sauce",
+            "name": "Whipped Quraish Tahini Sauce",
+            "name_ar": "صلصة قريش بالطحينة والليمون",
+            "role": "SAUCE",
+            "primary_protein": "DAIRY",
+            "required_caps": [
+              "CHOP_MINCE",
+              "PUREE_SOFT"
+            ],
+            "accelerator_caps": [],
+            "workarounds": [],
+            "active_prep_min": 3,
+            "passive_cook_min": 0,
+            "fridge_life_days": 5,
+            "freezer_safe": false,
+            "dish_count": 1,
+            "ingredient_usages": [
+              {
+                "ingredient_id": "ing_quraish_tub",
+                "grams_per_serving": 60
+              },
+              {
+                "ingredient_id": "ing_tahini",
+                "grams_per_serving": 10
+              }
+            ]
+          }
+        ],
+        "meals": [
+          {
+            "id": "meal_baneh_adas_warm_bowl",
+            "name": "Seared Chicken Baneh & Lentil Warm Bowl",
+            "name_ar": "بول دجاج بانية مشوي مع عدس دافئ",
+            "slot": "DINNER",
+            "component_ids": [
+              "comp_baneh_pan_sear_neutral",
+              "comp_adas_simmer_base"
+            ],
+            "sauce_id": "comp_tahini_quraish_sauce",
+            "primary_protein": "CHICKEN",
+            "flavor_profile": "GARLIC_CUMIN_TAHINI",
+            "texture_class": "SEARED_AND_CREAMY",
+            "temp_class": "WARM",
+            "sensory_contrasts_count": 3,
+            "assembly_min": 6,
+            "dish_count": 2,
+            "no_chop_eligible": true,
+            "required_caps": [
+              "SEAR_SAUTE",
+              "DEEP_PAN"
+            ],
+            "accelerator_caps": [],
+            "workarounds": [],
+            "finisher_usages": []
+          },
+          {
+            "id": "meal_foul_tahini_protein_plate",
+            "name": "Warm Foul & Whipped Quraish Tahini Plate",
+            "name_ar": "طبق فول بالكمون وكريمة القريش بالطحينة",
+            "slot": "LUNCH",
+            "component_ids": [
+              "comp_foul_batch_pot"
+            ],
+            "sauce_id": "comp_tahini_quraish_sauce",
+            "primary_protein": "FOUL",
+            "flavor_profile": "CUMIN_LEMON_TAHINI",
+            "texture_class": "CREAMY_HEARTY",
+            "temp_class": "WARM",
+            "sensory_contrasts_count": 3,
+            "assembly_min": 5,
+            "dish_count": 1,
+            "no_chop_eligible": true,
+            "required_caps": [
+              "BOIL_SIMMER",
+              "DEEP_PAN"
+            ],
+            "accelerator_caps": [],
+            "workarounds": [],
+            "finisher_usages": []
+          },
+          {
+            "id": "meal_quraish_espresso_tiramisu",
+            "name": "No-Bake Quraish Espresso Protein Tiramisu",
+            "name_ar": "تراميسو القهوة بالقريش عالي البروتين بدون فرن",
+            "slot": "DESSERT",
+            "component_ids": [
+              "comp_quraish_yogurt_whipped_base"
+            ],
+            "primary_protein": "DAIRY",
+            "flavor_profile": "ESPRESSO_COCOA_VANILLA",
+            "texture_class": "CRISP_DIPPED_AERATED",
+            "temp_class": "COLD",
+            "sensory_contrasts_count": 3,
+            "assembly_min": 4,
+            "dish_count": 2,
+            "no_chop_eligible": true,
+            "required_caps": [
+              "CHOP_MINCE",
+              "WHIP_EMULSIFY",
+              "REFRIGERATION"
+            ],
+            "accelerator_caps": [],
+            "workarounds": [],
+            "finisher_usages": [
+              {
+                "ingredient_id": "ing_rice_cakes",
+                "grams_per_serving": 18
+              },
+              {
+                "ingredient_id": "ing_cocoa_powder",
+                "grams_per_serving": 5
+              }
+            ]
+          }
+        ],
+        "active_plan": {
+          "id": "active",
+          "week_key": "2026-W48",
+          "saved_at_iso": "2026-11-28T10:00:00Z",
+          "locked_slots": [
+            "0:DINNER"
+          ],
+          "checked_ingredient_ids": [
+            "ing_lentils_dry"
+          ],
+          "price_overrides_egp": {
+            "ing_quraish_tub": 125
+          },
+          "plan": {
+            "seed": 42,
+            "dessert_timing": "EVENING",
+            "entries": [
+              {
+                "day_index": 0,
+                "meal": {
+                  "id": "meal_baneh_adas_warm_bowl",
+                  "name": "Seared Chicken Baneh & Lentil Warm Bowl",
+                  "name_ar": "بول دجاج بانية مشوي مع عدس دافئ",
+                  "slot": "DINNER",
+                  "component_ids": [
+                    "comp_baneh_pan_sear_neutral",
+                    "comp_adas_simmer_base"
+                  ],
+                  "sauce_id": "comp_tahini_quraish_sauce",
+                  "primary_protein": "CHICKEN",
+                  "flavor_profile": "GARLIC_CUMIN_TAHINI",
+                  "texture_class": "SEARED_AND_CREAMY",
+                  "temp_class": "WARM",
+                  "sensory_contrasts_count": 3,
+                  "assembly_min": 6,
+                  "dish_count": 2,
+                  "no_chop_eligible": true,
+                  "required_caps": [
+                    "SEAR_SAUTE",
+                    "DEEP_PAN"
+                  ],
+                  "accelerator_caps": [],
+                  "workarounds": [],
+                  "finisher_usages": []
+                },
+                "wave": "WAVE_A",
+                "timing_period": "DAY",
+                "effective_assembly_min": 6,
+                "playability_status": "WORKAROUND_UNLOCKED"
+              },
+              {
+                "day_index": 0,
+                "meal": {
+                  "id": "meal_quraish_espresso_tiramisu",
+                  "name": "No-Bake Quraish Espresso Protein Tiramisu",
+                  "name_ar": "تراميسو القهوة بالقريش عالي البروتين بدون فرن",
+                  "slot": "DESSERT",
+                  "component_ids": [
+                    "comp_quraish_yogurt_whipped_base"
+                  ],
+                  "primary_protein": "DAIRY",
+                  "flavor_profile": "ESPRESSO_COCOA_VANILLA",
+                  "texture_class": "CRISP_DIPPED_AERATED",
+                  "temp_class": "COLD",
+                  "sensory_contrasts_count": 3,
+                  "assembly_min": 4,
+                  "dish_count": 2,
+                  "no_chop_eligible": true,
+                  "required_caps": [
+                    "CHOP_MINCE",
+                    "WHIP_EMULSIFY",
+                    "REFRIGERATION"
+                  ],
+                  "accelerator_caps": [],
+                  "workarounds": [],
+                  "finisher_usages": [
+                    {
+                      "ingredient_id": "ing_rice_cakes",
+                      "grams_per_serving": 18
+                    },
+                    {
+                      "ingredient_id": "ing_cocoa_powder",
+                      "grams_per_serving": 5
+                    }
+                  ]
+                },
+                "wave": "WAVE_A",
+                "timing_period": "EVENING",
+                "effective_assembly_min": 4,
+                "playability_status": "UNLOCKED"
+              },
+              {
+                "day_index": 3,
+                "meal": {
+                  "id": "meal_foul_tahini_protein_plate",
+                  "name": "Warm Foul & Whipped Quraish Tahini Plate",
+                  "name_ar": "طبق فول بالكمون وكريمة القريش بالطحينة",
+                  "slot": "LUNCH",
+                  "component_ids": [
+                    "comp_foul_batch_pot"
+                  ],
+                  "sauce_id": "comp_tahini_quraish_sauce",
+                  "primary_protein": "FOUL",
+                  "flavor_profile": "CUMIN_LEMON_TAHINI",
+                  "texture_class": "CREAMY_HEARTY",
+                  "temp_class": "WARM",
+                  "sensory_contrasts_count": 3,
+                  "assembly_min": 5,
+                  "dish_count": 1,
+                  "no_chop_eligible": true,
+                  "required_caps": [
+                    "BOIL_SIMMER",
+                    "DEEP_PAN"
+                  ],
+                  "accelerator_caps": [],
+                  "workarounds": [],
+                  "finisher_usages": []
+                },
+                "wave": "WAVE_B",
+                "timing_period": "DAY",
+                "effective_assembly_min": 5,
+                "playability_status": "UNLOCKED"
+              }
+            ],
+            "waves": [
+              {
+                "wave": "WAVE_A",
+                "prep_day_index": 0,
+                "served_day_indices": [
+                  0,
+                  1,
+                  2
+                ],
+                "batch_component_ids": [
+                  "comp_baneh_pan_sear_neutral",
+                  "comp_adas_simmer_base",
+                  "comp_tahini_quraish_sauce",
+                  "comp_quraish_yogurt_whipped_base"
+                ]
+              },
+              {
+                "wave": "WAVE_B",
+                "prep_day_index": 3,
+                "served_day_indices": [
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "batch_component_ids": [
+                  "comp_foul_batch_pot",
+                  "comp_tahini_quraish_sauce"
+                ]
+              }
+            ],
+            "wave_timelines": {
+              "WAVE_A": {
+                "wave": "WAVE_A",
+                "total_heat_lanes": 1,
+                "component_ids": [
+                  "comp_baneh_pan_sear_neutral",
+                  "comp_adas_simmer_base"
+                ],
+                "steps": [],
+                "total_wall_clock_min": 50,
+                "uninterleaved_serial_min": 57,
+                "interleaved_time_saved_min": 7,
+                "max_concurrent_heat_lanes": 1,
+                "heat_lane_violations": 0
+              },
+              "WAVE_B": {
+                "wave": "WAVE_B",
+                "total_heat_lanes": 1,
+                "component_ids": [
+                  "comp_foul_batch_pot"
+                ],
+                "steps": [],
+                "total_wall_clock_min": 30,
+                "uninterleaved_serial_min": 33,
+                "interleaved_time_saved_min": 3,
+                "max_concurrent_heat_lanes": 1,
+                "heat_lane_violations": 0
+              }
+            },
+            "boredom_summary": {
+              "evaluations": [],
+              "max_dinner_raw_penalty": 0,
+              "max_dinner_total_penalty": 0,
+              "max_total_penalty": 0,
+              "blocked_count": 0,
+              "all_dinners_under_half": true
+            },
+            "economics_summary": {
+              "currency": "EGP",
+              "daily_summaries": [],
+              "total_protein_g": 88.25,
+              "total_fat_g": 14.54,
+              "total_kcal": 850.56,
+              "days_meeting_protein_floor": 0,
+              "days_within_fat_cap": 2,
+              "total_consumed_cost": 94.37,
+              "grocery_purchase_cost": 227.3,
+              "weekly_budget_cap": 1000,
+              "budget_delta": 772.7,
+              "within_budget": true,
+              "package_waste_raw_g": 372,
+              "package_waste_adjusted_g": 372,
+              "tolerance_waste_saved_g": 0,
+              "unpooled_package_waste_raw_g": 457,
+              "waste_avoided_g": 85,
+              "all_perishables_overlap_ok": false,
+              "flagged_single_use_perishable_ids": [
+                "ing_chicken_breast_baneh"
+              ],
+              "shopping_list": [
+                {
+                  "ingredient_id": "ing_quraish_tub",
+                  "name": "Packaged Quraish Cheese (250g tub)",
+                  "name_ar": "جبنة قريش علبة ٢٥٠ جم",
+                  "aisle": "DAIRY_AND_EGGS",
+                  "shelf_type": "PERISHABLE",
+                  "currency": "EGP",
+                  "std_pack_g": 250,
+                  "pack_price": 32.5,
+                  "total_raw_grams": 245,
+                  "adjusted_grams": 250,
+                  "tolerance_delta_g": 5,
+                  "meal_use_count": 3,
+                  "raw_packs": 1,
+                  "adjusted_packs": 1,
+                  "already_have": false,
+                  "packs_to_buy": 1,
+                  "raw_leftover_g": 5,
+                  "adjusted_leftover_g": 0,
+                  "raw_waste_g": 5,
+                  "adjusted_waste_g": 0,
+                  "tolerance_waste_saved_g": 5,
+                  "unpooled_raw_waste_g": 510,
+                  "consumed_cost": 31.85,
+                  "estimated_spend": 32.5,
+                  "perishable_overlap_ok": true
+                },
+                {
+                  "ingredient_id": "ing_chicken_breast_baneh",
+                  "name": "Boneless Chicken Breast (Baneh)",
+                  "name_ar": "صدور دجاج مخلية (بانية)",
+                  "aisle": "MEAT_POULTRY_FISH",
+                  "shelf_type": "PERISHABLE",
+                  "currency": "EGP",
+                  "std_pack_g": 500,
+                  "pack_price": 107.5,
+                  "total_raw_grams": 160,
+                  "adjusted_grams": 160,
+                  "tolerance_delta_g": 0,
+                  "meal_use_count": 1,
+                  "raw_packs": 1,
+                  "adjusted_packs": 1,
+                  "already_have": false,
+                  "packs_to_buy": 1,
+                  "raw_leftover_g": 340,
+                  "adjusted_leftover_g": 340,
+                  "raw_waste_g": 340,
+                  "adjusted_waste_g": 340,
+                  "tolerance_waste_saved_g": 0,
+                  "unpooled_raw_waste_g": 340,
+                  "consumed_cost": 34.4,
+                  "estimated_spend": 107.5,
+                  "perishable_overlap_ok": false
+                },
+                {
+                  "ingredient_id": "ing_lentils_dry",
+                  "name": "Dry Red Lentils (Adas)",
+                  "name_ar": "عدس أصفر جاف",
+                  "aisle": "PANTRY_DRY_GOODS",
+                  "shelf_type": "STABLE",
+                  "currency": "EGP",
+                  "std_pack_g": 500,
+                  "pack_price": 33.5,
+                  "total_raw_grams": 65,
+                  "adjusted_grams": 65,
+                  "tolerance_delta_g": 0,
+                  "meal_use_count": 1,
+                  "raw_packs": 1,
+                  "adjusted_packs": 1,
+                  "already_have": true,
+                  "packs_to_buy": 0,
+                  "raw_leftover_g": 435,
+                  "adjusted_leftover_g": 435,
+                  "raw_waste_g": 0,
+                  "adjusted_waste_g": 0,
+                  "tolerance_waste_saved_g": 0,
+                  "unpooled_raw_waste_g": 0,
+                  "consumed_cost": 4.36,
+                  "estimated_spend": 0,
+                  "perishable_overlap_ok": true
+                }
+              ]
+            },
+            "score_breakdown": {
+              "cost_ratio": 0.2273,
+              "waste_ratio": 0.1,
+              "boredom_score": 0,
+              "macro_deviation_ratio": 0.2,
+              "composite_score": 0.144555,
+              "hard_violations": 0
+            }
+          }
+        },
+        "batch_sessions": [
+          {
+            "session_id": "sess_wave_a_2026_w48",
+            "completed_at_iso": "2026-11-28T09:30:00Z",
+            "iso_week_key": "2026-W48",
+            "wave": "WAVE_A",
+            "completed_component_ids": [
+              "comp_baneh_pan_sear_neutral",
+              "comp_adas_simmer_base"
+            ]
+          }
+        ],
+        "meal_history": [
+          {
+            "day_index": 0,
+            "slot": "DINNER",
+            "meal_id": "meal_baneh_adas_warm_bowl",
+            "component_ids": [
+              "comp_baneh_pan_sear_neutral",
+              "comp_adas_simmer_base"
+            ],
+            "sauce_id": "comp_tahini_quraish_sauce",
+            "primary_protein": "CHICKEN",
+            "flavor_profile": "GARLIC_CUMIN_TAHINI",
+            "texture_class": "SEARED_AND_CREAMY",
+            "temp_class": "WARM",
+            "sensory_contrasts_count": 3
+          }
+        ],
+        "streak_state": {
+          "current_streak_weeks": 2,
+          "longest_streak_weeks": 3,
+          "last_prep_week_key": "2026-W48",
+          "active_freeze_month": "2026-11",
+          "freezes_remaining_in_month": 1,
+          "last_freeze_used_week_key": null,
+          "completed_prep_week_keys": [
+            "2026-W47",
+            "2026-W48"
+          ]
+        },
+        "calorie_diary": [
+          {
+            "kcal": 500
+          }
+        ]
+      },
+      "expected_error": "INVALID_IMPORT_BUNDLE"
+    },
+    {
+      "name": "forbidden_nested_health_score",
+      "payload": {
+        "schema_version": "1.0",
+        "exported_at_iso": "2026-11-28T12:00:00Z",
+        "profile": {
+          "owned_equipment_ids": [
+            "single_hotplate",
+            "deep_nonstick_pan",
+            "electric_chopper",
+            "hand_mixer",
+            "fridge_freezer"
+          ],
+          "daily_protein_floor_g": 120,
+          "daily_fat_cap_g": 55,
+          "weekly_budget_cap": 1000,
+          "currency": "EGP",
+          "dessert_timing": "EVENING",
+          "weekday_day_indices": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "prep_days": [
+            0,
+            3
+          ],
+          "tolerance_g": 10,
+          "zen_mode_bool": false,
+          "mastery_counts": {
+            "comp_baneh_pan_sear_neutral": 3,
+            "comp_adas_simmer_base": 2,
+            "comp_quraish_yogurt_whipped_base": 1
+          },
+          "streak_freezes_remaining": 1,
+          "health_score": 88
+        },
+        "equipment_catalog": [
+          {
+            "id": "air_fryer",
+            "name": "Air Fryer",
+            "name_ar": "إير فراير",
+            "category": "HEAT",
+            "capabilities": [
+              "DRY_CONVECTION",
+              "CRISP_AIR_FRY"
+            ],
+            "heat_lanes": 1,
+            "est_price_egp": 3200
+          },
+          {
+            "id": "deep_nonstick_pan",
+            "name": "Deep Non-Stick Pan with Lid",
+            "name_ar": "طاسة غويطة تيفال بغطاء",
+            "category": "VESSEL",
+            "capabilities": [
+              "DEEP_PAN",
+              "COVERED_SKILLET"
+            ],
+            "heat_lanes": 0,
+            "est_price_egp": 650
+          },
+          {
+            "id": "electric_chopper",
+            "name": "Electric Chopper",
+            "name_ar": "كبة كهرباء",
+            "category": "PREP",
+            "capabilities": [
+              "CHOP_MINCE",
+              "PUREE_SOFT"
+            ],
+            "heat_lanes": 0,
+            "est_price_egp": 1100
+          },
+          {
+            "id": "fridge_freezer",
+            "name": "Fridge + Freezer",
+            "name_ar": "ثلاجة وفريزر",
+            "category": "COLD",
+            "capabilities": [
+              "REFRIGERATION",
+              "FREEZER"
+            ],
+            "heat_lanes": 0,
+            "est_price_egp": 0
+          },
+          {
+            "id": "hand_mixer",
+            "name": "Hand Mixer",
+            "name_ar": "مضرب بيض كهربائي",
+            "category": "PREP",
+            "capabilities": [
+              "WHIP_EMULSIFY"
+            ],
+            "heat_lanes": 0,
+            "est_price_egp": 950
+          },
+          {
+            "id": "kettle",
+            "name": "Electric Kettle",
+            "name_ar": "كاتل مياه",
+            "category": "HEAT",
+            "capabilities": [
+              "BOIL_WATER_FAST"
+            ],
+            "heat_lanes": 1,
+            "est_price_egp": 650
+          },
+          {
+            "id": "microwave",
+            "name": "Microwave",
+            "name_ar": "ميكروويف",
+            "category": "HEAT",
+            "capabilities": [
+              "MICROWAVE_REHEAT"
+            ],
+            "heat_lanes": 1,
+            "est_price_egp": 4200
+          },
+          {
+            "id": "oven",
+            "name": "Standard Oven",
+            "name_ar": "فرن تقليدي",
+            "category": "HEAT",
+            "capabilities": [
+              "OVEN_BAKE",
+              "BROIL"
+            ],
+            "heat_lanes": 1,
+            "est_price_egp": 7500
+          },
+          {
+            "id": "single_hotplate",
+            "name": "Single Electric Hotplate",
+            "name_ar": "شعلة كهرباء واحدة",
+            "category": "HEAT",
+            "capabilities": [
+              "SEAR_SAUTE",
+              "BOIL_SIMMER"
+            ],
+            "heat_lanes": 1,
+            "est_price_egp": 900
+          }
+        ],
+        "ingredients": [
+          {
+            "id": "ing_chicken_breast_baneh",
+            "name": "Boneless Chicken Breast (Baneh)",
+            "name_ar": "صدور دجاج مخلية (بانية)",
+            "shelf_type": "PERISHABLE",
+            "aisle": "MEAT_POULTRY_FISH",
+            "std_pack_g": 500,
+            "region_price_per_kg": 215,
+            "currency": "EGP",
+            "protein_100g": 22.5,
+            "fat_100g": 2.6,
+            "kcal_100g": 120,
+            "tolerance_g": 10
+          },
+          {
+            "id": "ing_cocoa_powder",
+            "name": "Unsweetened Cocoa Powder",
+            "name_ar": "كاكاو خام غير محلى",
+            "shelf_type": "STABLE",
+            "aisle": "PANTRY_DRY_GOODS",
+            "std_pack_g": 200,
+            "region_price_per_kg": 300,
+            "currency": "EGP",
+            "protein_100g": 19.6,
+            "fat_100g": 13.7,
+            "kcal_100g": 228,
+            "tolerance_g": 10
+          },
+          {
+            "id": "ing_eggs_carton",
+            "name": "Eggs (30-Egg Carton)",
+            "name_ar": "بيض (طبق ٣٠ بيضة)",
+            "shelf_type": "PERISHABLE",
+            "aisle": "DAIRY_AND_EGGS",
+            "std_pack_g": 1500,
+            "region_price_per_kg": 88.34,
+            "currency": "EGP",
+            "protein_100g": 12.6,
+            "fat_100g": 9.5,
+            "kcal_100g": 143,
+            "tolerance_g": 10
+          },
+          {
+            "id": "ing_foul_dry",
+            "name": "Dry Fava Beans (Foul)",
+            "name_ar": "فول تدميس جاف",
+            "shelf_type": "STABLE",
+            "aisle": "PANTRY_DRY_GOODS",
+            "std_pack_g": 500,
+            "region_price_per_kg": 63,
+            "currency": "EGP",
+            "protein_100g": 26.1,
+            "fat_100g": 1.5,
+            "kcal_100g": 341,
+            "tolerance_g": 10
+          },
+          {
+            "id": "ing_greek_yogurt",
+            "name": "Branded Greek Yogurt (170g cup)",
+            "name_ar": "زبادي يوناني علبة ١٧٠ جم",
+            "shelf_type": "PERISHABLE",
+            "aisle": "DAIRY_AND_EGGS",
+            "std_pack_g": 170,
+            "region_price_per_kg": 200,
+            "currency": "EGP",
+            "protein_100g": 9,
+            "fat_100g": 2,
+            "kcal_100g": 75,
+            "tolerance_g": 10
+          },
+          {
+            "id": "ing_lentils_dry",
+            "name": "Dry Red Lentils (Adas)",
+            "name_ar": "عدس أصفر جاف",
+            "shelf_type": "STABLE",
+            "aisle": "PANTRY_DRY_GOODS",
+            "std_pack_g": 500,
+            "region_price_per_kg": 67,
+            "currency": "EGP",
+            "protein_100g": 24.6,
+            "fat_100g": 1.1,
+            "kcal_100g": 352,
+            "tolerance_g": 10
+          },
+          {
+            "id": "ing_quraish_loose",
+            "name": "Loose Quraish Cheese",
+            "name_ar": "جبنة قريش سايبة",
+            "shelf_type": "PERISHABLE",
+            "aisle": "DAIRY_AND_EGGS",
+            "std_pack_g": 250,
+            "region_price_per_kg": 85,
+            "currency": "EGP",
+            "protein_100g": 17,
+            "fat_100g": 1.5,
+            "kcal_100g": 98,
+            "tolerance_g": 10
+          },
+          {
+            "id": "ing_quraish_tub",
+            "name": "Packaged Quraish Cheese (250g tub)",
+            "name_ar": "جبنة قريش علبة ٢٥٠ جم",
+            "shelf_type": "PERISHABLE",
+            "aisle": "DAIRY_AND_EGGS",
+            "std_pack_g": 250,
+            "region_price_per_kg": 130,
+            "currency": "EGP",
+            "protein_100g": 17,
+            "fat_100g": 1.5,
+            "kcal_100g": 98,
+            "tolerance_g": 10
+          },
+          {
+            "id": "ing_rice_cakes",
+            "name": "Puffed Rice Cakes (Unsalted)",
+            "name_ar": "كيك أرز مقرمش سادة",
+            "shelf_type": "STABLE",
+            "aisle": "PANTRY_DRY_GOODS",
+            "std_pack_g": 130,
+            "region_price_per_kg": 185,
+            "currency": "EGP",
+            "protein_100g": 8,
+            "fat_100g": 2.8,
+            "kcal_100g": 387,
+            "tolerance_g": 10
+          },
+          {
+            "id": "ing_rolled_oats",
+            "name": "Rolled Oats",
+            "name_ar": "شوفان كامل",
+            "shelf_type": "STABLE",
+            "aisle": "PANTRY_DRY_GOODS",
+            "std_pack_g": 500,
+            "region_price_per_kg": 90,
+            "currency": "EGP",
+            "protein_100g": 13.5,
+            "fat_100g": 6.5,
+            "kcal_100g": 379,
+            "tolerance_g": 10
+          },
+          {
+            "id": "ing_skim_milk",
+            "name": "Skim / Low-Fat Milk",
+            "name_ar": "حليب خالي الدسم",
+            "shelf_type": "PERISHABLE",
+            "aisle": "DAIRY_AND_EGGS",
+            "std_pack_g": 1000,
+            "region_price_per_kg": 45,
+            "currency": "EGP",
+            "protein_100g": 3.4,
+            "fat_100g": 0.2,
+            "kcal_100g": 35,
+            "tolerance_g": 10
+          },
+          {
+            "id": "ing_tahini",
+            "name": "Pure Sesame Tahini",
+            "name_ar": "طحينة سمسم صافية",
+            "shelf_type": "STABLE",
+            "aisle": "SPICES_AND_OILS",
+            "std_pack_g": 250,
+            "region_price_per_kg": 220,
+            "currency": "EGP",
+            "protein_100g": 17,
+            "fat_100g": 53,
+            "kcal_100g": 595,
+            "tolerance_g": 10
+          },
+          {
+            "id": "ing_tuna_shredded",
+            "name": "Value Shredded Canned Tuna (140g)",
+            "name_ar": "تونة مفتتة علبة ١٤٠ جم",
+            "shelf_type": "STABLE",
+            "aisle": "PANTRY_DRY_GOODS",
+            "std_pack_g": 140,
+            "region_price_per_kg": 150,
+            "currency": "EGP",
+            "protein_100g": 21,
+            "fat_100g": 1,
+            "kcal_100g": 100,
+            "tolerance_g": 10
+          }
+        ],
+        "components": [
+          {
+            "id": "comp_adas_simmer_base",
+            "name": "Simmered Golden Lentil Base (Adas)",
+            "name_ar": "عدس أصفر مطبوخ سادة",
+            "role": "GRAIN",
+            "primary_protein": "LENTILS",
+            "required_caps": [
+              "BOIL_SIMMER",
+              "DEEP_PAN"
+            ],
+            "accelerator_caps": [
+              "PRESSURE_COOK"
+            ],
+            "workarounds": [],
+            "active_prep_min": 5,
+            "passive_cook_min": 18,
+            "fridge_life_days": 4,
+            "freezer_safe": true,
+            "dish_count": 1,
+            "ingredient_usages": [
+              {
+                "ingredient_id": "ing_lentils_dry",
+                "grams_per_serving": 65
+              }
+            ]
+          },
+          {
+            "id": "comp_baneh_pan_sear_neutral",
+            "name": "Neutral Pan-Seared Chicken Baneh",
+            "name_ar": "صدور بانية مشوية متبلة سادة",
+            "role": "PROTEIN",
+            "primary_protein": "CHICKEN",
+            "required_caps": [
+              "OVEN_BAKE",
+              "DEEP_PAN"
+            ],
+            "accelerator_caps": [],
+            "workarounds": [
+              {
+                "replaces_cap": "OVEN_BAKE",
+                "alt_caps": [
+                  "SEAR_SAUTE",
+                  "COVERED_SKILLET"
+                ],
+                "method_note": "Sear cutlets 3 min per side on medium hotplate, cover deep pan with lid 4 min on low.",
+                "method_note_ar": "شوح صدور البانية ٣ دقائق لكل جانب ثم غطِ الطاسة على نار هادئة ٤ دقائق.",
+                "time_delta_min": 3
+              }
+            ],
+            "active_prep_min": 10,
+            "passive_cook_min": 14,
+            "fridge_life_days": 3,
+            "freezer_safe": true,
+            "dish_count": 1,
+            "ingredient_usages": [
+              {
+                "ingredient_id": "ing_chicken_breast_baneh",
+                "grams_per_serving": 160
+              }
+            ]
+          },
+          {
+            "id": "comp_foul_batch_pot",
+            "name": "Batch Simmered Foul Pot",
+            "name_ar": "قدرة فول مدمس جاهز",
+            "role": "PROTEIN",
+            "primary_protein": "FOUL",
+            "required_caps": [
+              "BOIL_SIMMER",
+              "DEEP_PAN",
+              "COVERED_SKILLET"
+            ],
+            "accelerator_caps": [
+              "PRESSURE_COOK"
+            ],
+            "workarounds": [],
+            "active_prep_min": 5,
+            "passive_cook_min": 25,
+            "fridge_life_days": 4,
+            "freezer_safe": true,
+            "dish_count": 1,
+            "ingredient_usages": [
+              {
+                "ingredient_id": "ing_foul_dry",
+                "grams_per_serving": 85
+              }
+            ]
+          },
+          {
+            "id": "comp_quraish_yogurt_whipped_base",
+            "name": "Aerated Quraish & Yogurt Tiramisu Cream",
+            "name_ar": "كريمة قريش وزبادي يوناني مخفوقة",
+            "role": "SAUCE",
+            "primary_protein": "DAIRY",
+            "required_caps": [
+              "CHOP_MINCE",
+              "WHIP_EMULSIFY",
+              "REFRIGERATION"
+            ],
+            "accelerator_caps": [],
+            "workarounds": [],
+            "active_prep_min": 4,
+            "passive_cook_min": 0,
+            "fridge_life_days": 3,
+            "freezer_safe": false,
+            "dish_count": 1,
+            "ingredient_usages": [
+              {
+                "ingredient_id": "ing_quraish_tub",
+                "grams_per_serving": 125
+              },
+              {
+                "ingredient_id": "ing_greek_yogurt",
+                "grams_per_serving": 85
+              }
+            ]
+          },
+          {
+            "id": "comp_tahini_quraish_sauce",
+            "name": "Whipped Quraish Tahini Sauce",
+            "name_ar": "صلصة قريش بالطحينة والليمون",
+            "role": "SAUCE",
+            "primary_protein": "DAIRY",
+            "required_caps": [
+              "CHOP_MINCE",
+              "PUREE_SOFT"
+            ],
+            "accelerator_caps": [],
+            "workarounds": [],
+            "active_prep_min": 3,
+            "passive_cook_min": 0,
+            "fridge_life_days": 5,
+            "freezer_safe": false,
+            "dish_count": 1,
+            "ingredient_usages": [
+              {
+                "ingredient_id": "ing_quraish_tub",
+                "grams_per_serving": 60
+              },
+              {
+                "ingredient_id": "ing_tahini",
+                "grams_per_serving": 10
+              }
+            ]
+          }
+        ],
+        "meals": [
+          {
+            "id": "meal_baneh_adas_warm_bowl",
+            "name": "Seared Chicken Baneh & Lentil Warm Bowl",
+            "name_ar": "بول دجاج بانية مشوي مع عدس دافئ",
+            "slot": "DINNER",
+            "component_ids": [
+              "comp_baneh_pan_sear_neutral",
+              "comp_adas_simmer_base"
+            ],
+            "sauce_id": "comp_tahini_quraish_sauce",
+            "primary_protein": "CHICKEN",
+            "flavor_profile": "GARLIC_CUMIN_TAHINI",
+            "texture_class": "SEARED_AND_CREAMY",
+            "temp_class": "WARM",
+            "sensory_contrasts_count": 3,
+            "assembly_min": 6,
+            "dish_count": 2,
+            "no_chop_eligible": true,
+            "required_caps": [
+              "SEAR_SAUTE",
+              "DEEP_PAN"
+            ],
+            "accelerator_caps": [],
+            "workarounds": [],
+            "finisher_usages": []
+          },
+          {
+            "id": "meal_foul_tahini_protein_plate",
+            "name": "Warm Foul & Whipped Quraish Tahini Plate",
+            "name_ar": "طبق فول بالكمون وكريمة القريش بالطحينة",
+            "slot": "LUNCH",
+            "component_ids": [
+              "comp_foul_batch_pot"
+            ],
+            "sauce_id": "comp_tahini_quraish_sauce",
+            "primary_protein": "FOUL",
+            "flavor_profile": "CUMIN_LEMON_TAHINI",
+            "texture_class": "CREAMY_HEARTY",
+            "temp_class": "WARM",
+            "sensory_contrasts_count": 3,
+            "assembly_min": 5,
+            "dish_count": 1,
+            "no_chop_eligible": true,
+            "required_caps": [
+              "BOIL_SIMMER",
+              "DEEP_PAN"
+            ],
+            "accelerator_caps": [],
+            "workarounds": [],
+            "finisher_usages": []
+          },
+          {
+            "id": "meal_quraish_espresso_tiramisu",
+            "name": "No-Bake Quraish Espresso Protein Tiramisu",
+            "name_ar": "تراميسو القهوة بالقريش عالي البروتين بدون فرن",
+            "slot": "DESSERT",
+            "component_ids": [
+              "comp_quraish_yogurt_whipped_base"
+            ],
+            "primary_protein": "DAIRY",
+            "flavor_profile": "ESPRESSO_COCOA_VANILLA",
+            "texture_class": "CRISP_DIPPED_AERATED",
+            "temp_class": "COLD",
+            "sensory_contrasts_count": 3,
+            "assembly_min": 4,
+            "dish_count": 2,
+            "no_chop_eligible": true,
+            "required_caps": [
+              "CHOP_MINCE",
+              "WHIP_EMULSIFY",
+              "REFRIGERATION"
+            ],
+            "accelerator_caps": [],
+            "workarounds": [],
+            "finisher_usages": [
+              {
+                "ingredient_id": "ing_rice_cakes",
+                "grams_per_serving": 18
+              },
+              {
+                "ingredient_id": "ing_cocoa_powder",
+                "grams_per_serving": 5
+              }
+            ]
+          }
+        ],
+        "active_plan": {
+          "id": "active",
+          "week_key": "2026-W48",
+          "saved_at_iso": "2026-11-28T10:00:00Z",
+          "locked_slots": [
+            "0:DINNER"
+          ],
+          "checked_ingredient_ids": [
+            "ing_lentils_dry"
+          ],
+          "price_overrides_egp": {
+            "ing_quraish_tub": 125
+          },
+          "plan": {
+            "seed": 42,
+            "dessert_timing": "EVENING",
+            "entries": [
+              {
+                "day_index": 0,
+                "meal": {
+                  "id": "meal_baneh_adas_warm_bowl",
+                  "name": "Seared Chicken Baneh & Lentil Warm Bowl",
+                  "name_ar": "بول دجاج بانية مشوي مع عدس دافئ",
+                  "slot": "DINNER",
+                  "component_ids": [
+                    "comp_baneh_pan_sear_neutral",
+                    "comp_adas_simmer_base"
+                  ],
+                  "sauce_id": "comp_tahini_quraish_sauce",
+                  "primary_protein": "CHICKEN",
+                  "flavor_profile": "GARLIC_CUMIN_TAHINI",
+                  "texture_class": "SEARED_AND_CREAMY",
+                  "temp_class": "WARM",
+                  "sensory_contrasts_count": 3,
+                  "assembly_min": 6,
+                  "dish_count": 2,
+                  "no_chop_eligible": true,
+                  "required_caps": [
+                    "SEAR_SAUTE",
+                    "DEEP_PAN"
+                  ],
+                  "accelerator_caps": [],
+                  "workarounds": [],
+                  "finisher_usages": []
+                },
+                "wave": "WAVE_A",
+                "timing_period": "DAY",
+                "effective_assembly_min": 6,
+                "playability_status": "WORKAROUND_UNLOCKED"
+              },
+              {
+                "day_index": 0,
+                "meal": {
+                  "id": "meal_quraish_espresso_tiramisu",
+                  "name": "No-Bake Quraish Espresso Protein Tiramisu",
+                  "name_ar": "تراميسو القهوة بالقريش عالي البروتين بدون فرن",
+                  "slot": "DESSERT",
+                  "component_ids": [
+                    "comp_quraish_yogurt_whipped_base"
+                  ],
+                  "primary_protein": "DAIRY",
+                  "flavor_profile": "ESPRESSO_COCOA_VANILLA",
+                  "texture_class": "CRISP_DIPPED_AERATED",
+                  "temp_class": "COLD",
+                  "sensory_contrasts_count": 3,
+                  "assembly_min": 4,
+                  "dish_count": 2,
+                  "no_chop_eligible": true,
+                  "required_caps": [
+                    "CHOP_MINCE",
+                    "WHIP_EMULSIFY",
+                    "REFRIGERATION"
+                  ],
+                  "accelerator_caps": [],
+                  "workarounds": [],
+                  "finisher_usages": [
+                    {
+                      "ingredient_id": "ing_rice_cakes",
+                      "grams_per_serving": 18
+                    },
+                    {
+                      "ingredient_id": "ing_cocoa_powder",
+                      "grams_per_serving": 5
+                    }
+                  ]
+                },
+                "wave": "WAVE_A",
+                "timing_period": "EVENING",
+                "effective_assembly_min": 4,
+                "playability_status": "UNLOCKED"
+              },
+              {
+                "day_index": 3,
+                "meal": {
+                  "id": "meal_foul_tahini_protein_plate",
+                  "name": "Warm Foul & Whipped Quraish Tahini Plate",
+                  "name_ar": "طبق فول بالكمون وكريمة القريش بالطحينة",
+                  "slot": "LUNCH",
+                  "component_ids": [
+                    "comp_foul_batch_pot"
+                  ],
+                  "sauce_id": "comp_tahini_quraish_sauce",
+                  "primary_protein": "FOUL",
+                  "flavor_profile": "CUMIN_LEMON_TAHINI",
+                  "texture_class": "CREAMY_HEARTY",
+                  "temp_class": "WARM",
+                  "sensory_contrasts_count": 3,
+                  "assembly_min": 5,
+                  "dish_count": 1,
+                  "no_chop_eligible": true,
+                  "required_caps": [
+                    "BOIL_SIMMER",
+                    "DEEP_PAN"
+                  ],
+                  "accelerator_caps": [],
+                  "workarounds": [],
+                  "finisher_usages": []
+                },
+                "wave": "WAVE_B",
+                "timing_period": "DAY",
+                "effective_assembly_min": 5,
+                "playability_status": "UNLOCKED"
+              }
+            ],
+            "waves": [
+              {
+                "wave": "WAVE_A",
+                "prep_day_index": 0,
+                "served_day_indices": [
+                  0,
+                  1,
+                  2
+                ],
+                "batch_component_ids": [
+                  "comp_baneh_pan_sear_neutral",
+                  "comp_adas_simmer_base",
+                  "comp_tahini_quraish_sauce",
+                  "comp_quraish_yogurt_whipped_base"
+                ]
+              },
+              {
+                "wave": "WAVE_B",
+                "prep_day_index": 3,
+                "served_day_indices": [
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "batch_component_ids": [
+                  "comp_foul_batch_pot",
+                  "comp_tahini_quraish_sauce"
+                ]
+              }
+            ],
+            "wave_timelines": {
+              "WAVE_A": {
+                "wave": "WAVE_A",
+                "total_heat_lanes": 1,
+                "component_ids": [
+                  "comp_baneh_pan_sear_neutral",
+                  "comp_adas_simmer_base"
+                ],
+                "steps": [],
+                "total_wall_clock_min": 50,
+                "uninterleaved_serial_min": 57,
+                "interleaved_time_saved_min": 7,
+                "max_concurrent_heat_lanes": 1,
+                "heat_lane_violations": 0
+              },
+              "WAVE_B": {
+                "wave": "WAVE_B",
+                "total_heat_lanes": 1,
+                "component_ids": [
+                  "comp_foul_batch_pot"
+                ],
+                "steps": [],
+                "total_wall_clock_min": 30,
+                "uninterleaved_serial_min": 33,
+                "interleaved_time_saved_min": 3,
+                "max_concurrent_heat_lanes": 1,
+                "heat_lane_violations": 0
+              }
+            },
+            "boredom_summary": {
+              "evaluations": [],
+              "max_dinner_raw_penalty": 0,
+              "max_dinner_total_penalty": 0,
+              "max_total_penalty": 0,
+              "blocked_count": 0,
+              "all_dinners_under_half": true
+            },
+            "economics_summary": {
+              "currency": "EGP",
+              "daily_summaries": [],
+              "total_protein_g": 88.25,
+              "total_fat_g": 14.54,
+              "total_kcal": 850.56,
+              "days_meeting_protein_floor": 0,
+              "days_within_fat_cap": 2,
+              "total_consumed_cost": 94.37,
+              "grocery_purchase_cost": 227.3,
+              "weekly_budget_cap": 1000,
+              "budget_delta": 772.7,
+              "within_budget": true,
+              "package_waste_raw_g": 372,
+              "package_waste_adjusted_g": 372,
+              "tolerance_waste_saved_g": 0,
+              "unpooled_package_waste_raw_g": 457,
+              "waste_avoided_g": 85,
+              "all_perishables_overlap_ok": false,
+              "flagged_single_use_perishable_ids": [
+                "ing_chicken_breast_baneh"
+              ],
+              "shopping_list": [
+                {
+                  "ingredient_id": "ing_quraish_tub",
+                  "name": "Packaged Quraish Cheese (250g tub)",
+                  "name_ar": "جبنة قريش علبة ٢٥٠ جم",
+                  "aisle": "DAIRY_AND_EGGS",
+                  "shelf_type": "PERISHABLE",
+                  "currency": "EGP",
+                  "std_pack_g": 250,
+                  "pack_price": 32.5,
+                  "total_raw_grams": 245,
+                  "adjusted_grams": 250,
+                  "tolerance_delta_g": 5,
+                  "meal_use_count": 3,
+                  "raw_packs": 1,
+                  "adjusted_packs": 1,
+                  "already_have": false,
+                  "packs_to_buy": 1,
+                  "raw_leftover_g": 5,
+                  "adjusted_leftover_g": 0,
+                  "raw_waste_g": 5,
+                  "adjusted_waste_g": 0,
+                  "tolerance_waste_saved_g": 5,
+                  "unpooled_raw_waste_g": 510,
+                  "consumed_cost": 31.85,
+                  "estimated_spend": 32.5,
+                  "perishable_overlap_ok": true
+                },
+                {
+                  "ingredient_id": "ing_chicken_breast_baneh",
+                  "name": "Boneless Chicken Breast (Baneh)",
+                  "name_ar": "صدور دجاج مخلية (بانية)",
+                  "aisle": "MEAT_POULTRY_FISH",
+                  "shelf_type": "PERISHABLE",
+                  "currency": "EGP",
+                  "std_pack_g": 500,
+                  "pack_price": 107.5,
+                  "total_raw_grams": 160,
+                  "adjusted_grams": 160,
+                  "tolerance_delta_g": 0,
+                  "meal_use_count": 1,
+                  "raw_packs": 1,
+                  "adjusted_packs": 1,
+                  "already_have": false,
+                  "packs_to_buy": 1,
+                  "raw_leftover_g": 340,
+                  "adjusted_leftover_g": 340,
+                  "raw_waste_g": 340,
+                  "adjusted_waste_g": 340,
+                  "tolerance_waste_saved_g": 0,
+                  "unpooled_raw_waste_g": 340,
+                  "consumed_cost": 34.4,
+                  "estimated_spend": 107.5,
+                  "perishable_overlap_ok": false
+                },
+                {
+                  "ingredient_id": "ing_lentils_dry",
+                  "name": "Dry Red Lentils (Adas)",
+                  "name_ar": "عدس أصفر جاف",
+                  "aisle": "PANTRY_DRY_GOODS",
+                  "shelf_type": "STABLE",
+                  "currency": "EGP",
+                  "std_pack_g": 500,
+                  "pack_price": 33.5,
+                  "total_raw_grams": 65,
+                  "adjusted_grams": 65,
+                  "tolerance_delta_g": 0,
+                  "meal_use_count": 1,
+                  "raw_packs": 1,
+                  "adjusted_packs": 1,
+                  "already_have": true,
+                  "packs_to_buy": 0,
+                  "raw_leftover_g": 435,
+                  "adjusted_leftover_g": 435,
+                  "raw_waste_g": 0,
+                  "adjusted_waste_g": 0,
+                  "tolerance_waste_saved_g": 0,
+                  "unpooled_raw_waste_g": 0,
+                  "consumed_cost": 4.36,
+                  "estimated_spend": 0,
+                  "perishable_overlap_ok": true
+                }
+              ]
+            },
+            "score_breakdown": {
+              "cost_ratio": 0.2273,
+              "waste_ratio": 0.1,
+              "boredom_score": 0,
+              "macro_deviation_ratio": 0.2,
+              "composite_score": 0.144555,
+              "hard_violations": 0
+            }
+          }
+        },
+        "batch_sessions": [
+          {
+            "session_id": "sess_wave_a_2026_w48",
+            "completed_at_iso": "2026-11-28T09:30:00Z",
+            "iso_week_key": "2026-W48",
+            "wave": "WAVE_A",
+            "completed_component_ids": [
+              "comp_baneh_pan_sear_neutral",
+              "comp_adas_simmer_base"
+            ]
+          }
+        ],
+        "meal_history": [
+          {
+            "day_index": 0,
+            "slot": "DINNER",
+            "meal_id": "meal_baneh_adas_warm_bowl",
+            "component_ids": [
+              "comp_baneh_pan_sear_neutral",
+              "comp_adas_simmer_base"
+            ],
+            "sauce_id": "comp_tahini_quraish_sauce",
+            "primary_protein": "CHICKEN",
+            "flavor_profile": "GARLIC_CUMIN_TAHINI",
+            "texture_class": "SEARED_AND_CREAMY",
+            "temp_class": "WARM",
+            "sensory_contrasts_count": 3
+          }
+        ],
+        "streak_state": {
+          "current_streak_weeks": 2,
+          "longest_streak_weeks": 3,
+          "last_prep_week_key": "2026-W48",
+          "active_freeze_month": "2026-11",
+          "freezes_remaining_in_month": 1,
+          "last_freeze_used_week_key": null,
+          "completed_prep_week_keys": [
+            "2026-W47",
+            "2026-W48"
+          ]
+        }
+      },
+      "expected_error": "INVALID_IMPORT_BUNDLE"
+    },
+    {
+      "name": "dangling_component_ref",
+      "payload": {
+        "schema_version": "1.0",
+        "exported_at_iso": "2026-11-28T12:00:00Z",
+        "profile": {
+          "owned_equipment_ids": [
+            "single_hotplate",
+            "deep_nonstick_pan",
+            "electric_chopper",
+            "hand_mixer",
+            "fridge_freezer"
+          ],
+          "daily_protein_floor_g": 120,
+          "daily_fat_cap_g": 55,
+          "weekly_budget_cap": 1000,
+          "currency": "EGP",
+          "dessert_timing": "EVENING",
+          "weekday_day_indices": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "prep_days": [
+            0,
+            3
+          ],
+          "tolerance_g": 10,
+          "zen_mode_bool": false,
+          "mastery_counts": {
+            "comp_baneh_pan_sear_neutral": 3,
+            "comp_adas_simmer_base": 2,
+            "comp_quraish_yogurt_whipped_base": 1
+          },
+          "streak_freezes_remaining": 1
+        },
+        "equipment_catalog": [
+          {
+            "id": "air_fryer",
+            "name": "Air Fryer",
+            "name_ar": "إير فراير",
+            "category": "HEAT",
+            "capabilities": [
+              "DRY_CONVECTION",
+              "CRISP_AIR_FRY"
+            ],
+            "heat_lanes": 1,
+            "est_price_egp": 3200
+          },
+          {
+            "id": "deep_nonstick_pan",
+            "name": "Deep Non-Stick Pan with Lid",
+            "name_ar": "طاسة غويطة تيفال بغطاء",
+            "category": "VESSEL",
+            "capabilities": [
+              "DEEP_PAN",
+              "COVERED_SKILLET"
+            ],
+            "heat_lanes": 0,
+            "est_price_egp": 650
+          },
+          {
+            "id": "electric_chopper",
+            "name": "Electric Chopper",
+            "name_ar": "كبة كهرباء",
+            "category": "PREP",
+            "capabilities": [
+              "CHOP_MINCE",
+              "PUREE_SOFT"
+            ],
+            "heat_lanes": 0,
+            "est_price_egp": 1100
+          },
+          {
+            "id": "fridge_freezer",
+            "name": "Fridge + Freezer",
+            "name_ar": "ثلاجة وفريزر",
+            "category": "COLD",
+            "capabilities": [
+              "REFRIGERATION",
+              "FREEZER"
+            ],
+            "heat_lanes": 0,
+            "est_price_egp": 0
+          },
+          {
+            "id": "hand_mixer",
+            "name": "Hand Mixer",
+            "name_ar": "مضرب بيض كهربائي",
+            "category": "PREP",
+            "capabilities": [
+              "WHIP_EMULSIFY"
+            ],
+            "heat_lanes": 0,
+            "est_price_egp": 950
+          },
+          {
+            "id": "kettle",
+            "name": "Electric Kettle",
+            "name_ar": "كاتل مياه",
+            "category": "HEAT",
+            "capabilities": [
+              "BOIL_WATER_FAST"
+            ],
+            "heat_lanes": 1,
+            "est_price_egp": 650
+          },
+          {
+            "id": "microwave",
+            "name": "Microwave",
+            "name_ar": "ميكروويف",
+            "category": "HEAT",
+            "capabilities": [
+              "MICROWAVE_REHEAT"
+            ],
+            "heat_lanes": 1,
+            "est_price_egp": 4200
+          },
+          {
+            "id": "oven",
+            "name": "Standard Oven",
+            "name_ar": "فرن تقليدي",
+            "category": "HEAT",
+            "capabilities": [
+              "OVEN_BAKE",
+              "BROIL"
+            ],
+            "heat_lanes": 1,
+            "est_price_egp": 7500
+          },
+          {
+            "id": "single_hotplate",
+            "name": "Single Electric Hotplate",
+            "name_ar": "شعلة كهرباء واحدة",
+            "category": "HEAT",
+            "capabilities": [
+              "SEAR_SAUTE",
+              "BOIL_SIMMER"
+            ],
+            "heat_lanes": 1,
+            "est_price_egp": 900
+          }
+        ],
+        "ingredients": [
+          {
+            "id": "ing_chicken_breast_baneh",
+            "name": "Boneless Chicken Breast (Baneh)",
+            "name_ar": "صدور دجاج مخلية (بانية)",
+            "shelf_type": "PERISHABLE",
+            "aisle": "MEAT_POULTRY_FISH",
+            "std_pack_g": 500,
+            "region_price_per_kg": 215,
+            "currency": "EGP",
+            "protein_100g": 22.5,
+            "fat_100g": 2.6,
+            "kcal_100g": 120,
+            "tolerance_g": 10
+          },
+          {
+            "id": "ing_cocoa_powder",
+            "name": "Unsweetened Cocoa Powder",
+            "name_ar": "كاكاو خام غير محلى",
+            "shelf_type": "STABLE",
+            "aisle": "PANTRY_DRY_GOODS",
+            "std_pack_g": 200,
+            "region_price_per_kg": 300,
+            "currency": "EGP",
+            "protein_100g": 19.6,
+            "fat_100g": 13.7,
+            "kcal_100g": 228,
+            "tolerance_g": 10
+          },
+          {
+            "id": "ing_eggs_carton",
+            "name": "Eggs (30-Egg Carton)",
+            "name_ar": "بيض (طبق ٣٠ بيضة)",
+            "shelf_type": "PERISHABLE",
+            "aisle": "DAIRY_AND_EGGS",
+            "std_pack_g": 1500,
+            "region_price_per_kg": 88.34,
+            "currency": "EGP",
+            "protein_100g": 12.6,
+            "fat_100g": 9.5,
+            "kcal_100g": 143,
+            "tolerance_g": 10
+          },
+          {
+            "id": "ing_foul_dry",
+            "name": "Dry Fava Beans (Foul)",
+            "name_ar": "فول تدميس جاف",
+            "shelf_type": "STABLE",
+            "aisle": "PANTRY_DRY_GOODS",
+            "std_pack_g": 500,
+            "region_price_per_kg": 63,
+            "currency": "EGP",
+            "protein_100g": 26.1,
+            "fat_100g": 1.5,
+            "kcal_100g": 341,
+            "tolerance_g": 10
+          },
+          {
+            "id": "ing_greek_yogurt",
+            "name": "Branded Greek Yogurt (170g cup)",
+            "name_ar": "زبادي يوناني علبة ١٧٠ جم",
+            "shelf_type": "PERISHABLE",
+            "aisle": "DAIRY_AND_EGGS",
+            "std_pack_g": 170,
+            "region_price_per_kg": 200,
+            "currency": "EGP",
+            "protein_100g": 9,
+            "fat_100g": 2,
+            "kcal_100g": 75,
+            "tolerance_g": 10
+          },
+          {
+            "id": "ing_lentils_dry",
+            "name": "Dry Red Lentils (Adas)",
+            "name_ar": "عدس أصفر جاف",
+            "shelf_type": "STABLE",
+            "aisle": "PANTRY_DRY_GOODS",
+            "std_pack_g": 500,
+            "region_price_per_kg": 67,
+            "currency": "EGP",
+            "protein_100g": 24.6,
+            "fat_100g": 1.1,
+            "kcal_100g": 352,
+            "tolerance_g": 10
+          },
+          {
+            "id": "ing_quraish_loose",
+            "name": "Loose Quraish Cheese",
+            "name_ar": "جبنة قريش سايبة",
+            "shelf_type": "PERISHABLE",
+            "aisle": "DAIRY_AND_EGGS",
+            "std_pack_g": 250,
+            "region_price_per_kg": 85,
+            "currency": "EGP",
+            "protein_100g": 17,
+            "fat_100g": 1.5,
+            "kcal_100g": 98,
+            "tolerance_g": 10
+          },
+          {
+            "id": "ing_quraish_tub",
+            "name": "Packaged Quraish Cheese (250g tub)",
+            "name_ar": "جبنة قريش علبة ٢٥٠ جم",
+            "shelf_type": "PERISHABLE",
+            "aisle": "DAIRY_AND_EGGS",
+            "std_pack_g": 250,
+            "region_price_per_kg": 130,
+            "currency": "EGP",
+            "protein_100g": 17,
+            "fat_100g": 1.5,
+            "kcal_100g": 98,
+            "tolerance_g": 10
+          },
+          {
+            "id": "ing_rice_cakes",
+            "name": "Puffed Rice Cakes (Unsalted)",
+            "name_ar": "كيك أرز مقرمش سادة",
+            "shelf_type": "STABLE",
+            "aisle": "PANTRY_DRY_GOODS",
+            "std_pack_g": 130,
+            "region_price_per_kg": 185,
+            "currency": "EGP",
+            "protein_100g": 8,
+            "fat_100g": 2.8,
+            "kcal_100g": 387,
+            "tolerance_g": 10
+          },
+          {
+            "id": "ing_rolled_oats",
+            "name": "Rolled Oats",
+            "name_ar": "شوفان كامل",
+            "shelf_type": "STABLE",
+            "aisle": "PANTRY_DRY_GOODS",
+            "std_pack_g": 500,
+            "region_price_per_kg": 90,
+            "currency": "EGP",
+            "protein_100g": 13.5,
+            "fat_100g": 6.5,
+            "kcal_100g": 379,
+            "tolerance_g": 10
+          },
+          {
+            "id": "ing_skim_milk",
+            "name": "Skim / Low-Fat Milk",
+            "name_ar": "حليب خالي الدسم",
+            "shelf_type": "PERISHABLE",
+            "aisle": "DAIRY_AND_EGGS",
+            "std_pack_g": 1000,
+            "region_price_per_kg": 45,
+            "currency": "EGP",
+            "protein_100g": 3.4,
+            "fat_100g": 0.2,
+            "kcal_100g": 35,
+            "tolerance_g": 10
+          },
+          {
+            "id": "ing_tahini",
+            "name": "Pure Sesame Tahini",
+            "name_ar": "طحينة سمسم صافية",
+            "shelf_type": "STABLE",
+            "aisle": "SPICES_AND_OILS",
+            "std_pack_g": 250,
+            "region_price_per_kg": 220,
+            "currency": "EGP",
+            "protein_100g": 17,
+            "fat_100g": 53,
+            "kcal_100g": 595,
+            "tolerance_g": 10
+          },
+          {
+            "id": "ing_tuna_shredded",
+            "name": "Value Shredded Canned Tuna (140g)",
+            "name_ar": "تونة مفتتة علبة ١٤٠ جم",
+            "shelf_type": "STABLE",
+            "aisle": "PANTRY_DRY_GOODS",
+            "std_pack_g": 140,
+            "region_price_per_kg": 150,
+            "currency": "EGP",
+            "protein_100g": 21,
+            "fat_100g": 1,
+            "kcal_100g": 100,
+            "tolerance_g": 10
+          }
+        ],
+        "components": [
+          {
+            "id": "comp_adas_simmer_base",
+            "name": "Simmered Golden Lentil Base (Adas)",
+            "name_ar": "عدس أصفر مطبوخ سادة",
+            "role": "GRAIN",
+            "primary_protein": "LENTILS",
+            "required_caps": [
+              "BOIL_SIMMER",
+              "DEEP_PAN"
+            ],
+            "accelerator_caps": [
+              "PRESSURE_COOK"
+            ],
+            "workarounds": [],
+            "active_prep_min": 5,
+            "passive_cook_min": 18,
+            "fridge_life_days": 4,
+            "freezer_safe": true,
+            "dish_count": 1,
+            "ingredient_usages": [
+              {
+                "ingredient_id": "ing_lentils_dry",
+                "grams_per_serving": 65
+              }
+            ]
+          },
+          {
+            "id": "comp_baneh_pan_sear_neutral",
+            "name": "Neutral Pan-Seared Chicken Baneh",
+            "name_ar": "صدور بانية مشوية متبلة سادة",
+            "role": "PROTEIN",
+            "primary_protein": "CHICKEN",
+            "required_caps": [
+              "OVEN_BAKE",
+              "DEEP_PAN"
+            ],
+            "accelerator_caps": [],
+            "workarounds": [
+              {
+                "replaces_cap": "OVEN_BAKE",
+                "alt_caps": [
+                  "SEAR_SAUTE",
+                  "COVERED_SKILLET"
+                ],
+                "method_note": "Sear cutlets 3 min per side on medium hotplate, cover deep pan with lid 4 min on low.",
+                "method_note_ar": "شوح صدور البانية ٣ دقائق لكل جانب ثم غطِ الطاسة على نار هادئة ٤ دقائق.",
+                "time_delta_min": 3
+              }
+            ],
+            "active_prep_min": 10,
+            "passive_cook_min": 14,
+            "fridge_life_days": 3,
+            "freezer_safe": true,
+            "dish_count": 1,
+            "ingredient_usages": [
+              {
+                "ingredient_id": "ing_chicken_breast_baneh",
+                "grams_per_serving": 160
+              }
+            ]
+          },
+          {
+            "id": "comp_foul_batch_pot",
+            "name": "Batch Simmered Foul Pot",
+            "name_ar": "قدرة فول مدمس جاهز",
+            "role": "PROTEIN",
+            "primary_protein": "FOUL",
+            "required_caps": [
+              "BOIL_SIMMER",
+              "DEEP_PAN",
+              "COVERED_SKILLET"
+            ],
+            "accelerator_caps": [
+              "PRESSURE_COOK"
+            ],
+            "workarounds": [],
+            "active_prep_min": 5,
+            "passive_cook_min": 25,
+            "fridge_life_days": 4,
+            "freezer_safe": true,
+            "dish_count": 1,
+            "ingredient_usages": [
+              {
+                "ingredient_id": "ing_foul_dry",
+                "grams_per_serving": 85
+              }
+            ]
+          },
+          {
+            "id": "comp_quraish_yogurt_whipped_base",
+            "name": "Aerated Quraish & Yogurt Tiramisu Cream",
+            "name_ar": "كريمة قريش وزبادي يوناني مخفوقة",
+            "role": "SAUCE",
+            "primary_protein": "DAIRY",
+            "required_caps": [
+              "CHOP_MINCE",
+              "WHIP_EMULSIFY",
+              "REFRIGERATION"
+            ],
+            "accelerator_caps": [],
+            "workarounds": [],
+            "active_prep_min": 4,
+            "passive_cook_min": 0,
+            "fridge_life_days": 3,
+            "freezer_safe": false,
+            "dish_count": 1,
+            "ingredient_usages": [
+              {
+                "ingredient_id": "ing_quraish_tub",
+                "grams_per_serving": 125
+              },
+              {
+                "ingredient_id": "ing_greek_yogurt",
+                "grams_per_serving": 85
+              }
+            ]
+          },
+          {
+            "id": "comp_tahini_quraish_sauce",
+            "name": "Whipped Quraish Tahini Sauce",
+            "name_ar": "صلصة قريش بالطحينة والليمون",
+            "role": "SAUCE",
+            "primary_protein": "DAIRY",
+            "required_caps": [
+              "CHOP_MINCE",
+              "PUREE_SOFT"
+            ],
+            "accelerator_caps": [],
+            "workarounds": [],
+            "active_prep_min": 3,
+            "passive_cook_min": 0,
+            "fridge_life_days": 5,
+            "freezer_safe": false,
+            "dish_count": 1,
+            "ingredient_usages": [
+              {
+                "ingredient_id": "ing_quraish_tub",
+                "grams_per_serving": 60
+              },
+              {
+                "ingredient_id": "ing_tahini",
+                "grams_per_serving": 10
+              }
+            ]
+          }
+        ],
+        "meals": [
+          {
+            "id": "meal_baneh_adas_warm_bowl",
+            "name": "Seared Chicken Baneh & Lentil Warm Bowl",
+            "name_ar": "بول دجاج بانية مشوي مع عدس دافئ",
+            "slot": "DINNER",
+            "component_ids": [
+              "comp_missing"
+            ],
+            "sauce_id": "comp_tahini_quraish_sauce",
+            "primary_protein": "CHICKEN",
+            "flavor_profile": "GARLIC_CUMIN_TAHINI",
+            "texture_class": "SEARED_AND_CREAMY",
+            "temp_class": "WARM",
+            "sensory_contrasts_count": 3,
+            "assembly_min": 6,
+            "dish_count": 2,
+            "no_chop_eligible": true,
+            "required_caps": [
+              "SEAR_SAUTE",
+              "DEEP_PAN"
+            ],
+            "accelerator_caps": [],
+            "workarounds": [],
+            "finisher_usages": []
+          }
+        ],
+        "active_plan": {
+          "id": "active",
+          "week_key": "2026-W48",
+          "saved_at_iso": "2026-11-28T10:00:00Z",
+          "locked_slots": [
+            "0:DINNER"
+          ],
+          "checked_ingredient_ids": [
+            "ing_lentils_dry"
+          ],
+          "price_overrides_egp": {
+            "ing_quraish_tub": 125
+          },
+          "plan": {
+            "seed": 42,
+            "dessert_timing": "EVENING",
+            "entries": [
+              {
+                "day_index": 0,
+                "meal": {
+                  "id": "meal_baneh_adas_warm_bowl",
+                  "name": "Seared Chicken Baneh & Lentil Warm Bowl",
+                  "name_ar": "بول دجاج بانية مشوي مع عدس دافئ",
+                  "slot": "DINNER",
+                  "component_ids": [
+                    "comp_baneh_pan_sear_neutral",
+                    "comp_adas_simmer_base"
+                  ],
+                  "sauce_id": "comp_tahini_quraish_sauce",
+                  "primary_protein": "CHICKEN",
+                  "flavor_profile": "GARLIC_CUMIN_TAHINI",
+                  "texture_class": "SEARED_AND_CREAMY",
+                  "temp_class": "WARM",
+                  "sensory_contrasts_count": 3,
+                  "assembly_min": 6,
+                  "dish_count": 2,
+                  "no_chop_eligible": true,
+                  "required_caps": [
+                    "SEAR_SAUTE",
+                    "DEEP_PAN"
+                  ],
+                  "accelerator_caps": [],
+                  "workarounds": [],
+                  "finisher_usages": []
+                },
+                "wave": "WAVE_A",
+                "timing_period": "DAY",
+                "effective_assembly_min": 6,
+                "playability_status": "WORKAROUND_UNLOCKED"
+              },
+              {
+                "day_index": 0,
+                "meal": {
+                  "id": "meal_quraish_espresso_tiramisu",
+                  "name": "No-Bake Quraish Espresso Protein Tiramisu",
+                  "name_ar": "تراميسو القهوة بالقريش عالي البروتين بدون فرن",
+                  "slot": "DESSERT",
+                  "component_ids": [
+                    "comp_quraish_yogurt_whipped_base"
+                  ],
+                  "primary_protein": "DAIRY",
+                  "flavor_profile": "ESPRESSO_COCOA_VANILLA",
+                  "texture_class": "CRISP_DIPPED_AERATED",
+                  "temp_class": "COLD",
+                  "sensory_contrasts_count": 3,
+                  "assembly_min": 4,
+                  "dish_count": 2,
+                  "no_chop_eligible": true,
+                  "required_caps": [
+                    "CHOP_MINCE",
+                    "WHIP_EMULSIFY",
+                    "REFRIGERATION"
+                  ],
+                  "accelerator_caps": [],
+                  "workarounds": [],
+                  "finisher_usages": [
+                    {
+                      "ingredient_id": "ing_rice_cakes",
+                      "grams_per_serving": 18
+                    },
+                    {
+                      "ingredient_id": "ing_cocoa_powder",
+                      "grams_per_serving": 5
+                    }
+                  ]
+                },
+                "wave": "WAVE_A",
+                "timing_period": "EVENING",
+                "effective_assembly_min": 4,
+                "playability_status": "UNLOCKED"
+              },
+              {
+                "day_index": 3,
+                "meal": {
+                  "id": "meal_foul_tahini_protein_plate",
+                  "name": "Warm Foul & Whipped Quraish Tahini Plate",
+                  "name_ar": "طبق فول بالكمون وكريمة القريش بالطحينة",
+                  "slot": "LUNCH",
+                  "component_ids": [
+                    "comp_foul_batch_pot"
+                  ],
+                  "sauce_id": "comp_tahini_quraish_sauce",
+                  "primary_protein": "FOUL",
+                  "flavor_profile": "CUMIN_LEMON_TAHINI",
+                  "texture_class": "CREAMY_HEARTY",
+                  "temp_class": "WARM",
+                  "sensory_contrasts_count": 3,
+                  "assembly_min": 5,
+                  "dish_count": 1,
+                  "no_chop_eligible": true,
+                  "required_caps": [
+                    "BOIL_SIMMER",
+                    "DEEP_PAN"
+                  ],
+                  "accelerator_caps": [],
+                  "workarounds": [],
+                  "finisher_usages": []
+                },
+                "wave": "WAVE_B",
+                "timing_period": "DAY",
+                "effective_assembly_min": 5,
+                "playability_status": "UNLOCKED"
+              }
+            ],
+            "waves": [
+              {
+                "wave": "WAVE_A",
+                "prep_day_index": 0,
+                "served_day_indices": [
+                  0,
+                  1,
+                  2
+                ],
+                "batch_component_ids": [
+                  "comp_baneh_pan_sear_neutral",
+                  "comp_adas_simmer_base",
+                  "comp_tahini_quraish_sauce",
+                  "comp_quraish_yogurt_whipped_base"
+                ]
+              },
+              {
+                "wave": "WAVE_B",
+                "prep_day_index": 3,
+                "served_day_indices": [
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "batch_component_ids": [
+                  "comp_foul_batch_pot",
+                  "comp_tahini_quraish_sauce"
+                ]
+              }
+            ],
+            "wave_timelines": {
+              "WAVE_A": {
+                "wave": "WAVE_A",
+                "total_heat_lanes": 1,
+                "component_ids": [
+                  "comp_baneh_pan_sear_neutral",
+                  "comp_adas_simmer_base"
+                ],
+                "steps": [],
+                "total_wall_clock_min": 50,
+                "uninterleaved_serial_min": 57,
+                "interleaved_time_saved_min": 7,
+                "max_concurrent_heat_lanes": 1,
+                "heat_lane_violations": 0
+              },
+              "WAVE_B": {
+                "wave": "WAVE_B",
+                "total_heat_lanes": 1,
+                "component_ids": [
+                  "comp_foul_batch_pot"
+                ],
+                "steps": [],
+                "total_wall_clock_min": 30,
+                "uninterleaved_serial_min": 33,
+                "interleaved_time_saved_min": 3,
+                "max_concurrent_heat_lanes": 1,
+                "heat_lane_violations": 0
+              }
+            },
+            "boredom_summary": {
+              "evaluations": [],
+              "max_dinner_raw_penalty": 0,
+              "max_dinner_total_penalty": 0,
+              "max_total_penalty": 0,
+              "blocked_count": 0,
+              "all_dinners_under_half": true
+            },
+            "economics_summary": {
+              "currency": "EGP",
+              "daily_summaries": [],
+              "total_protein_g": 88.25,
+              "total_fat_g": 14.54,
+              "total_kcal": 850.56,
+              "days_meeting_protein_floor": 0,
+              "days_within_fat_cap": 2,
+              "total_consumed_cost": 94.37,
+              "grocery_purchase_cost": 227.3,
+              "weekly_budget_cap": 1000,
+              "budget_delta": 772.7,
+              "within_budget": true,
+              "package_waste_raw_g": 372,
+              "package_waste_adjusted_g": 372,
+              "tolerance_waste_saved_g": 0,
+              "unpooled_package_waste_raw_g": 457,
+              "waste_avoided_g": 85,
+              "all_perishables_overlap_ok": false,
+              "flagged_single_use_perishable_ids": [
+                "ing_chicken_breast_baneh"
+              ],
+              "shopping_list": [
+                {
+                  "ingredient_id": "ing_quraish_tub",
+                  "name": "Packaged Quraish Cheese (250g tub)",
+                  "name_ar": "جبنة قريش علبة ٢٥٠ جم",
+                  "aisle": "DAIRY_AND_EGGS",
+                  "shelf_type": "PERISHABLE",
+                  "currency": "EGP",
+                  "std_pack_g": 250,
+                  "pack_price": 32.5,
+                  "total_raw_grams": 245,
+                  "adjusted_grams": 250,
+                  "tolerance_delta_g": 5,
+                  "meal_use_count": 3,
+                  "raw_packs": 1,
+                  "adjusted_packs": 1,
+                  "already_have": false,
+                  "packs_to_buy": 1,
+                  "raw_leftover_g": 5,
+                  "adjusted_leftover_g": 0,
+                  "raw_waste_g": 5,
+                  "adjusted_waste_g": 0,
+                  "tolerance_waste_saved_g": 5,
+                  "unpooled_raw_waste_g": 510,
+                  "consumed_cost": 31.85,
+                  "estimated_spend": 32.5,
+                  "perishable_overlap_ok": true
+                },
+                {
+                  "ingredient_id": "ing_chicken_breast_baneh",
+                  "name": "Boneless Chicken Breast (Baneh)",
+                  "name_ar": "صدور دجاج مخلية (بانية)",
+                  "aisle": "MEAT_POULTRY_FISH",
+                  "shelf_type": "PERISHABLE",
+                  "currency": "EGP",
+                  "std_pack_g": 500,
+                  "pack_price": 107.5,
+                  "total_raw_grams": 160,
+                  "adjusted_grams": 160,
+                  "tolerance_delta_g": 0,
+                  "meal_use_count": 1,
+                  "raw_packs": 1,
+                  "adjusted_packs": 1,
+                  "already_have": false,
+                  "packs_to_buy": 1,
+                  "raw_leftover_g": 340,
+                  "adjusted_leftover_g": 340,
+                  "raw_waste_g": 340,
+                  "adjusted_waste_g": 340,
+                  "tolerance_waste_saved_g": 0,
+                  "unpooled_raw_waste_g": 340,
+                  "consumed_cost": 34.4,
+                  "estimated_spend": 107.5,
+                  "perishable_overlap_ok": false
+                },
+                {
+                  "ingredient_id": "ing_lentils_dry",
+                  "name": "Dry Red Lentils (Adas)",
+                  "name_ar": "عدس أصفر جاف",
+                  "aisle": "PANTRY_DRY_GOODS",
+                  "shelf_type": "STABLE",
+                  "currency": "EGP",
+                  "std_pack_g": 500,
+                  "pack_price": 33.5,
+                  "total_raw_grams": 65,
+                  "adjusted_grams": 65,
+                  "tolerance_delta_g": 0,
+                  "meal_use_count": 1,
+                  "raw_packs": 1,
+                  "adjusted_packs": 1,
+                  "already_have": true,
+                  "packs_to_buy": 0,
+                  "raw_leftover_g": 435,
+                  "adjusted_leftover_g": 435,
+                  "raw_waste_g": 0,
+                  "adjusted_waste_g": 0,
+                  "tolerance_waste_saved_g": 0,
+                  "unpooled_raw_waste_g": 0,
+                  "consumed_cost": 4.36,
+                  "estimated_spend": 0,
+                  "perishable_overlap_ok": true
+                }
+              ]
+            },
+            "score_breakdown": {
+              "cost_ratio": 0.2273,
+              "waste_ratio": 0.1,
+              "boredom_score": 0,
+              "macro_deviation_ratio": 0.2,
+              "composite_score": 0.144555,
+              "hard_violations": 0
+            }
+          }
+        },
+        "batch_sessions": [
+          {
+            "session_id": "sess_wave_a_2026_w48",
+            "completed_at_iso": "2026-11-28T09:30:00Z",
+            "iso_week_key": "2026-W48",
+            "wave": "WAVE_A",
+            "completed_component_ids": [
+              "comp_baneh_pan_sear_neutral",
+              "comp_adas_simmer_base"
+            ]
+          }
+        ],
+        "meal_history": [
+          {
+            "day_index": 0,
+            "slot": "DINNER",
+            "meal_id": "meal_baneh_adas_warm_bowl",
+            "component_ids": [
+              "comp_baneh_pan_sear_neutral",
+              "comp_adas_simmer_base"
+            ],
+            "sauce_id": "comp_tahini_quraish_sauce",
+            "primary_protein": "CHICKEN",
+            "flavor_profile": "GARLIC_CUMIN_TAHINI",
+            "texture_class": "SEARED_AND_CREAMY",
+            "temp_class": "WARM",
+            "sensory_contrasts_count": 3
+          }
+        ],
+        "streak_state": {
+          "current_streak_weeks": 2,
+          "longest_streak_weeks": 3,
+          "last_prep_week_key": "2026-W48",
+          "active_freeze_month": "2026-11",
+          "freezes_remaining_in_month": 1,
+          "last_freeze_used_week_key": null,
+          "completed_prep_week_keys": [
+            "2026-W47",
+            "2026-W48"
+          ]
+        }
+      },
+      "expected_error": "INVALID_IMPORT_BUNDLE"
+    }
+  ]
+}

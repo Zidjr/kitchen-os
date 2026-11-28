@@ -6,7 +6,7 @@ description: >-
   before handoff.
 subagent: true
 mainAgent: false
-model: pro
+model: inherit
 commandExecutionPolicy: sandbox
 tools:
   - view_file

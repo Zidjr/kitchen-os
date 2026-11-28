@@ -38,4 +38,21 @@ export default tseslint.config(
       ],
     },
   },
+  {
+    files: ["packages/storage-local/src/**/*.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: ["react", "react-dom", "ui-app", "ingest-tools", "*ui-app*", "*ingest-tools*"],
+              message:
+                "packages/storage-local may only depend on packages/food-core and Dexie/IndexedDB adapters.",
+            },
+          ],
+        },
+      ],
+    },
+  },
 );
