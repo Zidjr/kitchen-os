@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import type { MealSlot, ScheduledMealEntry } from "food-core";
 import { Button, Card, MetricPill } from "../components/index.js";
 import type { SwapCandidateOption } from "../state/weeklyPlannerModel.js";
@@ -80,7 +80,7 @@ export function MealSwapDrawer({
     onCloseRef.current = onClose;
   }, [onClose]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!isOpen) {
       return;
     }
@@ -91,6 +91,21 @@ export function MealSwapDrawer({
     if (dialogRef.current) {
       const focusables = getFocusableElements(dialogRef.current);
       focusables[0]?.focus();
+    }
+
+    return () => {
+      if (
+        previousFocusRef.current?.isConnected &&
+        !previousFocusRef.current.hasAttribute("disabled")
+      ) {
+        previousFocusRef.current.focus();
+      }
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) {
+      return;
     }
 
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -123,9 +138,6 @@ export function MealSwapDrawer({
     window.addEventListener("keydown", handleKeyDown);
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
-      if (previousFocusRef.current?.isConnected) {
-        previousFocusRef.current.focus();
-      }
     };
   }, [isOpen]);
 
