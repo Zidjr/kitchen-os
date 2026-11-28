@@ -51,6 +51,8 @@ export interface IngredientUsage {
 
 export interface BatchComponent {
   readonly id: string;
+  readonly name?: string;
+  readonly name_ar?: string;
   readonly role: ComponentRole;
   readonly primary_protein?: string;
   readonly required_caps: readonly Capability[];
@@ -69,6 +71,8 @@ export type TempClass = "HOT" | "WARM" | "COLD" | "MIXED";
 
 export interface AssemblyMeal {
   readonly id: string;
+  readonly name?: string;
+  readonly name_ar?: string;
   readonly slot: MealSlot;
   readonly component_ids: readonly string[];
   readonly sauce_id?: string;
@@ -210,6 +214,10 @@ export interface UserProfile {
   readonly weekday_day_indices?: readonly number[];
   readonly prep_days?: readonly number[];
   readonly tolerance_g?: number;
+  readonly effort_budget_by_day?: Readonly<Record<number, number>>;
+  readonly zen_mode_bool?: boolean;
+  readonly mastery_counts?: Readonly<Record<string, number>>;
+  readonly streak_freezes_remaining?: number;
 }
 
 export interface IngredientProteinEconomics {
@@ -482,6 +490,71 @@ export interface LowBatteryShiftResult {
   readonly shifted_components: readonly ComponentShiftNotice[];
 }
 
+export interface RecipeBundle {
+  readonly bundle_version: string;
+  readonly region: string;
+  readonly ingredients: readonly Ingredient[];
+  readonly components: readonly BatchComponent[];
+  readonly meals: readonly AssemblyMeal[];
+  readonly equipment_catalog?: readonly EquipmentItem[];
+}
+
+export type MasteryLevel = 1 | 2 | 3;
+
+export type MasteryCardMode = "GUIDED_FULL" | "ASSISTED_QUICK" | "PRO_CARD";
+
+export interface MasteryProgress {
+  readonly target_id: string;
+  readonly cook_count: number;
+  readonly level: MasteryLevel;
+  readonly is_mastered: boolean;
+  readonly card_mode: MasteryCardMode;
+  readonly remaining_to_mastery: number;
+}
+
+export interface PrepStreakState {
+  readonly current_streak_weeks: number;
+  readonly longest_streak_weeks: number;
+  readonly last_prep_week_key: string | null;
+  readonly active_freeze_month: string | null;
+  readonly freezes_remaining_in_month: number;
+  readonly last_freeze_used_week_key: string | null;
+  readonly completed_prep_week_keys: readonly string[];
+}
+
+export interface BatchSessionRecord {
+  readonly session_id: string;
+  readonly completed_at_iso: string;
+  readonly iso_week_key: string;
+  readonly wave?: WaveId;
+  readonly completed_component_ids: readonly string[];
+  readonly completed_meal_ids?: readonly string[];
+}
+
+export interface SavedWeeklyPlanRecord {
+  readonly id: string;
+  readonly week_key: string;
+  readonly saved_at_iso: string;
+  readonly plan: WeeklyPlanResult;
+  readonly locked_slots?: readonly string[];
+  readonly checked_ingredient_ids?: readonly string[];
+  readonly price_overrides_egp?: Readonly<Record<string, number>>;
+}
+
+export interface WorkspaceExportSnapshot {
+  readonly schema_version: "1.0";
+  readonly exported_at_iso: string;
+  readonly profile: UserProfile;
+  readonly equipment_catalog: readonly EquipmentItem[];
+  readonly ingredients: readonly Ingredient[];
+  readonly components: readonly BatchComponent[];
+  readonly meals: readonly AssemblyMeal[];
+  readonly active_plan: SavedWeeklyPlanRecord | null;
+  readonly batch_sessions: readonly BatchSessionRecord[];
+  readonly meal_history: readonly MealHistoryEntry[];
+  readonly streak_state: PrepStreakState;
+}
+
 export type DomainErrorCode =
   | "UNKNOWN_EQUIPMENT_ID"
   | "DUPLICATE_CATALOG_ID"
@@ -502,7 +575,12 @@ export type DomainErrorCode =
   | "INFEASIBLE_SCHEDULE"
   | "SLOT_NOT_FOUND"
   | "INVALID_SEED"
-  | "INVALID_TIMELINE_INPUT";
+  | "INVALID_TIMELINE_INPUT"
+  | "STORAGE_READ_FAILED"
+  | "STORAGE_WRITE_FAILED"
+  | "INVALID_IMPORT_BUNDLE"
+  | "UNSUPPORTED_SCHEMA_VERSION"
+  | "INVALID_DATE_KEY";
 
 export interface DomainError {
   readonly code: DomainErrorCode;
