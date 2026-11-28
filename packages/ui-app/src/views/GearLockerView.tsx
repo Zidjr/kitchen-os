@@ -167,19 +167,23 @@ function GearLockerSession({ storagePort, locale }: GearLockerViewProps) {
 
   const handleVerifyWeeklyPlan = async () => {
     const current = workspace;
-    if (!current || inFlightRef.current) return;
+    if (!current || !viewModel || inFlightRef.current) return;
     inFlightRef.current = true;
     setBusy(true);
     setStorageError(null);
 
     try {
+      const filteredProfile = {
+        ...current.profile,
+        owned_equipment_ids: viewModel.loadout.owned_equipment_ids,
+      };
       const res = await verifyPlayableSchedulePlan({
         port: storagePort,
         catalog: current.equipment,
         components: current.components,
         ingredients: current.ingredients,
         meals: current.meals,
-        profile: current.profile,
+        profile: filteredProfile,
         currentPlan: current.activePlan,
         mealHistory: current.mealHistory,
       });
@@ -189,7 +193,15 @@ function GearLockerSession({ storagePort, locale }: GearLockerViewProps) {
         return;
       }
 
-      setWorkspace((prev) => (prev ? { ...prev, activePlan: res.value.activePlan } : prev));
+      setWorkspace((prev) =>
+        prev
+          ? {
+              ...prev,
+              profile: filteredProfile,
+              activePlan: res.value.activePlan,
+            }
+          : prev,
+      );
       setScheduleStatus(res.value.scheduleStatus);
       setScheduleWarning(res.value.scheduleWarning ?? null);
     } catch (error) {
@@ -244,7 +256,7 @@ function GearLockerSession({ storagePort, locale }: GearLockerViewProps) {
 
   return (
     <div className={styles.viewRoot} data-testid="gear-locker-view">
-      {storageError ? (
+      {storageError && !selectedEquipment ? (
         <Card
           surface="warning"
           padding="md"
@@ -427,7 +439,10 @@ function GearLockerSession({ storagePort, locale }: GearLockerViewProps) {
                     equipped={false}
                     locale={locale}
                     unlockPreviewText={formatUpgradeBadgeText(sim, locale)}
-                    onToggle={(id) => setSelectedUpgradeId(id)}
+                    onToggle={(id) => {
+                      setStorageError(null);
+                      setSelectedUpgradeId(id);
+                    }}
                   />
                 );
               })
@@ -447,8 +462,12 @@ function GearLockerSession({ storagePort, locale }: GearLockerViewProps) {
         mealsById={mealsById}
         locale={locale}
         busy={busy}
+        errorMessage={storageError}
         onConfirmEquip={handleEquipFromDrawer}
-        onClose={() => setSelectedUpgradeId(null)}
+        onClose={() => {
+          setStorageError(null);
+          setSelectedUpgradeId(null);
+        }}
       />
     </div>
   );

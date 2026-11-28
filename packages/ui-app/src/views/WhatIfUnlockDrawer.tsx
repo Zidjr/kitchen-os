@@ -15,6 +15,7 @@ export interface WhatIfUnlockDrawerProps {
   readonly mealsById: ReadonlyMap<string, AssemblyMeal>;
   readonly locale: "en" | "ar";
   readonly busy?: boolean;
+  readonly errorMessage?: string | null;
   readonly onConfirmEquip: (equipmentId: string) => void;
   readonly onClose: () => void;
 }
@@ -57,6 +58,7 @@ export function WhatIfUnlockDrawer({
   mealsById,
   locale,
   busy = false,
+  errorMessage = null,
   onConfirmEquip,
   onClose,
 }: WhatIfUnlockDrawerProps) {
@@ -268,6 +270,20 @@ export function WhatIfUnlockDrawer({
               </p>
             ) : null}
           </div>
+
+          {errorMessage ? (
+            <Card
+              as="div"
+              surface="warning"
+              padding="sm"
+              data-testid="storage-error-banner"
+              title={isAr ? "تعذر حفظ التعديلات" : "Storage sync issue"}
+            >
+              <p className={styles.statusText} dir="auto">
+                {errorMessage}
+              </p>
+            </Card>
+          ) : null}
 
           <div className={styles.drawerActions}>
             <Button

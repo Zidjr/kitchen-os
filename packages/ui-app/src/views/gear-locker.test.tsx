@@ -4,6 +4,7 @@ import {
   deriveLoadout,
   evaluateMealPlayability,
   generateWeeklyPlan,
+  ok,
   type AssemblyMeal,
   type BatchComponent,
   type Capability,
@@ -12,10 +13,12 @@ import {
   createDefaultWorkspaceSeed,
   createSpyStoragePort,
   InMemoryStorageAdapter,
+  type StoragePort,
 } from "storage-local";
 import { afterEach, describe, expect, it } from "vitest";
 import { App } from "../App.js";
-import { buildGearLockerViewModel } from "../state/gearLockerModel.js";
+import { auditActivePlan, buildGearLockerViewModel } from "../state/gearLockerModel.js";
+import { loadWorkspaceSnapshotData } from "../storage/workspaceStorage.js";
 
 afterEach(() => {
   cleanup();
@@ -483,5 +486,157 @@ describe("SLICE-08 Gear Locker Grid, What-If Unlock Drawer & Live Profile Sync",
     fireEvent.click(screen.getByTestId("restore-starter-loadout"));
     await waitFor(() => expect(screen.getByTestId("equipped-count")).toHaveTextContent("5/9"));
     expect(screen.getByTestId("schedule-guard-pill")).toHaveTextContent("0%");
+  });
+
+  it("aborts before calling saveProfile if getActivePlan pre-read fails", async () => {
+    const spyPort = createSpyStoragePort(new InMemoryStorageAdapter());
+    render(<App storagePort={spyPort} initialView="gear" initialLocale="en" />);
+    await screen.findByTestId("gear-locker-view");
+
+    spyPort.clearCalls();
+    spyPort.setFaultOn("getActivePlan", "STORAGE_READ_FAILED");
+    fireEvent.click(
+      within(screen.getByTestId("equipped-rack")).getByTestId("gear-tile-hand_mixer"),
+    );
+
+    const banner = await screen.findByTestId("storage-error-banner");
+    expect(banner).toHaveTextContent(/STORAGE_READ_FAILED/i);
+    expect(spyPort.calls.filter((c) => c.method === "saveProfile")).toHaveLength(0);
+    expect(screen.getByTestId("equipped-count")).toHaveTextContent("5/9");
+  });
+
+  it("shows drawer-equip-button storage faults inside the dialog and succeeds on retry", async () => {
+    const spyPort = createSpyStoragePort(new InMemoryStorageAdapter());
+    render(<App storagePort={spyPort} initialView="gear" initialLocale="en" />);
+    await screen.findByTestId("gear-locker-view");
+
+    fireEvent.click(
+      within(screen.getByTestId("equipped-rack")).getByTestId("gear-tile-hand_mixer"),
+    );
+    await waitFor(() => expect(screen.getByTestId("equipped-count")).toHaveTextContent("4/9"));
+
+    fireEvent.click(
+      within(screen.getByTestId("unowned-upgrade-grid")).getByTestId("gear-tile-hand_mixer"),
+    );
+    const drawer = await screen.findByTestId("what-if-drawer");
+
+    spyPort.setFaultOn("saveProfile", "STORAGE_WRITE_FAILED");
+    fireEvent.click(within(drawer).getByTestId("drawer-equip-button"));
+
+    const innerBanner = await within(drawer).findByTestId("storage-error-banner");
+    expect(innerBanner).toHaveTextContent(/STORAGE_WRITE_FAILED/i);
+    expect(screen.getByTestId("what-if-drawer")).toBeInTheDocument();
+
+    spyPort.setFaultOn(null);
+    fireEvent.click(within(drawer).getByTestId("drawer-equip-button"));
+    await waitFor(() => expect(screen.queryByTestId("what-if-drawer")).not.toBeInTheDocument());
+    expect(screen.getByTestId("equipped-count")).toHaveTextContent("5/9");
+  });
+
+  it("resets stale selection state cleanly when storagePort prop changes", async () => {
+    const portA = createSpyStoragePort(new InMemoryStorageAdapter());
+    const adapterB = new InMemoryStorageAdapter();
+    await adapterB.initialize(createExtendedAirFryerSeed());
+    const portB = createSpyStoragePort(adapterB);
+
+    const { rerender } = render(<App storagePort={portA} initialView="gear" initialLocale="en" />);
+    await screen.findByTestId("gear-locker-view");
+    expect(screen.getByTestId("equipped-count")).toHaveTextContent("5/9");
+
+    fireEvent.click(
+      within(screen.getByTestId("unowned-upgrade-grid")).getByTestId("gear-tile-oven"),
+    );
+    await screen.findByTestId("what-if-drawer");
+
+    rerender(<App storagePort={portB} initialView="gear" initialLocale="en" />);
+    await waitFor(() => expect(screen.getByTestId("equipped-count")).toHaveTextContent("6/9"));
+    expect(screen.queryByTestId("what-if-drawer")).not.toBeInTheDocument();
+  });
+
+  it("filters stale unknown equipment IDs safely during render and Verify Weekly Pool", async () => {
+    const adapter = new InMemoryStorageAdapter();
+    await adapter.initialize(createDefaultWorkspaceSeed("2026-11-28T12:00:00Z"));
+    const profRes = await adapter.getProfile();
+    if (!profRes.ok) throw new Error(profRes.error.message);
+    await adapter.saveProfile({
+      ...profRes.value,
+      owned_equipment_ids: [...profRes.value.owned_equipment_ids, "legacy_ghost_appliance"],
+    });
+
+    render(
+      <App storagePort={createSpyStoragePort(adapter)} initialView="gear" initialLocale="en" />,
+    );
+    await screen.findByTestId("gear-locker-view");
+    expect(screen.getByTestId("equipped-count")).toHaveTextContent("5/9");
+
+    fireEvent.click(screen.getByTestId("verify-weekly-plan-button"));
+    await waitFor(() => expect(screen.getByTestId("schedule-guard-pill")).toHaveTextContent("0%"));
+    expect(screen.queryByTestId("storage-error-banner")).not.toBeInTheDocument();
+  });
+
+  it("restores focus on Escape and handles est_price_egp=0, empty-entry plan, and empty catalog boundaries", async () => {
+    const seed = createDefaultWorkspaceSeed("2026-11-28T12:00:00Z");
+    const spyPort = createSpyStoragePort(new InMemoryStorageAdapter());
+    render(<App storagePort={spyPort} initialView="gear" initialLocale="en" />);
+    await screen.findByTestId("gear-locker-view");
+
+    // Verify Escape restores focus to trigger element
+    const unownedOven = within(screen.getByTestId("unowned-upgrade-grid")).getByTestId(
+      "gear-tile-oven",
+    );
+    unownedOven.focus();
+    fireEvent.click(unownedOven);
+    await screen.findByTestId("what-if-drawer");
+    fireEvent.keyDown(window, { key: "Escape" });
+    await waitFor(() => expect(screen.queryByTestId("what-if-drawer")).not.toBeInTheDocument());
+    expect(document.activeElement).toBe(unownedOven);
+
+    // Unequip fridge_freezer (est_price_egp: 0) and confirm "0 EGP" renders cleanly in drawer
+    fireEvent.click(
+      within(screen.getByTestId("equipped-rack")).getByTestId("gear-tile-fridge_freezer"),
+    );
+    await waitFor(() => expect(screen.getByTestId("equipped-count")).toHaveTextContent("4/9"));
+    fireEvent.click(
+      within(screen.getByTestId("unowned-upgrade-grid")).getByTestId("gear-tile-fridge_freezer"),
+    );
+    const drawer = await screen.findByTestId("what-if-drawer");
+    expect(drawer).toHaveTextContent(/0\s*EGP/i);
+
+    // Verify 0-entry activePlan audit returns 0% cleanly
+    const planRes = generateWeeklyPlan({
+      components: seed.components,
+      meals: seed.meals,
+      ingredients: seed.ingredients,
+      equipment_catalog: seed.equipment_catalog,
+      profile: seed.profile,
+      seed: 42,
+    });
+    if (!planRes.ok) throw new Error(planRes.error.message);
+    const emptyPlanAudit = auditActivePlan(
+      {
+        id: "active",
+        week_key: "2026-W48",
+        saved_at_iso: "2026-11-28T12:00:00Z",
+        plan: { ...planRes.value, entries: [] },
+      },
+      new Map(),
+    );
+    expect(emptyPlanAudit).toEqual({
+      hasActivePlan: true,
+      totalScheduledSlots: 0,
+      lockedScheduledSlots: 0,
+      uncookablePct: 0,
+      lockedMealIds: [],
+    });
+
+    // Verify empty equipment catalog rejected by loadWorkspaceSnapshotData
+    class EmptyCatalogStorageAdapter extends InMemoryStorageAdapter {
+      override async listEquipment() {
+        return ok([]);
+      }
+    }
+    const emptyCatalogPort: StoragePort = new EmptyCatalogStorageAdapter();
+    const emptyRes = await loadWorkspaceSnapshotData(emptyCatalogPort);
+    expect(emptyRes.ok).toBe(false);
   });
 });
