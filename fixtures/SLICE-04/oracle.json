@@ -1,0 +1,3475 @@
+{
+  "constants": {
+    "WAVE_A_DAY_INDICES": [
+      0,
+      1,
+      2
+    ],
+    "WAVE_B_DAY_INDICES": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "DEFAULT_WAVE_A_PREP_DAY": 0,
+    "DEFAULT_WAVE_B_PREP_DAY": 3,
+    "DEFAULT_WEEKDAY_DAY_INDICES": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "WEEKDAY_ASSEMBLY_MAX_MIN": 10,
+    "WEEKDAY_DISH_COUNT_MAX": 2,
+    "DESSERT_KCAL_MIN": 150,
+    "DESSERT_KCAL_MAX": 300,
+    "DESSERT_PROTEIN_MIN_G": 20,
+    "DESSERT_FAT_MAX_G": 6,
+    "DESSERT_PREP_MAX_MIN": 5,
+    "LOW_BATTERY_ASSEMBLY_MAX_MIN": 5,
+    "DINNER_BOREDOM_MAX_EXCLUSIVE": 0.5,
+    "DEFAULT_MAX_RESTARTS": 4,
+    "DEFAULT_MAX_SWAP_ROUNDS": 4,
+    "HEAT_CAPABILITIES": [
+      "SEAR_SAUTE",
+      "BOIL_SIMMER",
+      "OVEN_BAKE",
+      "DRY_CONVECTION",
+      "CRISP_AIR_FRY",
+      "BROIL",
+      "MICROWAVE_REHEAT",
+      "BOIL_WATER_FAST",
+      "PRESSURE_COOK"
+    ],
+    "DEFAULT_SOLVER_WEIGHTS": {
+      "cost": 0.35,
+      "waste": 0.25,
+      "boredom": 0.2,
+      "macro": 0.2
+    }
+  },
+  "mulberry32_seed_1337_first_5": [
+    0.1844118325971067,
+    0.18998925131745636,
+    0.8104719922412187,
+    0.6437488221563399,
+    0.430774615611881
+  ],
+  "equipment_catalog": [
+    {
+      "id": "eq_hotplate",
+      "name": "Single Electric Hotplate",
+      "name_ar": "سخان كهربائي عين واحدة",
+      "category": "HEAT",
+      "capabilities": [
+        "SEAR_SAUTE",
+        "BOIL_SIMMER"
+      ],
+      "heat_lanes": 1
+    },
+    {
+      "id": "eq_deep_pan",
+      "name": "Deep Non-Stick Pan with Lid",
+      "name_ar": "طاسة عميقة غير لاصقة بغطاء",
+      "category": "VESSEL",
+      "capabilities": [
+        "DEEP_PAN",
+        "COVERED_SKILLET"
+      ],
+      "heat_lanes": 0
+    },
+    {
+      "id": "eq_chopper",
+      "name": "Electric Food Chopper",
+      "name_ar": "كبة كهربائية",
+      "category": "PREP",
+      "capabilities": [
+        "CHOP_MINCE",
+        "PUREE_SOFT"
+      ],
+      "heat_lanes": 0
+    },
+    {
+      "id": "eq_hand_mixer",
+      "name": "Electric Hand Mixer",
+      "name_ar": "مضرب بيض كهربائي",
+      "category": "PREP",
+      "capabilities": [
+        "WHIP_EMULSIFY"
+      ],
+      "heat_lanes": 0
+    },
+    {
+      "id": "eq_fridge_freezer",
+      "name": "Fridge + Freezer Compartment",
+      "name_ar": "ثلاجة وفريزر",
+      "category": "COLD",
+      "capabilities": [
+        "REFRIGERATION",
+        "FREEZER"
+      ],
+      "heat_lanes": 0
+    },
+    {
+      "id": "eq_second_hotplate",
+      "name": "Portable Secondary Burner",
+      "name_ar": "شعلة إضافية متنقلة",
+      "category": "HEAT",
+      "capabilities": [
+        "SEAR_SAUTE",
+        "BOIL_SIMMER"
+      ],
+      "heat_lanes": 1,
+      "est_price_egp": 950
+    },
+    {
+      "id": "eq_oven",
+      "name": "Countertop Oven",
+      "name_ar": "فرن كهربائي",
+      "category": "HEAT",
+      "capabilities": [
+        "OVEN_BAKE",
+        "BROIL",
+        "DRY_CONVECTION"
+      ],
+      "heat_lanes": 1,
+      "est_price_egp": 4500
+    },
+    {
+      "id": "eq_microwave",
+      "name": "Microwave Oven",
+      "name_ar": "ميكروويف",
+      "category": "HEAT",
+      "capabilities": [
+        "MICROWAVE_REHEAT"
+      ],
+      "heat_lanes": 1,
+      "est_price_egp": 5500
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "ing_foul_dry",
+      "name": "Dry Fava Beans (Foul)",
+      "name_ar": "فول تدميس جاف",
+      "shelf_type": "STABLE",
+      "aisle": "PANTRY_DRY_GOODS",
+      "std_pack_g": 500,
+      "region_price_per_kg": 63,
+      "currency": "EGP",
+      "protein_100g": 26.1,
+      "fat_100g": 1.5,
+      "kcal_100g": 341,
+      "tolerance_g": 10
+    },
+    {
+      "id": "ing_lentils_dry",
+      "name": "Dry Red Lentils (Adas)",
+      "name_ar": "عدس أصفر جاف",
+      "shelf_type": "STABLE",
+      "aisle": "PANTRY_DRY_GOODS",
+      "std_pack_g": 500,
+      "region_price_per_kg": 67,
+      "currency": "EGP",
+      "protein_100g": 24.6,
+      "fat_100g": 1.1,
+      "kcal_100g": 352,
+      "tolerance_g": 10
+    },
+    {
+      "id": "ing_quraish_loose",
+      "name": "Loose Quraish Cheese",
+      "name_ar": "جبنة قريش سايبة",
+      "shelf_type": "PERISHABLE",
+      "aisle": "DAIRY_AND_EGGS",
+      "std_pack_g": 250,
+      "region_price_per_kg": 85,
+      "currency": "EGP",
+      "protein_100g": 17,
+      "fat_100g": 1.5,
+      "kcal_100g": 98,
+      "tolerance_g": 10
+    },
+    {
+      "id": "ing_tuna_shredded",
+      "name": "Value Shredded Canned Tuna (140g)",
+      "name_ar": "تونة مفتتة علبة ١٤٠ جم",
+      "shelf_type": "STABLE",
+      "aisle": "PANTRY_DRY_GOODS",
+      "std_pack_g": 140,
+      "region_price_per_kg": 150,
+      "currency": "EGP",
+      "protein_100g": 21,
+      "fat_100g": 1,
+      "kcal_100g": 100,
+      "tolerance_g": 10
+    },
+    {
+      "id": "ing_eggs_carton",
+      "name": "Eggs (30-Egg Carton)",
+      "name_ar": "بيض (طبق ٣٠ بيضة)",
+      "shelf_type": "PERISHABLE",
+      "aisle": "DAIRY_AND_EGGS",
+      "std_pack_g": 1500,
+      "region_price_per_kg": 88.34,
+      "currency": "EGP",
+      "protein_100g": 12.6,
+      "fat_100g": 9.5,
+      "kcal_100g": 143,
+      "tolerance_g": 10
+    },
+    {
+      "id": "ing_chicken_breast_baneh",
+      "name": "Boneless Chicken Breast (Baneh)",
+      "name_ar": "صدور دجاج مخلية (بانية)",
+      "shelf_type": "PERISHABLE",
+      "aisle": "MEAT_POULTRY_FISH",
+      "std_pack_g": 500,
+      "region_price_per_kg": 215,
+      "currency": "EGP",
+      "protein_100g": 22.5,
+      "fat_100g": 2.6,
+      "kcal_100g": 120,
+      "tolerance_g": 10
+    },
+    {
+      "id": "ing_greek_yogurt",
+      "name": "Branded Greek Yogurt (170g cup)",
+      "name_ar": "زبادي يوناني علبة ١٧٠ جم",
+      "shelf_type": "PERISHABLE",
+      "aisle": "DAIRY_AND_EGGS",
+      "std_pack_g": 170,
+      "region_price_per_kg": 200,
+      "currency": "EGP",
+      "protein_100g": 9,
+      "fat_100g": 2,
+      "kcal_100g": 75,
+      "tolerance_g": 10
+    },
+    {
+      "id": "ing_oats_rolled",
+      "name": "Rolled Oats",
+      "name_ar": "شوفان كامل",
+      "shelf_type": "STABLE",
+      "aisle": "PANTRY_DRY_GOODS",
+      "std_pack_g": 500,
+      "region_price_per_kg": 70,
+      "currency": "EGP",
+      "protein_100g": 13.5,
+      "fat_100g": 6.5,
+      "kcal_100g": 379,
+      "tolerance_g": 10
+    },
+    {
+      "id": "ing_rice_baladi",
+      "name": "Egyptian Rice",
+      "name_ar": "أرز مصري",
+      "shelf_type": "STABLE",
+      "aisle": "PANTRY_DRY_GOODS",
+      "std_pack_g": 1000,
+      "region_price_per_kg": 35,
+      "currency": "EGP",
+      "protein_100g": 7.1,
+      "fat_100g": 0.7,
+      "kcal_100g": 360,
+      "tolerance_g": 10
+    },
+    {
+      "id": "ing_cocoa_whey_mix",
+      "name": "Cocoa High-Protein Blend",
+      "name_ar": "خليط كاكاو عالي البروتين",
+      "shelf_type": "STABLE",
+      "aisle": "PANTRY_DRY_GOODS",
+      "std_pack_g": 500,
+      "region_price_per_kg": 400,
+      "currency": "EGP",
+      "protein_100g": 60,
+      "fat_100g": 3,
+      "kcal_100g": 360,
+      "tolerance_g": 10
+    },
+    {
+      "id": "ing_tomato_fresh",
+      "name": "Fresh Tomatoes",
+      "name_ar": "طماطم طازجة",
+      "shelf_type": "PERISHABLE",
+      "aisle": "PRODUCE",
+      "std_pack_g": 500,
+      "region_price_per_kg": 20,
+      "currency": "EGP",
+      "protein_100g": 0.9,
+      "fat_100g": 0.2,
+      "kcal_100g": 18,
+      "tolerance_g": 10
+    },
+    {
+      "id": "ing_cucumber_fresh",
+      "name": "Fresh Cucumbers",
+      "name_ar": "خيار طازج",
+      "shelf_type": "PERISHABLE",
+      "aisle": "PRODUCE",
+      "std_pack_g": 500,
+      "region_price_per_kg": 24,
+      "currency": "EGP",
+      "protein_100g": 0.7,
+      "fat_100g": 0.1,
+      "kcal_100g": 15,
+      "tolerance_g": 10
+    },
+    {
+      "id": "ing_herbs_parsley",
+      "name": "Fresh Parsley Bunch",
+      "name_ar": "بقدونس طازج",
+      "shelf_type": "PERISHABLE",
+      "aisle": "PRODUCE",
+      "std_pack_g": 100,
+      "region_price_per_kg": 40,
+      "currency": "EGP",
+      "protein_100g": 3.0,
+      "fat_100g": 0.8,
+      "kcal_100g": 36,
+      "tolerance_g": 10
+    },
+    {
+      "id": "ing_lemon_juice",
+      "name": "Fresh Lemons",
+      "name_ar": "ليمون طازج",
+      "shelf_type": "PERISHABLE",
+      "aisle": "PRODUCE",
+      "std_pack_g": 250,
+      "region_price_per_kg": 40,
+      "currency": "EGP",
+      "protein_100g": 0.4,
+      "fat_100g": 0.2,
+      "kcal_100g": 22,
+      "tolerance_g": 10
+    },
+    {
+      "id": "ing_olive_oil",
+      "name": "Extra Virgin Olive Oil",
+      "name_ar": "زيت زيتون",
+      "shelf_type": "STABLE",
+      "aisle": "SPICES_AND_OILS",
+      "std_pack_g": 500,
+      "region_price_per_kg": 420,
+      "currency": "EGP",
+      "protein_100g": 0,
+      "fat_100g": 100,
+      "kcal_100g": 884,
+      "tolerance_g": 10
+    },
+    {
+      "id": "ing_tahini_sesame",
+      "name": "Sesame Tahini",
+      "name_ar": "طحينة سمسم",
+      "shelf_type": "STABLE",
+      "aisle": "SPICES_AND_OILS",
+      "std_pack_g": 250,
+      "region_price_per_kg": 220,
+      "currency": "EGP",
+      "protein_100g": 17,
+      "fat_100g": 53,
+      "kcal_100g": 595,
+      "tolerance_g": 10
+    },
+    {
+      "id": "ing_butter_ghee",
+      "name": "Rich Clarified Butter (Samna)",
+      "name_ar": "سمن بلدي",
+      "shelf_type": "STABLE",
+      "aisle": "SPICES_AND_OILS",
+      "std_pack_g": 250,
+      "region_price_per_kg": 500,
+      "currency": "EGP",
+      "protein_100g": 0,
+      "fat_100g": 99.5,
+      "kcal_100g": 895,
+      "tolerance_g": 10
+    }
+  ],
+  "components": [
+    {
+      "id": "comp_pan_chicken",
+      "role": "PROTEIN",
+      "primary_protein": "chicken",
+      "required_caps": [
+        "SEAR_SAUTE",
+        "DEEP_PAN"
+      ],
+      "accelerator_caps": [],
+      "workarounds": [],
+      "active_prep_min": 14,
+      "passive_cook_min": 20,
+      "fridge_life_days": 3,
+      "freezer_safe": true,
+      "dish_count": 2,
+      "ingredient_usages": [
+        {
+          "ingredient_id": "ing_chicken_breast_baneh",
+          "grams_per_serving": 170
+        },
+        {
+          "ingredient_id": "ing_olive_oil",
+          "grams_per_serving": 4
+        }
+      ]
+    },
+    {
+      "id": "comp_oven_chicken_workaround",
+      "role": "PROTEIN",
+      "primary_protein": "chicken",
+      "required_caps": [
+        "OVEN_BAKE"
+      ],
+      "accelerator_caps": [],
+      "workarounds": [
+        {
+          "replaces_cap": "OVEN_BAKE",
+          "alt_caps": [
+            "SEAR_SAUTE",
+            "COVERED_SKILLET"
+          ],
+          "method_note": "Covered deep-pan roast on low heat",
+          "method_note_ar": "طهي مغطى على نار هادئة",
+          "time_delta_min": 5
+        }
+      ],
+      "active_prep_min": 12,
+      "passive_cook_min": 22,
+      "fridge_life_days": 3,
+      "freezer_safe": true,
+      "dish_count": 2,
+      "ingredient_usages": [
+        {
+          "ingredient_id": "ing_chicken_breast_baneh",
+          "grams_per_serving": 170
+        },
+        {
+          "ingredient_id": "ing_olive_oil",
+          "grams_per_serving": 4
+        }
+      ]
+    },
+    {
+      "id": "comp_baked_beef_locked",
+      "role": "PROTEIN",
+      "primary_protein": "beef",
+      "required_caps": [
+        "OVEN_BAKE",
+        "BROIL"
+      ],
+      "accelerator_caps": [],
+      "workarounds": [],
+      "active_prep_min": 20,
+      "passive_cook_min": 40,
+      "fridge_life_days": 3,
+      "freezer_safe": true,
+      "dish_count": 3,
+      "ingredient_usages": [
+        {
+          "ingredient_id": "ing_chicken_breast_baneh",
+          "grams_per_serving": 150
+        }
+      ]
+    },
+    {
+      "id": "comp_poached_chicken_nonfreezer",
+      "role": "PROTEIN",
+      "primary_protein": "chicken_delicate",
+      "required_caps": [
+        "BOIL_SIMMER",
+        "DEEP_PAN"
+      ],
+      "accelerator_caps": [],
+      "workarounds": [],
+      "active_prep_min": 10,
+      "passive_cook_min": 15,
+      "fridge_life_days": 3,
+      "freezer_safe": false,
+      "dish_count": 1,
+      "ingredient_usages": [
+        {
+          "ingredient_id": "ing_chicken_breast_baneh",
+          "grams_per_serving": 165
+        }
+      ]
+    },
+    {
+      "id": "comp_stewed_foul",
+      "role": "PROTEIN",
+      "primary_protein": "foul",
+      "required_caps": [
+        "BOIL_SIMMER",
+        "DEEP_PAN"
+      ],
+      "accelerator_caps": [
+        "PRESSURE_COOK"
+      ],
+      "workarounds": [],
+      "active_prep_min": 10,
+      "passive_cook_min": 30,
+      "fridge_life_days": 4,
+      "freezer_safe": true,
+      "dish_count": 1,
+      "ingredient_usages": [
+        {
+          "ingredient_id": "ing_foul_dry",
+          "grams_per_serving": 110
+        },
+        {
+          "ingredient_id": "ing_olive_oil",
+          "grams_per_serving": 4
+        }
+      ]
+    },
+    {
+      "id": "comp_lentil_simmer",
+      "role": "PROTEIN",
+      "primary_protein": "lentils",
+      "required_caps": [
+        "BOIL_SIMMER",
+        "DEEP_PAN"
+      ],
+      "accelerator_caps": [],
+      "workarounds": [],
+      "active_prep_min": 10,
+      "passive_cook_min": 24,
+      "fridge_life_days": 4,
+      "freezer_safe": true,
+      "dish_count": 1,
+      "ingredient_usages": [
+        {
+          "ingredient_id": "ing_lentils_dry",
+          "grams_per_serving": 110
+        },
+        {
+          "ingredient_id": "ing_tomato_fresh",
+          "grams_per_serving": 60
+        }
+      ]
+    },
+    {
+      "id": "comp_boiled_eggs",
+      "role": "PROTEIN",
+      "primary_protein": "eggs",
+      "required_caps": [
+        "BOIL_SIMMER"
+      ],
+      "accelerator_caps": [],
+      "workarounds": [],
+      "active_prep_min": 5,
+      "passive_cook_min": 12,
+      "fridge_life_days": 4,
+      "freezer_safe": false,
+      "dish_count": 1,
+      "ingredient_usages": [
+        {
+          "ingredient_id": "ing_eggs_carton",
+          "grams_per_serving": 100
+        }
+      ]
+    },
+    {
+      "id": "comp_spiced_rice",
+      "role": "GRAIN",
+      "required_caps": [
+        "BOIL_SIMMER",
+        "DEEP_PAN"
+      ],
+      "accelerator_caps": [],
+      "workarounds": [],
+      "active_prep_min": 5,
+      "passive_cook_min": 18,
+      "fridge_life_days": 4,
+      "freezer_safe": true,
+      "dish_count": 1,
+      "ingredient_usages": [
+        {
+          "ingredient_id": "ing_rice_baladi",
+          "grams_per_serving": 80
+        }
+      ]
+    },
+    {
+      "id": "comp_sauce_dukkah_lemon",
+      "role": "SAUCE",
+      "required_caps": [
+        "CHOP_MINCE"
+      ],
+      "accelerator_caps": [],
+      "workarounds": [],
+      "active_prep_min": 6,
+      "passive_cook_min": 0,
+      "fridge_life_days": 5,
+      "freezer_safe": true,
+      "dish_count": 1,
+      "ingredient_usages": [
+        {
+          "ingredient_id": "ing_herbs_parsley",
+          "grams_per_serving": 15
+        },
+        {
+          "ingredient_id": "ing_lemon_juice",
+          "grams_per_serving": 15
+        },
+        {
+          "ingredient_id": "ing_olive_oil",
+          "grams_per_serving": 3
+        }
+      ]
+    },
+    {
+      "id": "comp_sauce_garlic_yogurt",
+      "role": "SAUCE",
+      "required_caps": [
+        "WHIP_EMULSIFY"
+      ],
+      "accelerator_caps": [],
+      "workarounds": [],
+      "active_prep_min": 5,
+      "passive_cook_min": 0,
+      "fridge_life_days": 5,
+      "freezer_safe": false,
+      "dish_count": 1,
+      "ingredient_usages": [
+        {
+          "ingredient_id": "ing_greek_yogurt",
+          "grams_per_serving": 45
+        },
+        {
+          "ingredient_id": "ing_lemon_juice",
+          "grams_per_serving": 15
+        }
+      ]
+    },
+    {
+      "id": "comp_sauce_spicy_tomato",
+      "role": "SAUCE",
+      "required_caps": [
+        "CHOP_MINCE",
+        "BOIL_SIMMER"
+      ],
+      "accelerator_caps": [],
+      "workarounds": [],
+      "active_prep_min": 5,
+      "passive_cook_min": 10,
+      "fridge_life_days": 5,
+      "freezer_safe": true,
+      "dish_count": 1,
+      "ingredient_usages": [
+        {
+          "ingredient_id": "ing_tomato_fresh",
+          "grams_per_serving": 90
+        },
+        {
+          "ingredient_id": "ing_olive_oil",
+          "grams_per_serving": 3
+        }
+      ]
+    },
+    {
+      "id": "comp_sauce_tahini_herb",
+      "role": "SAUCE",
+      "required_caps": [
+        "WHIP_EMULSIFY",
+        "CHOP_MINCE"
+      ],
+      "accelerator_caps": [],
+      "workarounds": [],
+      "active_prep_min": 4,
+      "passive_cook_min": 0,
+      "fridge_life_days": 5,
+      "freezer_safe": true,
+      "dish_count": 1,
+      "ingredient_usages": [
+        {
+          "ingredient_id": "ing_tahini_sesame",
+          "grams_per_serving": 12
+        },
+        {
+          "ingredient_id": "ing_herbs_parsley",
+          "grams_per_serving": 15
+        },
+        {
+          "ingredient_id": "ing_lemon_juice",
+          "grams_per_serving": 15
+        }
+      ]
+    }
+  ],
+  "meals": [
+    {
+      "id": "meal_bf_quraish_foul_plate",
+      "slot": "BREAKFAST",
+      "component_ids": [
+        "comp_stewed_foul"
+      ],
+      "primary_protein": "quraish_foul",
+      "flavor_profile": "citrus_savory",
+      "texture_class": "creamy_crisp",
+      "temp_class": "WARM",
+      "sensory_contrasts_count": 3,
+      "assembly_min": 5,
+      "dish_count": 2,
+      "no_chop_eligible": false,
+      "finisher_usages": [
+        {
+          "ingredient_id": "ing_quraish_loose",
+          "grams_per_serving": 100
+        },
+        {
+          "ingredient_id": "ing_cucumber_fresh",
+          "grams_per_serving": 80
+        }
+      ]
+    },
+    {
+      "id": "meal_bf_quraish_tuna_bowl",
+      "slot": "BREAKFAST",
+      "component_ids": [],
+      "primary_protein": "quraish_tuna",
+      "flavor_profile": "briny_fresh",
+      "texture_class": "flaky_creamy",
+      "temp_class": "COLD",
+      "sensory_contrasts_count": 3,
+      "assembly_min": 4,
+      "dish_count": 1,
+      "no_chop_eligible": true,
+      "finisher_usages": [
+        {
+          "ingredient_id": "ing_quraish_loose",
+          "grams_per_serving": 110
+        },
+        {
+          "ingredient_id": "ing_tuna_shredded",
+          "grams_per_serving": 100
+        },
+        {
+          "ingredient_id": "ing_tomato_fresh",
+          "grams_per_serving": 80
+        }
+      ]
+    },
+    {
+      "id": "meal_bf_eggs_quraish_herbs",
+      "slot": "BREAKFAST",
+      "component_ids": [
+        "comp_boiled_eggs"
+      ],
+      "sauce_id": "comp_sauce_dukkah_lemon",
+      "primary_protein": "eggs",
+      "flavor_profile": "herbal_egg",
+      "texture_class": "firm_creamy",
+      "temp_class": "MIXED",
+      "sensory_contrasts_count": 3,
+      "assembly_min": 6,
+      "dish_count": 2,
+      "no_chop_eligible": false,
+      "finisher_usages": [
+        {
+          "ingredient_id": "ing_quraish_loose",
+          "grams_per_serving": 120
+        },
+        {
+          "ingredient_id": "ing_cucumber_fresh",
+          "grams_per_serving": 80
+        }
+      ]
+    },
+    {
+      "id": "meal_ln_lentil_tomato_rice",
+      "slot": "LUNCH",
+      "component_ids": [
+        "comp_lentil_simmer",
+        "comp_spiced_rice"
+      ],
+      "sauce_id": "comp_sauce_spicy_tomato",
+      "flavor_profile": "spiced_tomato_lunch",
+      "texture_class": "hearty_grain",
+      "temp_class": "HOT",
+      "sensory_contrasts_count": 3,
+      "assembly_min": 7,
+      "dish_count": 2,
+      "no_chop_eligible": false,
+      "finisher_usages": [
+        {
+          "ingredient_id": "ing_cucumber_fresh",
+          "grams_per_serving": 60
+        }
+      ]
+    },
+    {
+      "id": "meal_ln_foul_tahini_bowl",
+      "slot": "LUNCH",
+      "component_ids": [
+        "comp_stewed_foul",
+        "comp_spiced_rice"
+      ],
+      "sauce_id": "comp_sauce_tahini_herb",
+      "flavor_profile": "nutty_tahini_lunch",
+      "texture_class": "creamy_firm",
+      "temp_class": "WARM",
+      "sensory_contrasts_count": 3,
+      "assembly_min": 6,
+      "dish_count": 2,
+      "no_chop_eligible": false,
+      "finisher_usages": [
+        {
+          "ingredient_id": "ing_tomato_fresh",
+          "grams_per_serving": 70
+        }
+      ]
+    },
+    {
+      "id": "meal_ln_chicken_yogurt_rice",
+      "slot": "LUNCH",
+      "component_ids": [
+        "comp_pan_chicken",
+        "comp_spiced_rice"
+      ],
+      "sauce_id": "comp_sauce_garlic_yogurt",
+      "flavor_profile": "cool_garlic_lunch",
+      "texture_class": "seared_creamy",
+      "temp_class": "MIXED",
+      "sensory_contrasts_count": 4,
+      "assembly_min": 7,
+      "dish_count": 2,
+      "no_chop_eligible": false,
+      "finisher_usages": [
+        {
+          "ingredient_id": "ing_cucumber_fresh",
+          "grams_per_serving": 70
+        }
+      ]
+    },
+    {
+      "id": "meal_ln_tuna_lentil_herbs",
+      "slot": "LUNCH",
+      "component_ids": [
+        "comp_lentil_simmer"
+      ],
+      "sauce_id": "comp_sauce_dukkah_lemon",
+      "primary_protein": "tuna_lentil",
+      "flavor_profile": "zesty_herb_lunch",
+      "texture_class": "flaky_hearty",
+      "temp_class": "MIXED",
+      "sensory_contrasts_count": 3,
+      "assembly_min": 5,
+      "dish_count": 2,
+      "no_chop_eligible": true,
+      "finisher_usages": [
+        {
+          "ingredient_id": "ing_tuna_shredded",
+          "grams_per_serving": 70
+        },
+        {
+          "ingredient_id": "ing_tomato_fresh",
+          "grams_per_serving": 60
+        }
+      ]
+    },
+    {
+      "id": "meal_ln_egg_foul_skillet",
+      "slot": "LUNCH",
+      "component_ids": [
+        "comp_boiled_eggs",
+        "comp_stewed_foul"
+      ],
+      "sauce_id": "comp_sauce_dukkah_lemon",
+      "flavor_profile": "lemon_dukkah_lunch",
+      "texture_class": "firm_crisp",
+      "temp_class": "WARM",
+      "sensory_contrasts_count": 3,
+      "assembly_min": 6,
+      "dish_count": 2,
+      "no_chop_eligible": false,
+      "finisher_usages": [
+        {
+          "ingredient_id": "ing_quraish_loose",
+          "grams_per_serving": 50
+        }
+      ]
+    },
+    {
+      "id": "meal_ln_tuna_quraish_salad",
+      "slot": "LUNCH",
+      "component_ids": [],
+      "sauce_id": "comp_sauce_tahini_herb",
+      "primary_protein": "tuna",
+      "flavor_profile": "tahini_tuna_lunch",
+      "texture_class": "crunchy_creamy",
+      "temp_class": "COLD",
+      "sensory_contrasts_count": 4,
+      "assembly_min": 5,
+      "dish_count": 1,
+      "no_chop_eligible": true,
+      "finisher_usages": [
+        {
+          "ingredient_id": "ing_tuna_shredded",
+          "grams_per_serving": 140
+        },
+        {
+          "ingredient_id": "ing_quraish_loose",
+          "grams_per_serving": 75
+        },
+        {
+          "ingredient_id": "ing_cucumber_fresh",
+          "grams_per_serving": 90
+        }
+      ]
+    },
+    {
+      "id": "meal_dn_chicken_dukkah_bowl",
+      "slot": "DINNER",
+      "component_ids": [
+        "comp_pan_chicken",
+        "comp_spiced_rice"
+      ],
+      "sauce_id": "comp_sauce_dukkah_lemon",
+      "flavor_profile": "citrus_dukkah_dn",
+      "texture_class": "crisp_tender",
+      "temp_class": "HOT",
+      "sensory_contrasts_count": 4,
+      "assembly_min": 8,
+      "dish_count": 2,
+      "no_chop_eligible": false,
+      "finisher_usages": [
+        {
+          "ingredient_id": "ing_cucumber_fresh",
+          "grams_per_serving": 80
+        }
+      ]
+    },
+    {
+      "id": "meal_dn_chicken_spicy_tomato",
+      "slot": "DINNER",
+      "component_ids": [
+        "comp_pan_chicken",
+        "comp_spiced_rice"
+      ],
+      "sauce_id": "comp_sauce_spicy_tomato",
+      "flavor_profile": "harissa_tomato_dn",
+      "texture_class": "saucy_firm",
+      "temp_class": "HOT",
+      "sensory_contrasts_count": 3,
+      "assembly_min": 8,
+      "dish_count": 2,
+      "no_chop_eligible": false,
+      "finisher_usages": [
+        {
+          "ingredient_id": "ing_herbs_parsley",
+          "grams_per_serving": 10
+        }
+      ]
+    },
+    {
+      "id": "meal_dn_workaround_skillet_chicken",
+      "slot": "DINNER",
+      "component_ids": [
+        "comp_oven_chicken_workaround",
+        "comp_spiced_rice"
+      ],
+      "sauce_id": "comp_sauce_garlic_yogurt",
+      "flavor_profile": "garlicky_skillet_dn",
+      "texture_class": "roast_creamy",
+      "temp_class": "MIXED",
+      "sensory_contrasts_count": 4,
+      "assembly_min": 7,
+      "dish_count": 2,
+      "no_chop_eligible": false,
+      "finisher_usages": [
+        {
+          "ingredient_id": "ing_tomato_fresh",
+          "grams_per_serving": 80
+        }
+      ]
+    },
+    {
+      "id": "meal_dn_chicken_tahini_plate",
+      "slot": "DINNER",
+      "component_ids": [
+        "comp_pan_chicken"
+      ],
+      "sauce_id": "comp_sauce_tahini_herb",
+      "flavor_profile": "sesame_herb_dn",
+      "texture_class": "juicy_silky",
+      "temp_class": "WARM",
+      "sensory_contrasts_count": 3,
+      "assembly_min": 6,
+      "dish_count": 2,
+      "no_chop_eligible": false,
+      "finisher_usages": [
+        {
+          "ingredient_id": "ing_quraish_loose",
+          "grams_per_serving": 40
+        },
+        {
+          "ingredient_id": "ing_cucumber_fresh",
+          "grams_per_serving": 80
+        }
+      ]
+    },
+    {
+      "id": "meal_dn_double_baneh_heavy",
+      "slot": "DINNER",
+      "component_ids": [
+        "comp_pan_chicken"
+      ],
+      "sauce_id": "comp_sauce_dukkah_lemon",
+      "flavor_profile": "double_herb_chicken_dn",
+      "texture_class": "seared_juicy",
+      "temp_class": "HOT",
+      "sensory_contrasts_count": 3,
+      "assembly_min": 8,
+      "dish_count": 2,
+      "no_chop_eligible": false,
+      "finisher_usages": [
+        {
+          "ingredient_id": "ing_chicken_breast_baneh",
+          "grams_per_serving": 140
+        },
+        {
+          "ingredient_id": "ing_tomato_fresh",
+          "grams_per_serving": 60
+        }
+      ]
+    },
+    {
+      "id": "meal_dn_lentil_garlic_bowl",
+      "slot": "DINNER",
+      "component_ids": [
+        "comp_lentil_simmer",
+        "comp_spiced_rice"
+      ],
+      "sauce_id": "comp_sauce_garlic_yogurt",
+      "flavor_profile": "earthy_garlic_dn",
+      "texture_class": "velvety_crunch",
+      "temp_class": "WARM",
+      "sensory_contrasts_count": 3,
+      "assembly_min": 7,
+      "dish_count": 2,
+      "no_chop_eligible": false,
+      "finisher_usages": [
+        {
+          "ingredient_id": "ing_quraish_loose",
+          "grams_per_serving": 60
+        }
+      ]
+    },
+    {
+      "id": "meal_dn_foul_spicy_bowl",
+      "slot": "DINNER",
+      "component_ids": [
+        "comp_stewed_foul"
+      ],
+      "sauce_id": "comp_sauce_spicy_tomato",
+      "flavor_profile": "cumin_chili_dn",
+      "texture_class": "chunky_warm",
+      "temp_class": "HOT",
+      "sensory_contrasts_count": 3,
+      "assembly_min": 6,
+      "dish_count": 2,
+      "no_chop_eligible": false,
+      "finisher_usages": [
+        {
+          "ingredient_id": "ing_quraish_loose",
+          "grams_per_serving": 80
+        },
+        {
+          "ingredient_id": "ing_tomato_fresh",
+          "grams_per_serving": 60
+        }
+      ]
+    },
+    {
+      "id": "meal_dn_eggs_tahini_bowl",
+      "slot": "DINNER",
+      "component_ids": [
+        "comp_boiled_eggs",
+        "comp_spiced_rice"
+      ],
+      "sauce_id": "comp_sauce_tahini_herb",
+      "flavor_profile": "roasted_sesame_dn",
+      "texture_class": "rich_fluffy",
+      "temp_class": "WARM",
+      "sensory_contrasts_count": 3,
+      "assembly_min": 5,
+      "dish_count": 2,
+      "no_chop_eligible": false,
+      "finisher_usages": [
+        {
+          "ingredient_id": "ing_quraish_loose",
+          "grams_per_serving": 70
+        },
+        {
+          "ingredient_id": "ing_cucumber_fresh",
+          "grams_per_serving": 60
+        }
+      ]
+    },
+    {
+      "id": "meal_dn_nochop_tuna_quraish",
+      "slot": "DINNER",
+      "component_ids": [],
+      "primary_protein": "tuna",
+      "flavor_profile": "pepper_lemon_dn",
+      "texture_class": "cool_crisp",
+      "temp_class": "COLD",
+      "sensory_contrasts_count": 3,
+      "assembly_min": 4,
+      "dish_count": 1,
+      "no_chop_eligible": true,
+      "finisher_usages": [
+        {
+          "ingredient_id": "ing_tuna_shredded",
+          "grams_per_serving": 140
+        },
+        {
+          "ingredient_id": "ing_quraish_loose",
+          "grams_per_serving": 80
+        },
+        {
+          "ingredient_id": "ing_lemon_juice",
+          "grams_per_serving": 15
+        }
+      ]
+    },
+    {
+      "id": "meal_dn_delicate_chicken_nonfreezer",
+      "slot": "DINNER",
+      "component_ids": [
+        "comp_poached_chicken_nonfreezer"
+      ],
+      "sauce_id": "comp_sauce_dukkah_lemon",
+      "flavor_profile": "poached_lemon_dn",
+      "texture_class": "delicate_herbed",
+      "temp_class": "WARM",
+      "sensory_contrasts_count": 3,
+      "assembly_min": 6,
+      "dish_count": 2,
+      "no_chop_eligible": false,
+      "finisher_usages": [
+        {
+          "ingredient_id": "ing_cucumber_fresh",
+          "grams_per_serving": 70
+        }
+      ]
+    },
+    {
+      "id": "meal_dn_flex_takeout_grill",
+      "slot": "DINNER",
+      "component_ids": [],
+      "primary_protein": "chicken",
+      "flavor_profile": "charcoal_grill_dn",
+      "texture_class": "smoky_charred",
+      "temp_class": "HOT",
+      "sensory_contrasts_count": 3,
+      "assembly_min": 2,
+      "dish_count": 1,
+      "no_chop_eligible": true,
+      "is_flex": true,
+      "finisher_usages": [
+        {
+          "ingredient_id": "ing_chicken_breast_baneh",
+          "grams_per_serving": 160
+        }
+      ]
+    },
+    {
+      "id": "meal_dn_baked_beef_locked",
+      "slot": "DINNER",
+      "component_ids": [
+        "comp_baked_beef_locked"
+      ],
+      "flavor_profile": "broiled_beef_dn",
+      "texture_class": "crusty_roast",
+      "temp_class": "HOT",
+      "sensory_contrasts_count": 4,
+      "assembly_min": 5,
+      "dish_count": 1,
+      "no_chop_eligible": false,
+      "finisher_usages": []
+    },
+    {
+      "id": "meal_des_tiramisu_quraish",
+      "slot": "DESSERT",
+      "component_ids": [],
+      "primary_protein": "quraish_whey",
+      "flavor_profile": "espresso_cocoa",
+      "texture_class": "whipped_velvet",
+      "temp_class": "COLD",
+      "sensory_contrasts_count": 3,
+      "assembly_min": 4,
+      "dish_count": 1,
+      "no_chop_eligible": true,
+      "required_caps": [
+        "WHIP_EMULSIFY"
+      ],
+      "finisher_usages": [
+        {
+          "ingredient_id": "ing_quraish_loose",
+          "grams_per_serving": 115
+        },
+        {
+          "ingredient_id": "ing_greek_yogurt",
+          "grams_per_serving": 85
+        },
+        {
+          "ingredient_id": "ing_cocoa_whey_mix",
+          "grams_per_serving": 16
+        }
+      ]
+    },
+    {
+      "id": "meal_des_cocoa_oat_mousse",
+      "slot": "DESSERT",
+      "component_ids": [],
+      "primary_protein": "quraish_whey",
+      "flavor_profile": "cocoa_oat",
+      "texture_class": "creamy_chewy",
+      "temp_class": "COLD",
+      "sensory_contrasts_count": 3,
+      "assembly_min": 4,
+      "dish_count": 1,
+      "no_chop_eligible": true,
+      "required_caps": [
+        "WHIP_EMULSIFY"
+      ],
+      "finisher_usages": [
+        {
+          "ingredient_id": "ing_quraish_loose",
+          "grams_per_serving": 120
+        },
+        {
+          "ingredient_id": "ing_cocoa_whey_mix",
+          "grams_per_serving": 20
+        },
+        {
+          "ingredient_id": "ing_oats_rolled",
+          "grams_per_serving": 15
+        }
+      ]
+    },
+    {
+      "id": "meal_des_high_fat_bait",
+      "slot": "DESSERT",
+      "component_ids": [],
+      "primary_protein": "quraish",
+      "flavor_profile": "butter_tahini_sweet",
+      "texture_class": "dense_rich",
+      "temp_class": "COLD",
+      "sensory_contrasts_count": 3,
+      "assembly_min": 3,
+      "dish_count": 1,
+      "no_chop_eligible": true,
+      "finisher_usages": [
+        {
+          "ingredient_id": "ing_quraish_loose",
+          "grams_per_serving": 120
+        },
+        {
+          "ingredient_id": "ing_butter_ghee",
+          "grams_per_serving": 12
+        }
+      ]
+    },
+    {
+      "id": "meal_des_oven_brownie_locked",
+      "slot": "DESSERT",
+      "component_ids": [],
+      "primary_protein": "whey",
+      "flavor_profile": "baked_chocolate",
+      "texture_class": "fudge_crust",
+      "temp_class": "WARM",
+      "sensory_contrasts_count": 3,
+      "assembly_min": 4,
+      "dish_count": 1,
+      "no_chop_eligible": true,
+      "required_caps": [
+        "OVEN_BAKE"
+      ],
+      "finisher_usages": [
+        {
+          "ingredient_id": "ing_quraish_loose",
+          "grams_per_serving": 120
+        },
+        {
+          "ingredient_id": "ing_cocoa_whey_mix",
+          "grams_per_serving": 20
+        }
+      ]
+    }
+  ],
+  "profiles": {
+    "default_egypt": {
+      "owned_equipment_ids": [
+        "eq_hotplate",
+        "eq_deep_pan",
+        "eq_chopper",
+        "eq_hand_mixer",
+        "eq_fridge_freezer"
+      ],
+      "daily_protein_floor_g": 120,
+      "daily_fat_cap_g": 45,
+      "weekly_budget_cap": 1000,
+      "currency": "EGP",
+      "tolerance_g": 10,
+      "dessert_timing": "EVENING",
+      "weekday_day_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "prep_days": [
+        0,
+        3
+      ]
+    },
+    "morning_dessert": {
+      "owned_equipment_ids": [
+        "eq_hotplate",
+        "eq_deep_pan",
+        "eq_chopper",
+        "eq_hand_mixer",
+        "eq_fridge_freezer"
+      ],
+      "daily_protein_floor_g": 120,
+      "daily_fat_cap_g": 45,
+      "weekly_budget_cap": 1000,
+      "currency": "EGP",
+      "tolerance_g": 10,
+      "dessert_timing": "MORNING",
+      "weekday_day_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "prep_days": [
+        0,
+        3
+      ]
+    },
+    "plan_21": {
+      "owned_equipment_ids": [
+        "eq_hotplate",
+        "eq_deep_pan",
+        "eq_chopper",
+        "eq_hand_mixer",
+        "eq_fridge_freezer"
+      ],
+      "daily_protein_floor_g": 105,
+      "daily_fat_cap_g": 45,
+      "weekly_budget_cap": 1000,
+      "currency": "EGP",
+      "tolerance_g": 10,
+      "dessert_timing": "EVENING",
+      "weekday_day_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "prep_days": [
+        0,
+        3
+      ]
+    }
+  },
+  "already_have_ingredient_ids": [
+    "ing_olive_oil"
+  ],
+  "weekly_plan_28_case": {
+    "seed": 1337,
+    "entries": [
+      {
+        "day_index": 0,
+        "slot": "BREAKFAST",
+        "meal_id": "meal_bf_eggs_quraish_herbs",
+        "wave": "WAVE_A",
+        "timing_period": "DAY",
+        "effective_assembly_min": 6,
+        "playability_status": "UNLOCKED"
+      },
+      {
+        "day_index": 0,
+        "slot": "LUNCH",
+        "meal_id": "meal_ln_egg_foul_skillet",
+        "wave": "WAVE_A",
+        "timing_period": "DAY",
+        "effective_assembly_min": 6,
+        "playability_status": "UNLOCKED"
+      },
+      {
+        "day_index": 0,
+        "slot": "DINNER",
+        "meal_id": "meal_dn_nochop_tuna_quraish",
+        "wave": "WAVE_A",
+        "timing_period": "DAY",
+        "effective_assembly_min": 4,
+        "playability_status": "UNLOCKED"
+      },
+      {
+        "day_index": 0,
+        "slot": "DESSERT",
+        "meal_id": "meal_des_cocoa_oat_mousse",
+        "wave": "WAVE_A",
+        "timing_period": "EVENING",
+        "effective_assembly_min": 4,
+        "playability_status": "UNLOCKED"
+      },
+      {
+        "day_index": 1,
+        "slot": "BREAKFAST",
+        "meal_id": "meal_bf_eggs_quraish_herbs",
+        "wave": "WAVE_A",
+        "timing_period": "DAY",
+        "effective_assembly_min": 6,
+        "playability_status": "UNLOCKED"
+      },
+      {
+        "day_index": 1,
+        "slot": "LUNCH",
+        "meal_id": "meal_ln_lentil_tomato_rice",
+        "wave": "WAVE_A",
+        "timing_period": "DAY",
+        "effective_assembly_min": 7,
+        "playability_status": "UNLOCKED"
+      },
+      {
+        "day_index": 1,
+        "slot": "DINNER",
+        "meal_id": "meal_dn_chicken_spicy_tomato",
+        "wave": "WAVE_A",
+        "timing_period": "DAY",
+        "effective_assembly_min": 8,
+        "playability_status": "UNLOCKED"
+      },
+      {
+        "day_index": 1,
+        "slot": "DESSERT",
+        "meal_id": "meal_des_tiramisu_quraish",
+        "wave": "WAVE_A",
+        "timing_period": "EVENING",
+        "effective_assembly_min": 4,
+        "playability_status": "UNLOCKED"
+      },
+      {
+        "day_index": 2,
+        "slot": "BREAKFAST",
+        "meal_id": "meal_bf_eggs_quraish_herbs",
+        "wave": "WAVE_A",
+        "timing_period": "DAY",
+        "effective_assembly_min": 6,
+        "playability_status": "UNLOCKED"
+      },
+      {
+        "day_index": 2,
+        "slot": "LUNCH",
+        "meal_id": "meal_ln_tuna_lentil_herbs",
+        "wave": "WAVE_A",
+        "timing_period": "DAY",
+        "effective_assembly_min": 5,
+        "playability_status": "UNLOCKED"
+      },
+      {
+        "day_index": 2,
+        "slot": "DINNER",
+        "meal_id": "meal_dn_foul_spicy_bowl",
+        "wave": "WAVE_A",
+        "timing_period": "DAY",
+        "effective_assembly_min": 6,
+        "playability_status": "UNLOCKED"
+      },
+      {
+        "day_index": 2,
+        "slot": "DESSERT",
+        "meal_id": "meal_des_cocoa_oat_mousse",
+        "wave": "WAVE_A",
+        "timing_period": "EVENING",
+        "effective_assembly_min": 4,
+        "playability_status": "UNLOCKED"
+      },
+      {
+        "day_index": 3,
+        "slot": "BREAKFAST",
+        "meal_id": "meal_bf_eggs_quraish_herbs",
+        "wave": "WAVE_B",
+        "timing_period": "DAY",
+        "effective_assembly_min": 6,
+        "playability_status": "UNLOCKED"
+      },
+      {
+        "day_index": 3,
+        "slot": "LUNCH",
+        "meal_id": "meal_ln_tuna_quraish_salad",
+        "wave": "WAVE_B",
+        "timing_period": "DAY",
+        "effective_assembly_min": 5,
+        "playability_status": "UNLOCKED"
+      },
+      {
+        "day_index": 3,
+        "slot": "DINNER",
+        "meal_id": "meal_dn_chicken_tahini_plate",
+        "wave": "WAVE_B",
+        "timing_period": "DAY",
+        "effective_assembly_min": 6,
+        "playability_status": "UNLOCKED"
+      },
+      {
+        "day_index": 3,
+        "slot": "DESSERT",
+        "meal_id": "meal_des_tiramisu_quraish",
+        "wave": "WAVE_B",
+        "timing_period": "EVENING",
+        "effective_assembly_min": 4,
+        "playability_status": "UNLOCKED"
+      },
+      {
+        "day_index": 4,
+        "slot": "BREAKFAST",
+        "meal_id": "meal_bf_quraish_foul_plate",
+        "wave": "WAVE_B",
+        "timing_period": "DAY",
+        "effective_assembly_min": 5,
+        "playability_status": "UNLOCKED"
+      },
+      {
+        "day_index": 4,
+        "slot": "LUNCH",
+        "meal_id": "meal_ln_foul_tahini_bowl",
+        "wave": "WAVE_B",
+        "timing_period": "DAY",
+        "effective_assembly_min": 6,
+        "playability_status": "UNLOCKED"
+      },
+      {
+        "day_index": 4,
+        "slot": "DINNER",
+        "meal_id": "meal_dn_eggs_tahini_bowl",
+        "wave": "WAVE_B",
+        "timing_period": "DAY",
+        "effective_assembly_min": 5,
+        "playability_status": "UNLOCKED"
+      },
+      {
+        "day_index": 4,
+        "slot": "DESSERT",
+        "meal_id": "meal_des_cocoa_oat_mousse",
+        "wave": "WAVE_B",
+        "timing_period": "EVENING",
+        "effective_assembly_min": 4,
+        "playability_status": "UNLOCKED"
+      },
+      {
+        "day_index": 5,
+        "slot": "BREAKFAST",
+        "meal_id": "meal_bf_quraish_foul_plate",
+        "wave": "WAVE_B",
+        "timing_period": "DAY",
+        "effective_assembly_min": 5,
+        "playability_status": "UNLOCKED"
+      },
+      {
+        "day_index": 5,
+        "slot": "LUNCH",
+        "meal_id": "meal_ln_lentil_tomato_rice",
+        "wave": "WAVE_B",
+        "timing_period": "DAY",
+        "effective_assembly_min": 7,
+        "playability_status": "UNLOCKED"
+      },
+      {
+        "day_index": 5,
+        "slot": "DINNER",
+        "meal_id": "meal_dn_workaround_skillet_chicken",
+        "wave": "WAVE_B",
+        "timing_period": "DAY",
+        "effective_assembly_min": 7,
+        "playability_status": "WORKAROUND_UNLOCKED"
+      },
+      {
+        "day_index": 5,
+        "slot": "DESSERT",
+        "meal_id": "meal_des_tiramisu_quraish",
+        "wave": "WAVE_B",
+        "timing_period": "EVENING",
+        "effective_assembly_min": 4,
+        "playability_status": "UNLOCKED"
+      },
+      {
+        "day_index": 6,
+        "slot": "BREAKFAST",
+        "meal_id": "meal_bf_eggs_quraish_herbs",
+        "wave": "WAVE_B",
+        "timing_period": "DAY",
+        "effective_assembly_min": 6,
+        "playability_status": "UNLOCKED"
+      },
+      {
+        "day_index": 6,
+        "slot": "LUNCH",
+        "meal_id": "meal_ln_tuna_lentil_herbs",
+        "wave": "WAVE_B",
+        "timing_period": "DAY",
+        "effective_assembly_min": 5,
+        "playability_status": "UNLOCKED"
+      },
+      {
+        "day_index": 6,
+        "slot": "DINNER",
+        "meal_id": "meal_dn_lentil_garlic_bowl",
+        "wave": "WAVE_B",
+        "timing_period": "DAY",
+        "effective_assembly_min": 7,
+        "playability_status": "UNLOCKED"
+      },
+      {
+        "day_index": 6,
+        "slot": "DESSERT",
+        "meal_id": "meal_des_cocoa_oat_mousse",
+        "wave": "WAVE_B",
+        "timing_period": "EVENING",
+        "effective_assembly_min": 4,
+        "playability_status": "UNLOCKED"
+      }
+    ],
+    "waves": [
+      {
+        "wave": "WAVE_A",
+        "prep_day_index": 0,
+        "served_day_indices": [
+          0,
+          1,
+          2
+        ],
+        "batch_component_ids": [
+          "comp_boiled_eggs",
+          "comp_lentil_simmer",
+          "comp_pan_chicken",
+          "comp_sauce_dukkah_lemon",
+          "comp_sauce_spicy_tomato",
+          "comp_spiced_rice",
+          "comp_stewed_foul"
+        ]
+      },
+      {
+        "wave": "WAVE_B",
+        "prep_day_index": 3,
+        "served_day_indices": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "batch_component_ids": [
+          "comp_boiled_eggs",
+          "comp_lentil_simmer",
+          "comp_oven_chicken_workaround",
+          "comp_pan_chicken",
+          "comp_sauce_dukkah_lemon",
+          "comp_sauce_garlic_yogurt",
+          "comp_sauce_spicy_tomato",
+          "comp_sauce_tahini_herb",
+          "comp_spiced_rice",
+          "comp_stewed_foul"
+        ]
+      }
+    ],
+    "wave_timelines": {
+      "WAVE_A": {
+        "wave": "WAVE_A",
+        "total_heat_lanes": 1,
+        "component_ids": [
+          "comp_boiled_eggs",
+          "comp_lentil_simmer",
+          "comp_pan_chicken",
+          "comp_sauce_dukkah_lemon",
+          "comp_sauce_spicy_tomato",
+          "comp_spiced_rice",
+          "comp_stewed_foul"
+        ],
+        "steps": [
+          {
+            "step_id": "wave_a:comp_stewed_foul:active",
+            "component_id": "comp_stewed_foul",
+            "kind": "ACTIVE_HEAT",
+            "start_min": 0,
+            "end_min": 10,
+            "duration_min": 10,
+            "heat_lane_index": 0,
+            "dish_count": 1
+          },
+          {
+            "step_id": "wave_a:comp_sauce_dukkah_lemon:prep",
+            "component_id": "comp_sauce_dukkah_lemon",
+            "kind": "ZERO_HEAT_PREP",
+            "start_min": 10,
+            "end_min": 16,
+            "duration_min": 6,
+            "heat_lane_index": null,
+            "interleaved_inside_component_id": "comp_stewed_foul",
+            "dish_count": 1
+          },
+          {
+            "step_id": "wave_a:comp_stewed_foul:passive",
+            "component_id": "comp_stewed_foul",
+            "kind": "PASSIVE_SIMMER",
+            "start_min": 10,
+            "end_min": 40,
+            "duration_min": 30,
+            "heat_lane_index": 0,
+            "dish_count": 1
+          },
+          {
+            "step_id": "wave_a:comp_pan_chicken:active",
+            "component_id": "comp_pan_chicken",
+            "kind": "ACTIVE_HEAT",
+            "start_min": 40,
+            "end_min": 54,
+            "duration_min": 14,
+            "heat_lane_index": 0,
+            "dish_count": 2
+          },
+          {
+            "step_id": "wave_a:comp_pan_chicken:passive",
+            "component_id": "comp_pan_chicken",
+            "kind": "PASSIVE_SIMMER",
+            "start_min": 54,
+            "end_min": 74,
+            "duration_min": 20,
+            "heat_lane_index": 0,
+            "dish_count": 2
+          },
+          {
+            "step_id": "wave_a:comp_lentil_simmer:active",
+            "component_id": "comp_lentil_simmer",
+            "kind": "ACTIVE_HEAT",
+            "start_min": 74,
+            "end_min": 84,
+            "duration_min": 10,
+            "heat_lane_index": 0,
+            "dish_count": 1
+          },
+          {
+            "step_id": "wave_a:comp_lentil_simmer:passive",
+            "component_id": "comp_lentil_simmer",
+            "kind": "PASSIVE_SIMMER",
+            "start_min": 84,
+            "end_min": 108,
+            "duration_min": 24,
+            "heat_lane_index": 0,
+            "dish_count": 1
+          },
+          {
+            "step_id": "wave_a:comp_spiced_rice:active",
+            "component_id": "comp_spiced_rice",
+            "kind": "ACTIVE_HEAT",
+            "start_min": 108,
+            "end_min": 113,
+            "duration_min": 5,
+            "heat_lane_index": 0,
+            "dish_count": 1
+          },
+          {
+            "step_id": "wave_a:comp_spiced_rice:passive",
+            "component_id": "comp_spiced_rice",
+            "kind": "PASSIVE_SIMMER",
+            "start_min": 113,
+            "end_min": 131,
+            "duration_min": 18,
+            "heat_lane_index": 0,
+            "dish_count": 1
+          },
+          {
+            "step_id": "wave_a:comp_boiled_eggs:active",
+            "component_id": "comp_boiled_eggs",
+            "kind": "ACTIVE_HEAT",
+            "start_min": 131,
+            "end_min": 136,
+            "duration_min": 5,
+            "heat_lane_index": 0,
+            "dish_count": 1
+          },
+          {
+            "step_id": "wave_a:comp_boiled_eggs:passive",
+            "component_id": "comp_boiled_eggs",
+            "kind": "PASSIVE_SIMMER",
+            "start_min": 136,
+            "end_min": 148,
+            "duration_min": 12,
+            "heat_lane_index": 0,
+            "dish_count": 1
+          },
+          {
+            "step_id": "wave_a:comp_sauce_spicy_tomato:active",
+            "component_id": "comp_sauce_spicy_tomato",
+            "kind": "ACTIVE_HEAT",
+            "start_min": 148,
+            "end_min": 153,
+            "duration_min": 5,
+            "heat_lane_index": 0,
+            "dish_count": 1
+          },
+          {
+            "step_id": "wave_a:comp_sauce_spicy_tomato:passive",
+            "component_id": "comp_sauce_spicy_tomato",
+            "kind": "PASSIVE_SIMMER",
+            "start_min": 153,
+            "end_min": 163,
+            "duration_min": 10,
+            "heat_lane_index": 0,
+            "dish_count": 1
+          }
+        ],
+        "total_wall_clock_min": 163,
+        "uninterleaved_serial_min": 169,
+        "interleaved_time_saved_min": 6,
+        "max_concurrent_heat_lanes": 1,
+        "heat_lane_violations": 0
+      },
+      "WAVE_B": {
+        "wave": "WAVE_B",
+        "total_heat_lanes": 1,
+        "component_ids": [
+          "comp_boiled_eggs",
+          "comp_lentil_simmer",
+          "comp_oven_chicken_workaround",
+          "comp_pan_chicken",
+          "comp_sauce_dukkah_lemon",
+          "comp_sauce_garlic_yogurt",
+          "comp_sauce_spicy_tomato",
+          "comp_sauce_tahini_herb",
+          "comp_spiced_rice",
+          "comp_stewed_foul"
+        ],
+        "steps": [
+          {
+            "step_id": "wave_b:comp_stewed_foul:active",
+            "component_id": "comp_stewed_foul",
+            "kind": "ACTIVE_HEAT",
+            "start_min": 0,
+            "end_min": 10,
+            "duration_min": 10,
+            "heat_lane_index": 0,
+            "dish_count": 1
+          },
+          {
+            "step_id": "wave_b:comp_sauce_dukkah_lemon:prep",
+            "component_id": "comp_sauce_dukkah_lemon",
+            "kind": "ZERO_HEAT_PREP",
+            "start_min": 10,
+            "end_min": 16,
+            "duration_min": 6,
+            "heat_lane_index": null,
+            "interleaved_inside_component_id": "comp_stewed_foul",
+            "dish_count": 1
+          },
+          {
+            "step_id": "wave_b:comp_stewed_foul:passive",
+            "component_id": "comp_stewed_foul",
+            "kind": "PASSIVE_SIMMER",
+            "start_min": 10,
+            "end_min": 40,
+            "duration_min": 30,
+            "heat_lane_index": 0,
+            "dish_count": 1
+          },
+          {
+            "step_id": "wave_b:comp_sauce_garlic_yogurt:prep",
+            "component_id": "comp_sauce_garlic_yogurt",
+            "kind": "ZERO_HEAT_PREP",
+            "start_min": 16,
+            "end_min": 21,
+            "duration_min": 5,
+            "heat_lane_index": null,
+            "interleaved_inside_component_id": "comp_stewed_foul",
+            "dish_count": 1
+          },
+          {
+            "step_id": "wave_b:comp_sauce_tahini_herb:prep",
+            "component_id": "comp_sauce_tahini_herb",
+            "kind": "ZERO_HEAT_PREP",
+            "start_min": 21,
+            "end_min": 25,
+            "duration_min": 4,
+            "heat_lane_index": null,
+            "interleaved_inside_component_id": "comp_stewed_foul",
+            "dish_count": 1
+          },
+          {
+            "step_id": "wave_b:comp_oven_chicken_workaround:active",
+            "component_id": "comp_oven_chicken_workaround",
+            "kind": "ACTIVE_HEAT",
+            "start_min": 40,
+            "end_min": 57,
+            "duration_min": 17,
+            "heat_lane_index": 0,
+            "dish_count": 2
+          },
+          {
+            "step_id": "wave_b:comp_oven_chicken_workaround:passive",
+            "component_id": "comp_oven_chicken_workaround",
+            "kind": "PASSIVE_SIMMER",
+            "start_min": 57,
+            "end_min": 79,
+            "duration_min": 22,
+            "heat_lane_index": 0,
+            "dish_count": 2
+          },
+          {
+            "step_id": "wave_b:comp_pan_chicken:active",
+            "component_id": "comp_pan_chicken",
+            "kind": "ACTIVE_HEAT",
+            "start_min": 79,
+            "end_min": 93,
+            "duration_min": 14,
+            "heat_lane_index": 0,
+            "dish_count": 2
+          },
+          {
+            "step_id": "wave_b:comp_pan_chicken:passive",
+            "component_id": "comp_pan_chicken",
+            "kind": "PASSIVE_SIMMER",
+            "start_min": 93,
+            "end_min": 113,
+            "duration_min": 20,
+            "heat_lane_index": 0,
+            "dish_count": 2
+          },
+          {
+            "step_id": "wave_b:comp_lentil_simmer:active",
+            "component_id": "comp_lentil_simmer",
+            "kind": "ACTIVE_HEAT",
+            "start_min": 113,
+            "end_min": 123,
+            "duration_min": 10,
+            "heat_lane_index": 0,
+            "dish_count": 1
+          },
+          {
+            "step_id": "wave_b:comp_lentil_simmer:passive",
+            "component_id": "comp_lentil_simmer",
+            "kind": "PASSIVE_SIMMER",
+            "start_min": 123,
+            "end_min": 147,
+            "duration_min": 24,
+            "heat_lane_index": 0,
+            "dish_count": 1
+          },
+          {
+            "step_id": "wave_b:comp_spiced_rice:active",
+            "component_id": "comp_spiced_rice",
+            "kind": "ACTIVE_HEAT",
+            "start_min": 147,
+            "end_min": 152,
+            "duration_min": 5,
+            "heat_lane_index": 0,
+            "dish_count": 1
+          },
+          {
+            "step_id": "wave_b:comp_spiced_rice:passive",
+            "component_id": "comp_spiced_rice",
+            "kind": "PASSIVE_SIMMER",
+            "start_min": 152,
+            "end_min": 170,
+            "duration_min": 18,
+            "heat_lane_index": 0,
+            "dish_count": 1
+          },
+          {
+            "step_id": "wave_b:comp_boiled_eggs:active",
+            "component_id": "comp_boiled_eggs",
+            "kind": "ACTIVE_HEAT",
+            "start_min": 170,
+            "end_min": 175,
+            "duration_min": 5,
+            "heat_lane_index": 0,
+            "dish_count": 1
+          },
+          {
+            "step_id": "wave_b:comp_boiled_eggs:passive",
+            "component_id": "comp_boiled_eggs",
+            "kind": "PASSIVE_SIMMER",
+            "start_min": 175,
+            "end_min": 187,
+            "duration_min": 12,
+            "heat_lane_index": 0,
+            "dish_count": 1
+          },
+          {
+            "step_id": "wave_b:comp_sauce_spicy_tomato:active",
+            "component_id": "comp_sauce_spicy_tomato",
+            "kind": "ACTIVE_HEAT",
+            "start_min": 187,
+            "end_min": 192,
+            "duration_min": 5,
+            "heat_lane_index": 0,
+            "dish_count": 1
+          },
+          {
+            "step_id": "wave_b:comp_sauce_spicy_tomato:passive",
+            "component_id": "comp_sauce_spicy_tomato",
+            "kind": "PASSIVE_SIMMER",
+            "start_min": 192,
+            "end_min": 202,
+            "duration_min": 10,
+            "heat_lane_index": 0,
+            "dish_count": 1
+          }
+        ],
+        "total_wall_clock_min": 202,
+        "uninterleaved_serial_min": 217,
+        "interleaved_time_saved_min": 15,
+        "max_concurrent_heat_lanes": 1,
+        "heat_lane_violations": 0
+      }
+    },
+    "boredom_summary": {
+      "max_dinner_raw_penalty": 0.08327014733463207,
+      "max_dinner_total_penalty": -0.06672985266536792,
+      "max_total_penalty": 1.1665267270899058,
+      "blocked_count": 0,
+      "all_dinners_under_half": true
+    },
+    "economics_summary": {
+      "currency": "EGP",
+      "daily_summaries": [
+        {
+          "day_index": 0,
+          "protein_g": 161.875,
+          "fat_g": 39.585,
+          "kcal": 1413.65,
+          "protein_deficit_g": 0.0,
+          "fat_excess_g": 0.0
+        },
+        {
+          "day_index": 1,
+          "protein_g": 150.42000000000002,
+          "fat_g": 35.805,
+          "kcal": 1853.27,
+          "protein_deficit_g": 0.0,
+          "fat_excess_g": 0.0
+        },
+        {
+          "day_index": 2,
+          "protein_g": 155.505,
+          "fat_g": 33.355000000000004,
+          "kcal": 1610.67,
+          "protein_deficit_g": 0.0,
+          "fat_excess_g": 0.0
+        },
+        {
+          "day_index": 3,
+          "protein_g": 164.36,
+          "fat_g": 43.17,
+          "kcal": 1219.63,
+          "protein_deficit_g": 0.0,
+          "fat_excess_g": 0.0
+        },
+        {
+          "day_index": 4,
+          "protein_g": 151.41500000000002,
+          "fat_g": 41.144999999999996,
+          "kcal": 2146.77,
+          "protein_deficit_g": 0.0,
+          "fat_excess_g": 0.0
+        },
+        {
+          "day_index": 5,
+          "protein_g": 166.33999999999997,
+          "fat_g": 26.335,
+          "kcal": 2071.0400000000004,
+          "protein_deficit_g": 0.0,
+          "fat_excess_g": 0.0
+        },
+        {
+          "day_index": 6,
+          "protein_g": 159.435,
+          "fat_g": 26.924999999999997,
+          "kcal": 1850.14,
+          "protein_deficit_g": 0.0,
+          "fat_excess_g": 0.0
+        }
+      ],
+      "total_protein_g": 1109.35,
+      "total_fat_g": 246.32,
+      "total_kcal": 12165.17,
+      "days_meeting_protein_floor": 7,
+      "days_within_fat_cap": 7,
+      "total_consumed_cost": 724.1479999999999,
+      "grocery_purchase_cost": 989.01,
+      "weekly_budget_cap": 1000.0,
+      "within_budget": true,
+      "package_waste_raw_g": 1760.0,
+      "package_waste_adjusted_g": 800.0,
+      "total_raw_grams": 8334.0,
+      "all_perishables_overlap_ok": true,
+      "flagged_single_use_perishable_ids": []
+    },
+    "score_breakdown": {
+      "cost_ratio": 0.98901,
+      "waste_ratio": 0.09599232061435085,
+      "boredom_score": 0.299956370437156,
+      "macro_deviation_ratio": 0.0,
+      "composite_score": 0.4301428542410189,
+      "hard_violations": 0
+    }
+  },
+  "weekly_plan_seed_9001_case": {
+    "seed": 9001,
+    "entries": [
+      {
+        "day_index": 0,
+        "slot": "BREAKFAST",
+        "meal_id": "meal_bf_eggs_quraish_herbs"
+      },
+      {
+        "day_index": 0,
+        "slot": "LUNCH",
+        "meal_id": "meal_ln_egg_foul_skillet"
+      },
+      {
+        "day_index": 0,
+        "slot": "DINNER",
+        "meal_id": "meal_dn_nochop_tuna_quraish"
+      },
+      {
+        "day_index": 0,
+        "slot": "DESSERT",
+        "meal_id": "meal_des_cocoa_oat_mousse"
+      },
+      {
+        "day_index": 1,
+        "slot": "BREAKFAST",
+        "meal_id": "meal_bf_eggs_quraish_herbs"
+      },
+      {
+        "day_index": 1,
+        "slot": "LUNCH",
+        "meal_id": "meal_ln_lentil_tomato_rice"
+      },
+      {
+        "day_index": 1,
+        "slot": "DINNER",
+        "meal_id": "meal_dn_chicken_spicy_tomato"
+      },
+      {
+        "day_index": 1,
+        "slot": "DESSERT",
+        "meal_id": "meal_des_tiramisu_quraish"
+      },
+      {
+        "day_index": 2,
+        "slot": "BREAKFAST",
+        "meal_id": "meal_bf_eggs_quraish_herbs"
+      },
+      {
+        "day_index": 2,
+        "slot": "LUNCH",
+        "meal_id": "meal_ln_tuna_lentil_herbs"
+      },
+      {
+        "day_index": 2,
+        "slot": "DINNER",
+        "meal_id": "meal_dn_foul_spicy_bowl"
+      },
+      {
+        "day_index": 2,
+        "slot": "DESSERT",
+        "meal_id": "meal_des_cocoa_oat_mousse"
+      },
+      {
+        "day_index": 3,
+        "slot": "BREAKFAST",
+        "meal_id": "meal_bf_eggs_quraish_herbs"
+      },
+      {
+        "day_index": 3,
+        "slot": "LUNCH",
+        "meal_id": "meal_ln_tuna_quraish_salad"
+      },
+      {
+        "day_index": 3,
+        "slot": "DINNER",
+        "meal_id": "meal_dn_chicken_tahini_plate"
+      },
+      {
+        "day_index": 3,
+        "slot": "DESSERT",
+        "meal_id": "meal_des_tiramisu_quraish"
+      },
+      {
+        "day_index": 4,
+        "slot": "BREAKFAST",
+        "meal_id": "meal_bf_quraish_foul_plate"
+      },
+      {
+        "day_index": 4,
+        "slot": "LUNCH",
+        "meal_id": "meal_ln_foul_tahini_bowl"
+      },
+      {
+        "day_index": 4,
+        "slot": "DINNER",
+        "meal_id": "meal_dn_eggs_tahini_bowl"
+      },
+      {
+        "day_index": 4,
+        "slot": "DESSERT",
+        "meal_id": "meal_des_cocoa_oat_mousse"
+      },
+      {
+        "day_index": 5,
+        "slot": "BREAKFAST",
+        "meal_id": "meal_bf_quraish_foul_plate"
+      },
+      {
+        "day_index": 5,
+        "slot": "LUNCH",
+        "meal_id": "meal_ln_lentil_tomato_rice"
+      },
+      {
+        "day_index": 5,
+        "slot": "DINNER",
+        "meal_id": "meal_dn_workaround_skillet_chicken"
+      },
+      {
+        "day_index": 5,
+        "slot": "DESSERT",
+        "meal_id": "meal_des_tiramisu_quraish"
+      },
+      {
+        "day_index": 6,
+        "slot": "BREAKFAST",
+        "meal_id": "meal_bf_eggs_quraish_herbs"
+      },
+      {
+        "day_index": 6,
+        "slot": "LUNCH",
+        "meal_id": "meal_ln_tuna_lentil_herbs"
+      },
+      {
+        "day_index": 6,
+        "slot": "DINNER",
+        "meal_id": "meal_dn_lentil_garlic_bowl"
+      },
+      {
+        "day_index": 6,
+        "slot": "DESSERT",
+        "meal_id": "meal_des_cocoa_oat_mousse"
+      }
+    ],
+    "score_breakdown": {
+      "cost_ratio": 0.98901,
+      "waste_ratio": 0.09599232061435085,
+      "boredom_score": 0.299956370437156,
+      "macro_deviation_ratio": 0.0,
+      "composite_score": 0.4301428542410189,
+      "hard_violations": 0
+    }
+  },
+  "weekly_plan_morning_dessert_case": {
+    "seed": 1337,
+    "dessert_timing": "MORNING",
+    "dessert_timing_periods": [
+      "MORNING",
+      "MORNING",
+      "MORNING",
+      "MORNING",
+      "MORNING",
+      "MORNING",
+      "MORNING"
+    ]
+  },
+  "weekly_plan_21_case": {
+    "seed": 1337,
+    "slots": [
+      "LUNCH",
+      "DINNER",
+      "DESSERT"
+    ],
+    "entries": [
+      {
+        "day_index": 0,
+        "slot": "LUNCH",
+        "meal_id": "meal_ln_lentil_tomato_rice"
+      },
+      {
+        "day_index": 0,
+        "slot": "DINNER",
+        "meal_id": "meal_dn_nochop_tuna_quraish"
+      },
+      {
+        "day_index": 0,
+        "slot": "DESSERT",
+        "meal_id": "meal_des_cocoa_oat_mousse"
+      },
+      {
+        "day_index": 1,
+        "slot": "LUNCH",
+        "meal_id": "meal_ln_foul_tahini_bowl"
+      },
+      {
+        "day_index": 1,
+        "slot": "DINNER",
+        "meal_id": "meal_dn_workaround_skillet_chicken"
+      },
+      {
+        "day_index": 1,
+        "slot": "DESSERT",
+        "meal_id": "meal_des_tiramisu_quraish"
+      },
+      {
+        "day_index": 2,
+        "slot": "LUNCH",
+        "meal_id": "meal_ln_tuna_quraish_salad"
+      },
+      {
+        "day_index": 2,
+        "slot": "DINNER",
+        "meal_id": "meal_dn_foul_spicy_bowl"
+      },
+      {
+        "day_index": 2,
+        "slot": "DESSERT",
+        "meal_id": "meal_des_cocoa_oat_mousse"
+      },
+      {
+        "day_index": 3,
+        "slot": "LUNCH",
+        "meal_id": "meal_ln_egg_foul_skillet"
+      },
+      {
+        "day_index": 3,
+        "slot": "DINNER",
+        "meal_id": "meal_dn_chicken_dukkah_bowl"
+      },
+      {
+        "day_index": 3,
+        "slot": "DESSERT",
+        "meal_id": "meal_des_tiramisu_quraish"
+      },
+      {
+        "day_index": 4,
+        "slot": "LUNCH",
+        "meal_id": "meal_ln_tuna_lentil_herbs"
+      },
+      {
+        "day_index": 4,
+        "slot": "DINNER",
+        "meal_id": "meal_dn_lentil_garlic_bowl"
+      },
+      {
+        "day_index": 4,
+        "slot": "DESSERT",
+        "meal_id": "meal_des_cocoa_oat_mousse"
+      },
+      {
+        "day_index": 5,
+        "slot": "LUNCH",
+        "meal_id": "meal_ln_foul_tahini_bowl"
+      },
+      {
+        "day_index": 5,
+        "slot": "DINNER",
+        "meal_id": "meal_dn_chicken_spicy_tomato"
+      },
+      {
+        "day_index": 5,
+        "slot": "DESSERT",
+        "meal_id": "meal_des_tiramisu_quraish"
+      },
+      {
+        "day_index": 6,
+        "slot": "LUNCH",
+        "meal_id": "meal_ln_lentil_tomato_rice"
+      },
+      {
+        "day_index": 6,
+        "slot": "DINNER",
+        "meal_id": "meal_dn_eggs_tahini_bowl"
+      },
+      {
+        "day_index": 6,
+        "slot": "DESSERT",
+        "meal_id": "meal_des_cocoa_oat_mousse"
+      }
+    ],
+    "score_breakdown": {
+      "cost_ratio": 0.91326,
+      "waste_ratio": 0.23829087921117503,
+      "boredom_score": 0.2185405231405555,
+      "macro_deviation_ratio": 0.003965986394557832,
+      "composite_score": 0.4237150217098164,
+      "hard_violations": 0
+    },
+    "economics_summary": {
+      "currency": "EGP",
+      "daily_summaries": [
+        {
+          "day_index": 0,
+          "protein_g": 111.995,
+          "fat_g": 11.135,
+          "kcal": 1205.8700000000001,
+          "protein_deficit_g": 0.0,
+          "fat_excess_g": 0.0
+        },
+        {
+          "day_index": 1,
+          "protein_g": 123.13000000000001,
+          "fat_g": 26.835,
+          "kcal": 1604.0200000000002,
+          "protein_deficit_g": 0.0,
+          "fat_excess_g": 0.0
+        },
+        {
+          "day_index": 2,
+          "protein_g": 123.415,
+          "fat_g": 22.650000000000002,
+          "kcal": 1095.93,
+          "protein_deficit_g": 0.0,
+          "fat_excess_g": 0.0
+        },
+        {
+          "day_index": 3,
+          "protein_g": 132.12,
+          "fat_g": 35.165000000000006,
+          "kcal": 1446.31,
+          "protein_deficit_g": 0.0,
+          "fat_excess_g": 0.0
+        },
+        {
+          "day_index": 4,
+          "protein_g": 125.36500000000001,
+          "fat_g": 12.395000000000001,
+          "kcal": 1542.32,
+          "protein_deficit_g": 0.0,
+          "fat_excess_g": 0.0
+        },
+        {
+          "day_index": 5,
+          "protein_g": 119.41000000000001,
+          "fat_g": 29.005000000000003,
+          "kcal": 1598.89,
+          "protein_deficit_g": 0.0,
+          "fat_excess_g": 0.0
+        },
+        {
+          "day_index": 6,
+          "protein_g": 102.085,
+          "fat_g": 26.185,
+          "kcal": 1572.8700000000001,
+          "protein_deficit_g": 2.9150000000000063,
+          "fat_excess_g": 0.0
+        }
+      ],
+      "total_protein_g": 837.5200000000001,
+      "total_fat_g": 163.37,
+      "total_kcal": 10066.210000000001,
+      "days_meeting_protein_floor": 6,
+      "days_within_fat_cap": 7,
+      "total_consumed_cost": 560.9580000000001,
+      "grocery_purchase_cost": 913.26,
+      "weekly_budget_cap": 1000.0,
+      "within_budget": true,
+      "package_waste_raw_g": 2360.0,
+      "package_waste_adjusted_g": 1450.0,
+      "total_raw_grams": 6085.0,
+      "all_perishables_overlap_ok": true,
+      "flagged_single_use_perishable_ids": []
+    }
+  },
+  "single_burner_timeline_cases": {
+    "wave_a_with_workaround": {
+      "wave": "WAVE_A",
+      "total_heat_lanes": 1,
+      "component_ids": [
+        "comp_oven_chicken_workaround",
+        "comp_sauce_dukkah_lemon",
+        "comp_sauce_garlic_yogurt",
+        "comp_spiced_rice"
+      ],
+      "steps": [
+        {
+          "step_id": "wave_a:comp_oven_chicken_workaround:active",
+          "component_id": "comp_oven_chicken_workaround",
+          "kind": "ACTIVE_HEAT",
+          "start_min": 0,
+          "end_min": 17,
+          "duration_min": 17,
+          "heat_lane_index": 0,
+          "dish_count": 2
+        },
+        {
+          "step_id": "wave_a:comp_sauce_dukkah_lemon:prep",
+          "component_id": "comp_sauce_dukkah_lemon",
+          "kind": "ZERO_HEAT_PREP",
+          "start_min": 17,
+          "end_min": 23,
+          "duration_min": 6,
+          "heat_lane_index": null,
+          "interleaved_inside_component_id": "comp_oven_chicken_workaround",
+          "dish_count": 1
+        },
+        {
+          "step_id": "wave_a:comp_oven_chicken_workaround:passive",
+          "component_id": "comp_oven_chicken_workaround",
+          "kind": "PASSIVE_SIMMER",
+          "start_min": 17,
+          "end_min": 39,
+          "duration_min": 22,
+          "heat_lane_index": 0,
+          "dish_count": 2
+        },
+        {
+          "step_id": "wave_a:comp_sauce_garlic_yogurt:prep",
+          "component_id": "comp_sauce_garlic_yogurt",
+          "kind": "ZERO_HEAT_PREP",
+          "start_min": 23,
+          "end_min": 28,
+          "duration_min": 5,
+          "heat_lane_index": null,
+          "interleaved_inside_component_id": "comp_oven_chicken_workaround",
+          "dish_count": 1
+        },
+        {
+          "step_id": "wave_a:comp_spiced_rice:active",
+          "component_id": "comp_spiced_rice",
+          "kind": "ACTIVE_HEAT",
+          "start_min": 39,
+          "end_min": 44,
+          "duration_min": 5,
+          "heat_lane_index": 0,
+          "dish_count": 1
+        },
+        {
+          "step_id": "wave_a:comp_spiced_rice:passive",
+          "component_id": "comp_spiced_rice",
+          "kind": "PASSIVE_SIMMER",
+          "start_min": 44,
+          "end_min": 62,
+          "duration_min": 18,
+          "heat_lane_index": 0,
+          "dish_count": 1
+        }
+      ],
+      "total_wall_clock_min": 62,
+      "uninterleaved_serial_min": 73,
+      "interleaved_time_saved_min": 11,
+      "max_concurrent_heat_lanes": 1,
+      "heat_lane_violations": 0
+    },
+    "wave_b_multi_sauce": {
+      "wave": "WAVE_B",
+      "total_heat_lanes": 1,
+      "component_ids": [
+        "comp_lentil_simmer",
+        "comp_sauce_dukkah_lemon",
+        "comp_sauce_spicy_tomato",
+        "comp_sauce_tahini_herb",
+        "comp_stewed_foul"
+      ],
+      "steps": [
+        {
+          "step_id": "wave_b:comp_stewed_foul:active",
+          "component_id": "comp_stewed_foul",
+          "kind": "ACTIVE_HEAT",
+          "start_min": 0,
+          "end_min": 10,
+          "duration_min": 10,
+          "heat_lane_index": 0,
+          "dish_count": 1
+        },
+        {
+          "step_id": "wave_b:comp_sauce_dukkah_lemon:prep",
+          "component_id": "comp_sauce_dukkah_lemon",
+          "kind": "ZERO_HEAT_PREP",
+          "start_min": 10,
+          "end_min": 16,
+          "duration_min": 6,
+          "heat_lane_index": null,
+          "interleaved_inside_component_id": "comp_stewed_foul",
+          "dish_count": 1
+        },
+        {
+          "step_id": "wave_b:comp_stewed_foul:passive",
+          "component_id": "comp_stewed_foul",
+          "kind": "PASSIVE_SIMMER",
+          "start_min": 10,
+          "end_min": 40,
+          "duration_min": 30,
+          "heat_lane_index": 0,
+          "dish_count": 1
+        },
+        {
+          "step_id": "wave_b:comp_sauce_tahini_herb:prep",
+          "component_id": "comp_sauce_tahini_herb",
+          "kind": "ZERO_HEAT_PREP",
+          "start_min": 16,
+          "end_min": 20,
+          "duration_min": 4,
+          "heat_lane_index": null,
+          "interleaved_inside_component_id": "comp_stewed_foul",
+          "dish_count": 1
+        },
+        {
+          "step_id": "wave_b:comp_lentil_simmer:active",
+          "component_id": "comp_lentil_simmer",
+          "kind": "ACTIVE_HEAT",
+          "start_min": 40,
+          "end_min": 50,
+          "duration_min": 10,
+          "heat_lane_index": 0,
+          "dish_count": 1
+        },
+        {
+          "step_id": "wave_b:comp_lentil_simmer:passive",
+          "component_id": "comp_lentil_simmer",
+          "kind": "PASSIVE_SIMMER",
+          "start_min": 50,
+          "end_min": 74,
+          "duration_min": 24,
+          "heat_lane_index": 0,
+          "dish_count": 1
+        },
+        {
+          "step_id": "wave_b:comp_sauce_spicy_tomato:active",
+          "component_id": "comp_sauce_spicy_tomato",
+          "kind": "ACTIVE_HEAT",
+          "start_min": 74,
+          "end_min": 79,
+          "duration_min": 5,
+          "heat_lane_index": 0,
+          "dish_count": 1
+        },
+        {
+          "step_id": "wave_b:comp_sauce_spicy_tomato:passive",
+          "component_id": "comp_sauce_spicy_tomato",
+          "kind": "PASSIVE_SIMMER",
+          "start_min": 79,
+          "end_min": 89,
+          "duration_min": 10,
+          "heat_lane_index": 0,
+          "dish_count": 1
+        }
+      ],
+      "total_wall_clock_min": 89,
+      "uninterleaved_serial_min": 99,
+      "interleaved_time_saved_min": 10,
+      "max_concurrent_heat_lanes": 1,
+      "heat_lane_violations": 0
+    },
+    "dual_lane_upgrade": {
+      "wave": "WAVE_A",
+      "total_heat_lanes": 2,
+      "component_ids": [
+        "comp_oven_chicken_workaround",
+        "comp_sauce_dukkah_lemon",
+        "comp_sauce_garlic_yogurt",
+        "comp_spiced_rice"
+      ],
+      "steps": [
+        {
+          "step_id": "wave_a:comp_spiced_rice:active",
+          "component_id": "comp_spiced_rice",
+          "kind": "ACTIVE_HEAT",
+          "start_min": 0,
+          "end_min": 5,
+          "duration_min": 5,
+          "heat_lane_index": 1,
+          "dish_count": 1
+        },
+        {
+          "step_id": "wave_a:comp_oven_chicken_workaround:active",
+          "component_id": "comp_oven_chicken_workaround",
+          "kind": "ACTIVE_HEAT",
+          "start_min": 0,
+          "end_min": 17,
+          "duration_min": 17,
+          "heat_lane_index": 0,
+          "dish_count": 2
+        },
+        {
+          "step_id": "wave_a:comp_sauce_dukkah_lemon:prep",
+          "component_id": "comp_sauce_dukkah_lemon",
+          "kind": "ZERO_HEAT_PREP",
+          "start_min": 5,
+          "end_min": 11,
+          "duration_min": 6,
+          "heat_lane_index": null,
+          "interleaved_inside_component_id": "comp_spiced_rice",
+          "dish_count": 1
+        },
+        {
+          "step_id": "wave_a:comp_spiced_rice:passive",
+          "component_id": "comp_spiced_rice",
+          "kind": "PASSIVE_SIMMER",
+          "start_min": 5,
+          "end_min": 23,
+          "duration_min": 18,
+          "heat_lane_index": 1,
+          "dish_count": 1
+        },
+        {
+          "step_id": "wave_a:comp_sauce_garlic_yogurt:prep",
+          "component_id": "comp_sauce_garlic_yogurt",
+          "kind": "ZERO_HEAT_PREP",
+          "start_min": 11,
+          "end_min": 16,
+          "duration_min": 5,
+          "heat_lane_index": null,
+          "interleaved_inside_component_id": "comp_spiced_rice",
+          "dish_count": 1
+        },
+        {
+          "step_id": "wave_a:comp_oven_chicken_workaround:passive",
+          "component_id": "comp_oven_chicken_workaround",
+          "kind": "PASSIVE_SIMMER",
+          "start_min": 17,
+          "end_min": 39,
+          "duration_min": 22,
+          "heat_lane_index": 0,
+          "dish_count": 2
+        }
+      ],
+      "total_wall_clock_min": 39,
+      "uninterleaved_serial_min": 73,
+      "interleaved_time_saved_min": 34,
+      "max_concurrent_heat_lanes": 2,
+      "heat_lane_violations": 0
+    }
+  },
+  "swapper_case": {
+    "target_day_index": 5,
+    "target_slot": "DINNER",
+    "ranked_candidates": [
+      {
+        "meal_id": "meal_dn_flex_takeout_grill",
+        "marginal_grocery_delta": 0.0,
+        "consumed_cost_delta": -17.829999999999927,
+        "waste_delta_g": 90.0,
+        "boredom_delta": 0.01362054145131962,
+        "swapped_grocery_purchase_cost": 989.01,
+        "all_perishables_overlap_ok": true,
+        "score_after_swap": {
+          "cost_ratio": 0.98901,
+          "waste_ratio": 0.10987654320987654,
+          "boredom_score": 0.299956370437156,
+          "macro_deviation_ratio": 0.0,
+          "composite_score": 0.4336139098899003,
+          "hard_violations": 0
+        }
+      },
+      {
+        "meal_id": "meal_dn_chicken_dukkah_bowl",
+        "marginal_grocery_delta": 4.0,
+        "consumed_cost_delta": -6.819999999999936,
+        "waste_delta_g": 90.0,
+        "boredom_delta": 0.01362054145131962,
+        "swapped_grocery_purchase_cost": 993.01,
+        "all_perishables_overlap_ok": true,
+        "score_after_swap": {
+          "cost_ratio": 0.99301,
+          "waste_ratio": 0.1071385578427832,
+          "boredom_score": 0.299956370437156,
+          "macro_deviation_ratio": 0.0,
+          "composite_score": 0.434329413548127,
+          "hard_violations": 0
+        }
+      },
+      {
+        "meal_id": "meal_dn_delicate_chicken_nonfreezer",
+        "marginal_grocery_delta": 4.0,
+        "consumed_cost_delta": -12.614999999999782,
+        "waste_delta_g": 90.0,
+        "boredom_delta": 0.017372797546978944,
+        "swapped_grocery_purchase_cost": 993.01,
+        "all_perishables_overlap_ok": true,
+        "score_after_swap": {
+          "cost_ratio": 0.99301,
+          "waste_ratio": 0.1084307992202729,
+          "boredom_score": 0.299956370437156,
+          "macro_deviation_ratio": 0.0,
+          "composite_score": 0.4346524738924994,
+          "hard_violations": 0
+        }
+      },
+      {
+        "meal_id": "meal_dn_double_baneh_heavy",
+        "marginal_grocery_delta": 111.5,
+        "consumed_cost_delta": 19.75999999999999,
+        "waste_delta_g": 350.0,
+        "boredom_delta": 0.01362054145131962,
+        "swapped_grocery_purchase_cost": 1100.51,
+        "all_perishables_overlap_ok": true,
+        "score_after_swap": {
+          "cost_ratio": 1.30153,
+          "waste_ratio": 0.13777405055708639,
+          "boredom_score": 0.299956370437156,
+          "macro_deviation_ratio": 0.0,
+          "composite_score": 0.5499702867267028,
+          "hard_violations": 0
+        }
+      }
+    ]
+  },
+  "low_battery_cases": {
+    "wave_a_day1_safe_shift": {
+      "target_day_index": 1,
+      "target_slot": "DINNER",
+      "original_meal_id": "meal_dn_chicken_dukkah_bowl",
+      "replacement_meal_id": "meal_dn_nochop_tuna_quraish",
+      "used_flex_fallback": false,
+      "updated_entries": [
+        {
+          "day_index": 0,
+          "meal_id": "meal_bf_eggs_quraish_herbs"
+        },
+        {
+          "day_index": 0,
+          "meal_id": "meal_ln_egg_foul_skillet"
+        },
+        {
+          "day_index": 0,
+          "meal_id": "meal_dn_nochop_tuna_quraish"
+        },
+        {
+          "day_index": 0,
+          "meal_id": "meal_des_cocoa_oat_mousse"
+        },
+        {
+          "day_index": 1,
+          "meal_id": "meal_bf_eggs_quraish_herbs"
+        },
+        {
+          "day_index": 1,
+          "meal_id": "meal_ln_lentil_tomato_rice"
+        },
+        {
+          "day_index": 1,
+          "meal_id": "meal_dn_nochop_tuna_quraish"
+        },
+        {
+          "day_index": 1,
+          "meal_id": "meal_des_tiramisu_quraish"
+        },
+        {
+          "day_index": 2,
+          "meal_id": "meal_bf_eggs_quraish_herbs"
+        },
+        {
+          "day_index": 2,
+          "meal_id": "meal_ln_tuna_lentil_herbs"
+        },
+        {
+          "day_index": 2,
+          "meal_id": "meal_dn_foul_spicy_bowl"
+        },
+        {
+          "day_index": 2,
+          "meal_id": "meal_des_cocoa_oat_mousse"
+        },
+        {
+          "day_index": 3,
+          "meal_id": "meal_bf_eggs_quraish_herbs"
+        },
+        {
+          "day_index": 3,
+          "meal_id": "meal_ln_tuna_quraish_salad"
+        },
+        {
+          "day_index": 3,
+          "meal_id": "meal_dn_chicken_tahini_plate"
+        },
+        {
+          "day_index": 3,
+          "meal_id": "meal_des_tiramisu_quraish"
+        },
+        {
+          "day_index": 4,
+          "meal_id": "meal_bf_quraish_foul_plate"
+        },
+        {
+          "day_index": 4,
+          "meal_id": "meal_ln_foul_tahini_bowl"
+        },
+        {
+          "day_index": 4,
+          "meal_id": "meal_dn_eggs_tahini_bowl"
+        },
+        {
+          "day_index": 4,
+          "meal_id": "meal_des_cocoa_oat_mousse"
+        },
+        {
+          "day_index": 5,
+          "meal_id": "meal_bf_quraish_foul_plate"
+        },
+        {
+          "day_index": 5,
+          "meal_id": "meal_ln_lentil_tomato_rice"
+        },
+        {
+          "day_index": 5,
+          "meal_id": "meal_dn_workaround_skillet_chicken"
+        },
+        {
+          "day_index": 5,
+          "meal_id": "meal_des_tiramisu_quraish"
+        },
+        {
+          "day_index": 6,
+          "meal_id": "meal_bf_eggs_quraish_herbs"
+        },
+        {
+          "day_index": 6,
+          "meal_id": "meal_ln_tuna_lentil_herbs"
+        },
+        {
+          "day_index": 6,
+          "meal_id": "meal_dn_lentil_garlic_bowl"
+        },
+        {
+          "day_index": 6,
+          "meal_id": "meal_des_cocoa_oat_mousse"
+        }
+      ],
+      "marginal_grocery_delta": 21.0,
+      "shifted_components": [
+        {
+          "component_id": "comp_pan_chicken",
+          "original_day_index": 1,
+          "shifted_day_index": 2,
+          "prep_day_index": 0,
+          "fridge_life_days": 3,
+          "shifted_age_days": 2,
+          "expires_on_shift": false,
+          "crosses_week_boundary": false,
+          "freezer_safe": true,
+          "action": "SHIFT_SAFE_24H",
+          "prompt_message": "Safe to shift 'comp_pan_chicken' +24h to Day 3 (2/3d fridge age).",
+          "prompt_message_ar": "آمن لتأجيل 'comp_pan_chicken' ٢٤ ساعة إلى اليوم 3 (2/3 أيام في الثلاجة)."
+        },
+        {
+          "component_id": "comp_sauce_dukkah_lemon",
+          "original_day_index": 1,
+          "shifted_day_index": 2,
+          "prep_day_index": 0,
+          "fridge_life_days": 5,
+          "shifted_age_days": 2,
+          "expires_on_shift": false,
+          "crosses_week_boundary": false,
+          "freezer_safe": true,
+          "action": "SHIFT_SAFE_24H",
+          "prompt_message": "Safe to shift 'comp_sauce_dukkah_lemon' +24h to Day 3 (2/5d fridge age).",
+          "prompt_message_ar": "آمن لتأجيل 'comp_sauce_dukkah_lemon' ٢٤ ساعة إلى اليوم 3 (2/5 أيام في الثلاجة)."
+        },
+        {
+          "component_id": "comp_spiced_rice",
+          "original_day_index": 1,
+          "shifted_day_index": 2,
+          "prep_day_index": 0,
+          "fridge_life_days": 4,
+          "shifted_age_days": 2,
+          "expires_on_shift": false,
+          "crosses_week_boundary": false,
+          "freezer_safe": true,
+          "action": "SHIFT_SAFE_24H",
+          "prompt_message": "Safe to shift 'comp_spiced_rice' +24h to Day 3 (2/4d fridge age).",
+          "prompt_message_ar": "آمن لتأجيل 'comp_spiced_rice' ٢٤ ساعة إلى اليوم 3 (2/4 أيام في الثلاجة)."
+        }
+      ]
+    },
+    "wave_a_day2_freeze_prompt": {
+      "target_day_index": 2,
+      "target_slot": "DINNER",
+      "original_meal_id": "meal_dn_chicken_dukkah_bowl",
+      "replacement_meal_id": "meal_dn_nochop_tuna_quraish",
+      "used_flex_fallback": false,
+      "updated_entries": [
+        {
+          "day_index": 0,
+          "meal_id": "meal_bf_eggs_quraish_herbs"
+        },
+        {
+          "day_index": 0,
+          "meal_id": "meal_ln_egg_foul_skillet"
+        },
+        {
+          "day_index": 0,
+          "meal_id": "meal_dn_nochop_tuna_quraish"
+        },
+        {
+          "day_index": 0,
+          "meal_id": "meal_des_cocoa_oat_mousse"
+        },
+        {
+          "day_index": 1,
+          "meal_id": "meal_bf_eggs_quraish_herbs"
+        },
+        {
+          "day_index": 1,
+          "meal_id": "meal_ln_lentil_tomato_rice"
+        },
+        {
+          "day_index": 1,
+          "meal_id": "meal_dn_chicken_spicy_tomato"
+        },
+        {
+          "day_index": 1,
+          "meal_id": "meal_des_tiramisu_quraish"
+        },
+        {
+          "day_index": 2,
+          "meal_id": "meal_bf_eggs_quraish_herbs"
+        },
+        {
+          "day_index": 2,
+          "meal_id": "meal_ln_tuna_lentil_herbs"
+        },
+        {
+          "day_index": 2,
+          "meal_id": "meal_dn_nochop_tuna_quraish"
+        },
+        {
+          "day_index": 2,
+          "meal_id": "meal_des_cocoa_oat_mousse"
+        },
+        {
+          "day_index": 3,
+          "meal_id": "meal_bf_eggs_quraish_herbs"
+        },
+        {
+          "day_index": 3,
+          "meal_id": "meal_ln_tuna_quraish_salad"
+        },
+        {
+          "day_index": 3,
+          "meal_id": "meal_dn_chicken_tahini_plate"
+        },
+        {
+          "day_index": 3,
+          "meal_id": "meal_des_tiramisu_quraish"
+        },
+        {
+          "day_index": 4,
+          "meal_id": "meal_bf_quraish_foul_plate"
+        },
+        {
+          "day_index": 4,
+          "meal_id": "meal_ln_foul_tahini_bowl"
+        },
+        {
+          "day_index": 4,
+          "meal_id": "meal_dn_eggs_tahini_bowl"
+        },
+        {
+          "day_index": 4,
+          "meal_id": "meal_des_cocoa_oat_mousse"
+        },
+        {
+          "day_index": 5,
+          "meal_id": "meal_bf_quraish_foul_plate"
+        },
+        {
+          "day_index": 5,
+          "meal_id": "meal_ln_lentil_tomato_rice"
+        },
+        {
+          "day_index": 5,
+          "meal_id": "meal_dn_workaround_skillet_chicken"
+        },
+        {
+          "day_index": 5,
+          "meal_id": "meal_des_tiramisu_quraish"
+        },
+        {
+          "day_index": 6,
+          "meal_id": "meal_bf_eggs_quraish_herbs"
+        },
+        {
+          "day_index": 6,
+          "meal_id": "meal_ln_tuna_lentil_herbs"
+        },
+        {
+          "day_index": 6,
+          "meal_id": "meal_dn_lentil_garlic_bowl"
+        },
+        {
+          "day_index": 6,
+          "meal_id": "meal_des_cocoa_oat_mousse"
+        }
+      ],
+      "marginal_grocery_delta": -90.5,
+      "shifted_components": [
+        {
+          "component_id": "comp_pan_chicken",
+          "original_day_index": 2,
+          "shifted_day_index": 3,
+          "prep_day_index": 0,
+          "fridge_life_days": 3,
+          "shifted_age_days": 3,
+          "expires_on_shift": true,
+          "crosses_week_boundary": false,
+          "freezer_safe": true,
+          "action": "FREEZE_PROMPT",
+          "prompt_message": "Freeze unused 'comp_pan_chicken' tonight: +24h shift reaches fridge limit (3d).",
+          "prompt_message_ar": "جمّد 'comp_pan_chicken' الليلة: التأجيل ٢٤ ساعة يتجاوز صلاحية الثلاجة (3 أيام)."
+        },
+        {
+          "component_id": "comp_sauce_dukkah_lemon",
+          "original_day_index": 2,
+          "shifted_day_index": 3,
+          "prep_day_index": 0,
+          "fridge_life_days": 5,
+          "shifted_age_days": 3,
+          "expires_on_shift": false,
+          "crosses_week_boundary": false,
+          "freezer_safe": true,
+          "action": "SHIFT_SAFE_24H",
+          "prompt_message": "Safe to shift 'comp_sauce_dukkah_lemon' +24h to Day 4 (3/5d fridge age).",
+          "prompt_message_ar": "آمن لتأجيل 'comp_sauce_dukkah_lemon' ٢٤ ساعة إلى اليوم 4 (3/5 أيام في الثلاجة)."
+        },
+        {
+          "component_id": "comp_spiced_rice",
+          "original_day_index": 2,
+          "shifted_day_index": 3,
+          "prep_day_index": 0,
+          "fridge_life_days": 4,
+          "shifted_age_days": 3,
+          "expires_on_shift": false,
+          "crosses_week_boundary": false,
+          "freezer_safe": true,
+          "action": "SHIFT_SAFE_24H",
+          "prompt_message": "Safe to shift 'comp_spiced_rice' +24h to Day 4 (3/4d fridge age).",
+          "prompt_message_ar": "آمن لتأجيل 'comp_spiced_rice' ٢٤ ساعة إلى اليوم 4 (3/4 أيام في الثلاجة)."
+        }
+      ]
+    },
+    "wave_b_day5_expiry_warning": {
+      "target_day_index": 5,
+      "target_slot": "DINNER",
+      "original_meal_id": "meal_dn_delicate_chicken_nonfreezer",
+      "replacement_meal_id": "meal_dn_nochop_tuna_quraish",
+      "used_flex_fallback": false,
+      "updated_entries": [
+        {
+          "day_index": 0,
+          "meal_id": "meal_bf_eggs_quraish_herbs"
+        },
+        {
+          "day_index": 0,
+          "meal_id": "meal_ln_egg_foul_skillet"
+        },
+        {
+          "day_index": 0,
+          "meal_id": "meal_dn_nochop_tuna_quraish"
+        },
+        {
+          "day_index": 0,
+          "meal_id": "meal_des_cocoa_oat_mousse"
+        },
+        {
+          "day_index": 1,
+          "meal_id": "meal_bf_eggs_quraish_herbs"
+        },
+        {
+          "day_index": 1,
+          "meal_id": "meal_ln_lentil_tomato_rice"
+        },
+        {
+          "day_index": 1,
+          "meal_id": "meal_dn_chicken_spicy_tomato"
+        },
+        {
+          "day_index": 1,
+          "meal_id": "meal_des_tiramisu_quraish"
+        },
+        {
+          "day_index": 2,
+          "meal_id": "meal_bf_eggs_quraish_herbs"
+        },
+        {
+          "day_index": 2,
+          "meal_id": "meal_ln_tuna_lentil_herbs"
+        },
+        {
+          "day_index": 2,
+          "meal_id": "meal_dn_foul_spicy_bowl"
+        },
+        {
+          "day_index": 2,
+          "meal_id": "meal_des_cocoa_oat_mousse"
+        },
+        {
+          "day_index": 3,
+          "meal_id": "meal_bf_eggs_quraish_herbs"
+        },
+        {
+          "day_index": 3,
+          "meal_id": "meal_ln_tuna_quraish_salad"
+        },
+        {
+          "day_index": 3,
+          "meal_id": "meal_dn_chicken_tahini_plate"
+        },
+        {
+          "day_index": 3,
+          "meal_id": "meal_des_tiramisu_quraish"
+        },
+        {
+          "day_index": 4,
+          "meal_id": "meal_bf_quraish_foul_plate"
+        },
+        {
+          "day_index": 4,
+          "meal_id": "meal_ln_foul_tahini_bowl"
+        },
+        {
+          "day_index": 4,
+          "meal_id": "meal_dn_eggs_tahini_bowl"
+        },
+        {
+          "day_index": 4,
+          "meal_id": "meal_des_cocoa_oat_mousse"
+        },
+        {
+          "day_index": 5,
+          "meal_id": "meal_bf_quraish_foul_plate"
+        },
+        {
+          "day_index": 5,
+          "meal_id": "meal_ln_lentil_tomato_rice"
+        },
+        {
+          "day_index": 5,
+          "meal_id": "meal_dn_nochop_tuna_quraish"
+        },
+        {
+          "day_index": 5,
+          "meal_id": "meal_des_tiramisu_quraish"
+        },
+        {
+          "day_index": 6,
+          "meal_id": "meal_bf_eggs_quraish_herbs"
+        },
+        {
+          "day_index": 6,
+          "meal_id": "meal_ln_tuna_lentil_herbs"
+        },
+        {
+          "day_index": 6,
+          "meal_id": "meal_dn_lentil_garlic_bowl"
+        },
+        {
+          "day_index": 6,
+          "meal_id": "meal_des_cocoa_oat_mousse"
+        }
+      ],
+      "marginal_grocery_delta": 17.0,
+      "shifted_components": [
+        {
+          "component_id": "comp_poached_chicken_nonfreezer",
+          "original_day_index": 5,
+          "shifted_day_index": 6,
+          "prep_day_index": 3,
+          "fridge_life_days": 3,
+          "shifted_age_days": 3,
+          "expires_on_shift": true,
+          "crosses_week_boundary": false,
+          "freezer_safe": false,
+          "action": "EXPIRY_WARNING",
+          "prompt_message": "Warning: 'comp_poached_chicken_nonfreezer' expires on +24h shift (3d limit) and is not freezer-safe — use or discard tonight.",
+          "prompt_message_ar": "تنبيه: 'comp_poached_chicken_nonfreezer' تنتهي صلاحيته بالتأجيل ٢٤ ساعة (3 أيام) ولا يصلح للتجميد — استخدمه الليلة."
+        },
+        {
+          "component_id": "comp_sauce_dukkah_lemon",
+          "original_day_index": 5,
+          "shifted_day_index": 6,
+          "prep_day_index": 3,
+          "fridge_life_days": 5,
+          "shifted_age_days": 3,
+          "expires_on_shift": false,
+          "crosses_week_boundary": false,
+          "freezer_safe": true,
+          "action": "SHIFT_SAFE_24H",
+          "prompt_message": "Safe to shift 'comp_sauce_dukkah_lemon' +24h to Day 7 (3/5d fridge age).",
+          "prompt_message_ar": "آمن لتأجيل 'comp_sauce_dukkah_lemon' ٢٤ ساعة إلى اليوم 7 (3/5 أيام في الثلاجة)."
+        }
+      ]
+    },
+    "flex_fallback_case": {
+      "target_day_index": 2,
+      "target_slot": "DINNER",
+      "original_meal_id": "meal_dn_chicken_dukkah_bowl",
+      "replacement_meal_id": "meal_dn_flex_takeout_grill",
+      "used_flex_fallback": true,
+      "updated_entries": [
+        {
+          "day_index": 0,
+          "meal_id": "meal_bf_eggs_quraish_herbs"
+        },
+        {
+          "day_index": 0,
+          "meal_id": "meal_ln_egg_foul_skillet"
+        },
+        {
+          "day_index": 0,
+          "meal_id": "meal_dn_nochop_tuna_quraish"
+        },
+        {
+          "day_index": 0,
+          "meal_id": "meal_des_cocoa_oat_mousse"
+        },
+        {
+          "day_index": 1,
+          "meal_id": "meal_bf_eggs_quraish_herbs"
+        },
+        {
+          "day_index": 1,
+          "meal_id": "meal_ln_lentil_tomato_rice"
+        },
+        {
+          "day_index": 1,
+          "meal_id": "meal_dn_chicken_spicy_tomato"
+        },
+        {
+          "day_index": 1,
+          "meal_id": "meal_des_tiramisu_quraish"
+        },
+        {
+          "day_index": 2,
+          "meal_id": "meal_bf_eggs_quraish_herbs"
+        },
+        {
+          "day_index": 2,
+          "meal_id": "meal_ln_tuna_lentil_herbs"
+        },
+        {
+          "day_index": 2,
+          "meal_id": "meal_dn_flex_takeout_grill"
+        },
+        {
+          "day_index": 2,
+          "meal_id": "meal_des_cocoa_oat_mousse"
+        },
+        {
+          "day_index": 3,
+          "meal_id": "meal_bf_eggs_quraish_herbs"
+        },
+        {
+          "day_index": 3,
+          "meal_id": "meal_ln_tuna_quraish_salad"
+        },
+        {
+          "day_index": 3,
+          "meal_id": "meal_dn_chicken_tahini_plate"
+        },
+        {
+          "day_index": 3,
+          "meal_id": "meal_des_tiramisu_quraish"
+        },
+        {
+          "day_index": 4,
+          "meal_id": "meal_bf_quraish_foul_plate"
+        },
+        {
+          "day_index": 4,
+          "meal_id": "meal_ln_foul_tahini_bowl"
+        },
+        {
+          "day_index": 4,
+          "meal_id": "meal_dn_eggs_tahini_bowl"
+        },
+        {
+          "day_index": 4,
+          "meal_id": "meal_des_cocoa_oat_mousse"
+        },
+        {
+          "day_index": 5,
+          "meal_id": "meal_bf_quraish_foul_plate"
+        },
+        {
+          "day_index": 5,
+          "meal_id": "meal_ln_lentil_tomato_rice"
+        },
+        {
+          "day_index": 5,
+          "meal_id": "meal_dn_workaround_skillet_chicken"
+        },
+        {
+          "day_index": 5,
+          "meal_id": "meal_des_tiramisu_quraish"
+        },
+        {
+          "day_index": 6,
+          "meal_id": "meal_bf_eggs_quraish_herbs"
+        },
+        {
+          "day_index": 6,
+          "meal_id": "meal_ln_tuna_lentil_herbs"
+        },
+        {
+          "day_index": 6,
+          "meal_id": "meal_dn_lentil_garlic_bowl"
+        },
+        {
+          "day_index": 6,
+          "meal_id": "meal_des_cocoa_oat_mousse"
+        }
+      ],
+      "marginal_grocery_delta": -4.0,
+      "shifted_components": [
+        {
+          "component_id": "comp_pan_chicken",
+          "original_day_index": 2,
+          "shifted_day_index": 3,
+          "prep_day_index": 0,
+          "fridge_life_days": 3,
+          "shifted_age_days": 3,
+          "expires_on_shift": true,
+          "crosses_week_boundary": false,
+          "freezer_safe": true,
+          "action": "FREEZE_PROMPT",
+          "prompt_message": "Freeze unused 'comp_pan_chicken' tonight: +24h shift reaches fridge limit (3d).",
+          "prompt_message_ar": "جمّد 'comp_pan_chicken' الليلة: التأجيل ٢٤ ساعة يتجاوز صلاحية الثلاجة (3 أيام)."
+        },
+        {
+          "component_id": "comp_sauce_dukkah_lemon",
+          "original_day_index": 2,
+          "shifted_day_index": 3,
+          "prep_day_index": 0,
+          "fridge_life_days": 5,
+          "shifted_age_days": 3,
+          "expires_on_shift": false,
+          "crosses_week_boundary": false,
+          "freezer_safe": true,
+          "action": "SHIFT_SAFE_24H",
+          "prompt_message": "Safe to shift 'comp_sauce_dukkah_lemon' +24h to Day 4 (3/5d fridge age).",
+          "prompt_message_ar": "آمن لتأجيل 'comp_sauce_dukkah_lemon' ٢٤ ساعة إلى اليوم 4 (3/5 أيام في الثلاجة)."
+        },
+        {
+          "component_id": "comp_spiced_rice",
+          "original_day_index": 2,
+          "shifted_day_index": 3,
+          "prep_day_index": 0,
+          "fridge_life_days": 4,
+          "shifted_age_days": 3,
+          "expires_on_shift": false,
+          "crosses_week_boundary": false,
+          "freezer_safe": true,
+          "action": "SHIFT_SAFE_24H",
+          "prompt_message": "Safe to shift 'comp_spiced_rice' +24h to Day 4 (3/4d fridge age).",
+          "prompt_message_ar": "آمن لتأجيل 'comp_spiced_rice' ٢٤ ساعة إلى اليوم 4 (3/4 أيام في الثلاجة)."
+        }
+      ]
+    }
+  }
+}
