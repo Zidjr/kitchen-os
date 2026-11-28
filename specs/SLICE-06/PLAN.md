@@ -15,7 +15,7 @@
 11. `packages/ingest-tools/src/cli.ts` & `packages/ingest-tools/bin/validate-bundle.mjs` — CLI runner (`--help`, `--input`, `--out`, `--report`, `--check-weekly-plan`, `--allow-missing-arabic`) + Node `registerHooks` loader.
 12. `packages/ingest-tools/src/index.ts` — Public TypeScript API exports.
 13. `packages/ingest-tools/bundles/egypt-starter-bundle.json` — Curated 18-recipe verified Egypt Nov-2026 starter `RecipeBundle` JSON.
-14. `packages/ingest-tools/src/{validator,domain-audit,cli}.test.ts` — Red-Green TDD oracle & CLI verification tests reading `fixtures/SLICE-06/oracle.json`.
+14. `packages/ingest-tools/src/{validator,domain-audit,cli,boundary-edges}.test.ts` — Red-Green TDD oracle, CLI, and boundary/error-path verification tests reading `fixtures/SLICE-06/oracle.json`.
 15. `.harness/feature_list.json`, `.harness/PROGRESS.md` — Flip `SLICE-06` pass flag and record handoff after `spec-auditor` sign-off.
 
 ## 2. Exported Interfaces (`packages/ingest-tools/src/`)

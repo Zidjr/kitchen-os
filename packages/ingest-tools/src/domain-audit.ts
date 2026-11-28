@@ -3,6 +3,7 @@ import {
   calculateMealEconomics,
   deriveLoadout,
   err,
+  evaluateComponentPlayability,
   evaluateMealPlayability,
   generateWeeklyPlan,
   isDessertSlotCompliant,
@@ -168,18 +169,55 @@ function collectMissingArabicIds(bundle: RecipeBundle): string[] {
   return missing;
 }
 
-function resolveMealOwnDeltaMin(meal: AssemblyMeal, userCaps: ReadonlySet<Capability>): number {
-  const missing = (meal.required_caps ?? []).filter((c) => !userCaps.has(c));
-  if (missing.length === 0) return 0;
-  const byCap = new Map((meal.workarounds ?? []).map((w) => [w.replaces_cap, w]));
-  let total = 0;
-  for (const cap of missing) {
-    const wa = byCap.get(cap);
-    if (wa && wa.alt_caps.every((alt) => userCaps.has(alt))) {
-      total += wa.time_delta_min;
-    }
+const POULTRY_FISH_PROTEINS: ReadonlySet<string> = new Set([
+  "CHICKEN",
+  "POULTRY",
+  "TURKEY",
+  "DUCK",
+  "FISH",
+  "SALMON",
+  "SEAFOOD",
+  "SHRIMP",
+  "TUNA",
+]);
+
+function getMaxFridgeLifeDays(
+  comp: BatchComponent,
+  ingredientsById: ReadonlyMap<string, Ingredient>,
+): number {
+  if (comp.role === "SAUCE") {
+    return 5;
   }
-  return total;
+  const hasPoultryFishPrimary =
+    comp.primary_protein !== undefined &&
+    POULTRY_FISH_PROTEINS.has(comp.primary_protein.trim().toUpperCase());
+  const hasPerishableMeatFishIngredient = (comp.ingredient_usages ?? []).some((usage) => {
+    const ing = ingredientsById.get(usage.ingredient_id);
+    return (
+      ing !== undefined && ing.shelf_type === "PERISHABLE" && ing.aisle === "MEAT_POULTRY_FISH"
+    );
+  });
+  return hasPoultryFishPrimary || hasPerishableMeatFishIngredient ? 3 : 4;
+}
+
+function getMealOwnDeltaMin(meal: AssemblyMeal, userCaps: ReadonlySet<Capability>): Result<number> {
+  const evalRes = evaluateComponentPlayability(
+    {
+      id: meal.id,
+      role: "PROTEIN",
+      required_caps: meal.required_caps ?? [],
+      accelerator_caps: meal.accelerator_caps ?? [],
+      workarounds: meal.workarounds ?? [],
+      active_prep_min: meal.assembly_min,
+      passive_cook_min: 0,
+      fridge_life_days: 1,
+      freezer_safe: false,
+      dish_count: meal.dish_count,
+    },
+    userCaps,
+  );
+  if (!evalRes.ok) return evalRes;
+  return ok(evalRes.value.workaround_time_delta_min);
 }
 
 /**
@@ -208,7 +246,7 @@ export function auditRecipeBundleDomain(
   const componentsById = new Map<string, BatchComponent>(bundle.components.map((c) => [c.id, c]));
 
   for (const comp of bundle.components) {
-    const maxLife = comp.role === "SAUCE" ? 5 : 4;
+    const maxLife = getMaxFridgeLifeDays(comp, ingredientsById);
     if (comp.fridge_life_days <= 0 || comp.fridge_life_days > maxLife) {
       return err(
         "INVALID_IMPORT_BUNDLE",
@@ -237,7 +275,9 @@ export function auditRecipeBundleDomain(
     const playRes = evaluateMealPlayability(meal, componentsById, userCaps);
     if (!playRes.ok) return playRes;
 
-    const effMin = meal.assembly_min + resolveMealOwnDeltaMin(meal, userCaps);
+    const deltaRes = getMealOwnDeltaMin(meal, userCaps);
+    if (!deltaRes.ok) return deltaRes;
+    const effMin = meal.assembly_min + deltaRes.value;
     const econRes = calculateMealEconomics(meal, componentsById, ingredientsById, "EGP");
     if (!econRes.ok) return econRes;
 

@@ -77,7 +77,7 @@ export interface MacroChecksumResult {
   readonly expected_kcal: number;
   readonly reported_kcal: number;
   readonly deviation_kcal: number;
-  readonly deviation_ratio: number;
+  readonly deviation_ratio: number | null;
   readonly tolerance_ratio: number;
   readonly within_tolerance: boolean;
 }
@@ -344,8 +344,7 @@ export function checkMacroChecksum(input: MacroChecksumInput): Result<MacroCheck
   const expected = normalizeZero(4 * input.protein_g + 4 * input.carbs_g + 9 * input.fat_g);
   const reported = normalizeZero(input.reported_kcal);
   const deviationKcal = normalizeZero(Math.abs(reported - expected));
-  const deviationRatio =
-    expected > 0 ? deviationKcal / expected : deviationKcal === 0 ? 0 : Number.POSITIVE_INFINITY;
+  const deviationRatio = expected > 0 ? deviationKcal / expected : deviationKcal === 0 ? 0 : null;
   const within = deviationKcal <= Math.max(expected * tolerance, EPS);
 
   return ok({
