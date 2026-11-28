@@ -12,7 +12,7 @@
       "Verify against read-only fixtures/SLICE-01/oracle.json covering single-hotplate no-oven Egypt loadout",
       "Pass fault-injection check confirming test failure when oven exclusion is perturbed"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "SLICE-02",

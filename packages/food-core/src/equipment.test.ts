@@ -489,5 +489,263 @@ describe("SLICE-01: Equipment Loadout, Workarounds & Single-Upgrade Graph", () =
       expect(unknownRes.ok).toBe(false);
       if (!unknownRes.ok) expect(unknownRes.error.code).toBe("UNKNOWN_EQUIPMENT_ID");
     });
+
+    it("rejects partial multi-capability workaround alt_caps when only a subset is owned", () => {
+      const twoCapAltComponent: BatchComponent = {
+        id: "comp_two_cap_alt_wa",
+        role: "PROTEIN",
+        required_caps: ["OVEN_BAKE"],
+        accelerator_caps: [],
+        workarounds: [
+          {
+            replaces_cap: "OVEN_BAKE",
+            alt_caps: ["SEAR_SAUTE", "BOIL_WATER_FAST"],
+            method_note: "Needs both sear and fast boil",
+            time_delta_min: 3,
+          },
+        ],
+        active_prep_min: 5,
+        passive_cook_min: 10,
+        fridge_life_days: 3,
+        freezer_safe: true,
+        dish_count: 1,
+      };
+      const res = evaluateComponentPlayability(twoCapAltComponent, baselineCaps);
+      expect(res.ok).toBe(true);
+      if (!res.ok) return;
+      expect(res.value.status).toBe("LOCKED");
+      expect(res.value.applied_workarounds).toEqual([]);
+    });
+
+    it("evaluates LOCKED/WORKAROUND_UNLOCKED sauce_id, meal-level workarounds, and matched_accelerators", () => {
+      const banehMealRes = evaluateMealPlayability(meals[0]!, componentsById, baselineCaps);
+      expect(banehMealRes.ok).toBe(true);
+      if (banehMealRes.ok) {
+        expect(banehMealRes.value.matched_accelerators).toEqual(["CHOP_MINCE"]);
+      }
+
+      const lockedSauceMeal: AssemblyMeal = {
+        ...meals[0]!,
+        id: "meal_locked_sauce",
+        sauce_id: "comp_crispy_hash_browns",
+      };
+      const lockedSauceRes = evaluateMealPlayability(lockedSauceMeal, componentsById, baselineCaps);
+      expect(lockedSauceRes.ok).toBe(true);
+      if (lockedSauceRes.ok) {
+        expect(lockedSauceRes.value.status).toBe("LOCKED");
+        expect(lockedSauceRes.value.missing_caps).toEqual(["DRY_CONVECTION"]);
+        expect(lockedSauceRes.value.applied_workarounds).toEqual([]);
+      }
+
+      const waSauceComp: BatchComponent = {
+        id: "comp_wa_sauce",
+        role: "SAUCE",
+        required_caps: ["OVEN_BAKE"],
+        accelerator_caps: [],
+        workarounds: [
+          {
+            replaces_cap: "OVEN_BAKE",
+            alt_caps: ["SEAR_SAUTE", "COVERED_SKILLET"],
+            method_note: "Stovetop roasted garlic sauce",
+            time_delta_min: 4,
+          },
+        ],
+        active_prep_min: 3,
+        passive_cook_min: 5,
+        fridge_life_days: 5,
+        freezer_safe: false,
+        dish_count: 1,
+      };
+      const extendedMap = new Map(componentsById);
+      extendedMap.set(waSauceComp.id, waSauceComp);
+
+      const waSauceMeal: AssemblyMeal = {
+        ...meals[0]!,
+        id: "meal_wa_sauce",
+        sauce_id: waSauceComp.id,
+      };
+      const waSauceRes = evaluateMealPlayability(waSauceMeal, extendedMap, baselineCaps);
+      expect(waSauceRes.ok).toBe(true);
+      if (waSauceRes.ok) {
+        expect(waSauceRes.value.status).toBe("WORKAROUND_UNLOCKED");
+        expect(waSauceRes.value.applied_workarounds).toHaveLength(1);
+        expect(waSauceRes.value.workaround_time_delta_min).toBe(4);
+      }
+
+      const mealLevelWa: AssemblyMeal = {
+        ...meals[0]!,
+        id: "meal_level_wa_and_accel",
+        required_caps: ["OVEN_BAKE"],
+        accelerator_caps: ["WHIP_EMULSIFY"],
+        workarounds: [
+          {
+            replaces_cap: "OVEN_BAKE",
+            alt_caps: ["SEAR_SAUTE", "COVERED_SKILLET"],
+            method_note: "Covered skillet broil finish",
+            time_delta_min: 3,
+          },
+        ],
+      };
+      const mealWaRes = evaluateMealPlayability(mealLevelWa, componentsById, baselineCaps);
+      expect(mealWaRes.ok).toBe(true);
+      if (mealWaRes.ok) {
+        expect(mealWaRes.value.status).toBe("WORKAROUND_UNLOCKED");
+        expect(mealWaRes.value.applied_workarounds).toHaveLength(1);
+        expect(mealWaRes.value.workaround_time_delta_min).toBe(3);
+        expect(mealWaRes.value.matched_accelerators).toEqual(["CHOP_MINCE", "WHIP_EMULSIFY"]);
+      }
+    });
+
+    it("sorts computeSingleUpgradePreviews by count desc, price asc (null last), cap asc, and candidate id asc", () => {
+      const reversedCatalog: EquipmentItem[] = [
+        ...catalog.filter((c) => baselineOwnedIds.includes(c.id)),
+        {
+          id: "priceless_pressure",
+          name: "Priceless Pressure Pot",
+          category: "HEAT",
+          capabilities: ["PRESSURE_COOK"],
+          heat_lanes: 1,
+        },
+        {
+          id: "zebra_boil_unit",
+          name: "Zebra Boil Unit",
+          category: "HEAT",
+          capabilities: ["BOIL_WATER_FAST"],
+          heat_lanes: 1,
+          est_price_egp: 650,
+        },
+        {
+          id: "alpha_boil_unit",
+          name: "Alpha Boil Unit",
+          category: "HEAT",
+          capabilities: ["BOIL_WATER_FAST"],
+          heat_lanes: 1,
+          est_price_egp: 650,
+        },
+        {
+          id: "builtin_oven",
+          name: "Full Baking Oven",
+          category: "HEAT",
+          capabilities: ["OVEN_BAKE", "DRY_CONVECTION"],
+          heat_lanes: 1,
+          est_price_egp: 14000,
+        },
+        {
+          id: "air_fryer",
+          name: "Air Fryer",
+          category: "HEAT",
+          capabilities: ["DRY_CONVECTION"],
+          heat_lanes: 1,
+          est_price_egp: 3200,
+        },
+        {
+          id: "microwave",
+          name: "Microwave",
+          category: "HEAT",
+          capabilities: ["MICROWAVE_REHEAT"],
+          heat_lanes: 1,
+          est_price_egp: 650,
+        },
+      ];
+
+      const evals: PlayabilityEvaluation[] = [
+        {
+          target_id: "t_pressure",
+          status: "LOCKED",
+          missing_caps: ["PRESSURE_COOK"],
+          applied_workarounds: [],
+          matched_accelerators: [],
+          workaround_time_delta_min: 0,
+        },
+        {
+          target_id: "t_dry_1",
+          status: "LOCKED",
+          missing_caps: ["DRY_CONVECTION"],
+          applied_workarounds: [],
+          matched_accelerators: [],
+          workaround_time_delta_min: 0,
+        },
+        {
+          target_id: "t_dry_2",
+          status: "LOCKED",
+          missing_caps: ["DRY_CONVECTION"],
+          applied_workarounds: [],
+          matched_accelerators: [],
+          workaround_time_delta_min: 0,
+        },
+        {
+          target_id: "t_micro",
+          status: "LOCKED",
+          missing_caps: ["MICROWAVE_REHEAT"],
+          applied_workarounds: [],
+          matched_accelerators: [],
+          workaround_time_delta_min: 0,
+        },
+        {
+          target_id: "t_boil",
+          status: "LOCKED",
+          missing_caps: ["BOIL_WATER_FAST"],
+          applied_workarounds: [],
+          matched_accelerators: [],
+          workaround_time_delta_min: 0,
+        },
+      ];
+
+      const res = computeSingleUpgradePreviews(evals, reversedCatalog, baselineOwnedIds);
+      expect(res.ok).toBe(true);
+      if (!res.ok) return;
+
+      expect(res.value.map((p) => p.missing_cap)).toEqual([
+        "DRY_CONVECTION",
+        "BOIL_WATER_FAST",
+        "MICROWAVE_REHEAT",
+        "PRESSURE_COOK",
+      ]);
+      expect(res.value[0]?.recommended_equipment?.id).toBe("air_fryer");
+      expect(res.value[0]?.candidate_equipment_ids).toEqual(["air_fryer", "builtin_oven"]);
+      expect(res.value[1]?.recommended_equipment?.id).toBe("alpha_boil_unit");
+      expect(res.value[1]?.candidate_equipment_ids).toEqual(["alpha_boil_unit", "zebra_boil_unit"]);
+    });
+
+    it("detects accelerated_component_ids and validates targets even when targetEquipmentId is already owned", () => {
+      const accelComp: BatchComponent = {
+        id: "comp_accel_by_kettle",
+        role: "GRAIN",
+        required_caps: ["BOIL_SIMMER", "DEEP_PAN"],
+        accelerator_caps: ["BOIL_WATER_FAST"],
+        workarounds: [],
+        active_prep_min: 8,
+        passive_cook_min: 12,
+        fridge_life_days: 4,
+        freezer_safe: true,
+        dish_count: 1,
+      };
+      const accelRes = previewEquipmentUnlock(
+        "kettle",
+        [...components, accelComp],
+        meals,
+        catalog,
+        baselineOwnedIds,
+      );
+      expect(accelRes.ok).toBe(true);
+      if (accelRes.ok) {
+        expect(accelRes.value.accelerated_component_ids).toEqual(["comp_accel_by_kettle"]);
+      }
+
+      const badMeal: AssemblyMeal = {
+        ...meals[0]!,
+        id: "meal_bad_for_owned_preview",
+        component_ids: ["comp_missing_x"],
+      };
+      const invalidOwnedRes = previewEquipmentUnlock(
+        "single_hotplate",
+        components,
+        [...meals, badMeal],
+        catalog,
+        baselineOwnedIds,
+      );
+      expect(invalidOwnedRes.ok).toBe(false);
+      if (!invalidOwnedRes.ok) expect(invalidOwnedRes.error.code).toBe("UNKNOWN_COMPONENT_ID");
+    });
   });
 });
