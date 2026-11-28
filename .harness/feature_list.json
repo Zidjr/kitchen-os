@@ -68,7 +68,7 @@
       "Implement lossless one-click JSON and human-readable Markdown export/import",
       "Verify contract suite with boundary stubs/spies and round-trip import/export invariance"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "SLICE-06",

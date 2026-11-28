@@ -1,5 +1,14 @@
 # Kitchen OS — Session Handoff Log
 
+### 2026-11-28 Slice SLICE-05 — COMPLETED
+
+- **Commit(s):** `07881f7` (Phase 0 SPEC/PLAN/oracle/scaffold), `2f4bb19` (RED contract/oracle tests), `5f0a67e` + `cbb6c0f` + `58e6d8b` (GREEN + audit fixes merged to `main`)
+- **Verified Commands:** `bash .harness/init.sh` (exit 0), `pnpm --filter storage-local test` (26/26 passed across `InMemoryStorageAdapter` & `DexieStorageAdapter`), `pnpm --filter food-core test` (60/60 passed), `pnpm -r typecheck` (exit 0), `pnpm -r lint` (exit 0), `pnpm test -- --run` (86/86 passed)
+- **Files Touched:** `specs/SLICE-05/{SPEC,PLAN}.md`, `fixtures/SLICE-05/oracle.json`, `eslint.config.mjs`, `.claude/rules/storage-local.md`, `.agents/plugins/kitchen-os-food/agents/spec-auditor.md`, `packages/food-core/src/types.ts`, `packages/storage-local/{package.json,tsconfig.json,vitest.config.ts,src/*}`, `pnpm-lock.yaml`, `.harness/{feature_list.json,PROGRESS.md}`
+- **Key Decisions / Gotchas:** `StoragePort` boundary hides `KitchenOsDatabase` (`dexie` + `fake-indexeddb` tests) with parity-tested `InMemoryStorageAdapter` + `createSpyStoragePort`; UTC ISO-8601 week/timezone math handles `W53` rollovers, backdated chronological replay (`diff < 0`), idempotent month-boundary lookaheads, `3+` cook `PRO_CARD` promotion, Zen Mode masking, canonical sorted JSON & bilingual EN/AR Markdown export/import, and recursive anti-feature rejection; fresh-context audits (`71feeed5`, `3e62633e`, `f5d5d481`) resolved 5 Majors + 1 Blocker -> `AUDIT PASSED`.
+- **Dead Ends (Do Not Retry):** Wait/don't validate `MealHistoryEntry` with non-DTO fields (`component_ids`/`sensory_contrasts_count`); keep optional fields optional. Starter meal `EGYPT_STARTER_BUNDLE` DESSERT on Day 6 needs `component_ids: []` (or `>=4d` fridge life).
+- **Next Exact Step:** `/clear`, read `.harness/feature_list.json` `SLICE-06`, and `/plan` `SLICE-06` (`packages/ingest-tools`: cookbook/YouTube CLI + 15–20 Egypt recipe seed library).
+
 ### 2026-11-28 Slice SLICE-04 — COMPLETED
 
 - **Commit(s):** `ccdcde6` (SPEC/PLAN/oracle.json), `eb79cc4` (RED oracle tests); GREEN + audit fixes + handoff merged to `main`
