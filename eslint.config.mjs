@@ -100,6 +100,24 @@ export default tseslint.config(
         {
           patterns: [
             {
+              group: ["dexie", "ingest-tools", "*ingest-tools*"],
+              message:
+                "packages/ui-app may only import from packages/food-core and packages/storage-local.",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: ["packages/ui-app/src/**/*.{ts,tsx}"],
+    ignores: ["packages/ui-app/src/**/*.test.{ts,tsx}", "packages/ui-app/src/**/*.spec.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
               group: [
                 "dexie",
                 "ingest-tools",
@@ -111,7 +129,7 @@ export default tseslint.config(
                 "child_process",
               ],
               message:
-                "packages/ui-app may only import from packages/food-core and packages/storage-local.",
+                "Browser runtime code in packages/ui-app/src cannot import Node built-ins, dexie, or ingest-tools.",
             },
           ],
         },
