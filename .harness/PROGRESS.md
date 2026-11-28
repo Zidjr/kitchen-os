@@ -1,5 +1,14 @@
 # Kitchen OS — Session Handoff Log
 
+### 2026-11-29 Slice SLICE-08 — COMPLETED
+
+- **Commit(s):** `cbc3861` (Stage 1 `SLICE-08` specs/tokens/linter), `9ea44f6` (RED unit + Playwright tests), `1d4e9ca` (GREEN Gear Locker/Drawer/Dexie sync), `bd2f88d` + `0c0fa7f` (transactional rollback, concurrency mutex, inline modal error & boundary tests)
+- **Verified Commands:** `pnpm -r typecheck`, `pnpm -r lint` (`OK: token lint passed cleanly across 30 file(s).`), `pnpm test -- --run` (`136/136` Vitest across `food-core` 60, `storage-local` 26, `ingest-tools` 22, `ui-app` 28 [`gear-locker.test.tsx`: 15]), `pnpm --filter ui-app build`, `pnpm --filter ui-app test:visual` (`10/10` passed: `primitives.spec.ts` [5] + `gear-locker.spec.ts` [5])
+- **Files Touched:** `specs/SLICE-08/{SPEC,PLAN}.md`, `packages/ui-app/design/tokens.json`, `packages/ui-app/src/styles/tokens.css`, `packages/ui-app/scripts/lint-tokens.mjs`, `packages/ui-app/src/App.{tsx,module.css}`, `packages/ui-app/src/storage/workspaceStorage.ts`, `packages/ui-app/src/state/gearLockerModel.ts`, `packages/ui-app/src/views/{GearLockerView.tsx,GearLockerView.module.css,WhatIfUnlockDrawer.tsx,gear-locker.test.tsx,gear-locker.spec.ts}` + 5 PNG baselines
+- **Key Decisions / Gotchas:** Mounted Gear Locker at `/?view=gear` keeping `/` untouched for committed `SLICE-07` `primitives.spec.ts`; starter seed has `14` meals and uses active plan id `"active"`; `commitEquipmentSelection` pre-reads `getActivePlan` and computes `generateWeeklyPlan` in memory before `saveProfile`, rolling back profile if `saveWeeklyPlan` fails; errors during drawer equip render inline inside the focus-trapped dialog rather than behind `.drawerBackdrop`; fresh-context `spec-auditor` cycles (`89f1b035` -> `d6569132` -> `b7909a31` returned `AUDIT PASSED`).
+- **Dead Ends (Do Not Retry):** Do NOT call `saveProfile` before `getActivePlan` / replan computation; do NOT handle synthetic `Tab` cycling only on boundary nodes (jsdom needs explicit index stepping inside focus trap); do NOT render modal error banners behind backdrop scrims.
+- **Next Exact Step:** `/clear`, read `.harness/feature_list.json` `SLICE-09` (_Weekly Planner & Pre-Shop Cross-Off Checklist_), reuse `LAYOUT_SPECS.md` Blueprint C & the 5 canonical primitives + `DexieStorageAdapter` `"active"` plan contract, and run `/plan` for `SLICE-09`.
+
 ### 2026-11-28 Slice SLICE-07 — COMPLETED
 
 - **Commit(s):** `041c594` (Stage 1 tokens/specs/scaffold), `34e7c25` (RED token/DOM/Playwright tests), `9517885` + `87e7758` + `6017a09` + `bf51fd6` (GREEN + multi-line linter & boundary fixes merged to `main`)

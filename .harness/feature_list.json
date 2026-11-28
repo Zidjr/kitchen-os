@@ -109,7 +109,7 @@
       "Implement What-If Unlock Drawer previewing recipes unlocked by adding a single appliance",
       "Wire live updates to UserProfile in storage-local and verify 0% uncookable schedule invariant"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "SLICE-09",
