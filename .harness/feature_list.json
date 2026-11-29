@@ -137,5 +137,70 @@
       "Wire PWA offline service worker caching and prominent one-click JSON/Markdown export"
     ],
     "passes": true
+  },
+  {
+    "id": "SLICE-11",
+    "title": "W3C DTCG 2025.10 Token Pipeline, RTL Typography, 3D Pushable CTA & 10-Rule Lint Gate",
+    "package": "packages/ui-app",
+    "spec_path": "specs/SLICE-11/SPEC.md",
+    "oracle_cmd": "pnpm --filter ui-app test:visual src/design/workbench-tokens.spec.ts",
+    "steps": [
+      "Author design/tokens/base.tokens.json + design/kitchenos.resolver.json (Palette 1 + Evening Stovetop + script modifiers + 3 spring curves)",
+      "Configure self-hosted Fraunces, El Messiri, IBM Plex Sans, and IBM Plex Sans Arabic fonts with Intl.NumberFormat('ar-EG-u-nu-latn') + unicode-bidi: isolate",
+      "Implement 3-layer 34ms 3D Pushable CTA, cached 200x200 SVG paper grain, gesture-unlocked <500ms Web Audio hook, and <Icon rtl> wrapper",
+      "Wire 10-rule Stylelint/AST/token lint gate into pnpm -r lint"
+    ],
+    "passes": false
+  },
+  {
+    "id": "SLICE-12",
+    "title": "Recipe Media DTO, IndexedDB 4:3 WebP Store, Cookbook/YouTube/Web Image Extraction & Fog-of-War Blueprints",
+    "package": "packages/ui-app",
+    "spec_path": "specs/SLICE-12/SPEC.md",
+    "oracle_cmd": "pnpm --filter ui-app test:visual src/views/recipe-media.spec.ts",
+    "steps": [
+      "Add optional media contract to BatchComponent and AssemblyMeal in packages/food-core/src/types.ts",
+      "Add IndexedDB 4:3 WebP blob store (<=960x720, quality 0.82) in packages/storage-local",
+      "Add PDF/EPUB/YouTube/Web image extraction and backfill_images CLI in packages/ingest-tools",
+      "Render 10 Fog-of-War ink blueprint SVGs and solo Cook & Snap to Unlock capture flow in packages/ui-app"
+    ],
+    "passes": false
+  },
+  {
+    "id": "SLICE-13",
+    "title": "Today Command View & Recipe Codex Redesign",
+    "package": "packages/ui-app",
+    "spec_path": "specs/SLICE-13/SPEC.md",
+    "oracle_cmd": "pnpm --filter ui-app test:visual src/views/today-codex-redesign.spec.ts",
+    "steps": [
+      "Render 4:3 Dish Cards with bottom 26% Warm Espresso scrim (time + <=3 gear icons), top-start Mastery Seal, and 2-line title below photo",
+      "Distinguish Batch Base, Plated Meal, and Dessert Reward frames with 14px sunken protein trough + localized +42g pill",
+      "Implement 520ms 180-deg Dessert Reward card flip and Low-Battery Escape Hatch in Natural Zone"
+    ],
+    "passes": false
+  },
+  {
+    "id": "SLICE-14",
+    "title": "Gear Locker Daylight Pegboard & What-If Unlock Drawer",
+    "package": "packages/ui-app",
+    "spec_path": "specs/SLICE-14/SPEC.md",
+    "oracle_cmd": "pnpm --filter ui-app test:visual src/views/gear-locker-pegboard.spec.ts",
+    "steps": [
+      "Render 3-state physical socket elevation (#2E6A4E Herb Sage equipped border, recessed clay slot, dashed blueprint) with Wishlist pin",
+      "Implement 400ms Cozy Drawer Settle What-If Unlock Drawer on 390px mobile and permanent split inspector on 1280px desktop"
+    ],
+    "passes": false
+  },
+  {
+    "id": "SLICE-15",
+    "title": "Wake-Locked Cook & Batch Mode Cockpit",
+    "package": "packages/ui-app",
+    "spec_path": "specs/SLICE-15/SPEC.md",
+    "oracle_cmd": "pnpm --filter ui-app test:visual src/views/cook-batch-cockpit.spec.ts",
+    "steps": [
+      "Render 20px EN / 22px AR steps with inline scaled gram pills (zero scroll-back) and tap-to-start inline timer chips",
+      "Add clockwise floating burner HUD, single-hotplate What to Look For sensory doneness drawer, and Level 1 Guided vs Level 2-3 Mastered Pro Card"
+    ],
+    "passes": false
   }
 ]
