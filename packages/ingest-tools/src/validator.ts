@@ -64,6 +64,25 @@ const VALID_EQUIPMENT_CATS: ReadonlySet<string> = new Set(["HEAT", "VESSEL", "PR
 const VALID_COMP_ROLES: ReadonlySet<string> = new Set(["PROTEIN", "GRAIN", "SAUCE"]);
 const VALID_SLOTS: ReadonlySet<string> = new Set(["BREAKFAST", "LUNCH", "DINNER", "DESSERT"]);
 const VALID_TEMP_CLASSES: ReadonlySet<string> = new Set(["HOT", "WARM", "COLD", "MIXED"]);
+const VALID_IMAGE_SOURCES: ReadonlySet<string> = new Set([
+  "cookbook",
+  "youtube",
+  "web_og",
+  "user_photo",
+  "blueprint",
+]);
+const VALID_BLUEPRINT_VESSELS: ReadonlySet<string> = new Set([
+  "skillet",
+  "pot",
+  "bowl",
+  "jar",
+  "dessert_cup",
+  "chopper",
+  "plate",
+  "pan_lid",
+  "mixer",
+  "thermos",
+]);
 
 export interface MacroChecksumInput {
   readonly protein_g: number;
@@ -258,6 +277,38 @@ function validateWorkarounds(workarounds: unknown, ownerId: string): Result<void
   return ok(undefined);
 }
 
+function validateRecipeMedia(media: unknown, ownerId: string): Result<void> {
+  if (media === undefined) {
+    return ok(undefined);
+  }
+  if (
+    !isPlainRecord(media) ||
+    typeof media.image_source !== "string" ||
+    !VALID_IMAGE_SOURCES.has(media.image_source)
+  ) {
+    return err("INVALID_IMPORT_BUNDLE", `Invalid media block on "${ownerId}"`, {
+      owner_id: ownerId,
+    });
+  }
+  if (media.image_path !== undefined && !isNonEmptyString(media.image_path)) {
+    return err("INVALID_IMPORT_BUNDLE", `Empty media.image_path on "${ownerId}"`);
+  }
+  if (media.blob_key !== undefined && !isNonEmptyString(media.blob_key)) {
+    return err("INVALID_IMPORT_BUNDLE", `Empty media.blob_key on "${ownerId}"`);
+  }
+  if (media.source_ref !== undefined && !isNonEmptyString(media.source_ref)) {
+    return err("INVALID_IMPORT_BUNDLE", `Empty media.source_ref on "${ownerId}"`);
+  }
+  if (
+    media.blueprint_vessel !== undefined &&
+    (typeof media.blueprint_vessel !== "string" ||
+      !VALID_BLUEPRINT_VESSELS.has(media.blueprint_vessel))
+  ) {
+    return err("INVALID_IMPORT_BUNDLE", `Invalid media.blueprint_vessel on "${ownerId}"`);
+  }
+  return ok(undefined);
+}
+
 function validateEquipmentCatalog(items: readonly unknown[]): Result<void> {
   const eqRes = collectUniqueIds(items, "equipment_catalog");
   if (!eqRes.ok) return eqRes;
@@ -441,6 +492,8 @@ export function validateRecipeBundleSchema(raw: unknown): Result<RecipeBundle> {
     if (!waRes.ok) return waRes;
     const usageRes = validateUsages(comp.ingredient_usages, ingIdsRes.value, comp.id);
     if (!usageRes.ok) return usageRes;
+    const mediaRes = validateRecipeMedia(comp.media, comp.id);
+    if (!mediaRes.ok) return mediaRes;
   }
 
   for (const meal of raw.meals) {
@@ -495,6 +548,8 @@ export function validateRecipeBundleSchema(raw: unknown): Result<RecipeBundle> {
     }
     const finisherRes = validateUsages(meal.finisher_usages, ingIdsRes.value, meal.id);
     if (!finisherRes.ok) return finisherRes;
+    const mediaRes = validateRecipeMedia(meal.media, meal.id);
+    if (!mediaRes.ok) return mediaRes;
   }
 
   return ok(normalizeZeroDeep(structuredClone(raw as unknown as RecipeBundle)));

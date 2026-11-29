@@ -1,0 +1,20 @@
+.stat-num,
+.timer-display,
+.price-egp {
+  display: inline-block;
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: var(--font-family-sans);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  letter-spacing: var(--font-tracking-normal);
+  white-space: nowrap;
+}
+
+.timer-display {
+  font-weight: var(--font-weight-bold);
+}
+
+.price-egp {
+  font-weight: var(--font-weight-semibold);
+}

@@ -13,7 +13,7 @@
   },
   "dependencies": {
     "dexie": "^4.4.7",
-    "food-core": "workspace:*"
+    "food-core": "*"
   },
   "devDependencies": {
     "fake-indexeddb": "^6.2.8"

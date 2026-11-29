@@ -1,21 +1,27 @@
 import { useEffect, useMemo, useState } from "react";
 import { DEFAULT_EQUIPMENT_CATALOG, type StoragePort } from "storage-local";
-import { Button, Card, GearTile, MetricPill, ProgressBar } from "./components/index.js";
+import { Button, Card, GearTile, Icon, MetricPill, ProgressBar } from "./components/index.js";
+import { useTactileAudio } from "./design/useTactileAudio.js";
 import { getDefaultBrowserStoragePort } from "./storage/workspaceStorage.js";
 import { GearLockerView } from "./views/GearLockerView.js";
 import { WeeklyPlannerView } from "./views/WeeklyPlannerView.js";
 import { TodayCommandView } from "./views/TodayCommandView.js";
 import { BatchModeView } from "./views/BatchModeView.js";
+import { RecipeCodexView } from "./views/RecipeCodexView.js";
 import styles from "./App.module.css";
 
 export type Locale = "en" | "ar";
-export type AppView = "specimen" | "gear" | "planner" | "today" | "batch";
+export type ThemeMode = "daylight" | "evening";
+export type AppView = "specimen" | "gear" | "planner" | "today" | "batch" | "codex";
 
 export interface AppProps {
   readonly storagePort?: StoragePort;
   readonly initialView?: AppView;
   readonly initialLocale?: Locale;
+  readonly initialTheme?: ThemeMode;
 }
+
+const THEME_STORAGE_KEY = "kitchenos_theme_mode";
 
 const BASELINE_EQUIPPED_IDS = [
   "single_hotplate",
@@ -28,10 +34,10 @@ const BASELINE_EQUIPPED_IDS = [
 const UPGRADE_RECIPE_DELTAS: Readonly<
   Record<string, { readonly en: string; readonly ar: string }>
 > = {
-  kettle: { en: "+1 fast brew", ar: "+١ تحضير" },
-  air_fryer: { en: "+3 crisp", ar: "+٣ مقرمش" },
-  oven: { en: "+4 baked", ar: "+٤ فرن" },
-  microwave: { en: "+2 reheat", ar: "+٢ تسخين" },
+  kettle: { en: "+1 fast brew", ar: "+1 تحضير" },
+  air_fryer: { en: "+3 crisp", ar: "+3 مقرمش" },
+  oven: { en: "+4 baked", ar: "+4 فرن" },
+  microwave: { en: "+2 reheat", ar: "+2 تسخين" },
 };
 
 function readInitialLocale(explicit?: Locale): Locale {
@@ -45,6 +51,27 @@ function readInitialLocale(explicit?: Locale): Locale {
   return param === "ar" ? "ar" : "en";
 }
 
+function readInitialTheme(explicit?: ThemeMode): ThemeMode {
+  if (explicit) {
+    return explicit;
+  }
+  if (typeof window === "undefined") {
+    return "daylight";
+  }
+  const param = new URLSearchParams(window.location.search).get("theme");
+  if (param === "evening" || param === "dark") {
+    return "evening";
+  }
+  if (param === "daylight" || param === "light") {
+    return "daylight";
+  }
+  try {
+    return window.localStorage.getItem(THEME_STORAGE_KEY) === "evening" ? "evening" : "daylight";
+  } catch {
+    return "daylight";
+  }
+}
+
 function readInitialView(explicit?: AppView): AppView {
   if (explicit) {
     return explicit;
@@ -53,28 +80,23 @@ function readInitialView(explicit?: AppView): AppView {
     return "specimen";
   }
   const param = new URLSearchParams(window.location.search).get("view");
-  if (param === "gear") {
-    return "gear";
-  }
-  if (param === "planner") {
-    return "planner";
-  }
-  if (param === "today") {
-    return "today";
-  }
-  if (param === "batch") {
-    return "batch";
-  }
+  if (param === "gear") return "gear";
+  if (param === "planner") return "planner";
+  if (param === "today") return "today";
+  if (param === "batch") return "batch";
+  if (param === "codex") return "codex";
   return "specimen";
 }
 
-export function App({ storagePort, initialView, initialLocale }: AppProps = {}) {
+export function App({ storagePort, initialView, initialLocale, initialTheme }: AppProps = {}) {
   const [view, setView] = useState<AppView>(() => readInitialView(initialView));
   const [locale, setLocale] = useState<Locale>(() => readInitialLocale(initialLocale));
+  const [theme, setTheme] = useState<ThemeMode>(() => readInitialTheme(initialTheme));
   const [equippedIds, setEquippedIds] = useState<ReadonlySet<string>>(
     () => new Set(BASELINE_EQUIPPED_IDS),
   );
   const [actionStatus, setActionStatus] = useState<"idle" | "ate" | "low_battery">("idle");
+  const audio = useTactileAudio();
 
   const resolvedStoragePort = useMemo(
     () => storagePort ?? getDefaultBrowserStoragePort(),
@@ -86,12 +108,37 @@ export function App({ storagePort, initialView, initialLocale }: AppProps = {}) 
     document.documentElement.dir = locale === "ar" ? "rtl" : "ltr";
   }, [locale]);
 
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // Ignore restricted storage in sandboxed iframes
+    }
+  }, [theme]);
+
   const handleToggleLocale = () => {
     setLocale((prev) => {
       const next = prev === "en" ? "ar" : "en";
       if (typeof window !== "undefined") {
         const url = new URL(window.location.href);
         url.searchParams.set("lang", next);
+        window.history.replaceState(null, "", url.toString());
+      }
+      return next;
+    });
+  };
+
+  const handleToggleTheme = () => {
+    setTheme((prev) => {
+      const next: ThemeMode = prev === "daylight" ? "evening" : "daylight";
+      if (typeof window !== "undefined") {
+        const url = new URL(window.location.href);
+        if (next === "evening") {
+          url.searchParams.set("theme", "evening");
+        } else {
+          url.searchParams.delete("theme");
+        }
         window.history.replaceState(null, "", url.toString());
       }
       return next;
@@ -124,6 +171,110 @@ export function App({ storagePort, initialView, initialLocale }: AppProps = {}) 
   };
 
   const isAr = locale === "ar";
+  const isEvening = theme === "evening";
+
+  const renderHeaderUtilityToggles = () => (
+    <>
+      <button
+        type="button"
+        className={
+          isEvening
+            ? `${styles.iconToggleBtn} ${styles.iconToggleBtnActive}`
+            : styles.iconToggleBtn
+        }
+        data-testid="theme-toggle"
+        aria-pressed={isEvening}
+        aria-label={
+          isAr
+            ? isEvening
+              ? "التبديل إلى وضع النهار"
+              : "التبديل إلى وضع الموقد المسائي الداكن"
+            : isEvening
+              ? "Switch to Daylight Kitchen"
+              : "Switch to Evening Stovetop Dark"
+        }
+        onClick={handleToggleTheme}
+      >
+        <Icon name={isEvening ? "sun" : "moon"} size="md" rtl="never" />
+      </button>
+
+      <button
+        type="button"
+        className={
+          audio.muted
+            ? styles.iconToggleBtn
+            : `${styles.iconToggleBtn} ${styles.iconToggleBtnActive}`
+        }
+        data-testid="audio-mute-toggle"
+        aria-pressed={audio.muted}
+        aria-label={
+          isAr
+            ? audio.muted
+              ? "تشغيل أصوات المطبخ"
+              : "كتم أصوات المطبخ"
+            : audio.muted
+              ? "Unmute kitchen audio"
+              : "Mute kitchen audio"
+        }
+        onClick={audio.toggleMute}
+      >
+        <Icon name={audio.muted ? "volume-x" : "volume-2"} size="md" rtl="never" />
+      </button>
+
+      <Button variant="secondary" data-testid="locale-toggle" onClick={handleToggleLocale}>
+        {isAr ? "English (LTR)" : "العربية (RTL)"}
+      </Button>
+    </>
+  );
+
+  const renderBottomNav = () => (
+    <nav
+      className={styles.bottomNav}
+      aria-label={isAr ? "التنقل الرئيسي" : "Primary navigation"}
+      data-testid="bottom-thumb-nav"
+    >
+      <button
+        type="button"
+        className={view === "today" ? `${styles.bottomTab} ${styles.bottomTabActive}` : styles.bottomTab}
+        data-testid="bottom-nav-today"
+        aria-current={view === "today" ? "page" : undefined}
+        onClick={() => handleSwitchView("today")}
+      >
+        <Icon name="flame" size="sm" rtl="never" />
+        <span>{isAr ? "اليوم" : "Today"}</span>
+      </button>
+      <button
+        type="button"
+        className={view === "codex" ? `${styles.bottomTab} ${styles.bottomTabActive}` : styles.bottomTab}
+        data-testid="bottom-nav-codex"
+        aria-current={view === "codex" ? "page" : undefined}
+        onClick={() => handleSwitchView("codex")}
+      >
+        <Icon name="bookmark" size="sm" rtl="never" />
+        <span>{isAr ? "الدليل" : "Codex"}</span>
+      </button>
+      <button
+        type="button"
+        className={view === "gear" ? `${styles.bottomTab} ${styles.bottomTabActive}` : styles.bottomTab}
+        data-testid="bottom-nav-gear"
+        aria-current={view === "gear" ? "page" : undefined}
+        onClick={() => handleSwitchView("gear")}
+      >
+        <Icon name="granite_pan" size="sm" rtl="never" />
+        <span>{isAr ? "الأدوات" : "Locker"}</span>
+      </button>
+      <button
+        type="button"
+        className={view === "batch" ? `${styles.bottomTab} ${styles.bottomTabActive}` : styles.bottomTab}
+        data-testid="bottom-nav-batch"
+        aria-current={view === "batch" ? "page" : undefined}
+        onClick={() => handleSwitchView("batch")}
+      >
+        <Icon name="chef-hat" size="sm" rtl="never" />
+        <span>{isAr ? "التجهيز" : "Batch"}</span>
+      </button>
+    </nav>
+  );
 
   if (view === "gear") {
     return (
@@ -131,7 +282,7 @@ export function App({ storagePort, initialView, initialLocale }: AppProps = {}) 
         <header className={styles.topBar}>
           <div className={styles.headingGroup}>
             <span className={styles.workspaceKicker} dir="auto">
-              {isAr ? "مطبخ بدون تعقيد · إعداد المطبخ" : "Kitchen OS · SLICE-08"}
+              {isAr ? "مطبخ بدون تعقيد · إعداد المطبخ" : "Kitchen OS · Gear Pegboard"}
             </span>
             <h1 className={styles.pageTitle} dir="auto">
               {isAr ? "خزانة أدوات المطبخ" : "Kitchen Gear Locker"}
@@ -139,6 +290,22 @@ export function App({ storagePort, initialView, initialLocale }: AppProps = {}) 
           </div>
           <div className={styles.topActions}>
             <nav className={styles.navGroup} aria-label={isAr ? "التنقل" : "Workspace views"}>
+              <Button
+                variant="quiet"
+                size="md"
+                data-testid="nav-view-today"
+                onClick={() => handleSwitchView("today")}
+              >
+                {isAr ? "اليوم" : "Today"}
+              </Button>
+              <Button
+                variant="quiet"
+                size="md"
+                data-testid="nav-view-codex"
+                onClick={() => handleSwitchView("codex")}
+              >
+                {isAr ? "الدليل" : "Codex"}
+              </Button>
               <Button
                 variant="primary"
                 size="md"
@@ -156,13 +323,12 @@ export function App({ storagePort, initialView, initialLocale }: AppProps = {}) 
                 {isAr ? "مختبر التصميم" : "Specimen"}
               </Button>
             </nav>
-            <Button variant="secondary" data-testid="locale-toggle" onClick={handleToggleLocale}>
-              {isAr ? "English (LTR)" : "العربية (RTL)"}
-            </Button>
+            {renderHeaderUtilityToggles()}
           </div>
         </header>
 
         <GearLockerView storagePort={resolvedStoragePort} locale={locale} />
+        {renderBottomNav()}
       </div>
     );
   }
@@ -173,7 +339,7 @@ export function App({ storagePort, initialView, initialLocale }: AppProps = {}) 
         <header className={styles.topBar}>
           <div className={styles.headingGroup}>
             <span className={styles.workspaceKicker} dir="auto">
-              {isAr ? "مطبخ بدون تعقيد · مخطط الأسبوع" : "Kitchen OS · SLICE-09"}
+              {isAr ? "مطبخ بدون تعقيد · مخطط الأسبوع" : "Kitchen OS · Weekly Planner"}
             </span>
             <h1 className={styles.pageTitle} dir="auto">
               {isAr ? "مخطط الأسبوع وقائمة المشتريات" : "Weekly Planner & Grocery List"}
@@ -192,6 +358,14 @@ export function App({ storagePort, initialView, initialLocale }: AppProps = {}) 
               <Button
                 variant="quiet"
                 size="md"
+                data-testid="nav-view-codex"
+                onClick={() => handleSwitchView("codex")}
+              >
+                {isAr ? "الدليل" : "Codex"}
+              </Button>
+              <Button
+                variant="quiet"
+                size="md"
                 data-testid="nav-view-gear"
                 onClick={() => handleSwitchView("gear")}
               >
@@ -206,9 +380,7 @@ export function App({ storagePort, initialView, initialLocale }: AppProps = {}) 
                 {isAr ? "مختبر التصميم" : "Specimen"}
               </Button>
             </nav>
-            <Button variant="secondary" data-testid="locale-toggle" onClick={handleToggleLocale}>
-              {isAr ? "English (LTR)" : "العربية (RTL)"}
-            </Button>
+            {renderHeaderUtilityToggles()}
           </div>
         </header>
 
@@ -217,11 +389,12 @@ export function App({ storagePort, initialView, initialLocale }: AppProps = {}) 
           locale={locale}
           onNavigateGear={() => handleSwitchView("gear")}
         />
+        {renderBottomNav()}
       </div>
     );
   }
 
-  if (view === "today" || view === "batch") {
+  if (view === "today" || view === "batch" || view === "codex") {
     return (
       <div className={styles.shell}>
         <header className={styles.topBar}>
@@ -230,19 +403,27 @@ export function App({ storagePort, initialView, initialLocale }: AppProps = {}) 
               {view === "today"
                 ? isAr
                   ? "مطبخ بدون تعقيد · لوحة اليوم"
-                  : "Kitchen OS · SLICE-10"
-                : isAr
-                  ? "مطبخ بدون تعقيد · وضع التجهيز"
-                  : "Kitchen OS · Batch Mode"}
+                  : "Kitchen OS · Today Workbench"
+                : view === "codex"
+                  ? isAr
+                    ? "مطبخ بدون تعقيد · دليل الوصفات"
+                    : "Kitchen OS · Recipe Codex"
+                  : isAr
+                    ? "مطبخ بدون تعقيد · وضع التجهيز"
+                    : "Kitchen OS · Cook & Batch Cockpit"}
             </span>
             <h1 className={styles.pageTitle} dir="auto">
               {view === "today"
                 ? isAr
                   ? "لوحة تنفيذ اليوم"
                   : "Today Command Center"
-                : isAr
-                  ? "مرافق التجهيز بإبقاء الشاشة مضاءة"
-                  : "Wake-Locked Batch Companion"}
+                : view === "codex"
+                  ? isAr
+                    ? "دليل الوصفات والمكونات"
+                    : "Recipe Codex"
+                  : isAr
+                    ? "مرافق التجهيز بإبقاء الشاشة مضاءة"
+                    : "Wake-Locked Batch Companion"}
             </h1>
           </div>
           <div className={styles.topActions}>
@@ -254,6 +435,14 @@ export function App({ storagePort, initialView, initialLocale }: AppProps = {}) 
                 onClick={() => handleSwitchView("today")}
               >
                 {isAr ? "اليوم" : "Today"}
+              </Button>
+              <Button
+                variant={view === "codex" ? "primary" : "quiet"}
+                size="md"
+                data-testid="nav-view-codex"
+                onClick={() => handleSwitchView("codex")}
+              >
+                {isAr ? "الدليل" : "Codex"}
               </Button>
               <Button
                 variant={view === "batch" ? "primary" : "quiet"}
@@ -288,9 +477,7 @@ export function App({ storagePort, initialView, initialLocale }: AppProps = {}) 
                 {isAr ? "مختبر التصميم" : "Specimen"}
               </Button>
             </nav>
-            <Button variant="secondary" data-testid="locale-toggle" onClick={handleToggleLocale}>
-              {isAr ? "English (LTR)" : "العربية (RTL)"}
-            </Button>
+            {renderHeaderUtilityToggles()}
           </div>
         </header>
 
@@ -299,10 +486,19 @@ export function App({ storagePort, initialView, initialLocale }: AppProps = {}) 
             storagePort={resolvedStoragePort}
             locale={locale}
             onNavigateBatch={() => handleSwitchView("batch")}
+            onNavigateCodex={() => handleSwitchView("codex")}
+          />
+        ) : view === "codex" ? (
+          <RecipeCodexView
+            storagePort={resolvedStoragePort}
+            locale={locale}
+            onNavigateGear={() => handleSwitchView("gear")}
+            onNavigateBatch={() => handleSwitchView("batch")}
           />
         ) : (
           <BatchModeView storagePort={resolvedStoragePort} locale={locale} />
         )}
+        {renderBottomNav()}
       </div>
     );
   }
@@ -312,7 +508,7 @@ export function App({ storagePort, initialView, initialLocale }: AppProps = {}) 
       <header className={styles.topBar}>
         <div className={styles.headingGroup}>
           <span className={styles.kicker}>
-            {isAr ? "مختبر المكونات والأدوات · المعاينة ٠٧" : "Kitchen OS · Token Workbench"}
+            {isAr ? "مختبر المكونات والأدوات · المعاينة" : "Kitchen OS · Token Workbench"}
           </span>
           <h1 className={styles.pageTitle}>
             {isAr ? "طاولة العمل للمطبخ العملي" : "Tactile Culinary Workbench"}
@@ -325,13 +521,7 @@ export function App({ storagePort, initialView, initialLocale }: AppProps = {}) 
             value={`${equippedIds.size}/${DEFAULT_EQUIPMENT_CATALOG.length}`}
             tone="sage"
           />
-          <Button
-            variant="secondary"
-            data-testid="locale-toggle"
-            onClick={() => setLocale((prev) => (prev === "en" ? "ar" : "en"))}
-          >
-            {isAr ? "English (LTR)" : "العربية (RTL)"}
-          </Button>
+          {renderHeaderUtilityToggles()}
         </div>
       </header>
 
@@ -402,10 +592,10 @@ export function App({ storagePort, initialView, initialLocale }: AppProps = {}) 
               <p className={styles.statusNote} data-testid="specimen-action-status" dir="auto">
                 {actionStatus === "ate"
                   ? isAr
-                    ? "تم تسجيل الوجبة تلقائيا (٤٦ جم بروتين)"
+                    ? "تم تسجيل الوجبة تلقائيا (46 جم بروتين)"
                     : "Planned meal checked off (46 g protein recorded)"
                   : isAr
-                    ? "تم تأجيل المكونات ٢٤ ساعة لوجبة بدون تقطيع"
+                    ? "تم تأجيل المكونات 24 ساعة لوجبة بدون تقطيع"
                     : "Evening switched to <=5 min No-Chop plate; batch shifted +24h"}
               </p>
             ) : null}
@@ -428,7 +618,7 @@ export function App({ storagePort, initialView, initialLocale }: AppProps = {}) 
               thresholdPct={85}
               helperText={
                 isAr
-                  ? "الحلوى الليلية تغطي ٢٨ جم بروتين المتبقية"
+                  ? "الحلوى الليلية تغطي 28 جم بروتين المتبقية"
                   : "Planned Quraish Tiramisu slot completes the remaining 28 g protein"
               }
             />
@@ -442,7 +632,7 @@ export function App({ storagePort, initialView, initialLocale }: AppProps = {}) 
             }
             subtitle={
               isAr
-                ? "بدون فرن · ٤ دقائق تحضير بالكبة والمضرب"
+                ? "بدون فرن · 4 دقائق تحضير بالكبة والمضرب"
                 : "No-bake dessert slot · chopper + hand mixer"
             }
             headerAction={
@@ -513,6 +703,7 @@ export function App({ storagePort, initialView, initialLocale }: AppProps = {}) 
           </Card>
         </section>
       </main>
+      {renderBottomNav()}
     </div>
   );
 }

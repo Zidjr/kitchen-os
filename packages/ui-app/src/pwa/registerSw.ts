@@ -7,7 +7,7 @@ export async function registerServiceWorker(): Promise<ServiceWorkerStatus> {
   if (typeof window === "undefined" || !("serviceWorker" in navigator)) {
     return "unsupported";
   }
-  if (import.meta.env.MODE === "test") {
+  if (!import.meta.env.PROD || import.meta.env.MODE === "test") {
     return "unsupported";
   }
 

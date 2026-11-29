@@ -1,5 +1,6 @@
 declare module "node:fs" {
   export function existsSync(path: string): boolean;
+  export function mkdirSync(path: string, options?: { readonly recursive?: boolean }): void;
   export function mkdtempSync(prefix: string): string;
   export function readFileSync(path: string, encoding: "utf-8" | "utf8"): string;
   export function rmSync(

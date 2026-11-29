@@ -1,0 +1,46 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "$description": "Kitchen OS Latin Script Typography Modifier — Fraunces Display + IBM Plex Sans UI/Tabular",
+  "typography": {
+    "display": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": ["Fraunces Variable", "Fraunces", "Georgia", "serif"],
+        "fontSize": { "value": 24, "unit": "px" },
+        "fontWeight": 700,
+        "lineHeight": 1.3,
+        "letterSpacing": { "value": -0.01, "unit": "em" }
+      }
+    },
+    "body": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": ["IBM Plex Sans", "IBM Plex Sans Arabic", "sans-serif"],
+        "fontSize": { "value": 16, "unit": "px" },
+        "fontWeight": 400,
+        "lineHeight": 1.5,
+        "letterSpacing": { "value": 0, "unit": "px" }
+      }
+    },
+    "cookStep": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": ["IBM Plex Sans", "IBM Plex Sans Arabic", "sans-serif"],
+        "fontSize": { "value": 20, "unit": "px" },
+        "fontWeight": 500,
+        "lineHeight": 1.5,
+        "letterSpacing": { "value": 0, "unit": "px" }
+      }
+    },
+    "statNum": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": ["IBM Plex Sans", "IBM Plex Sans Arabic", "sans-serif"],
+        "fontSize": { "value": 15, "unit": "px" },
+        "fontWeight": 600,
+        "lineHeight": 1.3,
+        "letterSpacing": { "value": 0, "unit": "px" }
+      }
+    }
+  }
+}

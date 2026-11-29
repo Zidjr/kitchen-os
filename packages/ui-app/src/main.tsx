@@ -1,7 +1,15 @@
-import "@fontsource-variable/bricolage-grotesque";
+import "@fontsource-variable/fraunces";
+import "@fontsource-variable/el-messiri";
+import "@fontsource/ibm-plex-sans/400.css";
+import "@fontsource/ibm-plex-sans/500.css";
+import "@fontsource/ibm-plex-sans/600.css";
+import "@fontsource/ibm-plex-sans/700.css";
+import "@fontsource/ibm-plex-sans-arabic/400.css";
+import "@fontsource/ibm-plex-sans-arabic/500.css";
+import "@fontsource/ibm-plex-sans-arabic/600.css";
+import "@fontsource/ibm-plex-sans-arabic/700.css";
 import "@fontsource-variable/cairo";
 import "@fontsource-variable/jetbrains-mono";
-import "@fontsource-variable/source-sans-3";
 import "./styles/tokens.css";
 import "./styles/global.css";
 import { StrictMode } from "react";

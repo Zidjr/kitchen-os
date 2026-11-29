@@ -1,0 +1,33 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/resolver.json",
+  "name": "Kitchen OS Tactile Workbench Resolver",
+  "version": "2025.10",
+  "sets": {
+    "base": {
+      "sources": [{ "$ref": "tokens/base.tokens.json" }]
+    }
+  },
+  "modifiers": {
+    "theme": {
+      "description": "Daylight Stoneware (Palette 1) vs. Evening Cast-Iron Stovetop",
+      "contexts": {
+        "daylight": [{ "$ref": "tokens/theme-light.tokens.json" }],
+        "evening": [{ "$ref": "tokens/theme-evening-dark.tokens.json" }]
+      },
+      "default": "daylight"
+    },
+    "script": {
+      "description": "Per-script typography metrics (zero letter-spacing and 1.35/1.75 leading for Arabic)",
+      "contexts": {
+        "latin": [{ "$ref": "tokens/typography-latin.tokens.json" }],
+        "arabic": [{ "$ref": "tokens/typography-arabic.tokens.json" }]
+      },
+      "default": "latin"
+    }
+  },
+  "resolutionOrder": [
+    { "$ref": "#/sets/base" },
+    { "$ref": "#/modifiers/theme" },
+    { "$ref": "#/modifiers/script" }
+  ]
+}

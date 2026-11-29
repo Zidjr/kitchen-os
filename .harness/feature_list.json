@@ -150,7 +150,7 @@
       "Implement 3-layer 34ms 3D Pushable CTA, cached 200x200 SVG paper grain, gesture-unlocked <500ms Web Audio hook, and <Icon rtl> wrapper",
       "Wire 10-rule Stylelint/AST/token lint gate into pnpm -r lint"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "SLICE-12",
@@ -164,7 +164,7 @@
       "Add PDF/EPUB/YouTube/Web image extraction and backfill_images CLI in packages/ingest-tools",
       "Render 10 Fog-of-War ink blueprint SVGs and solo Cook & Snap to Unlock capture flow in packages/ui-app"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "SLICE-13",
@@ -177,7 +177,7 @@
       "Distinguish Batch Base, Plated Meal, and Dessert Reward frames with 14px sunken protein trough + localized +42g pill",
       "Implement 520ms 180-deg Dessert Reward card flip and Low-Battery Escape Hatch in Natural Zone"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "SLICE-14",
@@ -189,7 +189,7 @@
       "Render 3-state physical socket elevation (#2E6A4E Herb Sage equipped border, recessed clay slot, dashed blueprint) with Wishlist pin",
       "Implement 400ms Cozy Drawer Settle What-If Unlock Drawer on 390px mobile and permanent split inspector on 1280px desktop"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "SLICE-15",
@@ -201,6 +201,6 @@
       "Render 20px EN / 22px AR steps with inline scaled gram pills (zero scroll-back) and tap-to-start inline timer chips",
       "Add clockwise floating burner HUD, single-hotplate What to Look For sensory doneness drawer, and Level 1 Guided vs Level 2-3 Mastered Pro Card"
     ],
-    "passes": false
+    "passes": true
   }
 ]

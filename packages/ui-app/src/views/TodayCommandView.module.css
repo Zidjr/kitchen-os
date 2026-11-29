@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  min-width: 0;
+  min-inline-size: 0;
 }
 
 .commandToolbar {
@@ -27,7 +27,7 @@
 }
 
 .daySelect {
-  min-height: var(--size-touch-min);
+  min-block-size: var(--size-touch-min);
   padding-block: var(--space-2);
   padding-inline: var(--space-3);
   border-radius: var(--radius-sm);
@@ -99,31 +99,49 @@
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
   align-items: start;
-  min-width: 0;
+  min-inline-size: 0;
 }
 
 .pillRow {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
+  align-items: center;
 }
 
-.componentChips {
-  display: flex;
-  flex-wrap: wrap;
+.batchBaseShelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--size-batch-thumb), 1fr));
   gap: var(--space-2);
 }
 
-.componentChip {
-  padding-block: var(--space-1);
-  padding-inline: var(--space-2);
-  border-radius: var(--radius-pill);
-  border: var(--border-width-hairline) solid var(--color-border-subtle);
+.batchBaseTile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  aspect-ratio: 1 / 1;
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  border: var(--dtcg-border-blueprint-slot);
   background-color: var(--color-surface-inset);
-  color: var(--color-text-secondary);
+  box-shadow: var(--dtcg-shadow-recessed-socket);
+  color: var(--color-text-primary);
+  text-align: center;
+}
+
+.batchBaseRole {
   font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-medium);
-  text-align: start;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-secondary);
+}
+
+.batchBaseName {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-leading-snug);
+  color: var(--color-text-primary);
 }
 
 .workaroundNote {
@@ -141,7 +159,12 @@
 .actionRow {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.escapeWrap {
+  min-block-size: var(--size-escape-pill-height);
 }
 
 .completeNote {
@@ -152,9 +175,182 @@
   text-align: start;
 }
 
+/* 14px Sunken Clay Daily Protein Trough with 4 dividers & 80% brass notch */
+.proteinHeaderRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.proteinReadout {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+.proteinGainPill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding-block: var(--space-1);
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent-sage);
+  color: var(--color-text-on-accent);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  animation: gainPop var(--duration-pop) var(--dtcg-motion-transition-tactile-pop-ease) both;
+}
+
+@keyframes gainPop {
+  0% {
+    opacity: 0;
+    transform: translateY(var(--space-2)) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(var(--space-0)) scale(1);
+  }
+}
+
+.proteinTrough {
+  position: relative;
+  inline-size: 100%;
+  block-size: var(--size-progress-track);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-inset);
+  box-shadow: var(--dtcg-shadow-recessed-socket);
+  overflow: hidden;
+}
+
+.proteinFill {
+  block-size: 100%;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent-sage);
+  transition: inline-size var(--duration-pop) var(--dtcg-motion-transition-tactile-pop-ease);
+}
+
+.troughDividers {
+  position: absolute;
+  inset: var(--space-0);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  pointer-events: none;
+}
+
+.troughSegment {
+  border-inline-end: var(--border-width-hairline) solid var(--color-surface-card);
+  opacity: 0.6;
+}
+
+.troughSegment:last-child {
+  border-inline-end: none;
+}
+
+.dessertNotch {
+  position: absolute;
+  inset-block-start: var(--space-0);
+  inset-block-end: var(--space-0);
+  inset-inline-start: 80%;
+  inline-size: var(--size-progress-marker-width);
+  background-color: var(--dtcg-color-accent-honey);
+  pointer-events: none;
+}
+
+.troughMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+/* 520ms 3D Dessert Reward Card */
+.dessertFlipStage {
+  perspective: var(--size-perspective);
+}
+
+.dessertCardInner {
+  border-radius: var(--radius-lg);
+  border: var(--dtcg-border-dessert-frame);
+  background-color: var(--dtcg-color-accent-honey-surface);
+  box-shadow: var(--dtcg-shadow-stoneware-card);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  transform-style: preserve-3d;
+  transition: transform var(--duration-stamp) var(--dtcg-motion-transition-stamp-unlock-ease);
+}
+
+.dessertUnlocked {
+  animation: dessertFlipUnlock var(--duration-stamp) var(--dtcg-motion-transition-stamp-unlock-ease) both;
+}
+
+@keyframes dessertFlipUnlock {
+  0% {
+    transform: rotateY(180deg) scale(0.96);
+  }
+  100% {
+    transform: rotateY(0deg) scale(1);
+  }
+}
+
+.dessertHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.dessertTitle {
+  margin: 0;
+  font-family: var(--dtcg-typography-display-family);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  text-align: start;
+}
+
+.dessertSubtitle {
+  margin: 0;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  text-align: start;
+}
+
+.dessertUnlockChip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding-block: var(--space-1);
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent-berry);
+  color: var(--color-text-on-accent);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proteinGainPill,
+  .dessertUnlocked {
+    animation: none;
+  }
+
+  .proteinFill,
+  .dessertCardInner {
+    transition: none;
+  }
+}
+
 @media (min-width: 1024px) {
   .cardsGrid {
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
     gap: var(--space-5);
   }
 

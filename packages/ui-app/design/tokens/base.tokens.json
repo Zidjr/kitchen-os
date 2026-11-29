@@ -1,0 +1,262 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "$description": "Kitchen OS Tactile Culinary Workbench — W3C DTCG 2025.10 Base Tokens (Palette 1: Terracotta & Stoneware)",
+  "color": {
+    "$type": "color",
+    "surface": {
+      "canvas": {
+        "$value": { "colorSpace": "oklch", "components": [0.965, 0.0114, 84.58], "alpha": 1, "hex": "#F7F3EB" },
+        "$description": "Warm linen workbench background"
+      },
+      "card": {
+        "$value": { "colorSpace": "oklch", "components": [0.9942, 0.0069, 88.64], "alpha": 1, "hex": "#FFFDF8" },
+        "$description": "Glazed stoneware elevated card surface"
+      },
+      "inset": {
+        "$value": { "colorSpace": "oklch", "components": [0.9214, 0.0206, 81.78], "alpha": 1, "hex": "#ECE4D6" },
+        "$description": "Recessed clay tray for gear sockets and progress troughs"
+      },
+      "blueprint": {
+        "$value": { "colorSpace": "oklch", "components": [0.9352, 0.0185, 86.1], "alpha": 1, "hex": "#EFE9DC" },
+        "$description": "Fog-of-war uncooked dish drafting card fill"
+      },
+      "blueprintGrid": {
+        "$value": { "colorSpace": "oklch", "components": [0.838, 0.024, 82.4], "alpha": 1, "hex": "#D3C8B5" },
+        "$description": "16px architectural drafting grid line on Fog-of-War blueprint cards"
+      }
+    },
+    "ink": {
+      "primary": {
+        "$value": { "colorSpace": "oklch", "components": [0.243, 0.0146, 48.1], "alpha": 1, "hex": "#261E1A" },
+        "$description": "Roasted espresso primary text (16.10:1 AAA on card)"
+      },
+      "secondary": {
+        "$value": { "colorSpace": "oklch", "components": [0.4425, 0.0237, 54.7], "alpha": 1, "hex": "#5E5047" },
+        "$description": "Warm umber metadata ink (7.61:1 AAA on card)"
+      },
+      "blueprint": {
+        "$value": { "colorSpace": "oklch", "components": [0.417, 0.022, 54.0], "alpha": 1, "hex": "#56493F" },
+        "$description": "Monochrome ink vessel stroke on blueprint parchment (7.17:1 AAA)"
+      },
+      "onAccent": {
+        "$value": { "colorSpace": "srgb", "components": [1, 1, 1], "alpha": 1, "hex": "#FFFFFF" },
+        "$description": "High-contrast button label ink on dark culinary accents"
+      },
+      "onScrim": {
+        "$value": { "colorSpace": "oklch", "components": [0.9942, 0.0069, 88.64], "alpha": 1, "hex": "#FFFDF8" },
+        "$description": "Warm-white label ink over Warm Espresso photo scrim (>=6.99:1)"
+      },
+      "goldOnScrim": {
+        "$value": { "colorSpace": "oklch", "components": [0.885, 0.132, 85.4], "alpha": 1, "hex": "#FFD67A" },
+        "$description": "Gold mastery/badge ink over Warm Espresso photo scrim (>=5.12:1)"
+      }
+    },
+    "accent": {
+      "primary": {
+        "$value": { "colorSpace": "oklch", "components": [0.5458, 0.1545, 37.5], "alpha": 1, "hex": "#B84723" },
+        "$description": "Kiln terracotta CTA face (5.30:1 AA with white text)"
+      },
+      "primaryEdge": {
+        "$value": { "colorSpace": "oklch", "components": [0.4319, 0.1254, 37.07], "alpha": 1, "hex": "#873015" },
+        "$description": "Darker terracotta 3D pushable button bevel edge"
+      },
+      "primaryEdgeDark": {
+        "$value": { "colorSpace": "oklch", "components": [0.34, 0.1, 37.0], "alpha": 1, "hex": "#62210D" },
+        "$description": "Outer 8% darkened terracotta edge stop for 3D cylindrical illusion"
+      },
+      "sage": {
+        "$value": { "colorSpace": "oklch", "components": [0.476, 0.078, 161.02], "alpha": 1, "hex": "#2E6A4E" },
+        "$description": "Fresh herb sage for equipped gear border and protein floor hit (6.39:1 AA)"
+      },
+      "sageEdge": {
+        "$value": { "colorSpace": "oklch", "components": [0.3745, 0.062, 160.93], "alpha": 1, "hex": "#1E4B36" },
+        "$description": "Equipped gear socket 3px darker bevel edge"
+      },
+      "sageTint": {
+        "$value": { "colorSpace": "srgb", "components": [0.1804, 0.4157, 0.3059], "alpha": 0.14, "hex": "#2E6A4E" },
+        "$description": "14% warm herb tint inside equipped gear SVG glyphs"
+      },
+      "honey": {
+        "$value": { "colorSpace": "oklch", "components": [0.5281, 0.1148, 69.42], "alpha": 1, "hex": "#955D00" },
+        "$description": "Saffron honey mastery stamp ink (5.37:1 AA on card, 4.87:1 on honeySurface)"
+      },
+      "honeySurface": {
+        "$value": { "colorSpace": "oklch", "components": [0.9606, 0.0376, 86.89], "alpha": 1, "hex": "#FDF1D6" },
+        "$description": "Warm honey-cream dessert reward & inline gram pill fill"
+      },
+      "berry": {
+        "$value": { "colorSpace": "oklch", "components": [0.4456, 0.1296, 8.15], "alpha": 1, "hex": "#8C2D46" },
+        "$description": "Cocoa-berry daily dessert reward rim and badge (8.14:1 AAA)"
+      },
+      "berryEdge": {
+        "$value": { "colorSpace": "oklch", "components": [0.3446, 0.104, 8.64], "alpha": 1, "hex": "#631B2E" }
+      }
+    },
+    "status": {
+      "warn": {
+        "$value": { "colorSpace": "oklch", "components": [0.5015, 0.1261, 51.07], "alpha": 1, "hex": "#9A4A0A" },
+        "$description": "Workaround / +1 gear amber text (5.40:1 AA on warnSurface)"
+      },
+      "warnSurface": {
+        "$value": { "colorSpace": "oklch", "components": [0.9508, 0.0306, 72.18], "alpha": 1, "hex": "#FCECD9" }
+      }
+    },
+    "border": {
+      "subtle": {
+        "$value": { "colorSpace": "oklch", "components": [0.8459, 0.0286, 81.46], "alpha": 1, "hex": "#D6CBB8" }
+      },
+      "strong": {
+        "$value": { "colorSpace": "oklch", "components": [0.5748, 0.0314, 70.63], "alpha": 1, "hex": "#857665" },
+        "$description": "Interactive blueprint slot border (3.97:1 vs canvas)"
+      },
+      "focus": {
+        "$value": { "colorSpace": "oklch", "components": [0.4864, 0.1391, 37.58], "alpha": 1, "hex": "#9E3B1B" }
+      }
+    },
+    "scrim": {
+      "espressoBottom": {
+        "$value": { "colorSpace": "srgb", "components": [0.1176, 0.0863, 0.0706], "alpha": 0.85, "hex": "#1E1612" },
+        "$description": "Warm Espresso bottom scrim edge (0% stop, alpha 0.85)"
+      },
+      "espressoBand": {
+        "$value": { "colorSpace": "srgb", "components": [0.1176, 0.0863, 0.0706], "alpha": 0.72, "hex": "#1E1612" },
+        "$description": "Warm Espresso text-band floor (26% stop, alpha 0.72)"
+      },
+      "espressoClear": {
+        "$value": { "colorSpace": "srgb", "components": [0.1176, 0.0863, 0.0706], "alpha": 0, "hex": "#1E1612" },
+        "$description": "Warm Espresso clear upper fade (56% stop, alpha 0)"
+      }
+    },
+    "shadow": {
+      "umberSoft": {
+        "$value": { "colorSpace": "srgb", "components": [0.1804, 0.1255, 0.0863], "alpha": 0.12, "hex": "#2E2016" }
+      },
+      "umberContact": {
+        "$value": { "colorSpace": "srgb", "components": [0.1804, 0.1255, 0.0863], "alpha": 0.22, "hex": "#2E2016" }
+      },
+      "ctaDrop": {
+        "$value": { "colorSpace": "srgb", "components": [0.1804, 0.1255, 0.0863], "alpha": 0.28, "hex": "#2E2016" }
+      }
+    }
+  },
+  "space": {
+    "$type": "dimension",
+    "1": { "$value": { "value": 4, "unit": "px" } },
+    "2": { "$value": { "value": 8, "unit": "px" } },
+    "3": { "$value": { "value": 12, "unit": "px" } },
+    "4": { "$value": { "value": 16, "unit": "px" } },
+    "5": { "$value": { "value": 20, "unit": "px" } },
+    "6": { "$value": { "value": 24, "unit": "px" } },
+    "8": { "$value": { "value": 32, "unit": "px" } },
+    "touchMin": {
+      "$value": { "value": 48, "unit": "px" },
+      "$description": "Kitchen-safe touch target floor (exceeds WCAG 2.5.8 24px)"
+    },
+    "pillMin": {
+      "$value": { "value": 44, "unit": "px" },
+      "$description": "Compact filter pill minimum height"
+    },
+    "cookCtaHeight": { "$value": { "value": 56, "unit": "px" } },
+    "bottomNavHeight": { "$value": { "value": 64, "unit": "px" } },
+    "proteinTrough": { "$value": { "value": 14, "unit": "px" } },
+    "blueprintGrid": { "$value": { "value": 16, "unit": "px" } }
+  },
+  "radius": {
+    "$type": "dimension",
+    "chip": { "$value": { "value": 8, "unit": "px" } },
+    "control": { "$value": { "value": 12, "unit": "px" } },
+    "card": { "$value": { "value": 16, "unit": "px" } },
+    "pill": { "$value": { "value": 9999, "unit": "px" } }
+  },
+  "border": {
+    "$type": "border",
+    "stoneware": {
+      "$value": { "color": "{color.border.subtle}", "width": { "value": 1.5, "unit": "px" }, "style": "solid" }
+    },
+    "blueprintSlot": {
+      "$value": { "color": "{color.border.strong}", "width": { "value": 1.5, "unit": "px" }, "style": "dashed" }
+    },
+    "equippedSlot": {
+      "$value": { "color": "{color.accent.sage}", "width": { "value": 2, "unit": "px" }, "style": "solid" }
+    },
+    "dessertFrame": {
+      "$value": { "color": "{color.accent.berry}", "width": { "value": 2, "unit": "px" }, "style": "solid" }
+    }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "stonewareCard": {
+      "$description": "Tight tactile contact rim + soft warm-umber stoneware lift (never pure black)",
+      "$value": [
+        { "color": "{color.shadow.umberContact}", "offsetX": { "value": 0, "unit": "px" }, "offsetY": { "value": 2, "unit": "px" }, "blur": { "value": 0, "unit": "px" }, "spread": { "value": 0, "unit": "px" }, "inset": false },
+        { "color": "{color.shadow.umberSoft}", "offsetX": { "value": 0, "unit": "px" }, "offsetY": { "value": 6, "unit": "px" }, "blur": { "value": 14, "unit": "px" }, "spread": { "value": -2, "unit": "px" }, "inset": false }
+      ]
+    },
+    "recessedSocket": {
+      "$description": "Inset top cavity shadow for stored gear sockets and protein progress trough",
+      "$value": {
+        "color": "{color.shadow.umberSoft}",
+        "offsetX": { "value": 0, "unit": "px" },
+        "offsetY": { "value": 2, "unit": "px" },
+        "blur": { "value": 5, "unit": "px" },
+        "spread": { "value": 0, "unit": "px" },
+        "inset": true
+      }
+    },
+    "equippedBevel": {
+      "$description": "3px darker herb-sage bottom edge bevel for equipped stoneware gear socket",
+      "$value": {
+        "color": "{color.accent.sageEdge}",
+        "offsetX": { "value": 0, "unit": "px" },
+        "offsetY": { "value": 3, "unit": "px" },
+        "blur": { "value": 0, "unit": "px" },
+        "spread": { "value": 0, "unit": "px" },
+        "inset": false
+      }
+    }
+  },
+  "motion": {
+    "duration": {
+      "$type": "duration",
+      "press": { "$value": { "value": 34, "unit": "ms" }, "$description": "2-frame instant 3D button press detent" },
+      "hover": { "$value": { "value": 250, "unit": "ms" }, "$description": "3D pushable CTA hover rise" },
+      "release": { "$value": { "value": 600, "unit": "ms" }, "$description": "3D pushable CTA equilibrium return" },
+      "pop": { "$value": { "value": 380, "unit": "ms" }, "$description": "Tactile Snappy Pop spring duration" },
+      "drawer": { "$value": { "value": 400, "unit": "ms" }, "$description": "Cozy Drawer Settle zero-bounce duration" },
+      "stamp": { "$value": { "value": 520, "unit": "ms" }, "$description": "Stamp / Dessert Reward Bounce duration" }
+    },
+    "transition": {
+      "$type": "transition",
+      "buttonHover": {
+        "$value": { "duration": { "value": 250, "unit": "ms" }, "delay": { "value": 0, "unit": "ms" }, "timingFunction": [0.3, 0.7, 0.4, 1.5] }
+      },
+      "buttonRelease": {
+        "$value": { "duration": { "value": 600, "unit": "ms" }, "delay": { "value": 0, "unit": "ms" }, "timingFunction": [0.3, 0.7, 0.4, 1] }
+      },
+      "stampUnlock": {
+        "$value": { "duration": "{motion.duration.stamp}", "delay": { "value": 0, "unit": "ms" }, "timingFunction": [0.22, 1.4, 0.36, 1] },
+        "$extensions": {
+          "kitchenos.motion": {
+            "cssLinear": "linear(0, 0.173, 0.518, 0.844, 1.06, 1.152, 1.152, 1.105, 1.048, 1.004, 0.98, 0.974, 0.979, 0.988, 1)"
+          }
+        }
+      },
+      "tactilePop": {
+        "$value": { "duration": "{motion.duration.pop}", "delay": { "value": 0, "unit": "ms" }, "timingFunction": [0.25, 1.25, 0.5, 1] },
+        "$extensions": {
+          "kitchenos.motion": {
+            "cssLinear": "linear(0, 0.158, 0.46, 0.743, 0.938, 1.041, 1.075, 1.069, 1.047, 1.025, 1.008, 0.998, 1)"
+          }
+        }
+      },
+      "cozyDrawer": {
+        "$value": { "duration": "{motion.duration.drawer}", "delay": { "value": 0, "unit": "ms" }, "timingFunction": [0.22, 1, 0.36, 1] },
+        "$extensions": {
+          "kitchenos.motion": {
+            "cssLinear": "linear(0, 0.118, 0.339, 0.566, 0.744, 0.867, 0.941, 0.981, 0.998, 1.003, 1.002, 1.001, 1)"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,5 +1,14 @@
 # Kitchen OS — Session Handoff Log
 
+### 2026-11-29 Slices SLICE-11 through SLICE-15 — COMPLETED
+
+- **Commit(s):** Container workspace without `.git`; all changes verified cleanly on disk.
+- **Verified Commands:** `npm run typecheck` (4/4 workspaces), `npm run lint` (ESLint + Stylelint logical props + WCAG 23/23 + 10-rule token lint across 66 files), Vitest (`food-core` 60/60, `storage-local` 30/30, `ui-app` 64/64, `ingest-tools` 22/22 non-PDF), `npm run build --workspace=ui-app`, and live headless Chromium (`playwright-cli`) inspection at `390x844` & `1280x800` across EN LTR, AR RTL, and Evening Stovetop Dark with `0` console errors and `0` horizontal overflow.
+- **Files Touched:** `packages/food-core/src/types.ts` (additive `RecipeMedia`), `packages/storage-local/src/{media-store.ts,dexie-adapter.ts,memory-adapter.ts,port.ts}`, `packages/ingest-tools/{src/media-extract.ts,scripts/extract_cookbook_images.py,bin/backfill-images.mjs}`, `packages/ui-app/{design/*,scripts/{compile-tokens,check-contrast,lint-tokens}.mjs,src/design/*,src/components/{Icon,Button,GearTile}*,src/state/cookCockpitModel.ts,src/views/{media/{BlueprintPlate,RecipePlateMedia,DishCard}*,TodayCommandView*,RecipeCodexView*,GearLockerView*,WhatIfUnlockDrawer.tsx,BatchModeView*}*,src/App*,src/pwa/registerSw.ts}`, `specs/SLICE-11..15/{SPEC,PLAN}.md`, `.harness/{feature_list.json,PROGRESS.md}`.
+- **Key Decisions / Gotchas:** `WhatIfUnlockDrawer` modal keeps strictly 2 focusable buttons (`drawer-equip-button`, `drawer-close-button`) to preserve SLICE-08 Tab focus-trap contract; desktop split inspector (`desktop-what-if-inspector`) renders outside the modal; `registerServiceWorker` guards `import.meta.env.PROD` to eliminate Vite dev `/sw.js` MIME console error; `BatchModeView` retains `window.AudioContext` oscillator chime alongside `useTactileAudio` cues; Evening Dark uses dark-aware tokens on `.heatDialPill` and `.inlineTimerChip`.
+- **Environment Notes:** No `.git` repo, no `pnpm` binary (`npm` workspaces used), no `pip`/`pymupdf`/`Pillow` in container (stdlib EPUB/PDF fallbacks verified), and the 2 gitignored 68MB local PDFs are absent (2 expected skips/failures in committed `ingest-tools/src/cli.test.ts`, untouched).
+- **Next Exact Step:** All 15 slices (`SLICE-01`–`SLICE-15`) pass. Ready to commit & push from a git-enabled checkout if desired.
+
 ### 2026-11-29 Slice SLICE-10 — COMPLETED
 
 - **Commit(s):** `5abe565` (SPEC/PLAN + `zIndex.sticky` token), `da6169e` (Today Command View, Batch Mode, Wake Lock, offline PWA)

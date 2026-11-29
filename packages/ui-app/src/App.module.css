@@ -1,12 +1,13 @@
 .shell {
-  width: 100%;
-  max-width: var(--size-container-desktop);
+  inline-size: 100%;
+  max-inline-size: var(--size-container-desktop);
   margin-inline: auto;
-  padding-block: var(--space-5);
+  padding-block-start: var(--space-3);
+  padding-block-end: calc(var(--size-bottom-nav-height) + var(--space-6));
   padding-inline: var(--space-4);
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
+  gap: var(--space-4);
 }
 
 .topBar {
@@ -15,15 +16,15 @@
   justify-content: space-between;
   gap: var(--space-3);
   flex-wrap: wrap;
-  padding-bottom: var(--space-4);
-  border-bottom: var(--border-width-hairline) solid var(--color-border-subtle);
+  padding-block-end: var(--space-4);
+  border-block-end: var(--border-width-hairline) solid var(--color-border-subtle);
 }
 
 .headingGroup {
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
-  min-width: 0;
+  min-inline-size: 0;
 }
 
 .kicker {
@@ -43,26 +44,96 @@
 }
 
 .pageTitle {
-  font-family: var(--font-family-display);
+  font-family: var(--dtcg-typography-display-family);
   font-size: var(--font-size-xl);
   font-weight: var(--font-weight-bold);
-  line-height: var(--font-leading-tight);
-  letter-spacing: var(--font-tracking-tight);
+  line-height: var(--dtcg-typography-display-leading);
+  letter-spacing: var(--dtcg-typography-display-tracking);
   color: var(--color-text-primary);
 }
 
 .topActions {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-2);
   flex-wrap: wrap;
 }
 
 .navGroup {
-  display: flex;
+  display: none;
   align-items: center;
   gap: var(--space-2);
   flex-wrap: wrap;
+}
+
+.iconToggleBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--size-touch-min);
+  block-size: var(--size-touch-min);
+  border-radius: var(--radius-md);
+  border: var(--border-width-hairline) solid var(--color-border-strong);
+  background-color: var(--color-surface-card);
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.iconToggleBtnActive {
+  border-color: var(--color-accent-sage);
+  background-color: var(--color-accent-sage);
+  color: var(--color-text-on-accent);
+}
+
+.iconToggleBtn:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--size-focus-offset);
+}
+
+/* 64px 4-Tab Bottom Thumb Nav */
+.bottomNav {
+  position: fixed;
+  inset-block-end: var(--space-0);
+  inset-inline-start: var(--space-0);
+  inset-inline-end: var(--space-0);
+  z-index: var(--z-index-sticky);
+  min-block-size: var(--size-bottom-nav-height);
+  padding-block: var(--space-2);
+  padding-inline: var(--space-3);
+  border-block-start: var(--border-width-hairline) solid var(--color-border-subtle);
+  background-color: var(--color-surface-card);
+  box-shadow: var(--dtcg-shadow-stoneware-card);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.bottomTab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-block-size: var(--size-touch-min);
+  border-radius: var(--radius-md);
+  border: var(--border-width-hairline) solid transparent;
+  background-color: transparent;
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+
+.bottomTabActive {
+  background-color: var(--color-accent-sage-bg);
+  border-color: var(--color-accent-sage);
+  color: var(--color-accent-sage);
+}
+
+.bottomTab:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--size-focus-offset);
 }
 
 .workbenchGrid {
@@ -76,7 +147,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  min-width: 0;
+  min-inline-size: 0;
 }
 
 .pillCluster {
@@ -111,6 +182,14 @@
     padding-block: var(--space-8);
     padding-inline: var(--space-8);
     gap: var(--space-6);
+  }
+
+  .navGroup {
+    display: flex;
+  }
+
+  .bottomNav {
+    display: none;
   }
 
   .workbenchGrid {

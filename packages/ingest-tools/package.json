@@ -13,6 +13,6 @@
     "validate:starter": "node ./bin/validate-bundle.mjs --input ./bundles/egypt-starter-bundle.json --check-weekly-plan --out ./bundles/egypt-starter-bundle.json"
   },
   "dependencies": {
-    "food-core": "workspace:*"
+    "food-core": "*"
   }
 }

@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { DEFAULT_STARTER_PROFILE, type StoragePort } from "storage-local";
 import { Button, Card, GearTile, MetricPill, ProgressBar } from "../components/index.js";
+import { NumericStat } from "../design/NumericStat.js";
+import { useTactileAudio } from "../design/useTactileAudio.js";
 import {
   loadWorkspaceSnapshotData,
   type WorkspaceSnapshotData,
@@ -12,12 +14,39 @@ import {
   verifyPlayableSchedulePlan,
   type ScheduleSyncStatus,
 } from "../state/gearLockerModel.js";
-import { WhatIfUnlockDrawer } from "./WhatIfUnlockDrawer.js";
+import { WhatIfSplitInspector, WhatIfUnlockDrawer } from "./WhatIfUnlockDrawer.js";
 import styles from "./GearLockerView.module.css";
 
 export interface GearLockerViewProps {
   readonly storagePort: StoragePort;
   readonly locale: "en" | "ar";
+}
+
+type PegboardFilter = "ALL" | "EQUIPPED" | "UPGRADES" | "WISHLIST";
+
+const WISHLIST_STORAGE_KEY = "kitchen-os:gear-wishlist";
+
+function readWishlistIds(): string[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem(WISHLIST_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed: unknown = JSON.parse(raw);
+    return Array.isArray(parsed)
+      ? parsed.filter((entry): entry is string => typeof entry === "string")
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeWishlistIds(ids: readonly string[]): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(WISHLIST_STORAGE_KEY, JSON.stringify(ids));
+  } catch {
+    // Ignore restricted localStorage environments.
+  }
 }
 
 const portInstanceIds = new WeakMap<StoragePort, number>();
@@ -35,7 +64,7 @@ function getStoragePortKey(port: StoragePort): number {
 }
 
 /**
- * Interactive Kitchen Loadout Grid and What-If Unlock Drawer synced to StoragePort.
+ * Interactive Kitchen Daylight Pegboard and What-If Unlock Inspector synced to StoragePort.
  */
 export function GearLockerView({ storagePort, locale }: GearLockerViewProps) {
   return (
@@ -50,12 +79,17 @@ export function GearLockerView({ storagePort, locale }: GearLockerViewProps) {
 function GearLockerSession({ storagePort, locale }: GearLockerViewProps) {
   const [workspace, setWorkspace] = useState<WorkspaceSnapshotData | null>(null);
   const [selectedUpgradeId, setSelectedUpgradeId] = useState<string | null>(null);
+  const [inspectedUpgradeId, setInspectedUpgradeId] = useState<string | null>(null);
+  const [activeFilter, setActiveFilter] = useState<PegboardFilter>("ALL");
+  const [wishlistIds, setWishlistIds] = useState<readonly string[]>(() => readWishlistIds());
+  const [storedSessionIds, setStoredSessionIds] = useState<ReadonlySet<string>>(() => new Set());
   const [busy, setBusy] = useState(false);
   const [storageError, setStorageError] = useState<string | null>(null);
   const [scheduleStatus, setScheduleStatus] = useState<ScheduleSyncStatus>("NO_PLAN");
   const [scheduleWarning, setScheduleWarning] = useState<string | null>(null);
   const inFlightRef = useRef(false);
 
+  const audio = useTactileAudio();
   const isAr = locale === "ar";
 
   useEffect(() => {
@@ -101,7 +135,24 @@ function GearLockerSession({ storagePort, locale }: GearLockerViewProps) {
     [workspace],
   );
 
-  const applyOwnedEquipmentIds = async (nextOwnedIds: readonly string[]) => {
+  const wishlistSet = useMemo(() => new Set(wishlistIds), [wishlistIds]);
+
+  const toggleWishlist = (equipmentId: string) => {
+    audio.playCue("gearToggle");
+    setWishlistIds((prev) => {
+      const next = prev.includes(equipmentId)
+        ? prev.filter((id) => id !== equipmentId)
+        : [...prev, equipmentId];
+      writeWishlistIds(next);
+      return next;
+    });
+  };
+
+  const applyOwnedEquipmentIds = async (
+    nextOwnedIds: readonly string[],
+    parkedId?: string,
+    equippedId?: string,
+  ) => {
     const current = workspace;
     if (!current || inFlightRef.current) return;
     inFlightRef.current = true;
@@ -129,6 +180,18 @@ function GearLockerSession({ storagePort, locale }: GearLockerViewProps) {
         return;
       }
 
+      audio.playCue("gearToggle");
+      if (parkedId) {
+        setStoredSessionIds((prev) => new Set([...prev, parkedId]));
+      }
+      if (equippedId) {
+        setStoredSessionIds((prev) => {
+          const next = new Set(prev);
+          next.delete(equippedId);
+          return next;
+        });
+      }
+
       setWorkspace((prev) =>
         prev
           ? {
@@ -152,16 +215,17 @@ function GearLockerSession({ storagePort, locale }: GearLockerViewProps) {
   const handleUnequip = (equipmentId: string) => {
     if (!viewModel || inFlightRef.current) return;
     const nextOwnedIds = viewModel.loadout.owned_equipment_ids.filter((id) => id !== equipmentId);
-    void applyOwnedEquipmentIds(nextOwnedIds);
+    void applyOwnedEquipmentIds(nextOwnedIds, equipmentId);
   };
 
   const handleEquipFromDrawer = (equipmentId: string) => {
     if (!viewModel || inFlightRef.current) return;
     const nextOwnedIds = [...viewModel.loadout.owned_equipment_ids, equipmentId];
-    void applyOwnedEquipmentIds(nextOwnedIds);
+    void applyOwnedEquipmentIds(nextOwnedIds, undefined, equipmentId);
   };
 
   const handleRestoreStarter = () => {
+    setStoredSessionIds(new Set());
     void applyOwnedEquipmentIds(DEFAULT_STARTER_PROFILE.owned_equipment_ids);
   };
 
@@ -254,6 +318,33 @@ function GearLockerSession({ storagePort, locale }: GearLockerViewProps) {
       ? (viewModel.upgradePreviewsById.get(selectedUpgradeId) ?? null)
       : null;
 
+  const activeDesktopUpgradeId =
+    inspectedUpgradeId && viewModel.unownedItems.some((item) => item.id === inspectedUpgradeId)
+      ? inspectedUpgradeId
+      : (viewModel.unownedItems[0]?.id ?? null);
+
+  const desktopEquipment =
+    activeDesktopUpgradeId !== null
+      ? (workspace.equipment.find((item) => item.id === activeDesktopUpgradeId) ?? null)
+      : null;
+  const desktopSimulation =
+    activeDesktopUpgradeId !== null
+      ? (viewModel.upgradePreviewsById.get(activeDesktopUpgradeId) ?? null)
+      : null;
+
+  const visibleUnownedItems =
+    activeFilter === "WISHLIST"
+      ? viewModel.unownedItems.filter((item) => wishlistSet.has(item.id))
+      : viewModel.unownedItems;
+
+  const showEquippedSection = activeFilter === "ALL" || activeFilter === "EQUIPPED";
+  const showUnownedSection =
+    activeFilter === "ALL" || activeFilter === "UPGRADES" || activeFilter === "WISHLIST";
+
+  const wishlistedUnownedCount = viewModel.unownedItems.filter((item) =>
+    wishlistSet.has(item.id),
+  ).length;
+
   return (
     <div className={styles.viewRoot} data-testid="gear-locker-view">
       {storageError && !selectedEquipment ? (
@@ -299,6 +390,78 @@ function GearLockerSession({ storagePort, locale }: GearLockerViewProps) {
           </p>
         </Card>
       ) : null}
+
+      <section className={styles.pegboardHeaderBar} data-testid="pegboard-summary-bar">
+        <div className={styles.pegboardTitleGroup}>
+          <h1 className={styles.pegboardHeading} dir="auto">
+            {isAr ? "لوحة أدوات المطبخ" : "Daylight Gear Pegboard"}
+          </h1>
+          <p className={styles.pegboardSummaryLine} dir="auto">
+            <NumericStat value={viewModel.loadout.owned_equipment_ids.length} />{" "}
+            <span>{isAr ? "مفعّلة" : "Equipped"}</span>
+            <span aria-hidden="true"> · </span>
+            <NumericStat value={playableMealsCount} />{" "}
+            <span>{isAr ? "وصفة متاحة للطهي" : "Playable Recipes"}</span>
+          </p>
+        </div>
+
+        <div
+          className={styles.filterChipRow}
+          role="group"
+          aria-label={isAr ? "تصفية أدوات المطبخ" : "Filter hardware sockets"}
+        >
+          <button
+            type="button"
+            className={
+              activeFilter === "ALL" ? `${styles.filterChip} ${styles.filterChipActive}` : styles.filterChip
+            }
+            data-testid="gear-filter-all"
+            aria-pressed={activeFilter === "ALL"}
+            onClick={() => setActiveFilter("ALL")}
+          >
+            {isAr ? "كل الأدوات" : "All Gear"}
+          </button>
+          <button
+            type="button"
+            className={
+              activeFilter === "EQUIPPED"
+                ? `${styles.filterChip} ${styles.filterChipActive}`
+                : styles.filterChip
+            }
+            data-testid="gear-filter-equipped"
+            aria-pressed={activeFilter === "EQUIPPED"}
+            onClick={() => setActiveFilter("EQUIPPED")}
+          >
+            {isAr ? "المفعّلة" : "Equipped"}
+          </button>
+          <button
+            type="button"
+            className={
+              activeFilter === "UPGRADES"
+                ? `${styles.filterChip} ${styles.filterChipActive}`
+                : styles.filterChip
+            }
+            data-testid="gear-filter-upgrades"
+            aria-pressed={activeFilter === "UPGRADES"}
+            onClick={() => setActiveFilter("UPGRADES")}
+          >
+            {isAr ? "ترقيات +1" : "+1 Upgrades"}
+          </button>
+          <button
+            type="button"
+            className={
+              activeFilter === "WISHLIST"
+                ? `${styles.filterChip} ${styles.filterChipActive}`
+                : styles.filterChip
+            }
+            data-testid="gear-filter-wishlist"
+            aria-pressed={activeFilter === "WISHLIST"}
+            onClick={() => setActiveFilter("WISHLIST")}
+          >
+            {isAr ? `الرغبات (${wishlistedUnownedCount})` : `Wishlist (${wishlistedUnownedCount})`}
+          </button>
+        </div>
+      </section>
 
       <Card
         surface="elevated"
@@ -384,75 +547,118 @@ function GearLockerSession({ storagePort, locale }: GearLockerViewProps) {
         </div>
       </Card>
 
-      <div className={styles.lockerSections}>
-        <Card
-          surface="default"
-          padding="md"
-          title={isAr ? "الأدوات المتاحة حالياً" : "Equipped Rack"}
-          subtitle={
-            isAr
-              ? "اضغط على أي أداة لإزالتها ومعاينة تأثيرها المباشر"
-              : "Tap an equipped piece to unequip and recalculate available meals live"
-          }
-        >
-          <div className={styles.equippedRackSurface} data-testid="equipped-rack">
-            {viewModel.equippedItems.length > 0 ? (
-              <div className={styles.rackGrid}>
-                {viewModel.equippedItems.map((item) => (
-                  <GearTile
-                    key={item.id}
-                    item={item}
-                    equipped={true}
-                    locale={locale}
-                    onToggle={handleUnequip}
-                  />
-                ))}
+      <div className={styles.desktopSplitLayout}>
+        <div className={styles.lockerSections}>
+          {showEquippedSection ? (
+            <Card
+              surface="default"
+              padding="md"
+              title={isAr ? "الأدوات المتاحة حالياً" : "Equipped Rack"}
+              subtitle={
+                isAr
+                  ? "اضغط على أي أداة لتخزينها مؤقتاً ومعاينة تأثيرها المباشر"
+                  : "Tap an equipped socket to park it in storage and recalculate playable meals live"
+              }
+            >
+              <div className={styles.equippedRackSurface} data-testid="equipped-rack">
+                {viewModel.equippedItems.length > 0 ? (
+                  <div className={styles.rackGrid}>
+                    {viewModel.equippedItems.map((item) => (
+                      <GearTile
+                        key={item.id}
+                        item={item}
+                        equipped={true}
+                        socketState="equipped"
+                        locale={locale}
+                        onToggle={handleUnequip}
+                      />
+                    ))}
+                  </div>
+                ) : (
+                  <p className={styles.emptyNotice} dir="auto">
+                    {isAr
+                      ? "لا توجد أدوات مفعلة حالياً. اختر من قائمة الترقيات أو استعد أدوات البداية."
+                      : "No equipment currently equipped. Preview items below or restore starter hardware."}
+                  </p>
+                )}
               </div>
-            ) : (
-              <p className={styles.emptyNotice} dir="auto">
-                {isAr
-                  ? "لا توجد أدوات مفعلة حالياً. اختر من قائمة الترقيات أو استعد أدوات البداية."
-                  : "No equipment currently equipped. Preview items below or restore starter hardware."}
-              </p>
-            )}
-          </div>
-        </Card>
+            </Card>
+          ) : null}
 
-        <Card
-          surface="default"
-          padding="md"
-          title={isAr ? "أجهزة للمعاينة والترقية" : "Unowned Upgrade Grid"}
-          subtitle={
-            isAr
-              ? "اضغط لمعاينة عدد الوصفات المفتوحة قبل الإضافة"
-              : "Tap any unowned appliance to open the What-If Unlock Drawer"
-          }
-        >
-          <div className={styles.unownedGrid} data-testid="unowned-upgrade-grid">
-            {viewModel.unownedItems.length > 0 ? (
-              viewModel.unownedItems.map((item) => {
-                const sim = viewModel.upgradePreviewsById.get(item.id);
-                return (
-                  <GearTile
-                    key={item.id}
-                    item={item}
-                    equipped={false}
-                    locale={locale}
-                    unlockPreviewText={formatUpgradeBadgeText(sim, locale)}
-                    onToggle={(id) => {
-                      setStorageError(null);
-                      setSelectedUpgradeId(id);
-                    }}
-                  />
-                );
-              })
-            ) : (
-              <p className={styles.emptyNotice} dir="auto">
-                {isAr ? "جميع أجهزة الكتالوج مفعلة في مطبخك." : "All catalog hardware is equipped."}
-              </p>
-            )}
-          </div>
-        </Card>
+          {showUnownedSection ? (
+            <Card
+              surface="default"
+              padding="md"
+              title={
+                activeFilter === "WISHLIST"
+                  ? isAr
+                    ? "قائمة الرغبات المحفوظة"
+                    : "Pinned Upgrade Wishlist"
+                  : isAr
+                    ? "أجهزة للمعاينة والترقية (+1)"
+                    : "Unowned Upgrade Grid"
+              }
+              subtitle={
+                isAr
+                  ? "اضغط لمعاينة عدد الوصفات المفتوحة أو ثبّت القطعة في قائمة الرغبات"
+                  : "Tap any blueprint socket to open the What-If Unlock Drawer or pin it to your Wishlist"
+              }
+            >
+              <div className={styles.pegboardTray}>
+                <div className={styles.unownedGrid} data-testid="unowned-upgrade-grid">
+                  {visibleUnownedItems.length > 0 ? (
+                    visibleUnownedItems.map((item) => {
+                      const sim = viewModel.upgradePreviewsById.get(item.id);
+                      const isStored = storedSessionIds.has(item.id);
+                      return (
+                        <GearTile
+                          key={item.id}
+                          item={item}
+                          equipped={false}
+                          socketState={isStored ? "stored" : "blueprint"}
+                          locale={locale}
+                          wishlisted={wishlistSet.has(item.id)}
+                          selected={activeDesktopUpgradeId === item.id}
+                          unlockPreviewText={formatUpgradeBadgeText(sim, locale)}
+                          onInspect={(id) => setInspectedUpgradeId(id)}
+                          onToggleWishlist={toggleWishlist}
+                          onToggle={(id) => {
+                            setStorageError(null);
+                            setInspectedUpgradeId(id);
+                            setSelectedUpgradeId(id);
+                          }}
+                        />
+                      );
+                    })
+                  ) : (
+                    <p className={styles.emptyNotice} dir="auto">
+                      {activeFilter === "WISHLIST"
+                        ? isAr
+                          ? "لم تثبّت أي أداة في قائمة الرغبات بعد. اضغط أيقونة العلامة على أي ترقية لحفظها."
+                          : "No appliances pinned yet. Tap the bookmark pin on any upgrade socket to track it here."
+                        : isAr
+                          ? "جميع أجهزة الكتالوج مفعلة في مطبخك."
+                          : "All catalog hardware is equipped."}
+                    </p>
+                  )}
+                </div>
+              </div>
+            </Card>
+          ) : null}
+        </div>
+
+        <WhatIfSplitInspector
+          equipment={desktopEquipment}
+          simulation={desktopSimulation}
+          componentsById={componentsById}
+          mealsById={mealsById}
+          storagePort={storagePort}
+          locale={locale}
+          busy={busy}
+          wishlisted={desktopEquipment ? wishlistSet.has(desktopEquipment.id) : false}
+          onConfirmEquip={handleEquipFromDrawer}
+          onToggleWishlist={toggleWishlist}
+        />
       </div>
 
       <WhatIfUnlockDrawer
@@ -460,6 +666,7 @@ function GearLockerSession({ storagePort, locale }: GearLockerViewProps) {
         simulation={selectedSimulation}
         componentsById={componentsById}
         mealsById={mealsById}
+        storagePort={storagePort}
         locale={locale}
         busy={busy}
         errorMessage={storageError}

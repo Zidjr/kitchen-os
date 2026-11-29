@@ -33,6 +33,7 @@ import {
   resolveBatchSessionRecord,
 } from "./retention.js";
 import { createDefaultWorkspaceSeed, DEFAULT_STARTER_PROFILE } from "./seed.js";
+import { blobToUint8Array, bytesToBlob, encodeImageTo4x3Webp } from "./media-store.js";
 
 interface MetaRecord {
   readonly key: string;
@@ -42,6 +43,13 @@ interface MetaRecord {
 interface MealHistoryRow {
   readonly seq?: number;
   readonly entry: MealHistoryEntry;
+}
+
+interface RecipeMediaRow {
+  readonly blob_key: string;
+  readonly mime_type: string;
+  readonly bytes: Uint8Array;
+  readonly updated_at_iso: string;
 }
 
 export interface DexieAdapterOptions {
@@ -59,6 +67,7 @@ class KitchenOsDatabase extends Dexie {
   weekly_plans!: Table<SavedWeeklyPlanRecord, string>;
   batch_sessions!: Table<BatchSessionRecord, string>;
   meal_history!: Table<MealHistoryRow, number>;
+  recipe_media!: Table<RecipeMediaRow, string>;
 
   constructor(options?: DexieAdapterOptions) {
     const dexieOpts: DexieOptions = {};
@@ -80,6 +89,18 @@ class KitchenOsDatabase extends Dexie {
       weekly_plans: "&id",
       batch_sessions: "&session_id, iso_week_key, completed_at_iso",
       meal_history: "++seq, entry.day_index, entry.slot",
+    });
+
+    this.version(2).stores({
+      meta: "&key",
+      equipment: "&id",
+      ingredients: "&id",
+      components: "&id",
+      meals: "&id",
+      weekly_plans: "&id",
+      batch_sessions: "&session_id, iso_week_key, completed_at_iso",
+      meal_history: "++seq, entry.day_index, entry.slot",
+      recipe_media: "&blob_key",
     });
   }
 }
@@ -647,5 +668,29 @@ export class DexieStorageAdapter implements StoragePort {
     } catch (error) {
       return toStorageError("STORAGE_WRITE_FAILED", error);
     }
+  }
+
+  async saveRecipeMediaBlob(blobKey: string, webpBlob: Blob): Promise<void> {
+    const normalized =
+      webpBlob.type === "image/webp" ? webpBlob : (await encodeImageTo4x3Webp(webpBlob)).blob;
+    const bytes = await blobToUint8Array(normalized);
+    await this.db.recipe_media.put({
+      blob_key: blobKey,
+      mime_type: "image/webp",
+      bytes,
+      updated_at_iso: new Date().toISOString(),
+    });
+  }
+
+  async getRecipeMediaBlob(blobKey: string): Promise<Blob | null> {
+    const row = await this.db.recipe_media.get(blobKey);
+    if (!row) {
+      return null;
+    }
+    return bytesToBlob(row.bytes, row.mime_type || "image/webp");
+  }
+
+  async deleteRecipeMediaBlob(blobKey: string): Promise<void> {
+    await this.db.recipe_media.delete(blobKey);
   }
 }

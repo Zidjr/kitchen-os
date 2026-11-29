@@ -1,0 +1,41 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "$description": "Kitchen OS Evening Stovetop Dark Theme — Cast-Iron Skillet & Seasoned Walnut",
+  "color": {
+    "$type": "color",
+    "surface": {
+      "canvas": { "$value": { "colorSpace": "oklch", "components": [0.207, 0.011, 47.0], "alpha": 1, "hex": "#1C1714" } },
+      "card": { "$value": { "colorSpace": "oklch", "components": [0.252, 0.014, 49.0], "alpha": 1, "hex": "#27201C" } },
+      "inset": { "$value": { "colorSpace": "oklch", "components": [0.174, 0.008, 45.0], "alpha": 1, "hex": "#14100E" } },
+      "blueprint": { "$value": { "colorSpace": "oklch", "components": [0.228, 0.014, 51.0], "alpha": 1, "hex": "#211B17" } },
+      "blueprintGrid": { "$value": { "colorSpace": "oklch", "components": [0.34, 0.018, 52.0], "alpha": 1, "hex": "#3B312B" } }
+    },
+    "ink": {
+      "primary": { "$value": { "colorSpace": "oklch", "components": [0.953, 0.016, 80.0], "alpha": 1, "hex": "#F6EFE4" } },
+      "secondary": { "$value": { "colorSpace": "oklch", "components": [0.774, 0.025, 72.0], "alpha": 1, "hex": "#C2B4A3" } },
+      "blueprint": { "$value": { "colorSpace": "oklch", "components": [0.79, 0.024, 74.0], "alpha": 1, "hex": "#C9BAAC" } },
+      "onAccent": { "$value": { "colorSpace": "oklch", "components": [0.207, 0.011, 47.0], "alpha": 1, "hex": "#1C1714" } }
+    },
+    "accent": {
+      "primary": { "$value": { "colorSpace": "oklch", "components": [0.692, 0.145, 39.0], "alpha": 1, "hex": "#E87A54" } },
+      "primaryEdge": { "$value": { "colorSpace": "oklch", "components": [0.514, 0.132, 37.5], "alpha": 1, "hex": "#A54424" } },
+      "primaryEdgeDark": { "$value": { "colorSpace": "oklch", "components": [0.41, 0.105, 37.5], "alpha": 1, "hex": "#7D3018" } },
+      "sage": { "$value": { "colorSpace": "oklch", "components": [0.742, 0.109, 158.0], "alpha": 1, "hex": "#68C294" } },
+      "sageEdge": { "$value": { "colorSpace": "oklch", "components": [0.56, 0.088, 158.0], "alpha": 1, "hex": "#3B8C64" } },
+      "sageTint": { "$value": { "colorSpace": "srgb", "components": [0.4078, 0.7608, 0.5804], "alpha": 0.14, "hex": "#68C294" } },
+      "honey": { "$value": { "colorSpace": "oklch", "components": [0.805, 0.135, 81.0], "alpha": 1, "hex": "#F2B649" } },
+      "honeySurface": { "$value": { "colorSpace": "oklch", "components": [0.305, 0.048, 72.0], "alpha": 1, "hex": "#3A2C16" } },
+      "berry": { "$value": { "colorSpace": "oklch", "components": [0.71, 0.115, 5.0], "alpha": 1, "hex": "#E5859E" } },
+      "berryEdge": { "$value": { "colorSpace": "oklch", "components": [0.53, 0.11, 5.0], "alpha": 1, "hex": "#A94C65" } }
+    },
+    "status": {
+      "warn": { "$value": { "colorSpace": "oklch", "components": [0.768, 0.125, 65.0], "alpha": 1, "hex": "#F0A254" } },
+      "warnSurface": { "$value": { "colorSpace": "oklch", "components": [0.285, 0.042, 58.0], "alpha": 1, "hex": "#382616" } }
+    },
+    "border": {
+      "subtle": { "$value": { "colorSpace": "oklch", "components": [0.365, 0.018, 52.0], "alpha": 1, "hex": "#433830" } },
+      "strong": { "$value": { "colorSpace": "oklch", "components": [0.548, 0.022, 56.0], "alpha": 1, "hex": "#7E6E61" } },
+      "focus": { "$value": { "colorSpace": "oklch", "components": [0.72, 0.14, 42.0], "alpha": 1, "hex": "#F08B66" } }
+    }
+  }
+}

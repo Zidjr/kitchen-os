@@ -1,0 +1,37 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "$description": "Kitchen OS Daylight Theme — Palette 1: Terracotta & Stoneware",
+  "color": {
+    "$type": "color",
+    "surface": {
+      "canvas": { "$value": { "colorSpace": "oklch", "components": [0.965, 0.0114, 84.58], "alpha": 1, "hex": "#F7F3EB" } },
+      "card": { "$value": { "colorSpace": "oklch", "components": [0.9942, 0.0069, 88.64], "alpha": 1, "hex": "#FFFDF8" } },
+      "inset": { "$value": { "colorSpace": "oklch", "components": [0.9214, 0.0206, 81.78], "alpha": 1, "hex": "#ECE4D6" } },
+      "blueprint": { "$value": { "colorSpace": "oklch", "components": [0.9352, 0.0185, 86.1], "alpha": 1, "hex": "#EFE9DC" } }
+    },
+    "ink": {
+      "primary": { "$value": { "colorSpace": "oklch", "components": [0.243, 0.0146, 48.1], "alpha": 1, "hex": "#261E1A" } },
+      "secondary": { "$value": { "colorSpace": "oklch", "components": [0.4425, 0.0237, 54.7], "alpha": 1, "hex": "#5E5047" } },
+      "onAccent": { "$value": { "colorSpace": "srgb", "components": [1, 1, 1], "alpha": 1, "hex": "#FFFFFF" } }
+    },
+    "accent": {
+      "primary": { "$value": { "colorSpace": "oklch", "components": [0.5458, 0.1545, 37.5], "alpha": 1, "hex": "#B84723" } },
+      "primaryEdge": { "$value": { "colorSpace": "oklch", "components": [0.4319, 0.1254, 37.07], "alpha": 1, "hex": "#873015" } },
+      "sage": { "$value": { "colorSpace": "oklch", "components": [0.476, 0.078, 161.02], "alpha": 1, "hex": "#2E6A4E" } },
+      "sageEdge": { "$value": { "colorSpace": "oklch", "components": [0.3745, 0.062, 160.93], "alpha": 1, "hex": "#1E4B36" } },
+      "honey": { "$value": { "colorSpace": "oklch", "components": [0.5281, 0.1148, 69.42], "alpha": 1, "hex": "#955D00" } },
+      "honeySurface": { "$value": { "colorSpace": "oklch", "components": [0.9606, 0.0376, 86.89], "alpha": 1, "hex": "#FDF1D6" } },
+      "berry": { "$value": { "colorSpace": "oklch", "components": [0.4456, 0.1296, 8.15], "alpha": 1, "hex": "#8C2D46" } },
+      "berryEdge": { "$value": { "colorSpace": "oklch", "components": [0.3446, 0.104, 8.64], "alpha": 1, "hex": "#631B2E" } }
+    },
+    "status": {
+      "warn": { "$value": { "colorSpace": "oklch", "components": [0.5015, 0.1261, 51.07], "alpha": 1, "hex": "#9A4A0A" } },
+      "warnSurface": { "$value": { "colorSpace": "oklch", "components": [0.9508, 0.0306, 72.18], "alpha": 1, "hex": "#FCECD9" } }
+    },
+    "border": {
+      "subtle": { "$value": { "colorSpace": "oklch", "components": [0.8459, 0.0286, 81.46], "alpha": 1, "hex": "#D6CBB8" } },
+      "strong": { "$value": { "colorSpace": "oklch", "components": [0.5748, 0.0314, 70.63], "alpha": 1, "hex": "#857665" } },
+      "focus": { "$value": { "colorSpace": "oklch", "components": [0.4864, 0.1391, 37.58], "alpha": 1, "hex": "#9E3B1B" } }
+    }
+  }
+}

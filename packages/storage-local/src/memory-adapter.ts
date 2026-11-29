@@ -31,6 +31,7 @@ import {
   resolveBatchSessionRecord,
 } from "./retention.js";
 import { createDefaultWorkspaceSeed, DEFAULT_STARTER_PROFILE } from "./seed.js";
+import { blobToUint8Array, bytesToBlob, encodeImageTo4x3Webp } from "./media-store.js";
 
 function sortSessions(sessions: readonly BatchSessionRecord[]): BatchSessionRecord[] {
   return [...sessions].sort((a, b) =>
@@ -61,6 +62,7 @@ export class InMemoryStorageAdapter implements StoragePort {
   private batchSessions: BatchSessionRecord[] = [];
   private mealHistory: MealHistoryEntry[] = [];
   private streakState: PrepStreakState = createInitialStreakState();
+  private recipeMediaBlobs = new Map<string, { readonly mime_type: string; readonly bytes: Uint8Array }>();
 
   async initialize(seed?: WorkspaceExportSnapshot): Promise<Result<boolean>> {
     if (this.initialized) {
@@ -87,6 +89,7 @@ export class InMemoryStorageAdapter implements StoragePort {
     this.batchSessions = [];
     this.mealHistory = [];
     this.streakState = createInitialStreakState();
+    this.recipeMediaBlobs.clear();
     return ok(undefined);
   }
 
@@ -327,5 +330,27 @@ export class InMemoryStorageAdapter implements StoragePort {
     this.components = [...upsertById(this.components, clean.components)];
     this.meals = [...upsertById(this.meals, clean.meals)];
     return ok(undefined);
+  }
+
+  async saveRecipeMediaBlob(blobKey: string, webpBlob: Blob): Promise<void> {
+    const normalized =
+      webpBlob.type === "image/webp" ? webpBlob : (await encodeImageTo4x3Webp(webpBlob)).blob;
+    const bytes = await blobToUint8Array(normalized);
+    this.recipeMediaBlobs.set(blobKey, {
+      mime_type: "image/webp",
+      bytes: new Uint8Array(bytes),
+    });
+  }
+
+  async getRecipeMediaBlob(blobKey: string): Promise<Blob | null> {
+    const rec = this.recipeMediaBlobs.get(blobKey);
+    if (!rec) {
+      return null;
+    }
+    return bytesToBlob(rec.bytes, rec.mime_type);
+  }
+
+  async deleteRecipeMediaBlob(blobKey: string): Promise<void> {
+    this.recipeMediaBlobs.delete(blobKey);
   }
 }

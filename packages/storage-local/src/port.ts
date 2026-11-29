@@ -65,6 +65,9 @@ export interface StoragePort {
   exportSnapshot(exportedAtIso?: string): Promise<Result<WorkspaceExportSnapshot>>;
   importSnapshot(snapshot: WorkspaceExportSnapshot): Promise<Result<void>>;
   importRecipeBundle(bundle: RecipeBundle): Promise<Result<void>>;
+  saveRecipeMediaBlob(blobKey: string, webpBlob: Blob): Promise<void>;
+  getRecipeMediaBlob(blobKey: string): Promise<Blob | null>;
+  deleteRecipeMediaBlob(blobKey: string): Promise<void>;
 }
 
 export interface SpyCallRecord {
@@ -109,6 +112,25 @@ export function createSpyStoragePort(inner: StoragePort): SpyStoragePort {
       ...(res.ok ? {} : { error_code: res.error.code }),
     });
     return res as Result<never>;
+  }
+
+  async function runDirectIntercepted<K extends keyof StoragePort, T>(
+    method: K,
+    args: readonly unknown[],
+    fn: () => Promise<T>,
+  ): Promise<T> {
+    if (faultMethod === method) {
+      calls.push({ method, args, ok: false, error_code: faultCode });
+      throw new Error(`Injected storage fault on ${String(method)} (${faultCode})`);
+    }
+    try {
+      const value = await fn();
+      calls.push({ method, args, ok: true });
+      return value;
+    } catch (error) {
+      calls.push({ method, args, ok: false, error_code: "STORAGE_WRITE_FAILED" });
+      throw error;
+    }
   }
 
   return {
@@ -171,5 +193,17 @@ export function createSpyStoragePort(inner: StoragePort): SpyStoragePort {
       runIntercepted("importSnapshot", [snapshot], () => inner.importSnapshot(snapshot)),
     importRecipeBundle: (bundle) =>
       runIntercepted("importRecipeBundle", [bundle], () => inner.importRecipeBundle(bundle)),
+    saveRecipeMediaBlob: (blobKey, webpBlob) =>
+      runDirectIntercepted("saveRecipeMediaBlob", [blobKey, webpBlob], () =>
+        inner.saveRecipeMediaBlob(blobKey, webpBlob),
+      ),
+    getRecipeMediaBlob: (blobKey) =>
+      runDirectIntercepted("getRecipeMediaBlob", [blobKey], () =>
+        inner.getRecipeMediaBlob(blobKey),
+      ),
+    deleteRecipeMediaBlob: (blobKey) =>
+      runDirectIntercepted("deleteRecipeMediaBlob", [blobKey], () =>
+        inner.deleteRecipeMediaBlob(blobKey),
+      ),
   };
 }

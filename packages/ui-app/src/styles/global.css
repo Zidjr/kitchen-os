@@ -15,6 +15,19 @@ html {
 
 html[lang="ar"] {
   font-family: var(--font-family-arabic);
+  line-height: var(--font-leading-relaxed);
+  letter-spacing: var(--font-tracking-normal);
+}
+
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3,
+html[lang="ar"] h4 {
+  font-family: var(--font-family-display-arabic);
+  line-height: var(--font-leading-snug);
+  letter-spacing: var(--font-tracking-normal);
+  font-style: normal;
+  text-transform: none;
 }
 
 body {

@@ -1,0 +1,86 @@
+.plate {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  border: var(--border-width-hairline) dashed var(--color-border-strong);
+  background-color: var(--dtcg-color-surface-blueprint);
+  background-image:
+    linear-gradient(to right, var(--dtcg-color-surface-blueprint-grid) var(--border-width-hairline), transparent var(--border-width-hairline)),
+    linear-gradient(to bottom, var(--dtcg-color-surface-blueprint-grid) var(--border-width-hairline), transparent var(--border-width-hairline));
+  background-size: var(--size-blueprint-grid) var(--size-blueprint-grid);
+  color: var(--dtcg-color-ink-blueprint);
+}
+
+.vesselSvg {
+  inline-size: 46%;
+  block-size: auto;
+  max-block-size: 56%;
+  stroke: currentColor;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.flavorDot {
+  position: absolute;
+  inset-block-start: var(--space-3);
+  inset-inline-end: var(--space-3);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding-block: var(--space-1);
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-pill);
+  border: var(--border-width-hairline) solid var(--color-border-subtle);
+  background-color: var(--color-surface-card);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.swatch {
+  inline-size: var(--space-2);
+  block-size: var(--space-2);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent-primary);
+}
+
+.swatchSage {
+  background-color: var(--color-accent-sage);
+}
+
+.swatchHoney {
+  background-color: var(--color-accent-honey);
+}
+
+.swatchBerry {
+  background-color: var(--color-accent-berry);
+}
+
+.stamp {
+  position: absolute;
+  inset-block-end: var(--space-3);
+  inset-inline-start: var(--space-3);
+  inset-inline-end: var(--space-3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-block: var(--space-1);
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-sm);
+  border: var(--border-width-hairline) solid var(--color-border-subtle);
+  background-color: var(--color-surface-card);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--font-tracking-wide);
+}
+
+:global([dir="rtl"]) .stamp {
+  letter-spacing: var(--font-tracking-normal);
+}

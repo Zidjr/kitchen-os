@@ -13,11 +13,17 @@ const REPO_ROOT = path.resolve(UI_APP_ROOT, "..", "..");
 
 const PROSE_ADJECTIVE_RE = /\b(sleek|modern|vibrant|stunning|seamless|elevate)\b/gi;
 const ANTI_FEATURE_RE =
-  /\b(health_score|health score|calorie_diary|calorie diary|hp_loss|punitive_hp|leaderboard|public_leaderboard|retailer_checkout|pantry_grams)\b/gi;
+  /\b(health_score|health score|calorie_diary|calorie diary|hp_loss|punitive_hp|leaderboard|public_leaderboard|retailer_checkout|pantry_grams|autoPlay\b|autoplay\b)\b/gi;
 const HEX_COLOR_RE = /#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b/g;
+const COLD_SAAS_HEX_RE = /#(?:3b82f6|f8fafc|64748b|6366f1|000000|000)\b/gi;
 const COLOR_FN_RE = /\b(?:rgb|rgba|hsl|hsla|oklch|oklab)\s*\(/gi;
 const NONZERO_DIMENSION_RE = /(^|[^a-zA-Z0-9_-])(-?\d*\.?\d+)(px|rem|em)\b/g;
 const CSS_VAR_USE_RE = /var\(\s*(--[a-zA-Z0-9-]+)/g;
+const PHYSICAL_HORIZONTAL_PROP_RE =
+  /^(margin-left|margin-right|padding-left|padding-right|left|right|border-left|border-right|border-left-width|border-right-width|border-left-color|border-right-color)$/i;
+const BANNED_NUMERIC_FONT_RE = /\b(Tajawal|Readex Pro|Almarai|El Messiri)\b/i;
+const LAYOUT_THRASH_TRANSITION_RE =
+  /\b(box-shadow|border-bottom-width|height|margin-top)\b/i;
 
 export function extractDefinedCssVars(tokensCss) {
   const vars = new Set();
@@ -70,7 +76,19 @@ function scanSharedCopyRules(filePath, lines, issues) {
   scanAntiFeatures(filePath, lines, issues);
 }
 
-function scanCssValue(filePath, lineNo, declValue, definedVars, issues) {
+function scanCssValue(filePath, lineNo, propName, declValue, selectorCtx, definedVars, issues) {
+  // Rule 1: Cold SaaS chrome colors + raw hex literals
+  COLD_SAAS_HEX_RE.lastIndex = 0;
+  let coldMatch;
+  while ((coldMatch = COLD_SAAS_HEX_RE.exec(declValue)) !== null) {
+    issues.push({
+      file: filePath,
+      line: lineNo,
+      rule: "cold-saas-chrome",
+      message: `Cold SaaS or pure-black hex '${coldMatch[0]}' is forbidden.`,
+    });
+  }
+
   HEX_COLOR_RE.lastIndex = 0;
   let hexMatch;
   while ((hexMatch = HEX_COLOR_RE.exec(declValue)) !== null) {
@@ -121,6 +139,93 @@ function scanCssValue(filePath, lineNo, declValue, definedVars, issues) {
       });
     }
   }
+
+  // Rule 2: Physical horizontal CSS properties outside explicit [dir="ltr"] timer/playback blocks
+  const lowerProp = propName.toLowerCase();
+  const isLtrOverride = /\[dir=["']ltr["']\]/.test(selectorCtx);
+  if (!isLtrOverride) {
+    if (PHYSICAL_HORIZONTAL_PROP_RE.test(lowerProp)) {
+      issues.push({
+        file: filePath,
+        line: lineNo,
+        rule: "physical-horizontal-css",
+        message: `Physical horizontal property '${propName}' forbidden; use CSS logical properties.`,
+      });
+    }
+    if (lowerProp === "text-align" && /^\s*(left|right)\b/i.test(declValue)) {
+      issues.push({
+        file: filePath,
+        line: lineNo,
+        rule: "physical-horizontal-css",
+        message: `Physical text-align '${declValue.trim()}' forbidden; use 'start' or 'end'.`,
+      });
+    }
+  }
+
+  // Rule 3: Arabic tracking, synthetic italics, uppercase, line-height: normal
+  const isArabicSelector = /:lang\(ar\)|\[lang=["']ar["']\]|\[dir=["']rtl["']\]|:dir\(rtl\)/i.test(
+    selectorCtx,
+  );
+  if (isArabicSelector) {
+    if (lowerProp === "letter-spacing" && !/^\s*(0(?:px|em|rem)?|var\(--font-tracking-normal\)|var\(--dtcg-typography-[a-z-]+-tracking\))\s*;?\s*$/i.test(declValue)) {
+      issues.push({
+        file: filePath,
+        line: lineNo,
+        rule: "arabic-typography",
+        message: `Non-zero Arabic letter-spacing '${declValue.trim()}' breaks cursive joining.`,
+      });
+    }
+    if (lowerProp === "font-style" && /italic|oblique/i.test(declValue)) {
+      issues.push({
+        file: filePath,
+        line: lineNo,
+        rule: "arabic-typography",
+        message: "Synthetic italics forbidden on Arabic text.",
+      });
+    }
+    if (lowerProp === "text-transform" && /uppercase/i.test(declValue)) {
+      issues.push({
+        file: filePath,
+        line: lineNo,
+        rule: "arabic-typography",
+        message: "text-transform: uppercase forbidden on Arabic text.",
+      });
+    }
+    if (lowerProp === "line-height" && /^\s*normal\s*;?\s*$/i.test(declValue)) {
+      issues.push({
+        file: filePath,
+        line: lineNo,
+        rule: "arabic-typography",
+        message: "line-height: normal forbidden on Arabic text; set explicit 1.3-1.4 / 1.7-1.8 leading.",
+      });
+    }
+  }
+
+  // Rule 4: Proportional-only fonts on numeric readouts
+  const isNumericSelector = /\.(stat-num|timer-display|price-egp)\b/i.test(selectorCtx);
+  if (isNumericSelector && lowerProp === "font-family" && BANNED_NUMERIC_FONT_RE.test(declValue)) {
+    issues.push({
+      file: filePath,
+      line: lineNo,
+      rule: "proportional-numeric-font",
+      message: `Proportional-only font '${declValue.trim()}' forbidden on numeric readout '${selectorCtx}'.`,
+    });
+  }
+
+  // Rule 6: Layout-thrashing button transitions
+  const isButtonSelector = /(\.button|\.pushable|\.cta|button)\b/i.test(selectorCtx);
+  if (
+    isButtonSelector &&
+    (lowerProp === "transition" || lowerProp === "transition-property") &&
+    LAYOUT_THRASH_TRANSITION_RE.test(declValue)
+  ) {
+    issues.push({
+      file: filePath,
+      line: lineNo,
+      rule: "layout-thrashing-button",
+      message: `Layout-thrashing button transition '${declValue.trim()}' forbidden; animate GPU transform: translateY() only.`,
+    });
+  }
 }
 
 function lintCssFile(filePath, content, definedVars, issues) {
@@ -131,6 +236,9 @@ function lintCssFile(filePath, content, definedVars, issues) {
   const lines = stripped.split(/\r?\n/);
   let inAtMediaHeader = false;
   let inDeclaration = false;
+  let currentProp = "";
+  let selectorBuffer = "";
+  const selectorStack = [];
 
   lines.forEach((rawLine, idx) => {
     const lineNo = idx + 1;
@@ -139,18 +247,38 @@ function lintCssFile(filePath, content, definedVars, issues) {
       return;
     }
 
-    if (trimmed.startsWith("@media")) {
+    if (trimmed.startsWith("@media") || trimmed.startsWith("@keyframes")) {
       inAtMediaHeader = !trimmed.includes("{");
+      if (trimmed.includes("{")) {
+        selectorStack.push(trimmed.slice(0, trimmed.indexOf("{")).trim());
+      }
       inDeclaration = false;
+      selectorBuffer = "";
       return;
     }
     if (inAtMediaHeader) {
       if (trimmed.includes("{")) {
         inAtMediaHeader = false;
+        selectorStack.push("@media");
       }
       return;
     }
-    if (trimmed.startsWith("@") || trimmed === "}" || trimmed.endsWith("{")) {
+    if (trimmed === "}") {
+      inDeclaration = false;
+      currentProp = "";
+      selectorStack.pop();
+      selectorBuffer = "";
+      return;
+    }
+    if (trimmed.endsWith("{")) {
+      const sel = `${selectorBuffer} ${trimmed.slice(0, -1)}`.trim();
+      selectorStack.push(sel);
+      selectorBuffer = "";
+      inDeclaration = false;
+      currentProp = "";
+      return;
+    }
+    if (trimmed.startsWith("@")) {
       inDeclaration = false;
       return;
     }
@@ -158,9 +286,11 @@ function lintCssFile(filePath, content, definedVars, issues) {
     let declValue = "";
     if (!inDeclaration) {
       if (!/^(?:--|[a-z])[a-z0-9-]*\s*:/i.test(trimmed)) {
+        selectorBuffer = `${selectorBuffer} ${trimmed}`.trim();
         return;
       }
       const colonIndex = trimmed.indexOf(":");
+      currentProp = trimmed.slice(0, colonIndex).trim();
       declValue = trimmed.slice(colonIndex + 1);
       inDeclaration = !trimmed.includes(";") && !trimmed.includes("}");
     } else {
@@ -171,7 +301,8 @@ function lintCssFile(filePath, content, definedVars, issues) {
     }
 
     if (declValue.trim().length > 0) {
-      scanCssValue(filePath, lineNo, declValue, definedVars, issues);
+      const selectorCtx = selectorStack.join(" ");
+      scanCssValue(filePath, lineNo, currentProp, declValue, selectorCtx, definedVars, issues);
     }
   });
 }
@@ -180,13 +311,32 @@ function lintTsxFile(filePath, content, issues) {
   const lines = content.split(/\r?\n/);
   scanSharedCopyRules(filePath, lines, issues);
 
+  // Rule 9: Fragile PWA Media & Import Lifecycles
+  const isAudioHook = filePath.endsWith("useTactileAudio.ts");
+  if (!isAudioHook && /\bnew\s+(?:window\.)?(?:AudioContext|webkitAudioContext)\b/.test(content)) {
+    issues.push({
+      file: filePath,
+      line: 1,
+      rule: "fragile-pwa-lifecycle",
+      message: "AudioContext must only be constructed inside the gesture-unlocked useTactileAudio hook.",
+    });
+  }
+  if (/maxresdefault\.jpg/.test(content) && !/(sddefault|hqdefault|mqdefault)/.test(content)) {
+    issues.push({
+      file: filePath,
+      line: 1,
+      rule: "fragile-pwa-lifecycle",
+      message: "Direct YouTube maxresdefault.jpg hotlink without sddefault/hqdefault/mqdefault fallback is forbidden.",
+    });
+  }
+
   lines.forEach((lineText, idx) => {
     const lineNo = idx + 1;
     const trimmed = lineText.trim();
     if (trimmed.startsWith("import ")) {
       return;
     }
-
+    // Allow paperGrain.ts SVG feTurbulence template (no color literals anyway)
     HEX_COLOR_RE.lastIndex = 0;
     let hexMatch;
     while ((hexMatch = HEX_COLOR_RE.exec(lineText)) !== null) {
@@ -322,7 +472,7 @@ function runCli() {
     process.exit(1);
   }
 
-  console.log(`OK: token lint passed cleanly across ${sourceFiles.length} file(s).`);
+  console.log(`OK: 10-rule token lint passed cleanly across ${sourceFiles.length} file(s).`);
 }
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);

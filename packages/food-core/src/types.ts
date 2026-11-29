@@ -49,6 +49,28 @@ export interface IngredientUsage {
   readonly grams_per_serving: number;
 }
 
+export type RecipeImageSource = "cookbook" | "youtube" | "web_og" | "user_photo" | "blueprint";
+
+export type BlueprintVessel =
+  | "skillet"
+  | "pot"
+  | "bowl"
+  | "jar"
+  | "dessert_cup"
+  | "chopper"
+  | "plate"
+  | "pan_lid"
+  | "mixer"
+  | "thermos";
+
+export interface RecipeMedia {
+  readonly image_path?: string;
+  readonly blob_key?: string;
+  readonly image_source: RecipeImageSource;
+  readonly source_ref?: string;
+  readonly blueprint_vessel?: BlueprintVessel;
+}
+
 export interface BatchComponent {
   readonly id: string;
   readonly name?: string;
@@ -64,6 +86,7 @@ export interface BatchComponent {
   readonly freezer_safe: boolean;
   readonly dish_count: number;
   readonly ingredient_usages?: readonly IngredientUsage[];
+  readonly media?: RecipeMedia;
 }
 
 export type MealSlot = "BREAKFAST" | "LUNCH" | "DINNER" | "DESSERT";
@@ -89,6 +112,7 @@ export interface AssemblyMeal {
   readonly accelerator_caps?: readonly Capability[];
   readonly workarounds?: readonly Workaround[];
   readonly finisher_usages?: readonly IngredientUsage[];
+  readonly media?: RecipeMedia;
 }
 
 export type PlayabilityStatus = "UNLOCKED" | "WORKAROUND_UNLOCKED" | "LOCKED";

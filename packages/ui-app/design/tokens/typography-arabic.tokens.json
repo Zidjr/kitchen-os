@@ -1,0 +1,46 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "$description": "Kitchen OS Arabic RTL Typography Modifier — El Messiri Display + IBM Plex Sans Arabic UI/Tabular",
+  "typography": {
+    "display": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": ["El Messiri Variable", "El Messiri", "Cairo Variable", "sans-serif"],
+        "fontSize": { "value": 26, "unit": "px" },
+        "fontWeight": 700,
+        "lineHeight": 1.35,
+        "letterSpacing": { "value": 0, "unit": "px" }
+      }
+    },
+    "body": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": ["IBM Plex Sans Arabic", "IBM Plex Sans", "Cairo Variable", "sans-serif"],
+        "fontSize": { "value": 16, "unit": "px" },
+        "fontWeight": 400,
+        "lineHeight": 1.75,
+        "letterSpacing": { "value": 0, "unit": "px" }
+      }
+    },
+    "cookStep": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": ["IBM Plex Sans Arabic", "IBM Plex Sans", "Cairo Variable", "sans-serif"],
+        "fontSize": { "value": 22, "unit": "px" },
+        "fontWeight": 500,
+        "lineHeight": 1.75,
+        "letterSpacing": { "value": 0, "unit": "px" }
+      }
+    },
+    "statNum": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": ["IBM Plex Sans Arabic", "IBM Plex Sans", "sans-serif"],
+        "fontSize": { "value": 15, "unit": "px" },
+        "fontWeight": 600,
+        "lineHeight": 1.35,
+        "letterSpacing": { "value": 0, "unit": "px" }
+      }
+    }
+  }
+}

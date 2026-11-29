@@ -1,19 +1,23 @@
 .button {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
   min-height: var(--size-touch-min);
   padding-inline: var(--space-4);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   border: var(--border-width-hairline) solid transparent;
   font-weight: var(--font-weight-semibold);
   line-height: var(--font-leading-snug);
   cursor: pointer;
-  transition:
-    background-color var(--duration-fast) var(--ease-tactile),
-    border-color var(--duration-fast) var(--ease-tactile),
-    transform var(--duration-fast) var(--ease-tactile);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--duration-press) var(--ease-tactile);
+}
+
+.button:focus:not(:focus-visible) {
+  outline: none;
 }
 
 .button:focus-visible {
@@ -22,7 +26,7 @@
 }
 
 .button:active:not(:disabled) {
-  transform: scale(0.985);
+  transform: translateY(var(--size-cta-shadow-active));
 }
 
 .button:disabled {
@@ -36,6 +40,7 @@
 }
 
 .sizeLg {
+  min-height: var(--size-cta-height);
   padding-block: var(--space-3);
   padding-inline: var(--space-5);
   font-size: var(--font-size-md);
@@ -45,13 +50,110 @@
   width: 100%;
 }
 
-.primary {
-  background-color: var(--color-accent-primary);
-  color: var(--color-text-on-accent);
+/* 3-layer GPU-composited 3D Pushable Primary CTA (34ms press detent) */
+.pushable {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  justify-content: stretch;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  min-height: var(--size-touch-min);
 }
 
-.primary:hover:not(:disabled) {
-  background-color: var(--color-accent-primary-hover);
+.pushable.sizeLg {
+  min-height: var(--size-cta-height);
+}
+
+.pushable:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.pushable:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--size-focus-offset);
+}
+
+.pushable:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.shadow {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+  background: var(--dtcg-color-shadow-cta-drop);
+  will-change: transform;
+  transform: translateY(var(--size-cta-shadow-rest));
+  transition: transform var(--duration-release) var(--ease-release);
+}
+
+.edge {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+  background: linear-gradient(
+    to left,
+    var(--color-accent-primary-edge-dark) 0%,
+    var(--color-accent-primary-edge) 8%,
+    var(--color-accent-primary-edge) 92%,
+    var(--color-accent-primary-edge-dark) 100%
+  );
+}
+
+.front {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: var(--size-touch-min);
+  padding-block: var(--space-2);
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: var(--color-accent-primary);
+  color: var(--color-text-on-accent);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm);
+  line-height: var(--font-leading-snug);
+  will-change: transform;
+  transform: translateY(var(--size-cta-rest-offset));
+  transition: transform var(--duration-release) var(--ease-release);
+}
+
+.pushable.sizeLg .front {
+  min-height: var(--size-cta-height);
+  padding-block: var(--space-3);
+  padding-inline: var(--space-5);
+  font-size: var(--font-size-md);
+}
+
+.pushable:hover:not(:disabled) .front {
+  transform: translateY(var(--size-cta-hover-offset));
+  filter: brightness(110%);
+  transition: transform var(--duration-hover) var(--ease-hover);
+}
+
+.pushable:hover:not(:disabled) .shadow {
+  transform: translateY(var(--size-cta-shadow-hover));
+  transition: transform var(--duration-hover) var(--ease-hover);
+}
+
+.pushable:active:not(:disabled) .front {
+  transform: translateY(var(--size-cta-active-offset));
+  transition: transform var(--duration-press);
+}
+
+.pushable:active:not(:disabled) .shadow {
+  transform: translateY(var(--size-cta-shadow-active));
+  transition: transform var(--duration-press);
 }
 
 .secondary {
@@ -82,4 +184,16 @@
 
 .escape:hover:not(:disabled) {
   background-color: var(--color-surface-inset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pushable .front,
+  .pushable .shadow,
+  .pushable:hover:not(:disabled) .front,
+  .pushable:hover:not(:disabled) .shadow,
+  .pushable:active:not(:disabled) .front,
+  .pushable:active:not(:disabled) .shadow {
+    transform: none;
+    transition: opacity var(--duration-fast) var(--ease-linear);
+  }
 }

@@ -1,82 +1,64 @@
 import type { EquipmentCategory, EquipmentItem } from "food-core";
+import { Icon, type KitchenGlyphName } from "./Icon.js";
 import styles from "./GearTile.module.css";
+
+export type GearSocketState = "equipped" | "stored" | "blueprint";
 
 export interface GearTileProps {
   readonly item: EquipmentItem;
   readonly equipped: boolean;
+  readonly socketState?: GearSocketState;
   readonly locale?: "en" | "ar";
   readonly unlockPreviewText?: string;
   readonly equippedBadgeText?: string;
   readonly lanesLabel?: string;
+  readonly wishlisted?: boolean;
+  readonly selected?: boolean;
   readonly onToggle: (equipmentId: string) => void;
+  readonly onInspect?: (equipmentId: string) => void;
+  readonly onToggleWishlist?: (equipmentId: string) => void;
   readonly "data-testid"?: string;
 }
 
-function CategoryGlyph({ category }: { readonly category: EquipmentCategory }) {
+/**
+ * Maps a hardware equipment item ID/category to the canonical 24x24 kitchen glyph.
+ */
+export function resolveGearGlyphName(
+  equipmentId: string,
+  category: EquipmentCategory,
+): KitchenGlyphName {
+  if (equipmentId.includes("hotplate")) return "hotplate";
+  if (equipmentId.includes("pan") || equipmentId.includes("skillet")) return "granite_pan";
+  if (equipmentId.includes("chopper")) return "chopper";
+  if (equipmentId.includes("mixer")) return "hand_mixer";
+  if (equipmentId.includes("fridge") || equipmentId.includes("freezer")) return "fridge";
+  if (equipmentId.includes("kettle")) return "kettle";
+  if (equipmentId.includes("air_fryer") || equipmentId.includes("airfryer")) return "air_fryer";
+  if (equipmentId.includes("oven")) return "oven";
+  if (equipmentId.includes("microwave")) return "microwave";
+
   switch (category) {
     case "HEAT":
-      return (
-        <svg className={styles.icon} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <circle cx="12" cy="12" r="7" stroke="currentColor" strokeWidth="1.75" />
-          <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="1.75" />
-          <path d="M5 20h14" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
-        </svg>
-      );
+      return "hotplate";
     case "VESSEL":
-      return (
-        <svg className={styles.icon} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path
-            d="M4 10h16v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-5Z"
-            stroke="currentColor"
-            strokeWidth="1.75"
-          />
-          <path d="M6 7h12M10 4h4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
-        </svg>
-      );
+      return "granite_pan";
     case "PREP":
-      return (
-        <svg className={styles.icon} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <rect
-            x="6"
-            y="4"
-            width="12"
-            height="10"
-            rx="2"
-            stroke="currentColor"
-            strokeWidth="1.75"
-          />
-          <path d="M8 14v5h8v-5M12 6v6M9 9h6" stroke="currentColor" strokeWidth="1.75" />
-        </svg>
-      );
+      return "chopper";
     case "COLD":
-      return (
-        <svg className={styles.icon} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <rect
-            x="6"
-            y="3"
-            width="12"
-            height="18"
-            rx="2"
-            stroke="currentColor"
-            strokeWidth="1.75"
-          />
-          <path
-            d="M6 10h12M9 6v2M9 13v3"
-            stroke="currentColor"
-            strokeWidth="1.75"
-            strokeLinecap="round"
-          />
-        </svg>
-      );
+      return "fridge";
   }
 }
 
 /**
- * Tactile kitchen hardware tile for Gear Locker equip/unequip rack interactions.
+ * Tactile 3-state kitchen hardware socket tile for Gear Locker pegboard interactions:
+ * - equipped: raised stoneware card with Herb Sage border + bevel + tinted glyph
+ * - stored: recessed clay socket cavity with muted glyph
+ * - blueprint: dashed drafting slot with monochrome glyph + upgrade connector pill
  */
 export function GearTile({
   item,
   equipped,
+  socketState,
   locale = "en",
   unlockPreviewText,
   equippedBadgeText = locale === "ar" ? "متاح" : "Equipped",
@@ -85,28 +67,80 @@ export function GearTile({
       ? `${item.heat_lanes} شعلة`
       : "بدون تسخين"
     : `${item.heat_lanes} lane${item.heat_lanes === 1 ? "" : "s"}`,
+  wishlisted = false,
+  selected = false,
   onToggle,
+  onInspect,
+  onToggleWishlist,
   "data-testid": testId,
 }: GearTileProps) {
-  const displayName = locale === "ar" ? (item.name_ar ?? item.name) : item.name;
-  const secondaryName = locale === "ar" ? (item.name_ar ? item.name : undefined) : item.name_ar;
+  const isAr = locale === "ar";
+  const resolvedState: GearSocketState = socketState ?? (equipped ? "equipped" : "blueprint");
+  const displayName = isAr ? (item.name_ar ?? item.name) : item.name;
+  const secondaryName = isAr ? (item.name_ar ? item.name : undefined) : item.name_ar;
+  const glyphName = resolveGearGlyphName(item.id, item.category);
 
-  return (
+  const stateClass =
+    resolvedState === "equipped"
+      ? styles.tileEquipped
+      : resolvedState === "stored"
+        ? styles.tileStored
+        : styles.tileBlueprint;
+
+  const tileClasses = [
+    styles.tile,
+    stateClass,
+    selected ? styles.tileSelected : "",
+    onToggleWishlist && !equipped ? styles.tileWithPin : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  const buttonNode = (
     <button
       type="button"
       aria-pressed={equipped}
       data-testid={testId ?? `gear-tile-${item.id}`}
+      data-socket-state={resolvedState}
       onClick={() => onToggle(item.id)}
-      className={`${styles.tile} ${equipped ? styles.tileEquipped : styles.tileAvailable}`}
+      onMouseEnter={onInspect ? () => onInspect(item.id) : undefined}
+      onFocus={onInspect ? () => onInspect(item.id) : undefined}
+      className={tileClasses}
     >
       <div className={styles.topRow}>
-        <span className={styles.iconWrap}>
-          <CategoryGlyph category={item.category} />
+        <span
+          className={
+            resolvedState === "equipped"
+              ? `${styles.iconWrap} ${styles.iconWrapEquipped}`
+              : resolvedState === "stored"
+                ? `${styles.iconWrap} ${styles.iconWrapStored}`
+                : `${styles.iconWrap} ${styles.iconWrapBlueprint}`
+          }
+        >
+          <Icon name={glyphName} rtl="never" filled={resolvedState === "equipped"} />
         </span>
-        <span className={equipped ? styles.badgeEquipped : styles.badgePreview} dir="auto">
-          {equipped ? equippedBadgeText : (unlockPreviewText ?? lanesLabel)}
+
+        <span
+          className={
+            resolvedState === "equipped"
+              ? styles.badgeEquipped
+              : resolvedState === "stored"
+                ? styles.badgeStored
+                : styles.badgePreview
+          }
+          dir="auto"
+        >
+          {resolvedState === "equipped" ? (
+            <>
+              <span className={styles.activeDot} aria-hidden="true" />
+              <span>{equippedBadgeText}</span>
+            </>
+          ) : (
+            (unlockPreviewText ?? lanesLabel)
+          )}
         </span>
       </div>
+
       <div className={styles.textBlock}>
         <span className={styles.primaryName} dir="auto">
           {displayName}
@@ -117,11 +151,43 @@ export function GearTile({
           </span>
         ) : null}
       </div>
+
       <div className={styles.metaRow}>
         <span className={styles.lanesMeta} dir="auto">
           {lanesLabel}
         </span>
+        {resolvedState === "stored" ? (
+          <span className={styles.storedTag}>{isAr ? "مخزّن" : "Stored"}</span>
+        ) : null}
       </div>
     </button>
+  );
+
+  if (!onToggleWishlist || equipped) {
+    return buttonNode;
+  }
+
+  return (
+    <div className={styles.tileShell}>
+      {buttonNode}
+      <button
+        type="button"
+        className={wishlisted ? `${styles.wishlistPin} ${styles.wishlistPinActive}` : styles.wishlistPin}
+        data-testid={`wishlist-toggle-${item.id}`}
+        aria-pressed={wishlisted}
+        aria-label={
+          wishlisted
+            ? isAr
+              ? `إزالة ${displayName} من قائمة الرغبات`
+              : `Remove ${displayName} from wishlist`
+            : isAr
+              ? `حفظ ${displayName} في قائمة الرغبات`
+              : `Pin ${displayName} to wishlist`
+        }
+        onClick={() => onToggleWishlist(item.id)}
+      >
+        <Icon name="bookmark" size="sm" rtl="never" />
+      </button>
+    </div>
   );
 }

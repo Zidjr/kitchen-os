@@ -1,8 +1,28 @@
 declare module "*compile-tokens.mjs" {
-  export function compileTokensCss(tokensJson: unknown): string;
-  export function loadAndCompileTokens(tokensPath?: string): {
+  export function compileTokensCss(tokensJson: unknown, resolverPath?: string | null): string;
+  export function loadAndCompileTokens(
+    tokensPath?: string,
+    resolverPath?: string,
+  ): {
     readonly tokensJson: unknown;
     readonly css: string;
+  };
+  export function resolveDtcgContext(
+    resolverPath?: string,
+    options?: { readonly theme?: string; readonly script?: string },
+  ): Record<string, unknown>;
+}
+
+declare module "*check-contrast.mjs" {
+  export interface ContrastCheckResult {
+    readonly label: string;
+    readonly min: number;
+    readonly ratio: number;
+  }
+  export function auditResolverContrast(resolverPath?: string): {
+    readonly ok: boolean;
+    readonly results: readonly ContrastCheckResult[];
+    readonly failures: readonly string[];
   };
 }
 
@@ -12,12 +32,18 @@ declare module "*lint-tokens.mjs" {
     readonly line: number;
     readonly rule:
       | "raw-hex"
+      | "cold-saas-chrome"
       | "raw-color-fn"
       | "magic-dimension"
       | "unknown-var"
       | "prose-adjective"
       | "anti-feature"
-      | "tokens-drift";
+      | "tokens-drift"
+      | "physical-horizontal-css"
+      | "arabic-typography"
+      | "proportional-numeric-font"
+      | "layout-thrashing-button"
+      | "fragile-pwa-lifecycle";
     readonly message: string;
   }
 
