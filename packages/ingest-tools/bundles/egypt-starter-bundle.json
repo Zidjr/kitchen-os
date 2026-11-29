@@ -32,7 +32,6 @@
       "workarounds": [],
       "media": {
         "blueprint_vessel": "pot",
-        "image_path": "/recipes/comp_adas_simmer_base.webp",
         "image_source": "blueprint",
         "source_ref": "egypt-starter-bundle.json"
       },
@@ -111,7 +110,6 @@
       "workarounds": [],
       "media": {
         "blueprint_vessel": "skillet",
-        "image_path": "/recipes/comp_baneh_citrus_skillet.webp",
         "image_source": "blueprint",
         "source_ref": "egypt-starter-bundle.json"
       },
@@ -189,7 +187,6 @@
       ],
       "media": {
         "blueprint_vessel": "skillet",
-        "image_path": "/recipes/comp_baneh_pan_sear_neutral.webp",
         "image_source": "blueprint",
         "source_ref": "egypt-starter-bundle.json"
       },
@@ -270,7 +267,6 @@
       "workarounds": [],
       "media": {
         "blueprint_vessel": "pot",
-        "image_path": "/recipes/comp_boiled_eggs_batch.webp",
         "image_source": "blueprint",
         "source_ref": "egypt-starter-bundle.json"
       },
@@ -344,7 +340,6 @@
       "workarounds": [],
       "media": {
         "blueprint_vessel": "pot",
-        "image_path": "/recipes/comp_foul_batch_pot.webp",
         "image_source": "blueprint",
         "source_ref": "egypt-starter-bundle.json"
       },
@@ -428,7 +423,6 @@
       "workarounds": [],
       "media": {
         "blueprint_vessel": "dessert_cup",
-        "image_path": "/recipes/comp_quraish_yogurt_whipped_base.webp",
         "image_source": "blueprint",
         "source_ref": "egypt-starter-bundle.json"
       },
@@ -502,7 +496,6 @@
       "workarounds": [],
       "media": {
         "blueprint_vessel": "jar",
-        "image_path": "/recipes/comp_spiced_yogurt_garlic_sauce.webp",
         "image_source": "blueprint",
         "source_ref": "egypt-starter-bundle.json"
       },
@@ -573,7 +566,6 @@
       "workarounds": [],
       "media": {
         "blueprint_vessel": "jar",
-        "image_path": "/recipes/comp_tahini_quraish_sauce.webp",
         "image_source": "blueprint",
         "source_ref": "egypt-starter-bundle.json"
       },
@@ -962,7 +954,6 @@
       "workarounds": [],
       "media": {
         "blueprint_vessel": "plate",
-        "image_path": "/recipes/meal_bf_quraish_egg_rice_cakes.webp",
         "image_source": "blueprint",
         "source_ref": "egypt-starter-bundle.json"
       },
@@ -1064,7 +1055,6 @@
       "workarounds": [],
       "media": {
         "blueprint_vessel": "plate",
-        "image_path": "/recipes/meal_bf_quraish_foul_cumin_plate.webp",
         "image_source": "blueprint",
         "source_ref": "egypt-starter-bundle.json"
       },
@@ -1175,8 +1165,8 @@
       "media": {
         "blueprint_vessel": "skillet",
         "image_path": "/recipes/meal_bf_skillet_oat_egg_flatcake.webp",
-        "image_source": "blueprint",
-        "source_ref": "egypt-starter-bundle.json"
+        "image_source": "cookbook",
+        "source_ref": "The Anabolic Cookbook 2.0.pdf p.36"
       },
       "instructions": [
         {
@@ -1281,7 +1271,6 @@
       "workarounds": [],
       "media": {
         "blueprint_vessel": "bowl",
-        "image_path": "/recipes/meal_dn_baneh_adas_warm_bowl.webp",
         "image_source": "blueprint",
         "source_ref": "egypt-starter-bundle.json"
       },
@@ -1373,7 +1362,6 @@
       "workarounds": [],
       "media": {
         "blueprint_vessel": "skillet",
-        "image_path": "/recipes/meal_dn_citrus_garlic_baneh_skillet.webp",
         "image_source": "blueprint",
         "source_ref": "egypt-starter-bundle.json"
       },
@@ -1465,7 +1453,6 @@
       "workarounds": [],
       "media": {
         "blueprint_vessel": "plate",
-        "image_path": "/recipes/meal_dn_eggs_quraish_no_chop_plate.webp",
         "image_source": "blueprint",
         "source_ref": "egypt-starter-bundle.json"
       },
@@ -1544,7 +1531,6 @@
       "workarounds": [],
       "media": {
         "blueprint_vessel": "skillet",
-        "image_path": "/recipes/meal_dn_foul_egg_shakshuka_pan.webp",
         "image_source": "blueprint",
         "source_ref": "egypt-starter-bundle.json"
       },
@@ -1636,7 +1622,6 @@
       "workarounds": [],
       "media": {
         "blueprint_vessel": "plate",
-        "image_path": "/recipes/meal_dn_spicy_baneh_rice_cakes.webp",
         "image_source": "blueprint",
         "source_ref": "egypt-starter-bundle.json"
       },
@@ -1724,7 +1709,6 @@
       "workarounds": [],
       "media": {
         "blueprint_vessel": "plate",
-        "image_path": "/recipes/meal_dn_tuna_foul_tahini_plate.webp",
         "image_source": "blueprint",
         "source_ref": "egypt-starter-bundle.json"
       },
@@ -1812,7 +1796,6 @@
       "workarounds": [],
       "media": {
         "blueprint_vessel": "bowl",
-        "image_path": "/recipes/meal_dn_tuna_lentil_herb_bowl.webp",
         "image_source": "blueprint",
         "source_ref": "egypt-starter-bundle.json"
       },
@@ -1899,7 +1882,6 @@
       "workarounds": [],
       "media": {
         "blueprint_vessel": "bowl",
-        "image_path": "/recipes/meal_ln_baneh_lentil_yogurt_lunch.webp",
         "image_source": "blueprint",
         "source_ref": "egypt-starter-bundle.json"
       },
@@ -1986,7 +1968,6 @@
       "workarounds": [],
       "media": {
         "blueprint_vessel": "bowl",
-        "image_path": "/recipes/meal_ln_foul_tahini_egg_bowl.webp",
         "image_source": "blueprint",
         "source_ref": "egypt-starter-bundle.json"
       },
@@ -2070,7 +2051,6 @@
       "workarounds": [],
       "media": {
         "blueprint_vessel": "bowl",
-        "image_path": "/recipes/meal_ln_lentil_yogurt_egg_plate.webp",
         "image_source": "blueprint",
         "source_ref": "egypt-starter-bundle.json"
       },
@@ -2162,7 +2142,6 @@
       "workarounds": [],
       "media": {
         "blueprint_vessel": "bowl",
-        "image_path": "/recipes/meal_ln_tuna_foul_citrus_lunch.webp",
         "image_source": "blueprint",
         "source_ref": "egypt-starter-bundle.json"
       },
@@ -2257,8 +2236,8 @@
       "media": {
         "blueprint_vessel": "plate",
         "image_path": "/recipes/meal_ln_tuna_rice_cakes_open.webp",
-        "image_source": "blueprint",
-        "source_ref": "egypt-starter-bundle.json"
+        "image_source": "cookbook",
+        "source_ref": "The Anabolic Cookbook 2.0.pdf p.92"
       },
       "instructions": [
         {
@@ -2357,7 +2336,6 @@
       "workarounds": [],
       "media": {
         "blueprint_vessel": "dessert_cup",
-        "image_path": "/recipes/meal_quraish_cinnamon_oat_parfait.webp",
         "image_source": "blueprint",
         "source_ref": "egypt-starter-bundle.json"
       },
@@ -2459,8 +2437,8 @@
       "media": {
         "blueprint_vessel": "dessert_cup",
         "image_path": "/recipes/meal_quraish_cocoa_protein_mousse.webp",
-        "image_source": "blueprint",
-        "source_ref": "egypt-starter-bundle.json"
+        "image_source": "cookbook",
+        "source_ref": "The Anabolic Cookbook 2.0.pdf p.157"
       },
       "instructions": [
         {
@@ -2561,7 +2539,6 @@
       "workarounds": [],
       "media": {
         "blueprint_vessel": "dessert_cup",
-        "image_path": "/recipes/meal_quraish_espresso_tiramisu.webp",
         "image_source": "blueprint",
         "source_ref": "egypt-starter-bundle.json"
       },

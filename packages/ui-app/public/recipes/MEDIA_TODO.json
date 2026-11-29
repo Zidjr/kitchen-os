@@ -11,7 +11,9 @@
       "category": "PREP_AHEAD_GRAIN",
       "source_ref": "starter_catalog",
       "blueprint_vessel": "pot",
-      "target_filename": "comp_adas_simmer_base.webp"
+      "target_filename": "comp_adas_simmer_base.webp",
+      "status": "blueprint",
+      "image_source": "blueprint"
     },
     {
       "id": "comp_baneh_citrus_skillet",
@@ -20,7 +22,9 @@
       "category": "PREP_AHEAD_PROTEIN",
       "source_ref": "starter_catalog",
       "blueprint_vessel": "skillet",
-      "target_filename": "comp_baneh_citrus_skillet.webp"
+      "target_filename": "comp_baneh_citrus_skillet.webp",
+      "status": "blueprint",
+      "image_source": "blueprint"
     },
     {
       "id": "comp_baneh_pan_sear_neutral",
@@ -29,7 +33,9 @@
       "category": "PREP_AHEAD_PROTEIN",
       "source_ref": "starter_catalog",
       "blueprint_vessel": "skillet",
-      "target_filename": "comp_baneh_pan_sear_neutral.webp"
+      "target_filename": "comp_baneh_pan_sear_neutral.webp",
+      "status": "blueprint",
+      "image_source": "blueprint"
     },
     {
       "id": "comp_boiled_eggs_batch",
@@ -38,7 +44,9 @@
       "category": "PREP_AHEAD_PROTEIN",
       "source_ref": "starter_catalog",
       "blueprint_vessel": "pot",
-      "target_filename": "comp_boiled_eggs_batch.webp"
+      "target_filename": "comp_boiled_eggs_batch.webp",
+      "status": "blueprint",
+      "image_source": "blueprint"
     },
     {
       "id": "comp_foul_batch_pot",
@@ -47,7 +55,9 @@
       "category": "PREP_AHEAD_PROTEIN",
       "source_ref": "starter_catalog",
       "blueprint_vessel": "pot",
-      "target_filename": "comp_foul_batch_pot.webp"
+      "target_filename": "comp_foul_batch_pot.webp",
+      "status": "blueprint",
+      "image_source": "blueprint"
     },
     {
       "id": "comp_quraish_yogurt_whipped_base",
@@ -56,7 +66,9 @@
       "category": "PREP_AHEAD_SAUCE",
       "source_ref": "starter_catalog",
       "blueprint_vessel": "dessert_cup",
-      "target_filename": "comp_quraish_yogurt_whipped_base.webp"
+      "target_filename": "comp_quraish_yogurt_whipped_base.webp",
+      "status": "blueprint",
+      "image_source": "blueprint"
     },
     {
       "id": "comp_spiced_yogurt_garlic_sauce",
@@ -65,7 +77,9 @@
       "category": "PREP_AHEAD_SAUCE",
       "source_ref": "starter_catalog",
       "blueprint_vessel": "jar",
-      "target_filename": "comp_spiced_yogurt_garlic_sauce.webp"
+      "target_filename": "comp_spiced_yogurt_garlic_sauce.webp",
+      "status": "blueprint",
+      "image_source": "blueprint"
     },
     {
       "id": "comp_tahini_quraish_sauce",
@@ -74,7 +88,9 @@
       "category": "PREP_AHEAD_SAUCE",
       "source_ref": "starter_catalog",
       "blueprint_vessel": "jar",
-      "target_filename": "comp_tahini_quraish_sauce.webp"
+      "target_filename": "comp_tahini_quraish_sauce.webp",
+      "status": "blueprint",
+      "image_source": "blueprint"
     },
     {
       "id": "meal_baneh_adas_warm_bowl",
@@ -83,7 +99,9 @@
       "category": "DINNER",
       "source_ref": "starter_catalog",
       "blueprint_vessel": "bowl",
-      "target_filename": "meal_baneh_adas_warm_bowl.webp"
+      "target_filename": "meal_baneh_adas_warm_bowl.webp",
+      "status": "blueprint",
+      "image_source": "blueprint"
     },
     {
       "id": "meal_baneh_yogurt_garlic_skillet",
@@ -92,7 +110,9 @@
       "category": "DINNER",
       "source_ref": "starter_catalog",
       "blueprint_vessel": "skillet",
-      "target_filename": "meal_baneh_yogurt_garlic_skillet.webp"
+      "target_filename": "meal_baneh_yogurt_garlic_skillet.webp",
+      "status": "blueprint",
+      "image_source": "blueprint"
     },
     {
       "id": "meal_foul_egg_shakshuka_pan",
@@ -101,7 +121,9 @@
       "category": "DINNER",
       "source_ref": "starter_catalog",
       "blueprint_vessel": "skillet",
-      "target_filename": "meal_foul_egg_shakshuka_pan.webp"
+      "target_filename": "meal_foul_egg_shakshuka_pan.webp",
+      "status": "blueprint",
+      "image_source": "blueprint"
     },
     {
       "id": "meal_adas_quraish_power_bowl",
@@ -110,7 +132,9 @@
       "category": "DINNER",
       "source_ref": "starter_catalog",
       "blueprint_vessel": "bowl",
-      "target_filename": "meal_adas_quraish_power_bowl.webp"
+      "target_filename": "meal_adas_quraish_power_bowl.webp",
+      "status": "blueprint",
+      "image_source": "blueprint"
     },
     {
       "id": "meal_tuna_foul_protein_salad",
@@ -119,7 +143,9 @@
       "category": "DINNER",
       "source_ref": "starter_catalog",
       "blueprint_vessel": "plate",
-      "target_filename": "meal_tuna_foul_protein_salad.webp"
+      "target_filename": "meal_tuna_foul_protein_salad.webp",
+      "status": "blueprint",
+      "image_source": "blueprint"
     },
     {
       "id": "meal_eggs_quraish_tahini_plate",
@@ -128,7 +154,9 @@
       "category": "DINNER",
       "source_ref": "starter_catalog",
       "blueprint_vessel": "plate",
-      "target_filename": "meal_eggs_quraish_tahini_plate.webp"
+      "target_filename": "meal_eggs_quraish_tahini_plate.webp",
+      "status": "blueprint",
+      "image_source": "blueprint"
     },
     {
       "id": "meal_tuna_lentil_dukkah_bowl",
@@ -137,7 +165,9 @@
       "category": "DINNER",
       "source_ref": "starter_catalog",
       "blueprint_vessel": "bowl",
-      "target_filename": "meal_tuna_lentil_dukkah_bowl.webp"
+      "target_filename": "meal_tuna_lentil_dukkah_bowl.webp",
+      "status": "blueprint",
+      "image_source": "blueprint"
     },
     {
       "id": "meal_baneh_foul_smoky_bowl",
@@ -146,7 +176,9 @@
       "category": "DINNER",
       "source_ref": "starter_catalog",
       "blueprint_vessel": "bowl",
-      "target_filename": "meal_baneh_foul_smoky_bowl.webp"
+      "target_filename": "meal_baneh_foul_smoky_bowl.webp",
+      "status": "blueprint",
+      "image_source": "blueprint"
     },
     {
       "id": "meal_foul_tahini_protein_plate",
@@ -155,7 +187,9 @@
       "category": "LUNCH",
       "source_ref": "starter_catalog",
       "blueprint_vessel": "plate",
-      "target_filename": "meal_foul_tahini_protein_plate.webp"
+      "target_filename": "meal_foul_tahini_protein_plate.webp",
+      "status": "blueprint",
+      "image_source": "blueprint"
     },
     {
       "id": "meal_lentil_citrus_egg_lunch",
@@ -164,16 +198,21 @@
       "category": "LUNCH",
       "source_ref": "starter_catalog",
       "blueprint_vessel": "bowl",
-      "target_filename": "meal_lentil_citrus_egg_lunch.webp"
+      "target_filename": "meal_lentil_citrus_egg_lunch.webp",
+      "status": "blueprint",
+      "image_source": "blueprint"
     },
     {
       "id": "meal_tuna_quraish_crunch_lunch",
       "title_en": "Shredded Tuna & Whipped Quraish Rice-Cake Crunch",
       "title_ar": "سلطة تونة مفتتة بالجبنة القريش ورايس كيك مقرمش",
       "category": "LUNCH",
-      "source_ref": "starter_catalog",
+      "source_ref": "The Anabolic Cookbook 2.0.pdf p.92",
       "blueprint_vessel": "plate",
-      "target_filename": "meal_tuna_quraish_crunch_lunch.webp"
+      "target_filename": "meal_tuna_quraish_crunch_lunch.webp",
+      "status": "real_photo",
+      "image_source": "cookbook",
+      "image_path": "/recipes/meal_tuna_quraish_crunch_lunch.webp"
     },
     {
       "id": "meal_baneh_garlic_lentil_lunch",
@@ -182,7 +221,9 @@
       "category": "LUNCH",
       "source_ref": "starter_catalog",
       "blueprint_vessel": "bowl",
-      "target_filename": "meal_baneh_garlic_lentil_lunch.webp"
+      "target_filename": "meal_baneh_garlic_lentil_lunch.webp",
+      "status": "blueprint",
+      "image_source": "blueprint"
     },
     {
       "id": "meal_quraish_espresso_tiramisu",
@@ -191,7 +232,9 @@
       "category": "DESSERT",
       "source_ref": "starter_catalog",
       "blueprint_vessel": "dessert_cup",
-      "target_filename": "meal_quraish_espresso_tiramisu.webp"
+      "target_filename": "meal_quraish_espresso_tiramisu.webp",
+      "status": "blueprint",
+      "image_source": "blueprint"
     },
     {
       "id": "meal_quraish_vanilla_oat_parfait",
@@ -200,7 +243,9 @@
       "category": "DESSERT",
       "source_ref": "starter_catalog",
       "blueprint_vessel": "dessert_cup",
-      "target_filename": "meal_quraish_vanilla_oat_parfait.webp"
+      "target_filename": "meal_quraish_vanilla_oat_parfait.webp",
+      "status": "blueprint",
+      "image_source": "blueprint"
     },
     {
       "id": "meal_bf_quraish_egg_rice_cakes",
@@ -209,7 +254,9 @@
       "category": "BREAKFAST",
       "source_ref": "egypt-starter-bundle.json",
       "blueprint_vessel": "plate",
-      "target_filename": "meal_bf_quraish_egg_rice_cakes.webp"
+      "target_filename": "meal_bf_quraish_egg_rice_cakes.webp",
+      "status": "blueprint",
+      "image_source": "blueprint"
     },
     {
       "id": "meal_bf_quraish_foul_cumin_plate",
@@ -218,16 +265,21 @@
       "category": "BREAKFAST",
       "source_ref": "egypt-starter-bundle.json",
       "blueprint_vessel": "plate",
-      "target_filename": "meal_bf_quraish_foul_cumin_plate.webp"
+      "target_filename": "meal_bf_quraish_foul_cumin_plate.webp",
+      "status": "blueprint",
+      "image_source": "blueprint"
     },
     {
       "id": "meal_bf_skillet_oat_egg_flatcake",
       "title_en": "Covered-Skillet Warm Oat & Cinnamon Protein Flatcake",
       "title_ar": "بانكيك الشوفان والبيض بالقرفة في الطاسة بغطاء",
       "category": "BREAKFAST",
-      "source_ref": "egypt-starter-bundle.json",
+      "source_ref": "The Anabolic Cookbook 2.0.pdf p.36",
       "blueprint_vessel": "skillet",
-      "target_filename": "meal_bf_skillet_oat_egg_flatcake.webp"
+      "target_filename": "meal_bf_skillet_oat_egg_flatcake.webp",
+      "status": "real_photo",
+      "image_source": "cookbook",
+      "image_path": "/recipes/meal_bf_skillet_oat_egg_flatcake.webp"
     },
     {
       "id": "meal_dn_baneh_adas_warm_bowl",
@@ -236,7 +288,9 @@
       "category": "DINNER",
       "source_ref": "egypt-starter-bundle.json",
       "blueprint_vessel": "bowl",
-      "target_filename": "meal_dn_baneh_adas_warm_bowl.webp"
+      "target_filename": "meal_dn_baneh_adas_warm_bowl.webp",
+      "status": "blueprint",
+      "image_source": "blueprint"
     },
     {
       "id": "meal_dn_citrus_garlic_baneh_skillet",
@@ -245,7 +299,9 @@
       "category": "DINNER",
       "source_ref": "egypt-starter-bundle.json",
       "blueprint_vessel": "skillet",
-      "target_filename": "meal_dn_citrus_garlic_baneh_skillet.webp"
+      "target_filename": "meal_dn_citrus_garlic_baneh_skillet.webp",
+      "status": "blueprint",
+      "image_source": "blueprint"
     },
     {
       "id": "meal_dn_eggs_quraish_no_chop_plate",
@@ -254,7 +310,9 @@
       "category": "DINNER",
       "source_ref": "egypt-starter-bundle.json",
       "blueprint_vessel": "plate",
-      "target_filename": "meal_dn_eggs_quraish_no_chop_plate.webp"
+      "target_filename": "meal_dn_eggs_quraish_no_chop_plate.webp",
+      "status": "blueprint",
+      "image_source": "blueprint"
     },
     {
       "id": "meal_dn_foul_egg_shakshuka_pan",
@@ -263,7 +321,9 @@
       "category": "DINNER",
       "source_ref": "egypt-starter-bundle.json",
       "blueprint_vessel": "skillet",
-      "target_filename": "meal_dn_foul_egg_shakshuka_pan.webp"
+      "target_filename": "meal_dn_foul_egg_shakshuka_pan.webp",
+      "status": "blueprint",
+      "image_source": "blueprint"
     },
     {
       "id": "meal_dn_spicy_baneh_rice_cakes",
@@ -272,7 +332,9 @@
       "category": "DINNER",
       "source_ref": "egypt-starter-bundle.json",
       "blueprint_vessel": "plate",
-      "target_filename": "meal_dn_spicy_baneh_rice_cakes.webp"
+      "target_filename": "meal_dn_spicy_baneh_rice_cakes.webp",
+      "status": "blueprint",
+      "image_source": "blueprint"
     },
     {
       "id": "meal_dn_tuna_foul_tahini_plate",
@@ -281,7 +343,9 @@
       "category": "DINNER",
       "source_ref": "egypt-starter-bundle.json",
       "blueprint_vessel": "plate",
-      "target_filename": "meal_dn_tuna_foul_tahini_plate.webp"
+      "target_filename": "meal_dn_tuna_foul_tahini_plate.webp",
+      "status": "blueprint",
+      "image_source": "blueprint"
     },
     {
       "id": "meal_dn_tuna_lentil_herb_bowl",
@@ -290,7 +354,9 @@
       "category": "DINNER",
       "source_ref": "egypt-starter-bundle.json",
       "blueprint_vessel": "bowl",
-      "target_filename": "meal_dn_tuna_lentil_herb_bowl.webp"
+      "target_filename": "meal_dn_tuna_lentil_herb_bowl.webp",
+      "status": "blueprint",
+      "image_source": "blueprint"
     },
     {
       "id": "meal_ln_baneh_lentil_yogurt_lunch",
@@ -299,7 +365,9 @@
       "category": "LUNCH",
       "source_ref": "egypt-starter-bundle.json",
       "blueprint_vessel": "bowl",
-      "target_filename": "meal_ln_baneh_lentil_yogurt_lunch.webp"
+      "target_filename": "meal_ln_baneh_lentil_yogurt_lunch.webp",
+      "status": "blueprint",
+      "image_source": "blueprint"
     },
     {
       "id": "meal_ln_foul_tahini_egg_bowl",
@@ -308,7 +376,9 @@
       "category": "LUNCH",
       "source_ref": "egypt-starter-bundle.json",
       "blueprint_vessel": "bowl",
-      "target_filename": "meal_ln_foul_tahini_egg_bowl.webp"
+      "target_filename": "meal_ln_foul_tahini_egg_bowl.webp",
+      "status": "blueprint",
+      "image_source": "blueprint"
     },
     {
       "id": "meal_ln_lentil_yogurt_egg_plate",
@@ -317,7 +387,9 @@
       "category": "LUNCH",
       "source_ref": "egypt-starter-bundle.json",
       "blueprint_vessel": "bowl",
-      "target_filename": "meal_ln_lentil_yogurt_egg_plate.webp"
+      "target_filename": "meal_ln_lentil_yogurt_egg_plate.webp",
+      "status": "blueprint",
+      "image_source": "blueprint"
     },
     {
       "id": "meal_ln_tuna_foul_citrus_lunch",
@@ -326,16 +398,21 @@
       "category": "LUNCH",
       "source_ref": "egypt-starter-bundle.json",
       "blueprint_vessel": "bowl",
-      "target_filename": "meal_ln_tuna_foul_citrus_lunch.webp"
+      "target_filename": "meal_ln_tuna_foul_citrus_lunch.webp",
+      "status": "blueprint",
+      "image_source": "blueprint"
     },
     {
       "id": "meal_ln_tuna_rice_cakes_open",
       "title_en": "Open-Face Shredded Tuna & Whipped Quraish Rice Cakes",
       "title_ar": "تونة مفتتة بصوص القريش على رايس كيك مقرمش",
       "category": "LUNCH",
-      "source_ref": "egypt-starter-bundle.json",
+      "source_ref": "The Anabolic Cookbook 2.0.pdf p.92",
       "blueprint_vessel": "plate",
-      "target_filename": "meal_ln_tuna_rice_cakes_open.webp"
+      "target_filename": "meal_ln_tuna_rice_cakes_open.webp",
+      "status": "real_photo",
+      "image_source": "cookbook",
+      "image_path": "/recipes/meal_ln_tuna_rice_cakes_open.webp"
     },
     {
       "id": "meal_quraish_cinnamon_oat_parfait",
@@ -344,16 +421,111 @@
       "category": "DESSERT",
       "source_ref": "egypt-starter-bundle.json",
       "blueprint_vessel": "dessert_cup",
-      "target_filename": "meal_quraish_cinnamon_oat_parfait.webp"
+      "target_filename": "meal_quraish_cinnamon_oat_parfait.webp",
+      "status": "blueprint",
+      "image_source": "blueprint"
     },
     {
       "id": "meal_quraish_cocoa_protein_mousse",
       "title_en": "No-Bake Whipped Quraish & Dark Cocoa Protein Mousse",
       "title_ar": "موس الكاكاو والجبنة القريش المخفوق بدون فرن",
       "category": "DESSERT",
-      "source_ref": "egypt-starter-bundle.json",
+      "source_ref": "The Anabolic Cookbook 2.0.pdf p.157",
       "blueprint_vessel": "dessert_cup",
-      "target_filename": "meal_quraish_cocoa_protein_mousse.webp"
+      "target_filename": "meal_quraish_cocoa_protein_mousse.webp",
+      "status": "real_photo",
+      "image_source": "cookbook",
+      "image_path": "/recipes/meal_quraish_cocoa_protein_mousse.webp"
+    },
+    {
+      "id": "comp_cacciatore_chicken_skillet",
+      "title_en": "Skillet Chicken Cacciatore Tomato Braise",
+      "title_ar": "مكعبات فراخ كاتشاتوري بصوص الطماطم في الطاسة",
+      "category": "PREP_AHEAD_PROTEIN",
+      "source_ref": "The Anabolic Cookbook 2.0.pdf p.105-106",
+      "blueprint_vessel": "pan_lid",
+      "target_filename": "comp_cacciatore_chicken_skillet.webp",
+      "status": "real_photo",
+      "image_source": "cookbook",
+      "image_path": "/recipes/meal_dn_cacciatore_chicken_lentil_bowl.webp"
+    },
+    {
+      "id": "comp_citrus_orange_chicken_skillet",
+      "title_en": "Stovetop Citrus Orange Chicken Batch",
+      "title_ar": "مكعبات فراخ بالبرتقال والسمسم في الطاسة",
+      "category": "PREP_AHEAD_PROTEIN",
+      "source_ref": "FIT FOODIE.pdf p.20",
+      "blueprint_vessel": "skillet",
+      "target_filename": "comp_citrus_orange_chicken_skillet.webp",
+      "status": "real_photo",
+      "image_source": "cookbook",
+      "image_path": "/recipes/meal_ln_citrus_orange_chicken_bowl.webp"
+    },
+    {
+      "id": "comp_steamed_rice_batch",
+      "title_en": "Steamed Egyptian White Rice Batch",
+      "title_ar": "أرز مصري أبيض مفلفل",
+      "category": "PREP_AHEAD_GRAIN",
+      "source_ref": "Egypt Nov-2026 Staples · Steamed Rice Base",
+      "blueprint_vessel": "pot",
+      "target_filename": "comp_steamed_rice_batch.webp",
+      "status": "blueprint",
+      "image_source": "blueprint"
+    },
+    {
+      "id": "meal_bf_spinach_quraish_omelette",
+      "title_en": "Spinach, Tomato & Crumbled Quraish Omelette",
+      "title_ar": "أومليت بالسبانخ والطماطم والجبنة القريش",
+      "category": "BREAKFAST",
+      "source_ref": "The Anabolic Cookbook 2.0.pdf p.24 & p.30",
+      "blueprint_vessel": "skillet",
+      "target_filename": "meal_bf_spinach_quraish_omelette.webp",
+      "status": "real_photo",
+      "image_source": "cookbook",
+      "image_path": "/recipes/meal_bf_spinach_quraish_omelette.webp"
+    },
+    {
+      "id": "meal_dessert_quraish_berry_dream",
+      "title_en": "No-Bake Whipped Quraish & Berry Protein Bowl",
+      "title_ar": "بولة بروتين الفراولة والقريش المخفوقة بدون فرن",
+      "category": "DESSERT",
+      "source_ref": "The Anabolic Cookbook 2.0.pdf p.170",
+      "blueprint_vessel": "dessert_cup",
+      "target_filename": "meal_dessert_quraish_berry_dream.webp",
+      "status": "real_photo",
+      "image_source": "cookbook",
+      "image_path": "/recipes/meal_dessert_quraish_berry_dream.webp"
+    },
+    {
+      "id": "meal_dn_cacciatore_chicken_lentil_bowl",
+      "title_en": "Skillet Chicken Cacciatore & Warm Adas Bowl",
+      "title_ar": "طاجن فراخ كاتشاتوري في الطاسة مع عدس دافي",
+      "category": "DINNER",
+      "source_ref": "The Anabolic Cookbook 2.0.pdf p.105-106",
+      "blueprint_vessel": "bowl",
+      "target_filename": "meal_dn_cacciatore_chicken_lentil_bowl.webp",
+      "status": "real_photo",
+      "image_source": "cookbook",
+      "image_path": "/recipes/meal_dn_cacciatore_chicken_lentil_bowl.webp"
+    },
+    {
+      "id": "meal_ln_citrus_orange_chicken_bowl",
+      "title_en": "Stovetop Citrus Orange Chicken & Steamed Rice Bowl",
+      "title_ar": "طبق فراخ بالبرتقال والسمسم مع أرز مفلفل",
+      "category": "LUNCH",
+      "source_ref": "FIT FOODIE.pdf p.20",
+      "blueprint_vessel": "plate",
+      "target_filename": "meal_ln_citrus_orange_chicken_bowl.webp",
+      "status": "real_photo",
+      "image_source": "cookbook",
+      "image_path": "/recipes/meal_ln_citrus_orange_chicken_bowl.webp"
     }
-  ]
+  ],
+  "summary": {
+    "total_entries": 46,
+    "unique_webp_files": 8,
+    "real_photo_count": 10,
+    "blueprint_count": 36,
+    "note": "Drop any newly generated 4:3 <=960x720 WebP file into public/recipes/<target_filename> and wire via pnpm --filter ingest-tools backfill:images."
+  }
 }

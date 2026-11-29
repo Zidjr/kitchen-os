@@ -7,10 +7,15 @@ declare module "node:fs" {
     path: string,
     options?: { readonly recursive?: boolean; readonly force?: boolean },
   ): void;
-  export function writeFileSync(path: string, data: string, encoding?: "utf-8" | "utf8"): void;
+  export function writeFileSync(
+    path: string,
+    data: string | Uint8Array,
+    encoding?: "utf-8" | "utf8",
+  ): void;
 }
 
 declare module "node:path" {
+  export function basename(path: string, suffix?: string): string;
   export function dirname(path: string): string;
   export function join(...paths: readonly string[]): string;
   export function resolve(...paths: readonly string[]): string;
@@ -29,7 +34,7 @@ declare module "node:child_process" {
   export interface ExecFileSyncOptionsWithStringEncoding {
     readonly cwd?: string;
     readonly encoding: "utf-8" | "utf8";
-    readonly input?: string;
+    readonly input?: string | Uint8Array;
     readonly env?: Readonly<Record<string, string | undefined>>;
   }
 
@@ -85,7 +90,15 @@ interface URL {
   toString(): string;
 }
 
+declare const URL: {
+  new (url: string, base?: string | URL): URL;
+};
+
 declare function structuredClone<T>(value: T): T;
+
+declare const Buffer: {
+  from(data: ArrayBuffer | Uint8Array): Uint8Array;
+};
 
 declare const process: {
   readonly argv: readonly string[];

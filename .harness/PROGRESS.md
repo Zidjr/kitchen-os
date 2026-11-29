@@ -1,5 +1,14 @@
 # Kitchen OS — Session Handoff Log
 
+### 2026-11-29 Local Media Pipeline, Cookbook Additions & Verification — COMPLETED
+
+- **Sync & Workspace Fix:** Synced `origin/main` (`0b2c87c`), added `pnpm-workspace.yaml` + `packages/ui-app/src/test-setup.ts` (Node 25 `localStorage` polyfill) without adding npm/Python deps.
+- **Photos & Blueprints:** Extracted 8 verified `4:3` WebP (`<=960x720`, q=0.82) photos from local PDFs (`The Anabolic Cookbook 2.0.pdf`, `FIT FOODIE.pdf`) to `packages/ui-app/public/recipes/`. Updated `MEDIA_TODO.json` (`46` entries: `10` `real_photo` using 8 `.webp` files, `36` `blueprint`) and generated `36` warm-stoneware prompts in `IMAGE_PROMPTS_TODO.md`.
+- **External Media CLI & Bundles:** Extended `extract_cookbook_images.py`, `media-extract.ts`, `backfill-images.mjs`, and added `ingest-media.mjs` for YouTube tier/placeholder probing and Web JSON-LD/OG extraction with clean `blueprint` fallback. Wired `media` in `egypt-starter-bundle.json` (kept `14/8/18` oracle counts) and `packages/storage-local/src/seed.ts`; validated 4 stovetop/no-bake meals (`0` locked) in `egypt-cookbook-additions.json`.
+- **Verified Commands:** `bash .harness/init.sh` (0: `pnpm -r typecheck`, `pnpm -r lint`, WCAG 23/23, token lint 75 files, `199/199` Vitest incl. both local PDF tests in `cli.test.ts` + 6 in `media-pipeline.test.ts`); `pnpm --filter ui-app build` (0); Playwright active 4-tab suite + `media-and-swap-verify.spec.ts` (`29/29` passed via `--bypass-lock`, 0 console errors, 0 404s, 0 horizontal overflow on 390/1280 EN/AR/Evening, swap persistence).
+- **Audit & Notes:** `spec-auditor` returned `PASS — zero BLOCKER/MAJOR findings`. Legacy SLICE-07..10 specs/snapshots left untouched (`21` failures on pre-redesign routes/buttons from upstream UI refactor).
+- **Next Exact Step:** Review proposed conventional commit message and commit staged changes once user approves.
+
 ### 2026-11-29 Slices SLICE-11 through SLICE-15 — COMPLETED
 
 - **Commit(s):** Container workspace without `.git`; all changes verified cleanly on disk.

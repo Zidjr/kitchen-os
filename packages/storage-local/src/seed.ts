@@ -198,7 +198,6 @@ const STARTER_COMPONENTS: readonly BatchComponent[] = [
     ingredient_usages: [{ ingredient_id: "ing_chicken_breast_baneh", grams_per_serving: 160 }],
     media: {
       image_source: "blueprint",
-      image_path: "/recipes/comp_baneh_pan_sear_neutral.webp",
       blueprint_vessel: "skillet",
     },
   },
@@ -219,7 +218,6 @@ const STARTER_COMPONENTS: readonly BatchComponent[] = [
     ingredient_usages: [{ ingredient_id: "ing_lentils_dry", grams_per_serving: 65 }],
     media: {
       image_source: "blueprint",
-      image_path: "/recipes/comp_adas_simmer_base.webp",
       blueprint_vessel: "pot",
     },
   },
@@ -240,7 +238,6 @@ const STARTER_COMPONENTS: readonly BatchComponent[] = [
     ingredient_usages: [{ ingredient_id: "ing_foul_dry", grams_per_serving: 85 }],
     media: {
       image_source: "blueprint",
-      image_path: "/recipes/comp_foul_batch_pot.webp",
       blueprint_vessel: "pot",
     },
   },
@@ -264,7 +261,6 @@ const STARTER_COMPONENTS: readonly BatchComponent[] = [
     ],
     media: {
       image_source: "blueprint",
-      image_path: "/recipes/comp_tahini_quraish_sauce.webp",
       blueprint_vessel: "jar",
     },
   },
@@ -288,7 +284,6 @@ const STARTER_COMPONENTS: readonly BatchComponent[] = [
     ],
     media: {
       image_source: "blueprint",
-      image_path: "/recipes/comp_quraish_yogurt_whipped_base.webp",
       blueprint_vessel: "dessert_cup",
     },
   },
@@ -309,7 +304,6 @@ const STARTER_COMPONENTS: readonly BatchComponent[] = [
     ingredient_usages: [{ ingredient_id: "ing_eggs_carton", grams_per_serving: 150 }],
     media: {
       image_source: "blueprint",
-      image_path: "/recipes/comp_boiled_eggs_batch.webp",
       blueprint_vessel: "pot",
     },
   },
@@ -330,7 +324,6 @@ const STARTER_COMPONENTS: readonly BatchComponent[] = [
     ingredient_usages: [{ ingredient_id: "ing_greek_yogurt", grams_per_serving: 85 }],
     media: {
       image_source: "blueprint",
-      image_path: "/recipes/comp_spiced_yogurt_garlic_sauce.webp",
       blueprint_vessel: "jar",
     },
   },
@@ -358,7 +351,6 @@ const STARTER_MEALS: readonly AssemblyMeal[] = [
     finisher_usages: [],
     media: {
       image_source: "blueprint",
-      image_path: "/recipes/meal_baneh_adas_warm_bowl.webp",
       blueprint_vessel: "bowl",
     },
   },
@@ -383,7 +375,6 @@ const STARTER_MEALS: readonly AssemblyMeal[] = [
     finisher_usages: [{ ingredient_id: "ing_rice_cakes", grams_per_serving: 18 }],
     media: {
       image_source: "blueprint",
-      image_path: "/recipes/meal_baneh_yogurt_garlic_skillet.webp",
       blueprint_vessel: "skillet",
     },
   },
@@ -408,7 +399,6 @@ const STARTER_MEALS: readonly AssemblyMeal[] = [
     finisher_usages: [],
     media: {
       image_source: "blueprint",
-      image_path: "/recipes/meal_foul_egg_shakshuka_pan.webp",
       blueprint_vessel: "skillet",
     },
   },
@@ -433,7 +423,6 @@ const STARTER_MEALS: readonly AssemblyMeal[] = [
     finisher_usages: [],
     media: {
       image_source: "blueprint",
-      image_path: "/recipes/meal_adas_quraish_power_bowl.webp",
       blueprint_vessel: "bowl",
     },
   },
@@ -458,7 +447,6 @@ const STARTER_MEALS: readonly AssemblyMeal[] = [
     finisher_usages: [{ ingredient_id: "ing_tuna_shredded", grams_per_serving: 140 }],
     media: {
       image_source: "blueprint",
-      image_path: "/recipes/meal_tuna_foul_protein_salad.webp",
       blueprint_vessel: "plate",
     },
   },
@@ -483,7 +471,6 @@ const STARTER_MEALS: readonly AssemblyMeal[] = [
     finisher_usages: [],
     media: {
       image_source: "blueprint",
-      image_path: "/recipes/meal_eggs_quraish_tahini_plate.webp",
       blueprint_vessel: "plate",
     },
   },
@@ -508,7 +495,6 @@ const STARTER_MEALS: readonly AssemblyMeal[] = [
     finisher_usages: [{ ingredient_id: "ing_tuna_shredded", grams_per_serving: 140 }],
     media: {
       image_source: "blueprint",
-      image_path: "/recipes/meal_tuna_lentil_dukkah_bowl.webp",
       blueprint_vessel: "bowl",
     },
   },
@@ -533,7 +519,6 @@ const STARTER_MEALS: readonly AssemblyMeal[] = [
     finisher_usages: [],
     media: {
       image_source: "blueprint",
-      image_path: "/recipes/meal_baneh_foul_smoky_bowl.webp",
       blueprint_vessel: "bowl",
     },
   },
@@ -558,7 +543,6 @@ const STARTER_MEALS: readonly AssemblyMeal[] = [
     finisher_usages: [],
     media: {
       image_source: "blueprint",
-      image_path: "/recipes/meal_foul_tahini_protein_plate.webp",
       blueprint_vessel: "plate",
     },
   },
@@ -583,7 +567,6 @@ const STARTER_MEALS: readonly AssemblyMeal[] = [
     finisher_usages: [],
     media: {
       image_source: "blueprint",
-      image_path: "/recipes/meal_lentil_citrus_egg_lunch.webp",
       blueprint_vessel: "bowl",
     },
   },
@@ -610,8 +593,9 @@ const STARTER_MEALS: readonly AssemblyMeal[] = [
       { ingredient_id: "ing_rice_cakes", grams_per_serving: 18 },
     ],
     media: {
-      image_source: "blueprint",
+      image_source: "cookbook",
       image_path: "/recipes/meal_tuna_quraish_crunch_lunch.webp",
+      source_ref: "The Anabolic Cookbook 2.0.pdf p.92",
       blueprint_vessel: "plate",
     },
   },
@@ -636,7 +620,6 @@ const STARTER_MEALS: readonly AssemblyMeal[] = [
     finisher_usages: [],
     media: {
       image_source: "blueprint",
-      image_path: "/recipes/meal_baneh_garlic_lentil_lunch.webp",
       blueprint_vessel: "bowl",
     },
   },
@@ -663,7 +646,6 @@ const STARTER_MEALS: readonly AssemblyMeal[] = [
     ],
     media: {
       image_source: "blueprint",
-      image_path: "/recipes/meal_quraish_espresso_tiramisu.webp",
       blueprint_vessel: "dessert_cup",
     },
   },
@@ -691,7 +673,6 @@ const STARTER_MEALS: readonly AssemblyMeal[] = [
     ],
     media: {
       image_source: "blueprint",
-      image_path: "/recipes/meal_quraish_vanilla_oat_parfait.webp",
       blueprint_vessel: "dessert_cup",
     },
   },

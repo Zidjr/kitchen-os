@@ -10,7 +10,9 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint src",
     "test": "vitest run",
-    "validate:starter": "node ./bin/validate-bundle.mjs --input ./bundles/egypt-starter-bundle.json --check-weekly-plan --out ./bundles/egypt-starter-bundle.json"
+    "validate:starter": "node ./bin/validate-bundle.mjs --input ./bundles/egypt-starter-bundle.json --check-weekly-plan --out ./bundles/egypt-starter-bundle.json",
+    "backfill:images": "node ./bin/backfill-images.mjs ./bundles/egypt-starter-bundle.json --write",
+    "ingest:media": "node ./bin/ingest-media.mjs"
   },
   "dependencies": {
     "food-core": "*"
