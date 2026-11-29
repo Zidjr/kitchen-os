@@ -1,0 +1,171 @@
+.viewRoot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.wakeBanner {
+  position: sticky;
+  top: var(--space-0);
+  z-index: var(--z-index-sticky);
+  min-height: var(--size-touch-min);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding-block: var(--space-2);
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-md);
+  border: var(--border-width-hairline) solid var(--color-border-strong);
+  box-shadow: var(--shadow-raised);
+}
+
+.wakeBannerActive {
+  background-color: var(--color-accent-sage-bg);
+  border-color: var(--color-accent-sage);
+  color: var(--color-accent-sage);
+}
+
+.wakeBannerFallback {
+  background-color: var(--color-accent-amber-bg);
+  border-color: var(--color-accent-amber);
+  color: var(--color-accent-amber);
+}
+
+.wakeBannerText {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  text-align: start;
+}
+
+.wakeBannerControls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.errorBanner {
+  padding-block: var(--space-3);
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-md);
+  border: var(--border-width-hairline) solid var(--color-accent-terracotta);
+  background-color: var(--color-accent-terracotta-bg);
+  color: var(--color-accent-terracotta);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  text-align: start;
+}
+
+.statusBanner {
+  margin: 0;
+  padding-block: var(--space-2);
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-accent-sage-bg);
+  color: var(--color-accent-sage);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-align: start;
+}
+
+.controlBar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.actionRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.pillRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.stepsGridSingle {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.stepsGridDual {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.proSummary {
+  margin: 0;
+  font-size: var(--font-size-xs);
+  line-height: var(--font-leading-normal);
+  color: var(--color-text-secondary);
+  text-align: start;
+}
+
+.workaroundNote {
+  margin: 0;
+  padding-block: var(--space-2);
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-accent-amber-bg);
+  color: var(--color-accent-amber);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  text-align: start;
+}
+
+.ingredientList {
+  margin: 0;
+  padding-inline-start: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+.fileRestoreInput {
+  position: absolute;
+  width: var(--border-width-hairline);
+  height: var(--border-width-hairline);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.fileRestoreLabel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--size-touch-min);
+  padding-block: var(--space-2);
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-sm);
+  border: var(--border-width-hairline) solid var(--color-border-strong);
+  background-color: var(--color-surface-elevated);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+
+.fileRestoreLabel:focus-within {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--size-focus-offset);
+}
+
+@media (min-width: 768px) {
+  .stepsGridDual {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
