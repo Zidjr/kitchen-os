@@ -26,8 +26,8 @@ export const DEFAULT_EQUIPMENT_CATALOG: readonly EquipmentItem[] = [
   },
   {
     id: "deep_nonstick_pan",
-    name: "Deep Granite Pan with Lid",
-    name_ar: "طاسة جرانيت غويطة بغطاء",
+    name: "Skillet & Pan",
+    name_ar: "طاسة طهي",
     category: "VESSEL",
     capabilities: ["DEEP_PAN", "COVERED_SKILLET"],
     heat_lanes: 0,

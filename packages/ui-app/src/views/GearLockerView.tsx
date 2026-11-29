@@ -14,6 +14,18 @@ import {
   verifyPlayableSchedulePlan,
   type ScheduleSyncStatus,
 } from "../state/gearLockerModel.js";
+import {
+  applyPanSpecsToCatalog,
+  describePanCapabilityImpact,
+  formatPanSpecSummary,
+  PAN_DIAMETER_OPTIONS,
+  PAN_GEOMETRY_OPTIONS,
+  PAN_MATERIAL_OPTIONS,
+  PRIMARY_PAN_EQUIPMENT_ID,
+  readPanSpecs,
+  writePanSpecs,
+  type PanSpecifications,
+} from "../state/panSpecs.js";
 import { WhatIfSplitInspector, WhatIfUnlockDrawer } from "./WhatIfUnlockDrawer.js";
 import styles from "./GearLockerView.module.css";
 
@@ -82,6 +94,8 @@ function GearLockerSession({ storagePort, locale }: GearLockerViewProps) {
   const [inspectedUpgradeId, setInspectedUpgradeId] = useState<string | null>(null);
   const [activeFilter, setActiveFilter] = useState<PegboardFilter>("ALL");
   const [wishlistIds, setWishlistIds] = useState<readonly string[]>(() => readWishlistIds());
+  const [panSpecs, setPanSpecs] = useState<PanSpecifications>(() => readPanSpecs());
+  const [panSpecsOpen, setPanSpecsOpen] = useState(false);
   const [storedSessionIds, setStoredSessionIds] = useState<ReadonlySet<string>>(() => new Set());
   const [busy, setBusy] = useState(false);
   const [storageError, setStorageError] = useState<string | null>(null);
@@ -114,16 +128,21 @@ function GearLockerSession({ storagePort, locale }: GearLockerViewProps) {
     };
   }, [storagePort]);
 
+  const effectiveCatalog = useMemo(() => {
+    if (!workspace) return [];
+    return applyPanSpecsToCatalog(workspace.equipment, panSpecs);
+  }, [workspace, panSpecs]);
+
   const viewModel = useMemo(() => {
     if (!workspace) return null;
     return buildGearLockerViewModel({
-      catalog: workspace.equipment,
+      catalog: effectiveCatalog,
       components: workspace.components,
       meals: workspace.meals,
       profile: workspace.profile,
       activePlan: workspace.activePlan,
     });
-  }, [workspace]);
+  }, [workspace, effectiveCatalog]);
 
   const componentsById = useMemo(
     () => new Map(workspace?.components.map((c) => [c.id, c]) ?? []),
@@ -162,7 +181,7 @@ function GearLockerSession({ storagePort, locale }: GearLockerViewProps) {
     try {
       const outcome = await commitEquipmentSelection({
         port: storagePort,
-        catalog: current.equipment,
+        catalog: effectiveCatalog,
         components: current.components,
         ingredients: current.ingredients,
         meals: current.meals,
@@ -243,7 +262,7 @@ function GearLockerSession({ storagePort, locale }: GearLockerViewProps) {
       };
       const res = await verifyPlayableSchedulePlan({
         port: storagePort,
-        catalog: current.equipment,
+        catalog: effectiveCatalog,
         components: current.components,
         ingredients: current.ingredients,
         meals: current.meals,
@@ -276,6 +295,39 @@ function GearLockerSession({ storagePort, locale }: GearLockerViewProps) {
     }
   };
 
+  const handleUpdatePanSpecs = async (patch: Partial<PanSpecifications>) => {
+    const nextSpecs: PanSpecifications = { ...panSpecs, ...patch };
+    setPanSpecs(nextSpecs);
+    writePanSpecs(nextSpecs);
+    audio.playCue("gearToggle");
+
+    const current = workspace;
+    if (!current || !current.activePlan || inFlightRef.current) return;
+    const nextCatalog = applyPanSpecsToCatalog(current.equipment, nextSpecs);
+    inFlightRef.current = true;
+    setBusy(true);
+    try {
+      const res = await verifyPlayableSchedulePlan({
+        port: storagePort,
+        catalog: nextCatalog,
+        components: current.components,
+        ingredients: current.ingredients,
+        meals: current.meals,
+        profile: current.profile,
+        currentPlan: current.activePlan,
+        mealHistory: current.mealHistory,
+      });
+      if (res.ok) {
+        setWorkspace((prev) => (prev ? { ...prev, activePlan: res.value.activePlan } : prev));
+        setScheduleStatus(res.value.scheduleStatus);
+        setScheduleWarning(res.value.scheduleWarning ?? null);
+      }
+    } finally {
+      inFlightRef.current = false;
+      setBusy(false);
+    }
+  };
+
   if (!workspace || !viewModel) {
     return (
       <section className={styles.loadingPanel} data-testid="gear-locker-loading">
@@ -301,7 +353,7 @@ function GearLockerSession({ storagePort, locale }: GearLockerViewProps) {
     );
   }
 
-  const totalCatalog = workspace.equipment.length;
+  const totalCatalog = effectiveCatalog.length;
   const totalMeals = workspace.meals.length;
   const playableMealsCount = viewModel.playableMealIds.length;
   const hasScheduleIssue =
@@ -311,7 +363,7 @@ function GearLockerSession({ storagePort, locale }: GearLockerViewProps) {
 
   const selectedEquipment =
     selectedUpgradeId !== null
-      ? (workspace.equipment.find((item) => item.id === selectedUpgradeId) ?? null)
+      ? (effectiveCatalog.find((item) => item.id === selectedUpgradeId) ?? null)
       : null;
   const selectedSimulation =
     selectedUpgradeId !== null
@@ -325,12 +377,16 @@ function GearLockerSession({ storagePort, locale }: GearLockerViewProps) {
 
   const desktopEquipment =
     activeDesktopUpgradeId !== null
-      ? (workspace.equipment.find((item) => item.id === activeDesktopUpgradeId) ?? null)
+      ? (effectiveCatalog.find((item) => item.id === activeDesktopUpgradeId) ?? null)
       : null;
   const desktopSimulation =
     activeDesktopUpgradeId !== null
       ? (viewModel.upgradePreviewsById.get(activeDesktopUpgradeId) ?? null)
       : null;
+
+  const panEquipped = viewModel.equippedItems.some((item) => item.id === PRIMARY_PAN_EQUIPMENT_ID);
+  const panSummaryText = formatPanSpecSummary(panSpecs, locale);
+  const panImpact = describePanCapabilityImpact(panSpecs, locale);
 
   const visibleUnownedItems =
     activeFilter === "WISHLIST"
@@ -570,6 +626,9 @@ function GearLockerSession({ storagePort, locale }: GearLockerViewProps) {
                         equipped={true}
                         socketState="equipped"
                         locale={locale}
+                        lanesLabel={
+                          item.id === PRIMARY_PAN_EQUIPMENT_ID ? panSummaryText : undefined
+                        }
                         onToggle={handleUnequip}
                       />
                     ))}
@@ -581,6 +640,127 @@ function GearLockerSession({ storagePort, locale }: GearLockerViewProps) {
                       : "No equipment currently equipped. Preview items below or restore starter hardware."}
                   </p>
                 )}
+
+                {panEquipped ? (
+                  <div className={styles.panSpecBox} data-testid="pan-specs-panel">
+                    <div className={styles.panSpecHeader}>
+                      <div className={styles.panSpecSummaryGroup}>
+                        <span className={styles.panSpecEyebrow}>
+                          {isAr ? "مواصفات الطاسة (اختياري)" : "Pan Specifications (Optional)"}
+                        </span>
+                        <span className={styles.panSpecSummaryText} dir="auto">
+                          {panSummaryText}
+                        </span>
+                      </div>
+                      <Button
+                        variant="secondary"
+                        size="md"
+                        data-testid="pan-specs-toggle"
+                        aria-expanded={panSpecsOpen}
+                        onClick={() => setPanSpecsOpen((prev) => !prev)}
+                      >
+                        {panSpecsOpen
+                          ? isAr
+                            ? "إخفاء المواصفات"
+                            : "Done"
+                          : isAr
+                            ? "تخصيص الطاسة"
+                            : "Customize Pan"}
+                      </Button>
+                    </div>
+
+                    {panSpecsOpen ? (
+                      <div className={styles.panSpecControls} data-testid="pan-specs-controls">
+                        <div className={styles.panSpecRow}>
+                          <span className={styles.panSpecLabel} dir="auto">
+                            {isAr ? "العمق والغطاء" : "Depth & Lid"}
+                          </span>
+                          <div className={styles.panSpecChips} role="group">
+                            {PAN_GEOMETRY_OPTIONS.map((opt) => (
+                              <button
+                                key={opt.value}
+                                type="button"
+                                className={
+                                  panSpecs.geometry === opt.value
+                                    ? `${styles.panChip} ${styles.panChipActive}`
+                                    : styles.panChip
+                                }
+                                data-testid={`pan-geo-${opt.value}`}
+                                aria-pressed={panSpecs.geometry === opt.value}
+                                disabled={busy}
+                                onClick={() => void handleUpdatePanSpecs({ geometry: opt.value })}
+                              >
+                                {isAr ? opt.labelAr : opt.labelEn}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className={styles.panSpecRow}>
+                          <span className={styles.panSpecLabel} dir="auto">
+                            {isAr ? "الخامة / السطح" : "Material / Surface"}
+                          </span>
+                          <div className={styles.panSpecChips} role="group">
+                            {PAN_MATERIAL_OPTIONS.map((opt) => (
+                              <button
+                                key={opt.value}
+                                type="button"
+                                className={
+                                  panSpecs.material === opt.value
+                                    ? `${styles.panChip} ${styles.panChipActive}`
+                                    : styles.panChip
+                                }
+                                data-testid={`pan-mat-${opt.value}`}
+                                aria-pressed={panSpecs.material === opt.value}
+                                disabled={busy}
+                                onClick={() => void handleUpdatePanSpecs({ material: opt.value })}
+                              >
+                                {isAr ? opt.labelAr : opt.labelEn}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className={styles.panSpecRow}>
+                          <span className={styles.panSpecLabel} dir="auto">
+                            {isAr ? "المقاس / القطر" : "Diameter / Size"}
+                          </span>
+                          <div className={styles.panSpecChips} role="group">
+                            {PAN_DIAMETER_OPTIONS.map((opt) => (
+                              <button
+                                key={opt.value}
+                                type="button"
+                                className={
+                                  panSpecs.diameterCm === opt.value
+                                    ? `${styles.panChip} ${styles.panChipActive}`
+                                    : styles.panChip
+                                }
+                                data-testid={`pan-size-${opt.value}`}
+                                aria-pressed={panSpecs.diameterCm === opt.value}
+                                disabled={busy}
+                                onClick={() => void handleUpdatePanSpecs({ diameterCm: opt.value })}
+                              >
+                                {isAr ? opt.labelAr : opt.labelEn}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+
+                        <p
+                          className={
+                            panImpact.tone === "amber"
+                              ? `${styles.panImpactNote} ${styles.panImpactWarn}`
+                              : styles.panImpactNote
+                          }
+                          data-testid="pan-specs-impact"
+                          dir="auto"
+                        >
+                          {panImpact.text}
+                        </p>
+                      </div>
+                    ) : null}
+                  </div>
+                ) : null}
               </div>
             </Card>
           ) : null}

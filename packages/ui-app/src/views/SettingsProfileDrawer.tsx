@@ -262,8 +262,9 @@ export function SettingsProfileDrawer({
 
   return (
     <div
-      className={styles.backdrop}
+      className={isOnboarding ? `${styles.backdrop} ${styles.backdropCentered}` : styles.backdrop}
       data-testid="settings-drawer-backdrop"
+      data-modal-centered={isOnboarding ? "true" : "false"}
       onClick={(event) => {
         if (event.target === event.currentTarget) {
           handleSkipOnboarding();
@@ -271,7 +272,7 @@ export function SettingsProfileDrawer({
       }}
     >
       <div
-        className={styles.drawer}
+        className={isOnboarding ? `${styles.drawer} ${styles.drawerCentered}` : styles.drawer}
         role="dialog"
         aria-modal="true"
         aria-labelledby="settings-drawer-title"
@@ -315,8 +316,8 @@ export function SettingsProfileDrawer({
               </strong>
               <span dir="auto">
                 {isAr
-                  ? "شعلة كهربا + طاسة جرانيت + كبة + مضرب · ١٢٠ جم بروتين · ١٠٠٠ ج.م/أسبوع"
-                  : "Single Hotplate + Deep Pan + Chopper + Mixer · 120g protein · 1000 EGP/wk"}
+                  ? "شعلة كهربا + طاسة طهي + كبة + مضرب · ١٢٠ جم بروتين · ١٠٠٠ ج.م/أسبوع"
+                  : "Single Hotplate + Skillet & Pan + Chopper + Mixer · 120g protein · 1000 EGP/wk"}
               </span>
             </div>
             <Button

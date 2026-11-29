@@ -1,3 +1,9 @@
+.rootFill,
+.rootSquare {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
 .frame {
   position: relative;
   inline-size: 100%;
@@ -5,6 +11,18 @@
   overflow: hidden;
   border-radius: var(--radius-md);
   background-color: var(--dtcg-color-surface-blueprint);
+}
+
+.frameSquare {
+  block-size: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: inherit;
+}
+
+.frameAmbient {
+  block-size: 100%;
+  aspect-ratio: auto;
+  border-radius: inherit;
 }
 
 .photo {

@@ -155,6 +155,7 @@ export interface BlueprintPlateProps {
   readonly flavorLabel?: string;
   readonly tone?: "terracotta" | "sage" | "honey" | "berry";
   readonly hideStamp?: boolean;
+  readonly fillContainer?: boolean;
   readonly testId?: string;
 }
 
@@ -167,6 +168,7 @@ export function BlueprintPlate({
   flavorLabel,
   tone = "terracotta",
   hideStamp = false,
+  fillContainer = false,
   testId,
 }: BlueprintPlateProps): React.ReactElement {
   const isAr = lang === "ar";
@@ -181,7 +183,7 @@ export function BlueprintPlate({
 
   return (
     <div
-      className={styles.plate}
+      className={fillContainer ? `${styles.plate} ${styles.plateFill}` : styles.plate}
       data-blueprint-vessel={vessel}
       data-testid={testId ?? `blueprint-plate-${vessel}`}
       role="img"

@@ -22,6 +22,7 @@ export interface RecipePlateMediaProps {
   readonly tone?: "terracotta" | "sage" | "honey" | "berry";
   readonly showCaptureControls?: boolean;
   readonly hideBlueprintStamp?: boolean;
+  readonly variant?: "default" | "square" | "ambient";
   readonly onPhotoUnlocked?: (media: RecipeMedia) => void;
   readonly onSkipCapture?: () => void;
   readonly overlay?: React.ReactNode;
@@ -45,6 +46,7 @@ export function RecipePlateMedia({
   tone = "terracotta",
   showCaptureControls = false,
   hideBlueprintStamp = false,
+  variant = "default",
   onPhotoUnlocked,
   onSkipCapture,
   overlay,
@@ -104,6 +106,14 @@ export function RecipePlateMedia({
     objectUrl ??
     (media?.image_source && media.image_source !== "blueprint" ? (media.image_path ?? null) : null);
   const showPhoto = Boolean(resolvedSrc) && failedSrc !== resolvedSrc;
+  const isCompactVariant = variant === "square" || variant === "ambient";
+  const rootClass = variant === "ambient" ? styles.rootFill : variant === "square" ? styles.rootSquare : undefined;
+  const frameClass =
+    variant === "ambient"
+      ? `${styles.frame} ${styles.frameAmbient}`
+      : variant === "square"
+        ? `${styles.frame} ${styles.frameSquare}`
+        : styles.frame;
 
   async function handleFileChange(event: React.ChangeEvent<HTMLInputElement>): Promise<void> {
     const file = event.target.files?.[0];
@@ -146,13 +156,13 @@ export function RecipePlateMedia({
   }
 
   return (
-    <div data-testid={`recipe-plate-media-${recipeId}`}>
-      <div className={styles.frame}>
+    <div className={rootClass} data-testid={`recipe-plate-media-${recipeId}`}>
+      <div className={frameClass}>
         {showPhoto && resolvedSrc ? (
           <img
             className={justUnlocked ? `${styles.photo} ${styles.photoRevealed}` : styles.photo}
             src={resolvedSrc}
-            alt={title}
+            alt={variant === "ambient" ? "" : title}
             loading="lazy"
             onError={() => setFailedSrc(resolvedSrc)}
             data-testid={`recipe-plate-photo-${recipeId}`}
@@ -161,9 +171,10 @@ export function RecipePlateMedia({
           <BlueprintPlate
             vessel={vessel}
             lang={lang}
-            flavorLabel={flavorLabel}
+            flavorLabel={isCompactVariant ? undefined : flavorLabel}
             tone={tone}
-            hideStamp={hideBlueprintStamp}
+            hideStamp={hideBlueprintStamp || isCompactVariant}
+            fillContainer={isCompactVariant}
             testId={`recipe-plate-blueprint-${recipeId}`}
           />
         )}

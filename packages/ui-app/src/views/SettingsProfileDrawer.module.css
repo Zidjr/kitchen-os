@@ -189,6 +189,16 @@
   gap: var(--space-2);
 }
 
+.backdropCentered {
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+}
+
+.drawerCentered {
+  max-block-size: var(--size-drawer-max-height);
+}
+
 @media (min-width: 1024px) {
   .backdrop {
     align-items: stretch;
@@ -196,7 +206,17 @@
     padding: var(--space-4);
   }
 
+  .backdropCentered {
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-4);
+  }
+
   .drawer {
     max-block-size: 100%;
+  }
+
+  .drawerCentered {
+    max-block-size: var(--size-drawer-max-height);
   }
 }

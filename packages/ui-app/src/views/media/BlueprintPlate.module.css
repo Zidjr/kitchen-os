@@ -15,6 +15,18 @@
   color: var(--dtcg-color-ink-blueprint);
 }
 
+.plateFill {
+  block-size: 100%;
+  aspect-ratio: auto;
+  border: none;
+  border-radius: inherit;
+}
+
+.plateFill .vesselSvg {
+  inline-size: 68%;
+  max-block-size: 72%;
+}
+
 .vesselSvg {
   inline-size: 46%;
   block-size: auto;

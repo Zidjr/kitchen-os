@@ -35,6 +35,7 @@ import {
   type RecipeDetailTarget,
 } from "./RecipeDetailDrawer.js";
 import { DishCard } from "./media/DishCard.js";
+import { RecipePlateMedia } from "./media/RecipePlateMedia.js";
 import styles from "./TodayCommandView.module.css";
 
 export interface TodayCommandViewProps {
@@ -637,31 +638,54 @@ function TodayCommandSession({
             >
               {nextMeal.chips.length > 0 ? (
                 <div className={styles.batchBaseShelf} data-testid="today-batch-base-shelf">
-                  {nextMeal.chips.map((chip) => (
-                    <button
-                      key={chip.id}
-                      type="button"
-                      className={styles.batchBaseTile}
-                      onClick={() => openComponentDetail(componentsById.get(chip.id))}
-                    >
-                      <span className={styles.batchBaseRole}>
-                        {chip.role === "PROTEIN"
-                          ? isAr
-                            ? "تحضير مسبق"
-                            : "PREP BASE"
-                          : chip.role === "SAUCE"
-                            ? isAr
-                              ? "صوص"
-                              : "SAUCE"
-                            : isAr
-                              ? "أساس"
-                              : "SIDE"}
-                      </span>
-                      <span className={styles.batchBaseName} dir="auto">
-                        {isAr ? chip.nameAr : chip.name}
-                      </span>
-                    </button>
-                  ))}
+                  {nextMeal.chips.map((chip) => {
+                    const linkedComp = componentsById.get(chip.id);
+                    const compTitle = isAr ? chip.nameAr : chip.name;
+                    const compMedia = localMediaOverrides[chip.id] ?? linkedComp?.media;
+                    return (
+                      <button
+                        key={chip.id}
+                        type="button"
+                        className={styles.batchBaseTile}
+                        onClick={() => openComponentDetail(linkedComp)}
+                      >
+                        <span
+                          className={styles.batchBaseThumb}
+                          data-testid={`today-batch-thumb-${chip.id}`}
+                        >
+                          <RecipePlateMedia
+                            recipeId={chip.id}
+                            title={compTitle}
+                            media={compMedia}
+                            storage={storagePort}
+                            lang={locale}
+                            role={chip.role}
+                            requiredCaps={linkedComp?.required_caps}
+                            hideBlueprintStamp={true}
+                            variant="square"
+                          />
+                        </span>
+                        <span className={styles.batchBaseCopy}>
+                          <span className={styles.batchBaseRole}>
+                            {chip.role === "PROTEIN"
+                              ? isAr
+                                ? "تحضير مسبق"
+                                : "PREP BASE"
+                              : chip.role === "SAUCE"
+                                ? isAr
+                                  ? "صوص"
+                                  : "SAUCE"
+                                : isAr
+                                  ? "أساس"
+                                  : "SIDE"}
+                          </span>
+                          <span className={styles.batchBaseName} dir="auto">
+                            {compTitle}
+                          </span>
+                        </span>
+                      </button>
+                    );
+                  })}
                 </div>
               ) : null}
 
@@ -892,101 +916,144 @@ function TodayCommandSession({
                   : styles.dessertCardInner
               }
             >
-              <div className={styles.dessertHeader}>
-                <div className={styles.dessertTitleGroup}>
-                  {dessert ? (
-                    <button
-                      type="button"
-                      className={styles.dessertTitleBtn}
-                      data-testid="today-dessert-open-recipe"
-                      onClick={() => openMealDetail(dessert.entry.meal)}
-                    >
-                      <h2 className={styles.dessertTitle} dir="auto">
-                        {isAr
+              {dessert ? (
+                <>
+                  <div
+                    className={
+                      dessertUnlocked
+                        ? `${styles.dessertAmbientBg} ${styles.dessertAmbientBgUnlocked}`
+                        : styles.dessertAmbientBg
+                    }
+                    aria-hidden="true"
+                    data-testid="today-dessert-ambient-media"
+                  >
+                    <RecipePlateMedia
+                      recipeId={dessert.entry.meal.id}
+                      title={
+                        isAr
                           ? (dessert.entry.meal.name_ar ??
                             dessert.entry.meal.name ??
                             dessert.entry.meal.id)
-                          : (dessert.entry.meal.name ?? dessert.entry.meal.id)}
+                          : (dessert.entry.meal.name ?? dessert.entry.meal.id)
+                      }
+                      media={
+                        localMediaOverrides[dessert.entry.meal.id] ?? dessert.entry.meal.media
+                      }
+                      storage={storagePort}
+                      lang={locale}
+                      slot="DESSERT"
+                      requiredCaps={dessert.entry.meal.required_caps}
+                      hideBlueprintStamp={true}
+                      variant="ambient"
+                    />
+                  </div>
+                  <div className={styles.dessertAmbientScrim} aria-hidden="true" />
+                </>
+              ) : null}
+
+              <div className={styles.dessertContent}>
+                <div className={styles.dessertHeader}>
+                  <div className={styles.dessertTitleGroup}>
+                    {dessert ? (
+                      <button
+                        type="button"
+                        className={styles.dessertTitleBtn}
+                        data-testid="today-dessert-open-recipe"
+                        onClick={() => openMealDetail(dessert.entry.meal)}
+                      >
+                        <h2 className={styles.dessertTitle} dir="auto">
+                          {isAr
+                            ? (dessert.entry.meal.name_ar ??
+                              dessert.entry.meal.name ??
+                              dessert.entry.meal.id)
+                            : (dessert.entry.meal.name ?? dessert.entry.meal.id)}
+                        </h2>
+                      </button>
+                    ) : (
+                      <h2 className={styles.dessertTitle} dir="auto">
+                        {isAr ? "مكافأة الحلو اليومية" : "Daily Sweet Treat"}
                       </h2>
-                    </button>
-                  ) : (
-                    <h2 className={styles.dessertTitle} dir="auto">
-                      {isAr ? "مكافأة الحلو اليومية" : "Daily Sweet Treat"}
-                    </h2>
-                  )}
+                    )}
+                    {dessert ? (
+                      <p className={styles.dessertSubtitle} dir="auto">
+                        {dessert.timing === "MORNING"
+                          ? isAr
+                            ? "مكافأة الحلو الصباحية بدون فرن"
+                            : "No-bake morning sweet treat"
+                          : isAr
+                            ? "مكافأة الحلو اليومية بدون فرن"
+                            : "No-bake evening sweet treat"}
+                      </p>
+                    ) : null}
+                  </div>
+
                   {dessert ? (
-                    <p className={styles.dessertSubtitle} dir="auto">
-                      {dessert.timing === "MORNING"
-                        ? isAr
-                          ? "مكافأة الحلو الصباحية بدون فرن"
-                          : "No-bake morning sweet treat"
-                        : isAr
-                          ? "مكافأة الحلو اليومية بدون فرن"
-                          : "No-bake evening sweet treat"}
-                    </p>
+                    <span className={styles.dessertUnlockChip}>
+                      <Icon name="sparkles" size="sm" rtl="never" />
+                      <NumericStat
+                        value={dessert.kcal}
+                        unit={isAr ? "سعرة" : "kcal"}
+                        lang={locale}
+                      />
+                    </span>
                   ) : null}
                 </div>
 
                 {dessert ? (
-                  <span className={styles.dessertUnlockChip}>
-                    <Icon name="sparkles" size="sm" rtl="never" />
-                    <NumericStat value={dessert.kcal} unit={isAr ? "سعرة" : "kcal"} lang={locale} />
-                  </span>
-                ) : null}
+                  <>
+                    <div className={styles.pillRow}>
+                      <MetricPill
+                        label={isAr ? "بروتين" : "Protein"}
+                        value={String(dessert.proteinG)}
+                        unit={isAr ? "جم" : "g"}
+                        tone="dessert"
+                      />
+                      <MetricPill
+                        label={isAr ? "دهون" : "Fat"}
+                        value={String(dessert.fatG)}
+                        unit={isAr ? "جم" : "g"}
+                        tone="neutral"
+                      />
+                      <MetricPill
+                        label={isAr ? "الوقت" : "Prep"}
+                        value={String(dessert.prepMin)}
+                        unit={isAr ? "د" : "min"}
+                        tone="sage"
+                      />
+                    </div>
+                    <div className={styles.dessertActionRow}>
+                      <Button
+                        variant={dessert.consumed ? "quiet" : "secondary"}
+                        size="md"
+                        fullWidth
+                        disabled={busy || dessert.consumed}
+                        data-testid="dessert-ate-this-button"
+                        onClick={handleAteDessert}
+                      >
+                        {dessert.consumed
+                          ? isAr
+                            ? "تم الاستمتاع بالحلو"
+                            : "Sweet Treat Logged"
+                          : isAr
+                            ? "أكلت الحلو"
+                            : "Ate This"}
+                      </Button>
+                      <Button
+                        variant="secondary"
+                        size="md"
+                        fullWidth
+                        onClick={() => openMealDetail(dessert.entry.meal)}
+                      >
+                        {isAr ? "شوف الوصفة" : "View Recipe"}
+                      </Button>
+                    </div>
+                  </>
+                ) : (
+                  <p className={styles.completeNote} dir="auto">
+                    {isAr ? "مفيش حلو مجدول لليوم ده." : "No sweet treat scheduled for today."}
+                  </p>
+                )}
               </div>
-
-              {dessert ? (
-                <>
-                  <div className={styles.pillRow}>
-                    <MetricPill
-                      label={isAr ? "بروتين" : "Protein"}
-                      value={String(dessert.proteinG)}
-                      unit={isAr ? "جم" : "g"}
-                      tone="dessert"
-                    />
-                    <MetricPill
-                      label={isAr ? "دهون" : "Fat"}
-                      value={String(dessert.fatG)}
-                      unit={isAr ? "جم" : "g"}
-                      tone="neutral"
-                    />
-                    <MetricPill
-                      label={isAr ? "الوقت" : "Prep"}
-                      value={String(dessert.prepMin)}
-                      unit={isAr ? "د" : "min"}
-                      tone="sage"
-                    />
-                  </div>
-                  <div className={styles.actionRow}>
-                    <Button
-                      variant={dessert.consumed ? "quiet" : "secondary"}
-                      size="md"
-                      disabled={busy || dessert.consumed}
-                      data-testid="dessert-ate-this-button"
-                      onClick={handleAteDessert}
-                    >
-                      {dessert.consumed
-                        ? isAr
-                          ? "تم الاستمتاع بالحلو"
-                          : "Sweet Treat Logged"
-                        : isAr
-                          ? "أكلت الحلو"
-                          : "Ate This"}
-                    </Button>
-                    <Button
-                      variant="quiet"
-                      size="md"
-                      onClick={() => openMealDetail(dessert.entry.meal)}
-                    >
-                      {isAr ? "شوف الوصفة" : "View Recipe"}
-                    </Button>
-                  </div>
-                </>
-              ) : (
-                <p className={styles.completeNote} dir="auto">
-                  {isAr ? "مفيش حلو مجدول لليوم ده." : "No sweet treat scheduled for today."}
-                </p>
-              )}
             </div>
           </section>
 
@@ -1011,27 +1078,50 @@ function TodayCommandSession({
               }
             >
               <div className={styles.fridgeStrip}>
-                {fridgeBases.slice(0, 4).map((item) => (
-                  <button
-                    key={item.componentId}
-                    type="button"
-                    className={styles.fridgeMiniPill}
-                    onClick={() => openComponentDetail(componentsById.get(item.componentId))}
-                  >
-                    <span className={styles.fridgeMiniName} dir="auto">
-                      {isAr ? item.nameAr : item.nameEn}
-                    </span>
-                    <span className={styles.fridgeMiniMeta} dir="auto">
-                      {item.frozen
-                        ? isAr
-                          ? "مجمّد"
-                          : "Frozen"
-                        : isAr
-                          ? `${item.remainingPortions} حصص · ${item.fridgeLifeDays} أيام`
-                          : `${item.remainingPortions} left · ${item.fridgeLifeDays}d`}
-                    </span>
-                  </button>
-                ))}
+                {fridgeBases.slice(0, 4).map((item) => {
+                  const linkedComp = componentsById.get(item.componentId);
+                  const baseTitle = isAr ? item.nameAr : item.nameEn;
+                  const baseMedia = localMediaOverrides[item.componentId] ?? linkedComp?.media;
+                  return (
+                    <button
+                      key={item.componentId}
+                      type="button"
+                      className={styles.fridgeMiniPill}
+                      onClick={() => openComponentDetail(linkedComp)}
+                    >
+                      <span className={styles.fridgeMiniText}>
+                        <span className={styles.fridgeMiniName} dir="auto">
+                          {baseTitle}
+                        </span>
+                        <span className={styles.fridgeMiniMeta} dir="auto">
+                          {item.frozen
+                            ? isAr
+                              ? "مجمّد"
+                              : "Frozen"
+                            : isAr
+                              ? `${item.remainingPortions} حصص · ${item.fridgeLifeDays} أيام`
+                              : `${item.remainingPortions} left · ${item.fridgeLifeDays}d`}
+                        </span>
+                      </span>
+                      <span
+                        className={styles.fridgeThumbFrame}
+                        data-testid={`today-fridge-thumb-${item.componentId}`}
+                      >
+                        <RecipePlateMedia
+                          recipeId={item.componentId}
+                          title={baseTitle}
+                          media={baseMedia}
+                          storage={storagePort}
+                          lang={locale}
+                          role={linkedComp?.role}
+                          requiredCaps={linkedComp?.required_caps}
+                          hideBlueprintStamp={true}
+                          variant="square"
+                        />
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             </Card>
           ) : null}
