@@ -147,7 +147,14 @@ function inferHouseholdMeasure(ingredientId: string, grams: number, isAr: boolea
     return isAr ? `${count} رايس كيك` : `${count} rice cake(s)`;
   }
   if (ingredientId === "ing_tuna_shredded") {
-    return isAr ? "علبة تونة مصفاة" : "1 drained can";
+    const cans = Math.max(1, Math.round(grams / 140));
+    return isAr
+      ? cans === 1
+        ? "علبة تونة مصفاة"
+        : `${cans} علب تونة مصفاة`
+      : cans === 1
+        ? "1 drained can"
+        : `${cans} drained cans`;
   }
   if (ingredientId === "ing_greek_yogurt") {
     const cups = Math.round((grams / 170) * 10) / 10;
@@ -158,7 +165,14 @@ function inferHouseholdMeasure(ingredientId: string, grams: number, isAr: boolea
     return isAr ? `حوالي ${tbsp} معالق كبار` : `~${tbsp} tbsp`;
   }
   if (ingredientId === "ing_chicken_breast_baneh") {
-    return isAr ? "صدر فراخ بانيه" : "~1 medium breast";
+    const breasts = Math.max(1, Math.round(grams / 160));
+    return isAr
+      ? breasts === 1
+        ? "صدر فراخ بانيه"
+        : `حوالي ${breasts} صدور بانيه`
+      : breasts === 1
+        ? "~1 medium breast"
+        : `~${breasts} medium breasts`;
   }
   if (ingredientId === "ing_tahini" || ingredientId === "ing_cocoa_powder") {
     const tsp = Math.max(1, Math.round(grams / 5));
@@ -419,7 +433,17 @@ export function buildComponentDetailTarget(args: {
  * scalable ingredients with household measures, numbered step-by-step instructions with live
  * countdown timers & doneness cues, and Start Cook Mode CTA.
  */
-export function RecipeDetailDrawer({
+export function RecipeDetailDrawer(props: RecipeDetailDrawerProps) {
+  if (!props.recipe) return null;
+  const instanceKey = `${props.recipe.id}:${props.initialDensity ?? "guided"}`;
+  return <RecipeDetailDrawerOpen key={instanceKey} {...props} recipe={props.recipe} />;
+}
+
+interface RecipeDetailDrawerOpenProps extends Omit<RecipeDetailDrawerProps, "recipe"> {
+  readonly recipe: RecipeDetailTarget;
+}
+
+function RecipeDetailDrawerOpen({
   recipe,
   storagePort,
   locale,
@@ -430,7 +454,7 @@ export function RecipeDetailDrawer({
   onClose,
   onStartCook,
   onPhotoUnlocked,
-}: RecipeDetailDrawerProps) {
+}: RecipeDetailDrawerOpenProps) {
   const [density, setDensity] = useState<"guided" | "pro">(initialDensity);
   const [scale, setScale] = useState<1 | 2>(1);
   const [timerRemaining, setTimerRemaining] = useState<Readonly<Record<number, number>>>({});
@@ -441,14 +465,6 @@ export function RecipeDetailDrawer({
   const currencyUnit = isAr && currency === "EGP" ? "ج.م" : currency;
 
   useEffect(() => {
-    setDensity(initialDensity);
-    setScale(1);
-    setTimerRemaining({});
-    setRunningStep(null);
-  }, [recipe?.id, initialDensity]);
-
-  useEffect(() => {
-    if (!recipe) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         onClose();
@@ -456,7 +472,7 @@ export function RecipeDetailDrawer({
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [recipe, onClose]);
+  }, [onClose]);
 
   useEffect(() => {
     if (runningStep === null) return;
@@ -820,6 +836,7 @@ export function RecipeDetailDrawer({
                     <div className={styles.timerRow}>
                       <button
                         type="button"
+                        aria-pressed={isRunning}
                         data-testid={`step-timer-btn-${step.step_number}`}
                         className={[
                           styles.timerBtn,

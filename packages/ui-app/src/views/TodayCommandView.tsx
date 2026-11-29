@@ -655,6 +655,7 @@ function TodayCommandSession({
                   <Button
                     variant="secondary"
                     size="md"
+                    fullWidth
                     disabled={busy}
                     data-testid="today-swap-meal-button"
                     onClick={() => {
@@ -669,6 +670,7 @@ function TodayCommandSession({
                     <Button
                       variant="secondary"
                       size="md"
+                      fullWidth
                       disabled={busy}
                       data-testid="today-start-cook-button"
                       onClick={onNavigateBatch}
@@ -683,6 +685,7 @@ function TodayCommandSession({
                   <Button
                     variant="escape"
                     size="lg"
+                    fullWidth
                     disabled={busy}
                     data-testid="low-battery-button"
                     onClick={handleLowBattery}

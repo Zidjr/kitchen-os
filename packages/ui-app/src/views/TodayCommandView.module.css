@@ -260,19 +260,21 @@
 
 .actionRow {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  align-items: center;
+  flex-direction: column;
+  gap: var(--space-2);
+  inline-size: 100%;
 }
 
 .secondaryActionPair {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--size-tile-min-height), 1fr));
   gap: var(--space-2);
   inline-size: 100%;
 }
 
 .escapeWrap {
+  display: flex;
+  inline-size: 100%;
   min-block-size: var(--size-escape-pill-height);
 }
 

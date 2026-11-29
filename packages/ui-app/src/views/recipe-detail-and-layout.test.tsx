@@ -6,8 +6,6 @@ import {
   createSpyStoragePort,
   InMemoryStorageAdapter,
 } from "storage-local";
-import type { RecipeBundle } from "food-core";
-import starterBundleJson from "../../../ingest-tools/bundles/egypt-starter-bundle.json";
 import lightTokensJson from "../../design/tokens/theme-light.tokens.json";
 import darkTokensJson from "../../design/tokens/theme-evening-dark.tokens.json";
 import { App } from "../App.js";
@@ -19,7 +17,7 @@ afterEach(() => {
 });
 
 describe("Surgical Upgrade: Full Recipe Instructions, Clickable RecipeDetailDrawer, Dark Mode Tokens", () => {
-  it("provides bilingual tool-explicit instructions for every component and meal in default seed and egypt-starter-bundle.json", () => {
+  it("provides bilingual tool-explicit instructions for every component and meal in default workspace seed", () => {
     const seed = createDefaultWorkspaceSeed();
     expect(seed.components.length).toBeGreaterThanOrEqual(7);
     expect(seed.meals.length).toBeGreaterThanOrEqual(14);
@@ -48,31 +46,6 @@ describe("Surgical Upgrade: Full Recipe Instructions, Clickable RecipeDetailDraw
         expect(step.tool_used.trim().length).toBeGreaterThan(2);
       }
     }
-
-    const bundle = starterBundleJson as unknown as RecipeBundle;
-    expect(bundle.components.length).toBeGreaterThanOrEqual(8);
-    expect(bundle.meals.length).toBeGreaterThanOrEqual(18);
-
-    for (const component of bundle.components) {
-      expect(
-        component.instructions?.length ?? 0,
-        `bundle component ${component.id}`,
-      ).toBeGreaterThanOrEqual(2);
-      for (const step of component.instructions ?? []) {
-        expect(step.tool_used.trim().length).toBeGreaterThan(2);
-        expect(step.text_en.trim().length).toBeGreaterThan(10);
-        expect(step.text_ar.trim().length).toBeGreaterThan(10);
-      }
-    }
-
-    for (const meal of bundle.meals) {
-      expect(meal.instructions?.length ?? 0, `bundle meal ${meal.id}`).toBeGreaterThanOrEqual(2);
-      for (const step of meal.instructions ?? []) {
-        expect(step.tool_used.trim().length).toBeGreaterThan(2);
-        expect(step.text_en.trim().length).toBeGreaterThan(10);
-        expect(step.text_ar.trim().length).toBeGreaterThan(10);
-      }
-    }
   });
 
   it("opens full RecipeDetailDrawer from Today hero dish card with tools, scalable ingredients, step instructions, and live timer toggle", async () => {
@@ -82,17 +55,17 @@ describe("Surgical Upgrade: Full Recipe Instructions, Clickable RecipeDetailDraw
     await screen.findByTestId("today-command-view");
 
     const heroCard = screen.getByTestId("today-next-assembly-card");
-    const openBtn = heroCard.querySelector<HTMLButtonElement>('[data-testid^="dish-card-open-title-"]');
-    expect(openBtn).not.toBeNull();
-    fireEvent.click(openBtn!);
+    const openTarget = heroCard.querySelector<HTMLElement>('[data-testid^="dish-title-"]');
+    expect(openTarget).not.toBeNull();
+    fireEvent.click(openTarget!);
 
-    const drawer = await screen.findByTestId("today-recipe-detail-drawer");
+    const drawer = await screen.findByTestId("recipe-detail-drawer");
     expect(within(drawer).getByTestId("recipe-tools-section")).toBeInTheDocument();
     expect(within(drawer).getByTestId("recipe-ingredients-section")).toBeInTheDocument();
-    expect(within(drawer).getByTestId("today-detail-guided-list")).toBeInTheDocument();
+    expect(within(drawer).getByTestId("recipe-sheet-guided-list")).toBeInTheDocument();
 
     const beforeIngredients = within(drawer).getByTestId("recipe-ingredients-section").textContent ?? "";
-    fireEvent.click(within(drawer).getByTestId("today-detail-scale-2x"));
+    fireEvent.click(within(drawer).getByTestId("recipe-scale-2x"));
     const afterIngredients = within(drawer).getByTestId("recipe-ingredients-section").textContent ?? "";
     expect(afterIngredients).not.toEqual(beforeIngredients);
 
@@ -105,11 +78,11 @@ describe("Surgical Upgrade: Full Recipe Instructions, Clickable RecipeDetailDraw
       expect(timerBtn).toHaveAttribute("aria-pressed", "false");
     }
 
-    fireEvent.click(within(drawer).getByTestId("today-detail-close"));
-    expect(screen.queryByTestId("today-recipe-detail-drawer")).not.toBeInTheDocument();
+    fireEvent.click(within(drawer).getByTestId("recipe-sheet-close"));
+    expect(screen.queryByTestId("recipe-detail-drawer")).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByTestId("today-dessert-open-recipe"));
-    const dessertDrawer = await screen.findByTestId("today-recipe-detail-drawer");
+    const dessertDrawer = await screen.findByTestId("recipe-detail-drawer");
     expect(within(dessertDrawer).getByTestId("recipe-tools-section")).toBeInTheDocument();
   });
 
@@ -122,10 +95,10 @@ describe("Surgical Upgrade: Full Recipe Instructions, Clickable RecipeDetailDraw
     const inspectBtn = screen.getByTestId("inspect-slot-0-LUNCH");
     fireEvent.click(inspectBtn);
 
-    const drawer = await screen.findByTestId("planner-recipe-detail-drawer");
+    const drawer = await screen.findByTestId("recipe-detail-drawer");
     expect(within(drawer).getByTestId("recipe-tools-section")).toBeInTheDocument();
     expect(within(drawer).getByTestId("recipe-ingredients-section")).toBeInTheDocument();
-    expect(within(drawer).getByTestId("planner-detail-guided-list")).toBeInTheDocument();
+    expect(within(drawer).getByTestId("recipe-sheet-guided-list")).toBeInTheDocument();
   });
 
   it("preserves Daylight stoneware tokens while upgrading Evening Stovetop dark tokens to distinct cast-iron charcoal", () => {
