@@ -122,7 +122,7 @@
       "Implement Lock meal + Shuffle Unlocked using marginal-grocery-delta swaps",
       "Render aisle-grouped offline grocery checklist with Pre-Shop Cross-Off and editable local EGP prices"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "SLICE-10",
