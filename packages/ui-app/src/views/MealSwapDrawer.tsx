@@ -58,6 +58,12 @@ function formatSignedDelta(
   };
 }
 
+function formatSignedBoredomDelta(value: number): string {
+  const normalized = Object.is(value, -0) || Math.abs(value) < 0.005 ? 0 : value;
+  const sign = normalized > 0 ? "+" : normalized < 0 ? "-" : "";
+  return `${sign}${Math.abs(normalized).toFixed(2)}`;
+}
+
 /**
  * Accessible dialog previewing slot swap candidates ranked by marginal grocery delta.
  */
@@ -281,7 +287,7 @@ export function MealSwapDrawer({
                       />
                       <MetricPill
                         label={isAr ? "تغير التكرار" : "Boredom delta"}
-                        value={`${candidate.boredom_delta > 0 ? "+" : ""}${candidate.boredom_delta.toFixed(2)}`}
+                        value={formatSignedBoredomDelta(candidate.boredom_delta)}
                         tone={candidate.boredom_delta <= 0 ? "sage" : "neutral"}
                       />
                     </div>

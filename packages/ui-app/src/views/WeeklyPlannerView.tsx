@@ -89,7 +89,7 @@ function WeeklyPlannerSession({ storagePort, locale, onNavigateGear }: WeeklyPla
   const [busy, setBusy] = useState(false);
   const [storageError, setStorageError] = useState<string | null>(null);
   const [actionNotice, setActionNotice] = useState<string | null>(null);
-  const [priceSyncNonce, setPriceSyncNonce] = useState(0);
+  const [priceSyncNonces, setPriceSyncNonces] = useState<Readonly<Record<string, number>>>({});
   const inFlightRef = useRef(false);
 
   const isAr = locale === "ar";
@@ -300,7 +300,6 @@ function WeeklyPlannerSession({ storagePort, locale, onNavigateGear }: WeeklyPla
       });
       if (!res.ok) {
         setStorageError(`${res.error.code}: ${res.error.message}`);
-        setPriceSyncNonce((n) => n + 1);
         const reloaded = await loadWorkspaceSnapshotData(storagePort);
         if (reloaded.ok) {
           setWorkspace(reloaded.value);
@@ -323,7 +322,10 @@ function WeeklyPlannerSession({ storagePort, locale, onNavigateGear }: WeeklyPla
       });
       if (!res.ok) {
         setStorageError(`${res.error.code}: ${res.error.message}`);
-        setPriceSyncNonce((n) => n + 1);
+        setPriceSyncNonces((prev) => ({
+          ...prev,
+          [ingredientId]: (prev[ingredientId] ?? 0) + 1,
+        }));
         const reloaded = await loadWorkspaceSnapshotData(storagePort);
         if (reloaded.ok) {
           setWorkspace(reloaded.value);
@@ -594,7 +596,7 @@ function WeeklyPlannerSession({ storagePort, locale, onNavigateGear }: WeeklyPla
                                 ? entry.meal.name_ar
                                 : (entry.meal.name ?? entry.meal.id);
                             const mealEval = dayEcon?.meals.find(
-                              (m) => m.meal_id === entry.meal.id,
+                              (m) => m.slot === entry.meal.slot && m.meal_id === entry.meal.id,
                             );
 
                             return (
@@ -677,7 +679,7 @@ function WeeklyPlannerSession({ storagePort, locale, onNavigateGear }: WeeklyPla
         priceOverridesEgp={viewModel.priceOverridesEgp}
         ingredientsById={ingredientsById}
         locale={locale}
-        priceSyncNonce={priceSyncNonce}
+        priceSyncNonces={priceSyncNonces}
         busy={busy}
         onToggleChecked={handleToggleChecked}
         onApplyPriceOverride={handleApplyPriceOverride}

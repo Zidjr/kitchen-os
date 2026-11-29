@@ -16,7 +16,7 @@ export interface GroceryChecklistSectionProps {
   readonly priceOverridesEgp: Readonly<Record<string, number>>;
   readonly ingredientsById: ReadonlyMap<string, Ingredient>;
   readonly locale: "en" | "ar";
-  readonly priceSyncNonce?: number;
+  readonly priceSyncNonces?: Readonly<Record<string, number>>;
   readonly busy?: boolean;
   readonly onToggleChecked: (ingredientId: string, nextChecked: boolean) => void;
   readonly onApplyPriceOverride: (ingredientId: string, pricePerKgEgp: number | null) => void;
@@ -249,7 +249,7 @@ export function GroceryChecklistSection({
   priceOverridesEgp,
   ingredientsById,
   locale,
-  priceSyncNonce = 0,
+  priceSyncNonces = {},
   busy = false,
   onToggleChecked,
   onApplyPriceOverride,
@@ -276,10 +276,9 @@ export function GroceryChecklistSection({
             value={
               telemetry.allPerishablesOverlapOk
                 ? "100%"
-                : isAr
-                  ? `${telemetry.flaggedSingleUsePerishableIds.length} منفرد`
-                  : `${telemetry.flaggedSingleUsePerishableIds.length} flagged`
+                : String(telemetry.flaggedSingleUsePerishableIds.length)
             }
+            {...(!telemetry.allPerishablesOverlapOk ? { unit: isAr ? "منفرد" : "flagged" } : {})}
             tone={telemetry.allPerishablesOverlapOk ? "sage" : "amber"}
           />
         }
@@ -328,7 +327,7 @@ export function GroceryChecklistSection({
                     basePricePerKg={basePrice}
                     overridePriceEgp={overridePrice}
                     locale={locale}
-                    priceSyncNonce={priceSyncNonce}
+                    priceSyncNonce={priceSyncNonces[item.ingredient_id] ?? 0}
                     busy={busy}
                     onToggleChecked={onToggleChecked}
                     onApplyPriceOverride={onApplyPriceOverride}
