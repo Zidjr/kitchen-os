@@ -136,6 +136,6 @@
       "Build Wake-Locked Batch Mode with Screen Wake Lock API + visibilitychange reacquisition, chimes, and Pro Card Mastery view",
       "Wire PWA offline service worker caching and prominent one-click JSON/Markdown export"
     ],
-    "passes": false
+    "passes": true
   }
 ]

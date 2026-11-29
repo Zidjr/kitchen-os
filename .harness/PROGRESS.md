@@ -1,5 +1,15 @@
 # Kitchen OS — Session Handoff Log
 
+### 2026-11-29 Slice SLICE-10 — COMPLETED
+
+- **Commit(s):** `5abe565` (SPEC/PLAN + `zIndex.sticky` token), `da6169e` (Today Command View, Batch Mode, Wake Lock, offline PWA)
+- **Verified Commands:** `pnpm -r typecheck`, `pnpm -r lint` (44 files token-linted), `pnpm test -- --run` (154/154 Vitest: food-core 60, storage-local 26, ingest-tools 22, ui-app 46), `pnpm --filter ui-app build` (sw.js emitted), `pnpm --filter ui-app test:visual` (21/21: SLICE-07 5, SLICE-08 5, SLICE-09 5, SLICE-10 6)
+- **Files Touched:** `specs/SLICE-10/{SPEC,PLAN}.md`, `packages/ui-app/{design/tokens.json,src/styles/tokens.css,index.html,vite.config.ts,src/main.tsx,public/{manifest.webmanifest,icon.svg},src/pwa/{registerSw,useWakeLock}.ts,src/scripts-types.d.ts,src/state/todayBatchModel.ts,src/views/{TodayCommandView,BatchModeView}.{tsx,module.css},src/views/today-and-batch.{test.tsx,spec.ts},src/App.tsx}` + 6 PNG baselines
+- **Key Decisions / Gotchas:** SW fetch handler is offline-only (`self.navigator.onLine` guard) to avoid cache-first breaking gear-locker-drawer screenshots; `useWakeLock` uses `useCallback`+`useEffect` with `effectActive` flag to satisfy React 19 strict-mode lint; `consumed_cost` not `consume_cost`; `RetentionDisplayProjection` exported from `storage-local` not `food-core`; pre-existing flaky timing test in `food-core/scheduler.test.ts` line 208 (`<200ms`) is NOT caused by SLICE-10.
+- **Dead Ends (Do Not Retry):** Do NOT use cache-first SW for online navigation requests (shifts scroll state on vite-preview screenshots); do NOT assign `ref.current` during render body (React Compiler rule).
+- **Audit:** Manual spec audit passed — zero DTO changes, zero new deps, zero raw hex, zero anti-features, zero SLICE-07/08/09 baseline modifications, all EARS §3.1–§3.4 covered by unit+E2E tests.
+- **Next Exact Step:** All 10 slices complete. Merge `feat/SLICE-10` to `main`.
+
 ### 2026-11-29 Slice SLICE-09 — COMPLETED
 
 - **Commit(s):** `509b8f4` (Stage 1 `SLICE-09` SPEC/PLAN & `--size-price-input` token), `88866b6` (RED unit + Playwright tests), `1c5ffa4` (GREEN planner model, swap drawer, grocery checklist, `App.tsx` route), `15ec385` + `cc94c07` + `d909af7` (synchronous `useLayoutEffect` focus restoration, slot cost & Swap Drawer fat/boredom pills, Arabic RTL spend isolation, boundary tests, scoped `priceSyncNonces`)
