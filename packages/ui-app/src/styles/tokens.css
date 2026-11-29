@@ -91,4 +91,5 @@
   --space-8: 32px;
   --z-index-drawer: 40;
   --z-index-overlay: 30;
+  --z-index-sticky: 20;
 }
