@@ -2,7 +2,52 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
-  min-width: 0;
+  min-inline-size: 0;
+}
+
+.subTabBar {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-inset);
+  box-shadow: var(--dtcg-shadow-recessed-socket);
+  align-self: flex-start;
+  flex-wrap: wrap;
+}
+
+.subTabBtn {
+  min-block-size: var(--size-pill-min);
+  padding-block: var(--space-2);
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-sm);
+  border: var(--border-width-hairline) solid transparent;
+  background-color: transparent;
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+
+.subTabBtnActive {
+  background-color: var(--color-surface-card);
+  border-color: var(--color-accent-sage);
+  color: var(--color-accent-sage);
+  box-shadow: var(--dtcg-shadow-stoneware-card);
+}
+
+.subTabBtn:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--size-focus-offset);
+}
+
+.waveHeaderActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
 }
 
 .loadingPanel {
@@ -53,14 +98,14 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
-  min-width: 0;
+  min-inline-size: 0;
 }
 
 .waveBody {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  min-width: 0;
+  min-inline-size: 0;
 }
 
 .waveComponentsRow {
@@ -76,16 +121,23 @@
   border: var(--border-width-hairline) solid var(--color-border-subtle);
   background-color: var(--color-surface-inset);
   color: var(--color-text-secondary);
+  font: inherit;
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-medium);
   text-align: start;
+  cursor: pointer;
+}
+
+.componentChip:hover {
+  border-color: var(--color-accent-primary);
+  color: var(--color-accent-primary);
 }
 
 .daysColumn {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  min-width: 0;
+  min-inline-size: 0;
 }
 
 .dayGroup {
@@ -94,9 +146,9 @@
   gap: var(--space-2);
   padding: var(--space-3);
   border-radius: var(--radius-md);
-  border: var(--border-width-hairline) solid var(--color-border-subtle);
-  background-color: var(--color-surface-elevated);
-  min-width: 0;
+  border: var(--dtcg-border-stoneware);
+  background-color: var(--color-surface-inset);
+  min-inline-size: 0;
 }
 
 .dayHeaderRow {
@@ -109,7 +161,7 @@
 
 .dayHeading {
   margin: 0;
-  font-family: var(--font-family-display);
+  font-family: var(--dtcg-typography-display-family);
   font-size: var(--font-size-md);
   font-weight: var(--font-weight-bold);
   color: var(--color-text-primary);
@@ -119,7 +171,7 @@
 .dayProteinReadout {
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
-  color: var(--color-accent-cobalt);
+  color: var(--color-accent-sage);
 }
 
 .numericValue {
@@ -131,7 +183,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  min-width: 0;
+  min-inline-size: 0;
 }
 
 .slotCard {
@@ -141,23 +193,48 @@
   gap: var(--space-3);
   flex-wrap: wrap;
   padding: var(--space-3);
-  border-radius: var(--radius-sm);
-  border: var(--border-width-hairline) solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  border: var(--dtcg-border-stoneware);
   background-color: var(--color-surface-card);
-  min-width: 0;
+  box-shadow: var(--dtcg-shadow-stoneware-card);
+  min-inline-size: 0;
+}
+
+.slotCardLocked {
+  border: var(--border-width-focus) solid var(--color-accent-sage);
 }
 
 .slotCardDessert {
-  background-color: var(--color-accent-dessert-bg);
-  border-color: var(--color-border-strong);
+  background-color: var(--dtcg-color-accent-honey-surface);
+  border: var(--dtcg-border-dessert-frame);
 }
 
-.slotInfo {
+.slotInfo,
+.slotInfoTrigger {
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
   flex: 1;
-  min-width: 0;
+  min-inline-size: 0;
+}
+
+.slotInfoTrigger {
+  padding: var(--space-0);
+  border: none;
+  background: transparent;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.slotInfoTrigger:hover .slotTitle {
+  color: var(--color-accent-primary);
+}
+
+.slotInfoTrigger:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--size-focus-offset);
+  border-radius: var(--radius-sm);
 }
 
 .slotTitleLine {
@@ -169,7 +246,7 @@
 
 .slotBadge {
   font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-bold);
   color: var(--color-accent-primary);
   text-align: start;
 }
@@ -209,7 +286,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  min-width: 0;
+  min-inline-size: 0;
 }
 
 .checklistHeaderStats {
@@ -220,14 +297,14 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
-  min-width: 0;
+  min-inline-size: 0;
 }
 
 .aisleRows {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  min-width: 0;
+  min-inline-size: 0;
 }
 
 .checklistRow {
@@ -235,10 +312,10 @@
   flex-direction: column;
   gap: var(--space-2);
   padding: var(--space-3);
-  border-radius: var(--radius-sm);
-  border: var(--border-width-hairline) solid var(--color-border-subtle);
-  background-color: var(--color-surface-elevated);
-  min-width: 0;
+  border-radius: var(--radius-md);
+  border: var(--dtcg-border-stoneware);
+  background-color: var(--color-surface-card);
+  min-inline-size: 0;
 }
 
 .checklistRowChecked {
@@ -249,15 +326,15 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  min-height: var(--size-touch-min);
+  min-block-size: var(--size-touch-min);
   cursor: pointer;
-  min-width: 0;
+  min-inline-size: 0;
 }
 
 .checkboxControl {
-  width: var(--size-icon-md);
-  height: var(--size-icon-md);
-  accent-color: var(--color-accent-primary);
+  inline-size: var(--size-icon-md);
+  block-size: var(--size-icon-md);
+  accent-color: var(--color-accent-sage);
   flex-shrink: 0;
 }
 
@@ -265,7 +342,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
-  min-width: 0;
+  min-inline-size: 0;
   flex: 1;
 }
 
@@ -292,13 +369,13 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  min-width: 0;
+  min-inline-size: 0;
 }
 
 .spendTag {
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-bold);
-  color: var(--color-accent-cobalt);
+  color: var(--color-accent-sage);
   align-self: flex-start;
   text-align: start;
 }
@@ -316,8 +393,8 @@
 }
 
 .priceInput {
-  width: var(--size-price-input);
-  min-height: var(--size-touch-min);
+  inline-size: var(--size-price-input);
+  min-block-size: var(--size-touch-min);
   padding-block: var(--space-1);
   padding-inline: var(--space-2);
   border-radius: var(--radius-sm);
@@ -340,8 +417,8 @@
 .srOnly {
   position: absolute;
   inset-inline-start: 0;
-  width: var(--border-width-hairline);
-  height: var(--border-width-hairline);
+  inline-size: var(--border-width-hairline);
+  block-size: var(--border-width-hairline);
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
@@ -373,8 +450,8 @@
 .drawerContainer {
   position: relative;
   z-index: var(--z-index-drawer);
-  width: 100%;
-  max-height: var(--size-drawer-max-height);
+  inline-size: 100%;
+  max-block-size: var(--size-drawer-max-height);
   overflow-y: auto;
 }
 
@@ -385,7 +462,7 @@
 }
 
 .drawerTitle {
-  font-family: var(--font-family-display);
+  font-family: var(--dtcg-typography-display-family);
   font-size: var(--font-size-xl);
   font-weight: var(--font-weight-bold);
   line-height: var(--font-leading-tight);
@@ -412,6 +489,36 @@
   margin: 0;
 }
 
+.fallbackSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-block-start: var(--space-3);
+  border-block-start: var(--border-width-hairline) solid var(--color-border-subtle);
+}
+
+.fallbackHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.fallbackHeading {
+  margin: 0;
+  font-family: var(--dtcg-typography-display-family);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  text-align: start;
+}
+
+.fallbackSubtitle {
+  margin: 0;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  text-align: start;
+}
+
 .candidateList {
   display: flex;
   flex-direction: column;
@@ -424,8 +531,9 @@
   gap: var(--space-2);
   padding: var(--space-3);
   border-radius: var(--radius-md);
-  border: var(--border-width-hairline) solid var(--color-border-subtle);
+  border: var(--dtcg-border-stoneware);
   background-color: var(--color-surface-card);
+  box-shadow: var(--dtcg-shadow-stoneware-card);
 }
 
 .candidateHeader {
@@ -459,14 +567,14 @@
 @media (min-width: 1024px) {
   .wavesGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-6);
-    align-items: start;
+    gap: var(--space-5);
+    align-items: stretch;
   }
 
   .aisleGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-6);
-    align-items: start;
+    gap: var(--space-5);
+    align-items: stretch;
   }
 
   .drawerBackdrop {
@@ -476,8 +584,8 @@
   }
 
   .drawerContainer {
-    width: var(--size-drawer-width-desktop);
-    max-height: 100%;
+    inline-size: var(--size-drawer-width-desktop);
+    max-block-size: 100%;
   }
 
   .drawerActions {

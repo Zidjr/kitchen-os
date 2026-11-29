@@ -4,6 +4,7 @@ import {
   Award,
   BatteryLow,
   Bookmark,
+  CalendarDays,
   Camera,
   Check,
   ChefHat,
@@ -20,6 +21,7 @@ import {
   Plus,
   RotateCcw,
   Search,
+  Settings,
   Sparkles,
   Sun,
   Volume2,
@@ -48,6 +50,7 @@ export type LucideIconName =
   | "award"
   | "battery-low"
   | "bookmark"
+  | "calendar-days"
   | "camera"
   | "check"
   | "chef-hat"
@@ -64,6 +67,7 @@ export type LucideIconName =
   | "plus"
   | "rotate-ccw"
   | "search"
+  | "settings"
   | "sparkles"
   | "sun"
   | "volume-2"
@@ -87,6 +91,7 @@ const LUCIDE_MAP = {
   award: Award,
   "battery-low": BatteryLow,
   bookmark: Bookmark,
+  "calendar-days": CalendarDays,
   camera: Camera,
   check: Check,
   "chef-hat": ChefHat,
@@ -103,6 +108,7 @@ const LUCIDE_MAP = {
   plus: Plus,
   "rotate-ccw": RotateCcw,
   search: Search,
+  settings: Settings,
   sparkles: Sparkles,
   sun: Sun,
   "volume-2": Volume2,

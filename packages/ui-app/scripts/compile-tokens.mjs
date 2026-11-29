@@ -311,6 +311,10 @@ function extractDtcgCssEntries(mergedDtcg) {
 function buildEveningSemanticBridge(eveningDtcg) {
   const map = collectTokens(eveningDtcg);
   const c = (p) => formatDtcgColor(resolveAliasValue(map.get(p).value, map, new Set([p])));
+  const has = (p) => map.has(p);
+  const sageBg = has("color.accent.sageSurface") ? c("color.accent.sageSurface") : c("color.surface.inset");
+  const berryBg = has("color.accent.berrySurface") ? c("color.accent.berrySurface") : c("color.accent.honeySurface");
+  const primaryBg = has("color.accent.primarySurface") ? c("color.accent.primarySurface") : c("color.surface.inset");
   return [
     ["--color-surface-canvas", c("color.surface.canvas")],
     ["--color-surface-card", c("color.surface.card")],
@@ -331,9 +335,13 @@ function buildEveningSemanticBridge(eveningDtcg) {
     ["--color-accent-primary-hover", c("color.accent.primary")],
     ["--color-accent-primary-edge", c("color.accent.primaryEdge")],
     ["--color-accent-primary-edge-dark", c("color.accent.primaryEdgeDark")],
+    ["--color-accent-terracotta", c("color.accent.primary")],
+    ["--color-accent-terracotta-bg", primaryBg],
     ["--color-accent-sage", c("color.accent.sage")],
     ["--color-accent-sage-edge", c("color.accent.sageEdge")],
-    ["--color-accent-sage-bg", c("color.surface.inset")],
+    ["--color-accent-sage-bg", sageBg],
+    ["--color-accent-cobalt", "#8AB4E8"],
+    ["--color-accent-cobalt-bg", "#192330"],
     ["--color-accent-amber", c("color.status.warn")],
     ["--color-accent-amber-bg", c("color.status.warnSurface")],
     ["--color-accent-honey", c("color.accent.honey")],
@@ -341,7 +349,13 @@ function buildEveningSemanticBridge(eveningDtcg) {
     ["--color-accent-berry", c("color.accent.berry")],
     ["--color-accent-berry-edge", c("color.accent.berryEdge")],
     ["--color-accent-dessert", c("color.accent.berry")],
-    ["--color-accent-dessert-bg", c("color.accent.honeySurface")],
+    ["--color-accent-dessert-bg", berryBg],
+    ["--dtcg-border-stoneware", `1px solid ${c("color.border.subtle")}`],
+    ["--dtcg-border-dessert-frame", `2px solid ${c("color.accent.berryEdge")}`],
+    ["--dtcg-shadow-stoneware-card", "0px 2px 0px 0px rgba(0, 0, 0, 0.48)"],
+    ["--dtcg-shadow-recessed-socket", "inset 0px 2px 4px 0px rgba(0, 0, 0, 0.58)"],
+    ["--shadow-card", "0px 2px 0px 0px rgba(0, 0, 0, 0.48)"],
+    ["--shadow-raised", "0px 10px 24px -4px rgba(0, 0, 0, 0.62)"],
   ];
 }
 

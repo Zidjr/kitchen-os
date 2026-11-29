@@ -1,0 +1,526 @@
+.backdrop {
+  position: fixed;
+  inset: var(--space-0);
+  z-index: var(--z-index-drawer);
+  background-color: var(--color-surface-overlay);
+  display: flex;
+  justify-content: flex-end;
+  align-items: stretch;
+}
+
+.panel {
+  inline-size: 100%;
+  max-inline-size: var(--size-drawer-width-desktop);
+  max-block-size: 100dvh;
+  overflow-y: auto;
+  background-color: var(--color-surface-card);
+  border-inline-start: var(--dtcg-border-stoneware);
+  box-shadow: var(--shadow-raised);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  animation: slideDetailDrawer var(--duration-drawer) var(--dtcg-motion-transition-cozy-drawer-ease)
+    both;
+}
+
+@keyframes slideDetailDrawer {
+  0% {
+    opacity: 0;
+    transform: translateX(calc(var(--slide-dir) * var(--space-8)));
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(var(--space-0));
+  }
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.headerCopy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-inline-size: 0;
+  flex: 1;
+}
+
+.eyebrowRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.kindBadge {
+  display: inline-flex;
+  align-items: center;
+  padding-block: var(--space-1);
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent-terracotta-bg);
+  color: var(--color-accent-terracotta);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+.sourceBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding-block: var(--space-1);
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-pill);
+  border: var(--border-width-hairline) solid var(--color-border-subtle);
+  background-color: var(--color-surface-inset);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--dtcg-typography-display-family);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-leading-tight);
+  color: var(--color-text-primary);
+  text-align: start;
+}
+
+.macroGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding-block: var(--space-2);
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-md);
+  border: var(--border-width-hairline) solid var(--color-border-subtle);
+  background-color: var(--color-surface-inset);
+}
+
+.macroCell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  padding-inline: var(--space-1);
+  min-inline-size: 0;
+  text-align: center;
+}
+
+.macroCell:not(:last-child) {
+  border-inline-end: var(--border-width-hairline) solid var(--color-border-subtle);
+}
+
+.macroValue {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.macroLabel {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.workaroundBanner {
+  margin: 0;
+  padding-block: var(--space-2);
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-sm);
+  border: var(--border-width-hairline) solid var(--color-accent-amber);
+  background-color: var(--color-accent-amber-bg);
+  color: var(--color-accent-amber);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-leading-snug);
+  text-align: start;
+}
+
+.sectionBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-family: var(--dtcg-typography-display-family);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  text-align: start;
+}
+
+.toolsGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.toolChip {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding-block: var(--space-2);
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-md);
+  border: var(--border-width-hairline) solid var(--color-accent-sage);
+  background-color: var(--color-accent-sage-bg);
+  text-align: start;
+}
+
+.toolIconWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-accent-sage);
+  flex-shrink: 0;
+  margin-block-start: var(--space-1);
+}
+
+.toolCopy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
+.toolName {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+.toolPurpose {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  line-height: var(--font-leading-snug);
+}
+
+.scaleGroup {
+  display: inline-flex;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-inset);
+}
+
+.scaleBtn {
+  min-block-size: var(--size-seal-size);
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-sm);
+  border: var(--border-width-hairline) solid transparent;
+  background-color: transparent;
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+}
+
+.scaleBtnActive {
+  background-color: var(--color-surface-card);
+  border-color: var(--color-accent-sage);
+  color: var(--color-accent-sage);
+}
+
+.ingredientList {
+  margin: 0;
+  padding: var(--space-3);
+  list-style: none;
+  border-radius: var(--radius-md);
+  border: var(--border-width-hairline) solid var(--color-border-subtle);
+  background-color: var(--color-surface-inset);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.ingredientRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-block-end: var(--space-2);
+  border-block-end: var(--border-width-hairline) solid var(--color-border-subtle);
+}
+
+.ingredientRow:last-child {
+  padding-block-end: var(--space-0);
+  border-block-end: none;
+}
+
+.ingredientNameWrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-inline-size: 0;
+  text-align: start;
+}
+
+.ingredientName {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.ingredientHousehold {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+.ingredientGrams {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-accent-sage);
+  white-space: nowrap;
+}
+
+.modeTabs {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.stepList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.stepCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border: var(--dtcg-border-stoneware);
+  background-color: var(--color-surface-inset);
+  text-align: start;
+}
+
+.stepTopRow {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.stepNumBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--size-seal-size);
+  block-size: var(--size-seal-size);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent-primary);
+  color: var(--color-text-on-accent);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  flex-shrink: 0;
+}
+
+.stepHeadingWrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-inline-size: 0;
+  flex: 1;
+}
+
+.stepTitle {
+  margin: 0;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  line-height: var(--font-leading-snug);
+}
+
+.stepBadgeRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  align-items: center;
+}
+
+.stepToolBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding-block: var(--space-1);
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-card);
+  border: var(--border-width-hairline) solid var(--color-border-subtle);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.heatBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding-block: var(--space-1);
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent-amber-bg);
+  color: var(--color-accent-amber);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+.heatBadgeCold {
+  background-color: var(--color-accent-cobalt-bg);
+  color: var(--color-accent-cobalt);
+}
+
+.inlineIngredientsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.inlineIngPill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding-block: var(--space-1);
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-card);
+  border: var(--border-width-hairline) solid var(--color-border-subtle);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.stepText {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  line-height: var(--font-leading-normal);
+  color: var(--color-text-primary);
+}
+
+.donenessCue {
+  margin: 0;
+  padding-block: var(--space-2);
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-sm);
+  border-inline-start: var(--border-width-bevel) solid var(--color-accent-sage);
+  background-color: var(--color-surface-card);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  line-height: var(--font-leading-snug);
+}
+
+.timerRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  padding-block-start: var(--space-1);
+}
+
+.timerBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: var(--size-pill-min);
+  padding-block: var(--space-1);
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-pill);
+  border: var(--border-width-hairline) solid var(--color-accent-primary);
+  background-color: var(--color-surface-card);
+  color: var(--color-accent-primary);
+  font: inherit;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+}
+
+.timerBtnRunning {
+  background-color: var(--color-accent-primary);
+  color: var(--color-text-on-accent);
+}
+
+.timerBtnDone {
+  border-color: var(--color-accent-sage);
+  background-color: var(--color-accent-sage);
+  color: var(--color-text-on-accent);
+}
+
+.timerResetBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--size-pill-min);
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-pill);
+  border: var(--border-width-hairline) solid var(--color-border-strong);
+  background-color: var(--color-surface-card);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.proTicket {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border: var(--dtcg-border-blueprint-slot);
+  background-color: var(--color-surface-inset);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  text-align: start;
+}
+
+.proTicketRow {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+}
+
+.proStepsSummary {
+  margin: 0;
+  padding-inline-start: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+.sheetActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding-block-start: var(--space-2);
+  margin-block-start: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    animation: none;
+  }
+}

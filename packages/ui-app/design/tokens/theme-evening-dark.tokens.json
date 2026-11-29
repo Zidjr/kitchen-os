@@ -1,40 +1,43 @@
 {
   "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
-  "$description": "Kitchen OS Evening Stovetop Dark Theme — Cast-Iron Skillet & Seasoned Walnut",
+  "$description": "Kitchen OS Evening Stovetop Dark Theme — Cast-Iron Charcoal & Elevated Stoneware",
   "color": {
     "$type": "color",
     "surface": {
-      "canvas": { "$value": { "colorSpace": "oklch", "components": [0.207, 0.011, 47.0], "alpha": 1, "hex": "#1C1714" } },
-      "card": { "$value": { "colorSpace": "oklch", "components": [0.252, 0.014, 49.0], "alpha": 1, "hex": "#27201C" } },
-      "inset": { "$value": { "colorSpace": "oklch", "components": [0.174, 0.008, 45.0], "alpha": 1, "hex": "#14100E" } },
-      "blueprint": { "$value": { "colorSpace": "oklch", "components": [0.228, 0.014, 51.0], "alpha": 1, "hex": "#211B17" } },
-      "blueprintGrid": { "$value": { "colorSpace": "oklch", "components": [0.34, 0.018, 52.0], "alpha": 1, "hex": "#3B312B" } }
+      "canvas": { "$value": { "colorSpace": "oklch", "components": [0.181, 0.006, 55.0], "alpha": 1, "hex": "#141210" } },
+      "card": { "$value": { "colorSpace": "oklch", "components": [0.236, 0.009, 54.0], "alpha": 1, "hex": "#211D1A" } },
+      "inset": { "$value": { "colorSpace": "oklch", "components": [0.197, 0.007, 54.0], "alpha": 1, "hex": "#181512" } },
+      "blueprint": { "$value": { "colorSpace": "oklch", "components": [0.214, 0.008, 54.0], "alpha": 1, "hex": "#1C1815" } },
+      "blueprintGrid": { "$value": { "colorSpace": "oklch", "components": [0.315, 0.012, 54.0], "alpha": 1, "hex": "#36302A" } }
     },
     "ink": {
-      "primary": { "$value": { "colorSpace": "oklch", "components": [0.953, 0.016, 80.0], "alpha": 1, "hex": "#F6EFE4" } },
-      "secondary": { "$value": { "colorSpace": "oklch", "components": [0.774, 0.025, 72.0], "alpha": 1, "hex": "#C2B4A3" } },
-      "blueprint": { "$value": { "colorSpace": "oklch", "components": [0.79, 0.024, 74.0], "alpha": 1, "hex": "#C9BAAC" } },
-      "onAccent": { "$value": { "colorSpace": "oklch", "components": [0.207, 0.011, 47.0], "alpha": 1, "hex": "#1C1714" } }
+      "primary": { "$value": { "colorSpace": "oklch", "components": [0.962, 0.012, 78.0], "alpha": 1, "hex": "#F7F2EA" } },
+      "secondary": { "$value": { "colorSpace": "oklch", "components": [0.768, 0.022, 72.0], "alpha": 1, "hex": "#C0B2A3" } },
+      "blueprint": { "$value": { "colorSpace": "oklch", "components": [0.798, 0.021, 74.0], "alpha": 1, "hex": "#CBBFB2" } },
+      "onAccent": { "$value": { "colorSpace": "oklch", "components": [0.181, 0.006, 55.0], "alpha": 1, "hex": "#141210" } }
     },
     "accent": {
       "primary": { "$value": { "colorSpace": "oklch", "components": [0.692, 0.145, 39.0], "alpha": 1, "hex": "#E87A54" } },
       "primaryEdge": { "$value": { "colorSpace": "oklch", "components": [0.514, 0.132, 37.5], "alpha": 1, "hex": "#A54424" } },
       "primaryEdgeDark": { "$value": { "colorSpace": "oklch", "components": [0.41, 0.105, 37.5], "alpha": 1, "hex": "#7D3018" } },
+      "primarySurface": { "$value": { "colorSpace": "oklch", "components": [0.258, 0.038, 38.0], "alpha": 1, "hex": "#2F1D16" } },
       "sage": { "$value": { "colorSpace": "oklch", "components": [0.742, 0.109, 158.0], "alpha": 1, "hex": "#68C294" } },
       "sageEdge": { "$value": { "colorSpace": "oklch", "components": [0.56, 0.088, 158.0], "alpha": 1, "hex": "#3B8C64" } },
-      "sageTint": { "$value": { "colorSpace": "srgb", "components": [0.4078, 0.7608, 0.5804], "alpha": 0.14, "hex": "#68C294" } },
+      "sageSurface": { "$value": { "colorSpace": "oklch", "components": [0.246, 0.029, 158.0], "alpha": 1, "hex": "#182921" } },
+      "sageTint": { "$value": { "colorSpace": "srgb", "components": [0.4078, 0.7608, 0.5804], "alpha": 0.16, "hex": "#68C294" } },
       "honey": { "$value": { "colorSpace": "oklch", "components": [0.805, 0.135, 81.0], "alpha": 1, "hex": "#F2B649" } },
-      "honeySurface": { "$value": { "colorSpace": "oklch", "components": [0.305, 0.048, 72.0], "alpha": 1, "hex": "#3A2C16" } },
+      "honeySurface": { "$value": { "colorSpace": "oklch", "components": [0.268, 0.036, 72.0], "alpha": 1, "hex": "#2E2416" } },
       "berry": { "$value": { "colorSpace": "oklch", "components": [0.71, 0.115, 5.0], "alpha": 1, "hex": "#E5859E" } },
-      "berryEdge": { "$value": { "colorSpace": "oklch", "components": [0.53, 0.11, 5.0], "alpha": 1, "hex": "#A94C65" } }
+      "berryEdge": { "$value": { "colorSpace": "oklch", "components": [0.55, 0.112, 5.0], "alpha": 1, "hex": "#B54D69" } },
+      "berrySurface": { "$value": { "colorSpace": "oklch", "components": [0.245, 0.034, 6.0], "alpha": 1, "hex": "#2C1B21" } }
     },
     "status": {
       "warn": { "$value": { "colorSpace": "oklch", "components": [0.768, 0.125, 65.0], "alpha": 1, "hex": "#F0A254" } },
-      "warnSurface": { "$value": { "colorSpace": "oklch", "components": [0.285, 0.042, 58.0], "alpha": 1, "hex": "#382616" } }
+      "warnSurface": { "$value": { "colorSpace": "oklch", "components": [0.258, 0.035, 58.0], "alpha": 1, "hex": "#2F2114" } }
     },
     "border": {
-      "subtle": { "$value": { "colorSpace": "oklch", "components": [0.365, 0.018, 52.0], "alpha": 1, "hex": "#433830" } },
-      "strong": { "$value": { "colorSpace": "oklch", "components": [0.548, 0.022, 56.0], "alpha": 1, "hex": "#7E6E61" } },
+      "subtle": { "$value": { "colorSpace": "oklch", "components": [0.326, 0.014, 54.0], "alpha": 1, "hex": "#3A332D" } },
+      "strong": { "$value": { "colorSpace": "oklch", "components": [0.528, 0.019, 55.0], "alpha": 1, "hex": "#76695D" } },
       "focus": { "$value": { "colorSpace": "oklch", "components": [0.72, 0.14, 42.0], "alpha": 1, "hex": "#F08B66" } }
     }
   }

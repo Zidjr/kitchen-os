@@ -748,10 +748,10 @@ function BatchModeSession({ storagePort, locale }: BatchModeViewProps) {
               >
                 {densityMode === "PRO"
                   ? isAr
-                    ? "الوضع: Pro Card (اضغط للموجّه)"
+                    ? "الوضع السريع (اضغط للتفصيل)"
                     : "Mode: Pro Card (Switch to Guided)"
                   : isAr
-                    ? "الوضع: موجّه (اضغط لـ Pro)"
+                    ? "خطوات بالتفصيل (اضغط للسريع)"
                     : "Mode: Guided (Switch to Pro)"}
               </button>
             }
@@ -760,7 +760,7 @@ function BatchModeSession({ storagePort, locale }: BatchModeViewProps) {
               <div className={styles.chefsTicket} data-testid="pro-card-chefs-ticket">
                 <div className={styles.ticketHeader}>
                   <span className={styles.ticketBadge}>
-                    {isAr ? "تذكرة الشيف المختصرة · PRO_CARD" : "Mastered Pro Card · Chef's Ticket"}
+                    {isAr ? "بطاقة التحضير السريعة" : "Mastered Pro Card · Quick Ticket"}
                   </span>
                   <span className={styles.ticketMeta}>
                     <NumericStat
@@ -856,7 +856,7 @@ function BatchModeSession({ storagePort, locale }: BatchModeViewProps) {
                 {activeStep.ingredientLines.length > 0 ? (
                   <div className={styles.inlineGramsBlock}>
                     <span className={styles.inlineGramsHeading}>
-                      {isAr ? "المقادير المدمجة لهذه الخطوة:" : "Inline Scaled Grams (Zero Scroll-Back):"}
+                      {isAr ? "مقادير الخطوة دي:" : "Scaled Ingredients for This Step:"}
                     </span>
                     <div className={styles.inlineGramsRow} data-testid="inline-grams-row">
                       {activeStep.ingredientLines.map((line) => (
@@ -950,11 +950,11 @@ function BatchModeSession({ storagePort, locale }: BatchModeViewProps) {
             as="section"
             surface="inset"
             padding="md"
-            title={isAr ? "جدول التجهيز المتداخل" : "Interleaved Batch Cockpit"}
+            title={isAr ? "جدول التحضير المسبق" : "Batch Prep Schedule"}
             subtitle={
               isAr
-                ? "المهمة الأطول أولاً مع استغلال وقت التسوية بدون حرارة"
-                : "Worst Task First scheduling interleaving zero-heat steps inside passive simmer windows"
+                ? "بنبدأ بالأطول في التسوية ونستغل وقت النار الهادية في باقي التجهيز"
+                : "Longest cook starts first while quick prep fits inside the simmer window"
             }
           >
             <div className={styles.controlBar}>
@@ -1230,11 +1230,11 @@ function BatchModeSession({ storagePort, locale }: BatchModeViewProps) {
             as="section"
             surface="default"
             padding="md"
-            title={isAr ? "النسخ الاحتياطي وتصدير البيانات" : "Backup & Lossless Portability"}
+            title={isAr ? "نسخة احتياطية وتصدير" : "Backup & Export"}
             subtitle={
               isAr
-                ? "ملكية كاملة للبيانات بدون اتصال أو سحابة"
-                : "Local-first JSON snapshot & bilingual Markdown export"
+                ? "بياناتك محفوظة على جهازك وتقدر تنزلها في أي وقت"
+                : "Your kitchen data stays on your device — export JSON or Markdown anytime"
             }
           >
             <div className={styles.actionRow}>

@@ -466,11 +466,11 @@ function GearLockerSession({ storagePort, locale }: GearLockerViewProps) {
       <Card
         surface="elevated"
         padding="lg"
-        title={isAr ? "إعداد أدوات المطبخ في ٦٠ ثانية" : "60-Second Hardware Loadout"}
+        title={isAr ? "إعداد معدات المطبخ في ٦٠ ثانية" : "60-Second Kitchen Setup"}
         subtitle={
           isAr
-            ? "اختر أجهزتك الفعلية لعرض الوصفات المتاحة للتنفيذ مباشرة"
-            : "Only recipes your kitchen can actually cook pass into the weekly planner"
+            ? "اختار الأجهزة اللي عندك فعلياً عشان نعرضلك الوصفات اللي تقدر تعملها دلوقتي"
+            : "Pick the appliances you actually own so only cookable recipes enter your weekly plan"
         }
       >
         <div className={styles.telemetryStrip}>
@@ -494,13 +494,13 @@ function GearLockerSession({ storagePort, locale }: GearLockerViewProps) {
           />
           <MetricPill
             data-testid="workaround-count"
-            label={isAr ? "بدائل الطاسة" : "Workarounds"}
+            label={isAr ? "بطريقة بديلة" : "Stovetop workarounds"}
             value={String(viewModel.workaroundMealCount)}
             tone="amber"
           />
           <MetricPill
             data-testid="schedule-guard-pill"
-            label={isAr ? "وصفات غير قابلة للطهي" : "Uncookable slots"}
+            label={isAr ? "وجبات مش متاحة" : "Uncookable slots"}
             value={guardValue}
             tone={guardTone}
           />

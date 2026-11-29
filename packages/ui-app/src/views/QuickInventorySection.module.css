@@ -1,0 +1,128 @@
+.inventoryRoot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-inline-size: 0;
+}
+
+.fridgeGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: stretch;
+}
+
+.fridgeCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  block-size: 100%;
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border: var(--dtcg-border-stoneware);
+  background-color: var(--color-surface-card);
+  box-shadow: var(--dtcg-shadow-stoneware-card);
+}
+
+.fridgeCardFrozen {
+  border-color: var(--color-accent-cobalt);
+  background-color: var(--color-accent-cobalt-bg);
+}
+
+.fridgeCardEmpty {
+  background-color: var(--color-surface-inset);
+  opacity: 0.78;
+}
+
+.fridgeHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.fridgeTitle {
+  font-family: var(--dtcg-typography-display-family);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  text-align: start;
+}
+
+.fridgeMetaRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.freshnessBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+}
+
+.fridgeActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  margin-block-start: auto;
+}
+
+.staplesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--size-tile-min-height), 1fr));
+  gap: var(--space-3);
+  align-items: stretch;
+}
+
+.stapleTile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-block-size: var(--size-touch-min);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border: var(--border-width-hairline) solid var(--color-border-strong);
+  background-color: var(--color-surface-inset);
+  color: var(--color-text-primary);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.stapleTileActive {
+  border: var(--border-width-focus) solid var(--color-accent-sage);
+  background-color: var(--color-accent-sage-bg);
+  color: var(--color-accent-sage);
+}
+
+.stapleTile:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--size-focus-offset);
+}
+
+.stapleName {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.stapleState {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+@media (min-width: 1024px) {
+  .fridgeGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+}

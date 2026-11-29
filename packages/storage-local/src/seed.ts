@@ -8,6 +8,7 @@ import {
   type UserProfile,
   type WorkspaceExportSnapshot,
 } from "food-core";
+import { getStarterInstructions } from "./recipeInstructions.js";
 import { createInitialStreakState } from "./retention.js";
 
 /**
@@ -17,7 +18,7 @@ export const DEFAULT_EQUIPMENT_CATALOG: readonly EquipmentItem[] = [
   {
     id: "single_hotplate",
     name: "Single Electric Hotplate",
-    name_ar: "شعلة كهرباء واحدة",
+    name_ar: "شعلة كهربا واحدة",
     category: "HEAT",
     capabilities: ["SEAR_SAUTE", "BOIL_SIMMER"],
     heat_lanes: 1,
@@ -25,8 +26,8 @@ export const DEFAULT_EQUIPMENT_CATALOG: readonly EquipmentItem[] = [
   },
   {
     id: "deep_nonstick_pan",
-    name: "Deep Non-Stick Pan with Lid",
-    name_ar: "طاسة غويطة تيفال بغطاء",
+    name: "Deep Granite Pan with Lid",
+    name_ar: "طاسة جرانيت غويطة بغطاء",
     category: "VESSEL",
     capabilities: ["DEEP_PAN", "COVERED_SKILLET"],
     heat_lanes: 0,
@@ -34,8 +35,8 @@ export const DEFAULT_EQUIPMENT_CATALOG: readonly EquipmentItem[] = [
   },
   {
     id: "electric_chopper",
-    name: "Electric Chopper",
-    name_ar: "كبة كهرباء",
+    name: "Food Chopper",
+    name_ar: "كبة",
     category: "PREP",
     capabilities: ["CHOP_MINCE", "PUREE_SOFT"],
     heat_lanes: 0,
@@ -44,7 +45,7 @@ export const DEFAULT_EQUIPMENT_CATALOG: readonly EquipmentItem[] = [
   {
     id: "hand_mixer",
     name: "Hand Mixer",
-    name_ar: "مضرب بيض كهربائي",
+    name_ar: "مضرب بيض",
     category: "PREP",
     capabilities: ["WHIP_EMULSIFY"],
     heat_lanes: 0,
@@ -52,8 +53,8 @@ export const DEFAULT_EQUIPMENT_CATALOG: readonly EquipmentItem[] = [
   },
   {
     id: "fridge_freezer",
-    name: "Fridge + Freezer",
-    name_ar: "ثلاجة وفريزر",
+    name: "Fridge & Freezer",
+    name_ar: "تلاجة وفريزر",
     category: "COLD",
     capabilities: ["REFRIGERATION", "FREEZER"],
     heat_lanes: 0,
@@ -101,7 +102,7 @@ const EXTRA_STARTER_INGREDIENTS: readonly Ingredient[] = [
   {
     id: "ing_skim_milk",
     name: "Skim / Low-Fat Milk",
-    name_ar: "حليب خالي الدسم",
+    name_ar: "لبن خالي الدسم",
     shelf_type: "PERISHABLE",
     aisle: "DAIRY_AND_EGGS",
     std_pack_g: 1000,
@@ -115,7 +116,7 @@ const EXTRA_STARTER_INGREDIENTS: readonly Ingredient[] = [
   {
     id: "ing_rolled_oats",
     name: "Rolled Oats",
-    name_ar: "شوفان كامل",
+    name_ar: "شوفان حبة كاملة",
     shelf_type: "STABLE",
     aisle: "PANTRY_DRY_GOODS",
     std_pack_g: 500,
@@ -128,8 +129,8 @@ const EXTRA_STARTER_INGREDIENTS: readonly Ingredient[] = [
   },
   {
     id: "ing_rice_cakes",
-    name: "Puffed Rice Cakes (Unsalted)",
-    name_ar: "كيك أرز مقرمش سادة",
+    name: "Crispy Unsalted Rice Cakes",
+    name_ar: "رايس كيك مقرمش سادة",
     shelf_type: "STABLE",
     aisle: "PANTRY_DRY_GOODS",
     std_pack_g: 130,
@@ -157,7 +158,7 @@ const EXTRA_STARTER_INGREDIENTS: readonly Ingredient[] = [
   {
     id: "ing_tahini",
     name: "Pure Sesame Tahini",
-    name_ar: "طحينة سمسم صافية",
+    name_ar: "طحينة سمسم خام",
     shelf_type: "STABLE",
     aisle: "SPICES_AND_OILS",
     std_pack_g: 250,
@@ -173,8 +174,8 @@ const EXTRA_STARTER_INGREDIENTS: readonly Ingredient[] = [
 const STARTER_COMPONENTS: readonly BatchComponent[] = [
   {
     id: "comp_baneh_pan_sear_neutral",
-    name: "Neutral Pan-Seared Chicken Baneh",
-    name_ar: "صدور بانية مشوية متبلة سادة",
+    name: "Pan-Seared Chicken Breast Base",
+    name_ar: "صدور فراخ بانيه مشوية سادة",
     role: "PROTEIN",
     primary_protein: "CHICKEN",
     required_caps: ["OVEN_BAKE", "DEEP_PAN"],
@@ -184,8 +185,8 @@ const STARTER_COMPONENTS: readonly BatchComponent[] = [
         replaces_cap: "OVEN_BAKE",
         alt_caps: ["SEAR_SAUTE", "COVERED_SKILLET"],
         method_note:
-          "Sear cutlets 3 min per side on medium hotplate, cover deep pan with lid 4 min on low.",
-        method_note_ar: "شوح صدور البانية ٣ دقائق لكل جانب ثم غطِ الطاسة على نار هادئة ٤ دقائق.",
+          "Sear chicken breast 3 min per side on medium heat, then cover the deep pan for 4 min on low until tender.",
+        method_note_ar: "شوّح صدور الفراخ ٣ دقايق على كل وش على نار متوسطة، وبعدين غطّي الطاسة ٤ دقايق على نار هادية.",
         time_delta_min: 3,
       },
     ],
@@ -195,11 +196,16 @@ const STARTER_COMPONENTS: readonly BatchComponent[] = [
     freezer_safe: true,
     dish_count: 1,
     ingredient_usages: [{ ingredient_id: "ing_chicken_breast_baneh", grams_per_serving: 160 }],
+    media: {
+      image_source: "blueprint",
+      image_path: "/recipes/comp_baneh_pan_sear_neutral.webp",
+      blueprint_vessel: "skillet",
+    },
   },
   {
     id: "comp_adas_simmer_base",
-    name: "Simmered Golden Lentil Base (Adas)",
-    name_ar: "عدس أصفر مطبوخ سادة",
+    name: "Simmered Yellow Lentils Base",
+    name_ar: "عدس أصفر مطبوخ جاهز",
     role: "GRAIN",
     primary_protein: "LENTILS",
     required_caps: ["BOIL_SIMMER", "DEEP_PAN"],
@@ -211,11 +217,16 @@ const STARTER_COMPONENTS: readonly BatchComponent[] = [
     freezer_safe: true,
     dish_count: 1,
     ingredient_usages: [{ ingredient_id: "ing_lentils_dry", grams_per_serving: 65 }],
+    media: {
+      image_source: "blueprint",
+      image_path: "/recipes/comp_adas_simmer_base.webp",
+      blueprint_vessel: "pot",
+    },
   },
   {
     id: "comp_foul_batch_pot",
-    name: "Batch Simmered Foul Pot",
-    name_ar: "قدرة فول مدمس جاهز",
+    name: "Slow-Simmered Fava Beans (Foul)",
+    name_ar: "فول مدمس بيتي جاهز",
     role: "PROTEIN",
     primary_protein: "FOUL",
     required_caps: ["BOIL_SIMMER", "DEEP_PAN", "COVERED_SKILLET"],
@@ -227,11 +238,16 @@ const STARTER_COMPONENTS: readonly BatchComponent[] = [
     freezer_safe: true,
     dish_count: 1,
     ingredient_usages: [{ ingredient_id: "ing_foul_dry", grams_per_serving: 85 }],
+    media: {
+      image_source: "blueprint",
+      image_path: "/recipes/comp_foul_batch_pot.webp",
+      blueprint_vessel: "pot",
+    },
   },
   {
     id: "comp_tahini_quraish_sauce",
-    name: "Whipped Quraish Tahini Sauce",
-    name_ar: "صلصة قريش بالطحينة والليمون",
+    name: "Whipped Quraish & Tahini Lemon Sauce",
+    name_ar: "صوص جبنة قريش بالطحينة والليمون",
     role: "SAUCE",
     primary_protein: "DAIRY",
     required_caps: ["CHOP_MINCE", "PUREE_SOFT"],
@@ -246,11 +262,16 @@ const STARTER_COMPONENTS: readonly BatchComponent[] = [
       { ingredient_id: "ing_quraish_tub", grams_per_serving: 60 },
       { ingredient_id: "ing_tahini", grams_per_serving: 10 },
     ],
+    media: {
+      image_source: "blueprint",
+      image_path: "/recipes/comp_tahini_quraish_sauce.webp",
+      blueprint_vessel: "jar",
+    },
   },
   {
     id: "comp_quraish_yogurt_whipped_base",
-    name: "Aerated Quraish & Yogurt Tiramisu Cream",
-    name_ar: "كريمة قريش وزبادي يوناني مخفوقة",
+    name: "Whipped Quraish & Greek Yogurt Sweet Cream",
+    name_ar: "كريمة جبنة قريش وزبادي يوناني مخفوقة",
     role: "SAUCE",
     primary_protein: "DAIRY",
     required_caps: ["CHOP_MINCE", "WHIP_EMULSIFY", "REFRIGERATION"],
@@ -265,10 +286,15 @@ const STARTER_COMPONENTS: readonly BatchComponent[] = [
       { ingredient_id: "ing_quraish_tub", grams_per_serving: 125 },
       { ingredient_id: "ing_greek_yogurt", grams_per_serving: 85 },
     ],
+    media: {
+      image_source: "blueprint",
+      image_path: "/recipes/comp_quraish_yogurt_whipped_base.webp",
+      blueprint_vessel: "dessert_cup",
+    },
   },
   {
     id: "comp_boiled_eggs_batch",
-    name: "Hard-Boiled Batch Eggs",
+    name: "Hard-Boiled Prep-Ahead Eggs",
     name_ar: "بيض مسلوق جاهز للأسبوع",
     role: "PROTEIN",
     primary_protein: "EGGS",
@@ -281,10 +307,15 @@ const STARTER_COMPONENTS: readonly BatchComponent[] = [
     freezer_safe: false,
     dish_count: 1,
     ingredient_usages: [{ ingredient_id: "ing_eggs_carton", grams_per_serving: 150 }],
+    media: {
+      image_source: "blueprint",
+      image_path: "/recipes/comp_boiled_eggs_batch.webp",
+      blueprint_vessel: "pot",
+    },
   },
   {
     id: "comp_spiced_yogurt_garlic_sauce",
-    name: "Spiced Greek Yogurt Garlic Sauce",
+    name: "Garlic Cumin Greek Yogurt Sauce",
     name_ar: "صوص زبادي يوناني بالثوم والكمون",
     role: "SAUCE",
     primary_protein: "DAIRY",
@@ -297,14 +328,19 @@ const STARTER_COMPONENTS: readonly BatchComponent[] = [
     freezer_safe: false,
     dish_count: 1,
     ingredient_usages: [{ ingredient_id: "ing_greek_yogurt", grams_per_serving: 85 }],
+    media: {
+      image_source: "blueprint",
+      image_path: "/recipes/comp_spiced_yogurt_garlic_sauce.webp",
+      blueprint_vessel: "jar",
+    },
   },
 ];
 
 const STARTER_MEALS: readonly AssemblyMeal[] = [
   {
     id: "meal_baneh_adas_warm_bowl",
-    name: "Seared Chicken Baneh & Lentil Warm Bowl",
-    name_ar: "بول دجاج بانية مشوي مع عدس دافئ",
+    name: "Seared Chicken Breast & Warm Yellow Lentil Bowl",
+    name_ar: "طبق صدور فراخ مشوية مع عدس أصفر دافي",
     slot: "DINNER",
     component_ids: ["comp_baneh_pan_sear_neutral", "comp_adas_simmer_base"],
     sauce_id: "comp_tahini_quraish_sauce",
@@ -320,11 +356,16 @@ const STARTER_MEALS: readonly AssemblyMeal[] = [
     accelerator_caps: [],
     workarounds: [],
     finisher_usages: [],
+    media: {
+      image_source: "blueprint",
+      image_path: "/recipes/meal_baneh_adas_warm_bowl.webp",
+      blueprint_vessel: "bowl",
+    },
   },
   {
     id: "meal_baneh_yogurt_garlic_skillet",
-    name: "Seared Baneh & Garlic Yogurt Rice-Cake Crunch",
-    name_ar: "صدور بانية بصوص الزبادي والثوم",
+    name: "Seared Chicken Breast with Garlic Yogurt & Crispy Rice Cakes",
+    name_ar: "صدور فراخ مشوية بصوص الزبادي والثوم مع رايس كيك",
     slot: "DINNER",
     component_ids: ["comp_baneh_pan_sear_neutral"],
     sauce_id: "comp_spiced_yogurt_garlic_sauce",
@@ -340,11 +381,16 @@ const STARTER_MEALS: readonly AssemblyMeal[] = [
     accelerator_caps: [],
     workarounds: [],
     finisher_usages: [{ ingredient_id: "ing_rice_cakes", grams_per_serving: 18 }],
+    media: {
+      image_source: "blueprint",
+      image_path: "/recipes/meal_baneh_yogurt_garlic_skillet.webp",
+      blueprint_vessel: "skillet",
+    },
   },
   {
     id: "meal_foul_egg_shakshuka_pan",
-    name: "Warm Foul & Sliced Egg Garlic Yogurt Bowl",
-    name_ar: "فول بالبيض المسلوق وصوص الزبادي",
+    name: "Warm Fava Beans (Foul) & Sliced Egg Garlic Yogurt Bowl",
+    name_ar: "فول مدمس بالبيض المسلوق وصوص الزبادي بالثوم",
     slot: "DINNER",
     component_ids: ["comp_foul_batch_pot", "comp_boiled_eggs_batch"],
     sauce_id: "comp_spiced_yogurt_garlic_sauce",
@@ -360,11 +406,16 @@ const STARTER_MEALS: readonly AssemblyMeal[] = [
     accelerator_caps: [],
     workarounds: [],
     finisher_usages: [],
+    media: {
+      image_source: "blueprint",
+      image_path: "/recipes/meal_foul_egg_shakshuka_pan.webp",
+      blueprint_vessel: "skillet",
+    },
   },
   {
     id: "meal_adas_quraish_power_bowl",
-    name: "Golden Lentils & Whipped Quraish Tahini Bowl",
-    name_ar: "عدس أصفر بالطحينة والقريش",
+    name: "Warm Yellow Lentils & Whipped Quraish Tahini Bowl",
+    name_ar: "عدس أصفر دافي بصوص الجبنة القريش والطحينة",
     slot: "DINNER",
     component_ids: ["comp_adas_simmer_base"],
     sauce_id: "comp_tahini_quraish_sauce",
@@ -380,11 +431,16 @@ const STARTER_MEALS: readonly AssemblyMeal[] = [
     accelerator_caps: [],
     workarounds: [],
     finisher_usages: [],
+    media: {
+      image_source: "blueprint",
+      image_path: "/recipes/meal_adas_quraish_power_bowl.webp",
+      blueprint_vessel: "bowl",
+    },
   },
   {
     id: "meal_tuna_foul_protein_salad",
-    name: "Shredded Tuna & Warm Foul Tahini Plate",
-    name_ar: "تونة مع فول دافئ وصوص طحينة القريش",
+    name: "Shredded Tuna & Warm Fava Beans Tahini Plate",
+    name_ar: "تونة مفتتة مع فول مدمس دافي وصوص القريش بالطحينة",
     slot: "DINNER",
     component_ids: ["comp_foul_batch_pot"],
     sauce_id: "comp_tahini_quraish_sauce",
@@ -400,11 +456,16 @@ const STARTER_MEALS: readonly AssemblyMeal[] = [
     accelerator_caps: [],
     workarounds: [],
     finisher_usages: [{ ingredient_id: "ing_tuna_shredded", grams_per_serving: 140 }],
+    media: {
+      image_source: "blueprint",
+      image_path: "/recipes/meal_tuna_foul_protein_salad.webp",
+      blueprint_vessel: "plate",
+    },
   },
   {
     id: "meal_eggs_quraish_tahini_plate",
-    name: "Herb Eggs & Quraish Tahini Protein Plate",
-    name_ar: "بيض مسلوق مع صلصة القريش والطحينة",
+    name: "Herb Boiled Eggs & Quraish Tahini Protein Plate",
+    name_ar: "بيض مسلوق بالأعشاب مع صوص القريش والطحينة",
     slot: "DINNER",
     component_ids: ["comp_boiled_eggs_batch"],
     sauce_id: "comp_tahini_quraish_sauce",
@@ -420,11 +481,16 @@ const STARTER_MEALS: readonly AssemblyMeal[] = [
     accelerator_caps: [],
     workarounds: [],
     finisher_usages: [],
+    media: {
+      image_source: "blueprint",
+      image_path: "/recipes/meal_eggs_quraish_tahini_plate.webp",
+      blueprint_vessel: "plate",
+    },
   },
   {
     id: "meal_tuna_lentil_dukkah_bowl",
-    name: "Tuna & Warm Lentils Garlic Yogurt Bowl",
-    name_ar: "تونة بالعدس الأصفر وصوص الزبادي",
+    name: "Shredded Tuna & Warm Yellow Lentils Garlic Yogurt Bowl",
+    name_ar: "تونة مفتتة مع عدس أصفر دافي وصوص الزبادي",
     slot: "DINNER",
     component_ids: ["comp_adas_simmer_base"],
     sauce_id: "comp_spiced_yogurt_garlic_sauce",
@@ -440,11 +506,16 @@ const STARTER_MEALS: readonly AssemblyMeal[] = [
     accelerator_caps: [],
     workarounds: [],
     finisher_usages: [{ ingredient_id: "ing_tuna_shredded", grams_per_serving: 140 }],
+    media: {
+      image_source: "blueprint",
+      image_path: "/recipes/meal_tuna_lentil_dukkah_bowl.webp",
+      blueprint_vessel: "bowl",
+    },
   },
   {
     id: "meal_baneh_foul_smoky_bowl",
-    name: "Seared Baneh & Warm Foul Tahini Bowl",
-    name_ar: "دجاج بانية مع فول دافئ وصلصة الطحينة",
+    name: "Seared Chicken Breast & Warm Foul Tahini Bowl",
+    name_ar: "صدور فراخ بانيه مع فول مدمس دافي وصوص الطحينة",
     slot: "DINNER",
     component_ids: ["comp_baneh_pan_sear_neutral", "comp_foul_batch_pot"],
     sauce_id: "comp_tahini_quraish_sauce",
@@ -460,11 +531,16 @@ const STARTER_MEALS: readonly AssemblyMeal[] = [
     accelerator_caps: [],
     workarounds: [],
     finisher_usages: [],
+    media: {
+      image_source: "blueprint",
+      image_path: "/recipes/meal_baneh_foul_smoky_bowl.webp",
+      blueprint_vessel: "bowl",
+    },
   },
   {
     id: "meal_foul_tahini_protein_plate",
-    name: "Warm Foul & Whipped Quraish Tahini Plate",
-    name_ar: "طبق فول بالكمون وكريمة القريش بالطحينة",
+    name: "Warm Fava Beans (Foul) & Whipped Quraish Tahini Plate",
+    name_ar: "فول مدمس بالكمون مع كريمة القريش بالطحينة",
     slot: "LUNCH",
     component_ids: ["comp_foul_batch_pot"],
     sauce_id: "comp_tahini_quraish_sauce",
@@ -480,11 +556,16 @@ const STARTER_MEALS: readonly AssemblyMeal[] = [
     accelerator_caps: [],
     workarounds: [],
     finisher_usages: [],
+    media: {
+      image_source: "blueprint",
+      image_path: "/recipes/meal_foul_tahini_protein_plate.webp",
+      blueprint_vessel: "plate",
+    },
   },
   {
     id: "meal_lentil_citrus_egg_lunch",
-    name: "Warm Lentil & Boiled Egg Garlic Yogurt Lunch",
-    name_ar: "عدس أصفر مع بيض مسلوق وصوص الزبادي",
+    name: "Warm Yellow Lentils & Boiled Egg Garlic Yogurt Lunch",
+    name_ar: "غداء عدس أصفر مع بيض مسلوق وصوص الزبادي",
     slot: "LUNCH",
     component_ids: ["comp_adas_simmer_base", "comp_boiled_eggs_batch"],
     sauce_id: "comp_spiced_yogurt_garlic_sauce",
@@ -500,11 +581,16 @@ const STARTER_MEALS: readonly AssemblyMeal[] = [
     accelerator_caps: [],
     workarounds: [],
     finisher_usages: [],
+    media: {
+      image_source: "blueprint",
+      image_path: "/recipes/meal_lentil_citrus_egg_lunch.webp",
+      blueprint_vessel: "bowl",
+    },
   },
   {
     id: "meal_tuna_quraish_crunch_lunch",
-    name: "Tuna & Whipped Quraish Rice-Cake Crunch Lunch",
-    name_ar: "سلطة تونة بالقريش مع كيك أرز مقرمش",
+    name: "Shredded Tuna & Whipped Quraish Rice-Cake Crunch",
+    name_ar: "سلطة تونة مفتتة بالجبنة القريش ورايس كيك مقرمش",
     slot: "LUNCH",
     component_ids: [],
     sauce_id: "comp_tahini_quraish_sauce",
@@ -523,11 +609,16 @@ const STARTER_MEALS: readonly AssemblyMeal[] = [
       { ingredient_id: "ing_tuna_shredded", grams_per_serving: 140 },
       { ingredient_id: "ing_rice_cakes", grams_per_serving: 18 },
     ],
+    media: {
+      image_source: "blueprint",
+      image_path: "/recipes/meal_tuna_quraish_crunch_lunch.webp",
+      blueprint_vessel: "plate",
+    },
   },
   {
     id: "meal_baneh_garlic_lentil_lunch",
-    name: "Seared Baneh & Golden Lentil Yogurt Lunch",
-    name_ar: "صدور بانية مع عدس أصفر وصوص زبادي",
+    name: "Seared Chicken Breast & Yellow Lentil Yogurt Lunch",
+    name_ar: "صدور فراخ بانيه مع عدس أصفر وصوص زبادي",
     slot: "LUNCH",
     component_ids: ["comp_baneh_pan_sear_neutral", "comp_adas_simmer_base"],
     sauce_id: "comp_spiced_yogurt_garlic_sauce",
@@ -543,11 +634,16 @@ const STARTER_MEALS: readonly AssemblyMeal[] = [
     accelerator_caps: [],
     workarounds: [],
     finisher_usages: [],
+    media: {
+      image_source: "blueprint",
+      image_path: "/recipes/meal_baneh_garlic_lentil_lunch.webp",
+      blueprint_vessel: "bowl",
+    },
   },
   {
     id: "meal_quraish_espresso_tiramisu",
     name: "No-Bake Quraish Espresso Protein Tiramisu",
-    name_ar: "تراميسو القهوة بالقريش عالي البروتين بدون فرن",
+    name_ar: "تراميسو القهوة بالجبنة القريش بدون فرن",
     slot: "DESSERT",
     component_ids: ["comp_quraish_yogurt_whipped_base"],
     primary_protein: "DAIRY",
@@ -565,11 +661,16 @@ const STARTER_MEALS: readonly AssemblyMeal[] = [
       { ingredient_id: "ing_rice_cakes", grams_per_serving: 18 },
       { ingredient_id: "ing_cocoa_powder", grams_per_serving: 5 },
     ],
+    media: {
+      image_source: "blueprint",
+      image_path: "/recipes/meal_quraish_espresso_tiramisu.webp",
+      blueprint_vessel: "dessert_cup",
+    },
   },
   {
     id: "meal_quraish_vanilla_oat_parfait",
     name: "No-Bake Whipped Quraish Vanilla Oat Parfait",
-    name_ar: "بارفيه القريش المخفوق بالفانيليا والشوفان بدون فرن",
+    name_ar: "بارفيه الجبنة القريش بالفانيليا والشوفان بدون فرن",
     slot: "DESSERT",
     component_ids: [],
     primary_protein: "DAIRY",
@@ -588,6 +689,11 @@ const STARTER_MEALS: readonly AssemblyMeal[] = [
       { ingredient_id: "ing_greek_yogurt", grams_per_serving: 85 },
       { ingredient_id: "ing_rolled_oats", grams_per_serving: 15 },
     ],
+    media: {
+      image_source: "blueprint",
+      image_path: "/recipes/meal_quraish_vanilla_oat_parfait.webp",
+      blueprint_vessel: "dessert_cup",
+    },
   },
 ];
 
@@ -612,12 +718,34 @@ export const DEFAULT_STARTER_PROFILE: UserProfile = {
   streak_freezes_remaining: 1,
 };
 
+const STARTER_COMPONENTS_WITH_INSTRUCTIONS: readonly BatchComponent[] = STARTER_COMPONENTS.map(
+  (comp) => {
+    const entry = getStarterInstructions(comp.id);
+    if (!entry) return comp;
+    return {
+      ...comp,
+      source_ref: comp.source_ref ?? entry.source_ref,
+      instructions: comp.instructions ?? entry.instructions,
+    };
+  },
+);
+
+const STARTER_MEALS_WITH_INSTRUCTIONS: readonly AssemblyMeal[] = STARTER_MEALS.map((meal) => {
+  const entry = getStarterInstructions(meal.id);
+  if (!entry) return meal;
+  return {
+    ...meal,
+    source_ref: meal.source_ref ?? entry.source_ref,
+    instructions: meal.instructions ?? entry.instructions,
+  };
+});
+
 export const EGYPT_STARTER_BUNDLE: RecipeBundle = {
   bundle_version: "1.0",
   region: "EGYPT_NOV_2026",
   ingredients: [...Object.values(EGYPT_NOV_2026_STAPLE_CATALOG), ...EXTRA_STARTER_INGREDIENTS],
-  components: STARTER_COMPONENTS,
-  meals: STARTER_MEALS,
+  components: STARTER_COMPONENTS_WITH_INSTRUCTIONS,
+  meals: STARTER_MEALS_WITH_INSTRUCTIONS,
   equipment_catalog: DEFAULT_EQUIPMENT_CATALOG,
 };
 
@@ -650,6 +778,17 @@ export function createDefaultWorkspaceSeed(
       ...(comp.ingredient_usages
         ? { ingredient_usages: comp.ingredient_usages.map((u) => ({ ...u })) }
         : {}),
+      ...(comp.media ? { media: { ...comp.media } } : {}),
+      ...(comp.instructions
+        ? {
+            instructions: comp.instructions.map((s) => ({
+              ...s,
+              ...(s.inline_ingredients
+                ? { inline_ingredients: s.inline_ingredients.map((ii) => ({ ...ii })) }
+                : {}),
+            })),
+          }
+        : {}),
     })),
     meals: EGYPT_STARTER_BUNDLE.meals.map((meal) => ({
       ...meal,
@@ -661,6 +800,17 @@ export function createDefaultWorkspaceSeed(
         : {}),
       ...(meal.finisher_usages
         ? { finisher_usages: meal.finisher_usages.map((u) => ({ ...u })) }
+        : {}),
+      ...(meal.media ? { media: { ...meal.media } } : {}),
+      ...(meal.instructions
+        ? {
+            instructions: meal.instructions.map((s) => ({
+              ...s,
+              ...(s.inline_ingredients
+                ? { inline_ingredients: s.inline_ingredients.map((ii) => ({ ...ii })) }
+                : {}),
+            })),
+          }
         : {}),
     })),
     active_plan: null,

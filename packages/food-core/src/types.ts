@@ -71,6 +71,31 @@ export interface RecipeMedia {
   readonly blueprint_vessel?: BlueprintVessel;
 }
 
+export type CookingHeatLevel = "NO_HEAT" | "LOW" | "MED" | "MED_HIGH" | "COVERED_LOW";
+
+export interface InstructionInlineIngredient {
+  readonly ingredient_id?: string;
+  readonly name_en: string;
+  readonly name_ar: string;
+  readonly grams: number;
+  readonly household_en?: string;
+  readonly household_ar?: string;
+}
+
+export interface RecipeInstructionStep {
+  readonly step_number: number;
+  readonly title_en: string;
+  readonly title_ar: string;
+  readonly text_en: string;
+  readonly text_ar: string;
+  readonly tool_used: string;
+  readonly heat_level?: CookingHeatLevel;
+  readonly duration_sec?: number;
+  readonly inline_ingredients?: readonly InstructionInlineIngredient[];
+  readonly doneness_cue_en?: string;
+  readonly doneness_cue_ar?: string;
+}
+
 export interface BatchComponent {
   readonly id: string;
   readonly name?: string;
@@ -87,6 +112,8 @@ export interface BatchComponent {
   readonly dish_count: number;
   readonly ingredient_usages?: readonly IngredientUsage[];
   readonly media?: RecipeMedia;
+  readonly instructions?: readonly RecipeInstructionStep[];
+  readonly source_ref?: string;
 }
 
 export type MealSlot = "BREAKFAST" | "LUNCH" | "DINNER" | "DESSERT";
@@ -113,6 +140,8 @@ export interface AssemblyMeal {
   readonly workarounds?: readonly Workaround[];
   readonly finisher_usages?: readonly IngredientUsage[];
   readonly media?: RecipeMedia;
+  readonly instructions?: readonly RecipeInstructionStep[];
+  readonly source_ref?: string;
 }
 
 export type PlayabilityStatus = "UNLOCKED" | "WORKAROUND_UNLOCKED" | "LOCKED";

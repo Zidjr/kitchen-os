@@ -53,6 +53,7 @@ export function RecipePlateMedia({
   const inputId = useId();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [objectUrl, setObjectUrl] = useState<string | null>(null);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const [justUnlocked, setJustUnlocked] = useState(false);
   const [saving, setSaving] = useState(false);
   const [skipped, setSkipped] = useState(false);
@@ -99,7 +100,10 @@ export function RecipePlateMedia({
     };
   }, [storage, blobKey, media?.blob_key]);
 
-  const resolvedSrc = objectUrl ?? media?.image_path ?? null;
+  const resolvedSrc =
+    objectUrl ??
+    (media?.image_source && media.image_source !== "blueprint" ? (media.image_path ?? null) : null);
+  const showPhoto = Boolean(resolvedSrc) && failedSrc !== resolvedSrc;
 
   async function handleFileChange(event: React.ChangeEvent<HTMLInputElement>): Promise<void> {
     const file = event.target.files?.[0];
@@ -119,6 +123,7 @@ export function RecipePlateMedia({
           return URL.createObjectURL(encoded.blob);
         });
       }
+      setFailedSrc(null);
       setJustUnlocked(true);
       setSkipped(false);
       onPhotoUnlocked?.({
@@ -129,7 +134,7 @@ export function RecipePlateMedia({
     } catch {
       setErrorMsg(
         isAr
-          ? "تعذّر حفظ الصورة محلياً. يمكنك المحاولة مرة أخرى."
+          ? "معرفناش نحفظ الصورة على جهازك. جرب تاني في أي وقت."
           : "Could not save photo locally. You can retry anytime.",
       );
     } finally {
@@ -143,12 +148,13 @@ export function RecipePlateMedia({
   return (
     <div data-testid={`recipe-plate-media-${recipeId}`}>
       <div className={styles.frame}>
-        {resolvedSrc ? (
+        {showPhoto && resolvedSrc ? (
           <img
             className={justUnlocked ? `${styles.photo} ${styles.photoRevealed}` : styles.photo}
             src={resolvedSrc}
             alt={title}
             loading="lazy"
+            onError={() => setFailedSrc(resolvedSrc)}
             data-testid={`recipe-plate-photo-${recipeId}`}
           />
         ) : (
@@ -164,7 +170,7 @@ export function RecipePlateMedia({
         {overlay}
       </div>
 
-      {showCaptureControls && !resolvedSrc ? (
+      {showCaptureControls ? (
         <div className={styles.captureBar} data-testid={`cook-snap-controls-${recipeId}`}>
           <input
             ref={fileInputRef}
@@ -174,43 +180,66 @@ export function RecipePlateMedia({
             accept="image/*"
             capture="environment"
             onChange={(e) => void handleFileChange(e)}
-            aria-label={isAr ? "صوّر طبقك لفتح البطاقة" : "Cook and snap photo to unlock"}
+            aria-label={isAr ? "إضافة أو تغيير صورة الطبق" : "Add or change dish photo"}
             data-testid={`cook-snap-input-${recipeId}`}
           />
-          <button
-            type="button"
-            className={styles.captureBtn}
-            disabled={saving}
-            onClick={() => fileInputRef.current?.click()}
-            data-testid={`cook-snap-button-${recipeId}`}
-          >
-            <Icon name="camera" size="sm" rtl="never" />
-            <span>
-              {saving
-                ? isAr
-                  ? "جارٍ الحفظ…"
-                  : "Saving…"
-                : isAr
-                  ? "اطبخ وصوّر لفتح الطبق"
-                  : "Cook & Snap to Unlock"}
-            </span>
-          </button>
-          <button
-            type="button"
-            className={styles.skipBtn}
-            onClick={() => {
-              setSkipped(true);
-              onSkipCapture?.();
-            }}
-            data-testid={`cook-snap-skip-${recipeId}`}
-          >
-            {isAr ? "تخطي الآن" : "Skip for Now"}
-          </button>
-          {skipped ? (
+          {!showPhoto ? (
+            <>
+              <button
+                type="button"
+                className={styles.captureBtn}
+                disabled={saving}
+                onClick={() => fileInputRef.current?.click()}
+                data-testid={`cook-snap-button-${recipeId}`}
+              >
+                <Icon name="camera" size="sm" rtl="never" />
+                <span>
+                  {saving
+                    ? isAr
+                      ? "جاري الحفظ…"
+                      : "Saving…"
+                    : isAr
+                      ? "إضافة صورة للطبق"
+                      : "Add Dish Photo"}
+                </span>
+              </button>
+              <button
+                type="button"
+                className={styles.skipBtn}
+                onClick={() => {
+                  setSkipped(true);
+                  onSkipCapture?.();
+                }}
+                data-testid={`cook-snap-skip-${recipeId}`}
+              >
+                {isAr ? "تخطي دلوقتي" : "Skip for Now"}
+              </button>
+            </>
+          ) : (
+            <button
+              type="button"
+              className={styles.changePhotoBtn}
+              disabled={saving}
+              onClick={() => fileInputRef.current?.click()}
+              data-testid={`cook-snap-button-${recipeId}`}
+            >
+              <Icon name="camera" size="sm" rtl="never" />
+              <span>
+                {saving
+                  ? isAr
+                    ? "جاري الحفظ…"
+                    : "Saving…"
+                  : isAr
+                    ? "تغيير الصورة"
+                    : "Change Photo"}
+              </span>
+            </button>
+          )}
+          {skipped && !showPhoto ? (
             <p className={styles.skippedNote}>
               {isAr
-                ? "تم الاحتفاظ بالمخطط — يمكنك التصوير في أي وقت."
-                : "Kept as blueprint — snap anytime."}
+                ? "تم الاحتفاظ بالمخطط — تقدر تضيف صورة في أي وقت."
+                : "Kept as illustrated card — add a photo anytime."}
             </p>
           ) : null}
           {errorMsg ? <p className={styles.errorNote}>{errorMsg}</p> : null}

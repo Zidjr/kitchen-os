@@ -7,11 +7,12 @@ import styles from "./WeeklyPlannerView.module.css";
 export interface MealSwapDrawerProps {
   readonly targetEntry: ScheduledMealEntry | null;
   readonly candidates: readonly SwapCandidateOption[];
+  readonly fallbackCandidates?: readonly SwapCandidateOption[];
   readonly currencyLabel: string;
   readonly locale: "en" | "ar";
   readonly busy?: boolean;
   readonly errorMessage?: string | null;
-  readonly onApplySwap: (mealId: string) => void;
+  readonly onApplySwap: (mealId: string, relaxed?: boolean) => void;
   readonly onClose: () => void;
 }
 
@@ -31,13 +32,13 @@ function localizeSlot(slot: MealSlot, locale: "en" | "ar"): string {
   if (locale === "ar") {
     switch (slot) {
       case "BREAKFAST":
-        return "الإفطار";
+        return "الفطار";
       case "LUNCH":
-        return "الغداء";
+        return "الغدا";
       case "DINNER":
-        return "العشاء";
+        return "العشا";
       case "DESSERT":
-        return "التحلية";
+        return "الحلو";
     }
   }
   return slot.charAt(0) + slot.slice(1).toLowerCase();
@@ -65,11 +66,13 @@ function formatSignedBoredomDelta(value: number): string {
 }
 
 /**
- * Accessible dialog previewing slot swap candidates ranked by marginal grocery delta.
+ * Accessible dialog previewing slot swap candidates ranked by marginal grocery delta,
+ * plus a "More Compatible Options" fallback list so users always have playable swaps.
  */
 export function MealSwapDrawer({
   targetEntry,
   candidates,
+  fallbackCandidates = [],
   currencyLabel,
   locale,
   busy = false,
@@ -157,6 +160,93 @@ export function MealSwapDrawer({
       ? targetEntry.meal.name_ar
       : (targetEntry.meal.name ?? targetEntry.meal.id);
 
+  const renderCandidateCard = (option: SwapCandidateOption, isFallback: boolean) => {
+    const { candidate } = option;
+    const title =
+      isAr && candidate.meal.name_ar
+        ? candidate.meal.name_ar
+        : (candidate.meal.name ?? candidate.meal.id);
+    const deltaDisplay = formatSignedDelta(candidate.marginal_grocery_delta, currencyLabel);
+    const deltaTone =
+      candidate.marginal_grocery_delta < -0.05
+        ? "sage"
+        : candidate.marginal_grocery_delta <= 0.05
+          ? "cobalt"
+          : "amber";
+
+    return (
+      <div
+        key={candidate.meal.id}
+        className={styles.candidateCard}
+        data-testid={
+          isFallback
+            ? `swap-fallback-candidate-${candidate.meal.id}`
+            : `swap-candidate-${candidate.meal.id}`
+        }
+      >
+        <div className={styles.candidateHeader}>
+          <span className={styles.candidateTitle} dir="auto">
+            {title}
+          </span>
+          <MetricPill
+            data-testid={`swap-delta-${candidate.meal.id}`}
+            label={isAr ? "فرق المشتريات" : "Grocery delta"}
+            value={deltaDisplay.formatted}
+            unit={deltaDisplay.unit}
+            tone={deltaTone}
+          />
+        </div>
+
+        <div className={styles.pillRow}>
+          <MetricPill
+            label={isAr ? "بروتين" : "Protein"}
+            value={Math.round(option.proteinG).toString()}
+            unit={isAr ? "جم" : "g"}
+            tone="sage"
+          />
+          <MetricPill
+            label={isAr ? "دهون" : "Fat"}
+            value={Math.round(option.fatG).toString()}
+            unit={isAr ? "جم" : "g"}
+            tone="neutral"
+          />
+          <MetricPill
+            label={isAr ? "الوقت" : "Prep"}
+            value={String(option.effectiveAssemblyMin)}
+            unit={isAr ? "د" : "min"}
+            tone={option.playabilityStatus === "WORKAROUND_UNLOCKED" ? "amber" : "neutral"}
+          />
+          <MetricPill
+            label={isAr ? "فرق الهدر" : "Waste delta"}
+            value={`${candidate.waste_delta_g > 0 ? "+" : ""}${Math.round(candidate.waste_delta_g)}`}
+            unit={isAr ? "جم" : "g"}
+            tone="neutral"
+          />
+          <MetricPill
+            label={isAr ? "تغير التكرار" : "Boredom delta"}
+            value={formatSignedBoredomDelta(candidate.boredom_delta)}
+            tone={candidate.boredom_delta <= 0 ? "sage" : "neutral"}
+          />
+        </div>
+
+        <Button
+          variant={isFallback ? "secondary" : "primary"}
+          size="md"
+          fullWidth
+          disabled={busy}
+          data-testid={
+            isFallback
+              ? `apply-fallback-swap-${candidate.meal.id}`
+              : `apply-swap-${candidate.meal.id}`
+          }
+          onClick={() => onApplySwap(candidate.meal.id, isFallback)}
+        >
+          {isAr ? "اختيار الوجبة دي" : "Apply Swap"}
+        </Button>
+      </div>
+    );
+  };
+
   return (
     <div
       className={styles.drawerBackdrop}
@@ -197,7 +287,7 @@ export function MealSwapDrawer({
                 : `Swap ${localizeSlot(targetEntry.meal.slot, "en")} · Day ${targetEntry.day_index + 1}`}
             </h2>
             <p className={styles.drawerSubtitle} dir="auto">
-              {isAr ? `الحالي: ${currentTitle}` : `Current: ${currentTitle}`}
+              {isAr ? `الوجبة الحالية: ${currentTitle}` : `Current: ${currentTitle}`}
             </p>
           </div>
 
@@ -206,7 +296,7 @@ export function MealSwapDrawer({
               surface="warning"
               padding="sm"
               data-testid="swap-drawer-error"
-              title={isAr ? "تعذر تطبيق التبديل" : "Could not save swap"}
+              title={isAr ? "معرفناش نحفظ التبديل" : "Could not save swap"}
             >
               <p className={styles.statusText} dir="auto">
                 {errorMessage}
@@ -217,96 +307,32 @@ export function MealSwapDrawer({
           {candidates.length === 0 ? (
             <p className={styles.emptyNotice} data-testid="swap-empty-state" dir="auto">
               {isAr
-                ? "لا توجد بدائل أخرى متاحة تحافظ على صلاحية الثلاجة وتنوع النكهات في هذا اليوم."
-                : "No other feasible replacements preserve fridge life and flavor cooldown rules for this slot."}
+                ? "مفيش بدائل مطابقة لكل قيود الصلاحية وتكرار النكهات، لكن تقدر تختار من البدائل الإضافية المتاحة بمعداتك تحت."
+                : "No strict replacements matched every freshness and variety rule — pick any compatible dish below."}
             </p>
           ) : (
             <div className={styles.candidateList}>
-              {candidates.map((option) => {
-                const { candidate } = option;
-                const title =
-                  isAr && candidate.meal.name_ar
-                    ? candidate.meal.name_ar
-                    : (candidate.meal.name ?? candidate.meal.id);
-                const deltaDisplay = formatSignedDelta(
-                  candidate.marginal_grocery_delta,
-                  currencyLabel,
-                );
-                const deltaTone =
-                  candidate.marginal_grocery_delta < -0.05
-                    ? "sage"
-                    : candidate.marginal_grocery_delta <= 0.05
-                      ? "cobalt"
-                      : "amber";
-
-                return (
-                  <div
-                    key={candidate.meal.id}
-                    className={styles.candidateCard}
-                    data-testid={`swap-candidate-${candidate.meal.id}`}
-                  >
-                    <div className={styles.candidateHeader}>
-                      <span className={styles.candidateTitle} dir="auto">
-                        {title}
-                      </span>
-                      <MetricPill
-                        data-testid={`swap-delta-${candidate.meal.id}`}
-                        label={isAr ? "فرق التكلفة" : "Grocery delta"}
-                        value={deltaDisplay.formatted}
-                        unit={deltaDisplay.unit}
-                        tone={deltaTone}
-                      />
-                    </div>
-
-                    <div className={styles.pillRow}>
-                      <MetricPill
-                        label={isAr ? "بروتين" : "Protein"}
-                        value={Math.round(option.proteinG).toString()}
-                        unit={isAr ? "جم" : "g"}
-                        tone="sage"
-                      />
-                      <MetricPill
-                        label={isAr ? "دهون" : "Fat"}
-                        value={Math.round(option.fatG).toString()}
-                        unit={isAr ? "جم" : "g"}
-                        tone="neutral"
-                      />
-                      <MetricPill
-                        label={isAr ? "التحضير" : "Prep"}
-                        value={String(option.effectiveAssemblyMin)}
-                        unit={isAr ? "د" : "min"}
-                        tone={
-                          option.playabilityStatus === "WORKAROUND_UNLOCKED" ? "amber" : "neutral"
-                        }
-                      />
-                      <MetricPill
-                        label={isAr ? "فرق الهدر" : "Waste delta"}
-                        value={`${candidate.waste_delta_g > 0 ? "+" : ""}${Math.round(candidate.waste_delta_g)}`}
-                        unit={isAr ? "جم" : "g"}
-                        tone="neutral"
-                      />
-                      <MetricPill
-                        label={isAr ? "تغير التكرار" : "Boredom delta"}
-                        value={formatSignedBoredomDelta(candidate.boredom_delta)}
-                        tone={candidate.boredom_delta <= 0 ? "sage" : "neutral"}
-                      />
-                    </div>
-
-                    <Button
-                      variant="primary"
-                      size="md"
-                      fullWidth
-                      disabled={busy}
-                      data-testid={`apply-swap-${candidate.meal.id}`}
-                      onClick={() => onApplySwap(candidate.meal.id)}
-                    >
-                      {isAr ? "اعتماد التبديل" : "Apply Swap"}
-                    </Button>
-                  </div>
-                );
-              })}
+              {candidates.map((option) => renderCandidateCard(option, false))}
             </div>
           )}
+
+          {fallbackCandidates.length > 0 ? (
+            <section className={styles.fallbackSection} data-testid="swap-fallback-section">
+              <div className={styles.fallbackHeader}>
+                <h3 className={styles.fallbackHeading} dir="auto">
+                  {isAr ? "بدائل إضافية متاحة" : "More Compatible Options"}
+                </h3>
+                <p className={styles.fallbackSubtitle} dir="auto">
+                  {isAr
+                    ? "مناسبة لمعدات مطبخك ومرتّبة حسب الأقل تكراراً والأقل فرق في المشتريات."
+                    : "Playable with your kitchen gear, sorted by lowest repetition and lowest grocery delta."}
+                </p>
+              </div>
+              <div className={styles.candidateList}>
+                {fallbackCandidates.map((option) => renderCandidateCard(option, true))}
+              </div>
+            </section>
+          ) : null}
 
           <div className={styles.drawerActions}>
             <Button

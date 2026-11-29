@@ -970,6 +970,131 @@ export function getRankedMealSwapsForSlot(input: {
 }
 
 /**
+ * Returns additional playable same-slot meals excluded by strict cooldown/variety/budget filters,
+ * sorted by lowest boredom delta then lowest marginal grocery delta so the swap drawer is never dead.
+ */
+export function getFallbackCompatibleSwapsForSlot(input: {
+  readonly snapshot: WorkspaceSnapshotData;
+  readonly activePlan: SavedWeeklyPlanRecord;
+  readonly dayIndex: number;
+  readonly slot: MealSlot;
+  readonly excludeMealIds?: ReadonlySet<string>;
+}): readonly SwapCandidateOption[] {
+  const { snapshot, activePlan, dayIndex, slot, excludeMealIds } = input;
+  const overriddenIngredients = applyIngredientPriceOverrides(
+    snapshot.ingredients,
+    activePlan.price_overrides_egp,
+  );
+  const componentsById = new Map(snapshot.components.map((c) => [c.id, c]));
+  const ingredientsById = new Map(overriddenIngredients.map((i) => [i.id, i]));
+  const checkedIds = activePlan.checked_ingredient_ids ?? [];
+  const currentEntries: ScheduledMealEntry[] = activePlan.plan.entries.map((e) => ({
+    day_index: e.day_index,
+    meal: e.meal,
+  }));
+  const currentEntry = currentEntries.find(
+    (entry) => entry.day_index === dayIndex && entry.meal.slot === slot,
+  );
+  if (!currentEntry) {
+    return [];
+  }
+
+  const baseEconRes = evaluatePlanEconomics({
+    entries: currentEntries,
+    profile: snapshot.profile,
+    componentsById,
+    ingredientsById,
+    already_have_ingredient_ids: checkedIds,
+  });
+  const baseBoredomRes = simulateScheduleBoredom(currentEntries, snapshot.mealHistory);
+  const baseCost = baseEconRes.ok ? baseEconRes.value.grocery_purchase_cost : 0;
+  const baseConsumed = baseEconRes.ok ? baseEconRes.value.total_consumed_cost : 0;
+  const baseWaste = baseEconRes.ok ? baseEconRes.value.package_waste_adjusted_g : 0;
+  const baseBoredom = baseBoredomRes.ok ? baseBoredomRes.value.max_total_penalty : 0;
+
+  const { mealEvaluations } = buildMealEvaluationsMap(snapshot);
+  const loadoutRes = deriveLoadout(snapshot.profile.owned_equipment_ids, snapshot.equipment);
+  const userCaps = new Set<Capability>(loadoutRes.ok ? loadoutRes.value.capabilities : []);
+
+  const options: SwapCandidateOption[] = [];
+
+  for (const meal of snapshot.meals) {
+    if (meal.slot !== slot) continue;
+    if (meal.id === currentEntry.meal.id) continue;
+    if (excludeMealIds?.has(meal.id)) continue;
+
+    const evalInfo = mealEvaluations.get(meal.id);
+    const playabilityStatus: PlayabilityStatus = evalInfo?.status ?? "UNLOCKED";
+    if (playabilityStatus === "LOCKED") continue;
+
+    const swappedEntries = currentEntries.map((entry) =>
+      entry.day_index === dayIndex && entry.meal.slot === slot
+        ? { day_index: dayIndex, meal }
+        : entry,
+    );
+    const econRes = evaluatePlanEconomics({
+      entries: swappedEntries,
+      profile: snapshot.profile,
+      componentsById,
+      ingredientsById,
+      already_have_ingredient_ids: checkedIds,
+    });
+    const boredomRes = simulateScheduleBoredom(swappedEntries, snapshot.mealHistory);
+
+    const swappedCost = econRes.ok ? econRes.value.grocery_purchase_cost : baseCost;
+    const swappedConsumed = econRes.ok ? econRes.value.total_consumed_cost : baseConsumed;
+    const swappedWaste = econRes.ok ? econRes.value.package_waste_adjusted_g : baseWaste;
+    const swappedBoredom = boredomRes.ok ? boredomRes.value.max_total_penalty : baseBoredom;
+    const allPerishablesOk = econRes.ok ? econRes.value.all_perishables_overlap_ok : true;
+    const daySummary = econRes.ok
+      ? econRes.value.daily_summaries.find((d) => d.day_index === dayIndex)
+      : undefined;
+    const mEval = daySummary?.meals.find((m) => m.meal_id === meal.id);
+
+    options.push({
+      candidate: {
+        meal,
+        marginal_grocery_delta: normalizeZero(Math.round((swappedCost - baseCost) * 100) / 100),
+        consumed_cost_delta: normalizeZero(Math.round((swappedConsumed - baseConsumed) * 100) / 100),
+        swapped_grocery_purchase_cost: normalizeZero(swappedCost),
+        waste_delta_g: normalizeZero(Math.round((swappedWaste - baseWaste) * 100) / 100),
+        boredom_delta: normalizeZero(Math.round((swappedBoredom - baseBoredom) * 1000) / 1000),
+        all_perishables_overlap_ok: allPerishablesOk,
+        score_after_swap: {
+          cost_ratio:
+            snapshot.profile.weekly_budget_cap > 0
+              ? swappedCost / snapshot.profile.weekly_budget_cap
+              : 0,
+          waste_ratio: swappedWaste / 1000,
+          boredom_score: swappedBoredom,
+          macro_deviation_ratio: 0,
+          composite_score: swappedBoredom,
+          hard_violations: boredomRes.ok ? boredomRes.value.blocked_count : 0,
+        },
+      },
+      playabilityStatus,
+      effectiveAssemblyMin: normalizeZero(
+        meal.assembly_min + resolveMealOwnTimeDeltaMin(meal, userCaps),
+      ),
+      proteinG: mEval?.protein_g ?? 0,
+      fatG: mEval?.fat_g ?? 0,
+    });
+  }
+
+  options.sort((a, b) => {
+    if (Math.abs(a.candidate.boredom_delta - b.candidate.boredom_delta) > EPS) {
+      return a.candidate.boredom_delta - b.candidate.boredom_delta;
+    }
+    if (Math.abs(a.candidate.marginal_grocery_delta - b.candidate.marginal_grocery_delta) > EPS) {
+      return a.candidate.marginal_grocery_delta - b.candidate.marginal_grocery_delta;
+    }
+    return compareAscii(a.candidate.meal.id, b.candidate.meal.id);
+  });
+
+  return options;
+}
+
+/**
  * Applies a chosen slot replacement meal, rebuilds timelines/boredom/economics, and persists atomically.
  */
 export async function commitMealSwap(input: {
@@ -979,6 +1104,7 @@ export async function commitMealSwap(input: {
   readonly dayIndex: number;
   readonly slot: MealSlot;
   readonly replacementMealId: string;
+  readonly allowRelaxedConstraints?: boolean;
   readonly nowIso?: string;
 }): Promise<Result<SavedWeeklyPlanRecord>> {
   const replacementMeal = input.snapshot.meals.find((m) => m.id === input.replacementMealId);
@@ -1006,7 +1132,7 @@ export async function commitMealSwap(input: {
     seed: input.activePlan.plan.seed,
     checkedIngredientIds: input.activePlan.checked_ingredient_ids ?? [],
     priceOverridesEgp: input.activePlan.price_overrides_egp,
-    enforceHardConstraints: true,
+    enforceHardConstraints: !input.allowRelaxedConstraints,
   });
   if (!rebuilt.ok) {
     return rebuilt;

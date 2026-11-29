@@ -8,6 +8,7 @@ import { WeeklyPlannerView } from "./views/WeeklyPlannerView.js";
 import { TodayCommandView } from "./views/TodayCommandView.js";
 import { BatchModeView } from "./views/BatchModeView.js";
 import { RecipeCodexView } from "./views/RecipeCodexView.js";
+import { ONBOARDING_DONE_KEY, SettingsProfileDrawer } from "./views/SettingsProfileDrawer.js";
 import styles from "./App.module.css";
 
 export type Locale = "en" | "ar";
@@ -34,7 +35,7 @@ const BASELINE_EQUIPPED_IDS = [
 const UPGRADE_RECIPE_DELTAS: Readonly<
   Record<string, { readonly en: string; readonly ar: string }>
 > = {
-  kettle: { en: "+1 fast brew", ar: "+1 تحضير" },
+  kettle: { en: "+1 fast brew", ar: "+1 تحضير سريع" },
   air_fryer: { en: "+3 crisp", ar: "+3 مقرمش" },
   oven: { en: "+4 baked", ar: "+4 فرن" },
   microwave: { en: "+2 reheat", ar: "+2 تسخين" },
@@ -77,7 +78,7 @@ function readInitialView(explicit?: AppView): AppView {
     return explicit;
   }
   if (typeof window === "undefined") {
-    return "specimen";
+    return "today";
   }
   const param = new URLSearchParams(window.location.search).get("view");
   if (param === "gear") return "gear";
@@ -85,13 +86,34 @@ function readInitialView(explicit?: AppView): AppView {
   if (param === "today") return "today";
   if (param === "batch") return "batch";
   if (param === "codex") return "codex";
-  return "specimen";
+  if (param === "specimen") return "specimen";
+  return "today";
+}
+
+function shouldAutoOpenOnboarding(explicitView?: AppView): boolean {
+  if (explicitView !== undefined) return false;
+  if (typeof window === "undefined") return false;
+  if (import.meta.env.MODE === "test") return false;
+  const params = new URLSearchParams(window.location.search);
+  if (params.has("view") || params.has("autostart")) return false;
+  try {
+    return window.localStorage.getItem(ONBOARDING_DONE_KEY) !== "1";
+  } catch {
+    return false;
+  }
 }
 
 export function App({ storagePort, initialView, initialLocale, initialTheme }: AppProps = {}) {
   const [view, setView] = useState<AppView>(() => readInitialView(initialView));
   const [locale, setLocale] = useState<Locale>(() => readInitialLocale(initialLocale));
   const [theme, setTheme] = useState<ThemeMode>(() => readInitialTheme(initialTheme));
+  const [settingsOpen, setSettingsOpen] = useState<boolean>(() =>
+    shouldAutoOpenOnboarding(initialView),
+  );
+  const [onboardingMode, setOnboardingMode] = useState<boolean>(() =>
+    shouldAutoOpenOnboarding(initialView),
+  );
+  const [workspaceVersion, setWorkspaceVersion] = useState(0);
   const [equippedIds, setEquippedIds] = useState<ReadonlySet<string>>(
     () => new Set(BASELINE_EQUIPPED_IDS),
   );
@@ -117,16 +139,17 @@ export function App({ storagePort, initialView, initialLocale, initialTheme }: A
     }
   }, [theme]);
 
+  const applyLocale = (next: Locale) => {
+    setLocale(next);
+    if (typeof window !== "undefined") {
+      const url = new URL(window.location.href);
+      url.searchParams.set("lang", next);
+      window.history.replaceState(null, "", url.toString());
+    }
+  };
+
   const handleToggleLocale = () => {
-    setLocale((prev) => {
-      const next = prev === "en" ? "ar" : "en";
-      if (typeof window !== "undefined") {
-        const url = new URL(window.location.href);
-        url.searchParams.set("lang", next);
-        window.history.replaceState(null, "", url.toString());
-      }
-      return next;
-    });
+    applyLocale(locale === "en" ? "ar" : "en");
   };
 
   const handleToggleTheme = () => {
@@ -149,7 +172,7 @@ export function App({ storagePort, initialView, initialLocale, initialTheme }: A
     setView(nextView);
     if (typeof window !== "undefined") {
       const url = new URL(window.location.href);
-      if (nextView === "specimen") {
+      if (nextView === "today") {
         url.searchParams.delete("view");
       } else {
         url.searchParams.set("view", nextView);
@@ -173,8 +196,62 @@ export function App({ storagePort, initialView, initialLocale, initialTheme }: A
   const isAr = locale === "ar";
   const isEvening = theme === "evening";
 
+  const renderPrimaryTopNav = () => (
+    <nav className={styles.navGroup} aria-label={isAr ? "الأقسام الرئيسية" : "Primary sections"}>
+      <Button
+        variant={view === "today" ? "primary" : "quiet"}
+        size="md"
+        data-testid="nav-view-today"
+        onClick={() => handleSwitchView("today")}
+      >
+        {isAr ? "اليوم" : "Today"}
+      </Button>
+      <Button
+        variant={view === "planner" ? "primary" : "quiet"}
+        size="md"
+        data-testid="nav-view-planner"
+        onClick={() => handleSwitchView("planner")}
+      >
+        {isAr ? "الخطة والمشتريات" : "Plan & Shop"}
+      </Button>
+      <Button
+        variant={view === "codex" ? "primary" : "quiet"}
+        size="md"
+        data-testid="nav-view-codex"
+        onClick={() => handleSwitchView("codex")}
+      >
+        {isAr ? "الوصفات" : "Recipes"}
+      </Button>
+      <Button
+        variant={view === "gear" ? "primary" : "quiet"}
+        size="md"
+        data-testid="nav-view-gear"
+        onClick={() => handleSwitchView("gear")}
+      >
+        {isAr ? "معدات المطبخ" : "My Kitchen Gear"}
+      </Button>
+    </nav>
+  );
+
   const renderHeaderUtilityToggles = () => (
     <>
+      <button
+        type="button"
+        className={
+          settingsOpen
+            ? `${styles.iconToggleBtn} ${styles.iconToggleBtnActive}`
+            : styles.iconToggleBtn
+        }
+        data-testid="settings-open-button"
+        aria-label={isAr ? "الإعدادات والملف الشخصي" : "Settings & Kitchen Profile"}
+        onClick={() => {
+          setOnboardingMode(false);
+          setSettingsOpen(true);
+        }}
+      >
+        <Icon name="settings" size="md" rtl="never" />
+      </button>
+
       <button
         type="button"
         className={
@@ -187,11 +264,11 @@ export function App({ storagePort, initialView, initialLocale, initialTheme }: A
         aria-label={
           isAr
             ? isEvening
-              ? "التبديل إلى وضع النهار"
-              : "التبديل إلى وضع الموقد المسائي الداكن"
+              ? "التبديل لوضع النهار"
+              : "التبديل لوضع المساء الداكن"
             : isEvening
               ? "Switch to Daylight Kitchen"
-              : "Switch to Evening Stovetop Dark"
+              : "Switch to Evening Dark Mode"
         }
         onClick={handleToggleTheme}
       >
@@ -222,7 +299,7 @@ export function App({ storagePort, initialView, initialLocale, initialTheme }: A
       </button>
 
       <Button variant="secondary" data-testid="locale-toggle" onClick={handleToggleLocale}>
-        {isAr ? "English (LTR)" : "العربية (RTL)"}
+        {isAr ? "English" : "العربية"}
       </Button>
     </>
   );
@@ -245,465 +322,375 @@ export function App({ storagePort, initialView, initialLocale, initialTheme }: A
       </button>
       <button
         type="button"
+        className={view === "planner" ? `${styles.bottomTab} ${styles.bottomTabActive}` : styles.bottomTab}
+        data-testid="bottom-nav-planner"
+        aria-label={isAr ? "الخطة والمشتريات" : "Plan & Shop"}
+        aria-current={view === "planner" ? "page" : undefined}
+        onClick={() => handleSwitchView("planner")}
+      >
+        <Icon name="calendar-days" size="sm" rtl="never" />
+        <span>{isAr ? "الخطة" : "Plan"}</span>
+      </button>
+      <button
+        type="button"
         className={view === "codex" ? `${styles.bottomTab} ${styles.bottomTabActive}` : styles.bottomTab}
         data-testid="bottom-nav-codex"
+        aria-label={isAr ? "الوصفات" : "Recipes"}
         aria-current={view === "codex" ? "page" : undefined}
         onClick={() => handleSwitchView("codex")}
       >
         <Icon name="bookmark" size="sm" rtl="never" />
-        <span>{isAr ? "الدليل" : "Codex"}</span>
+        <span>{isAr ? "الوصفات" : "Recipes"}</span>
       </button>
       <button
         type="button"
         className={view === "gear" ? `${styles.bottomTab} ${styles.bottomTabActive}` : styles.bottomTab}
         data-testid="bottom-nav-gear"
+        aria-label={isAr ? "معدات المطبخ" : "My Kitchen Gear"}
         aria-current={view === "gear" ? "page" : undefined}
         onClick={() => handleSwitchView("gear")}
       >
         <Icon name="granite_pan" size="sm" rtl="never" />
-        <span>{isAr ? "الأدوات" : "Locker"}</span>
-      </button>
-      <button
-        type="button"
-        className={view === "batch" ? `${styles.bottomTab} ${styles.bottomTabActive}` : styles.bottomTab}
-        data-testid="bottom-nav-batch"
-        aria-current={view === "batch" ? "page" : undefined}
-        onClick={() => handleSwitchView("batch")}
-      >
-        <Icon name="chef-hat" size="sm" rtl="never" />
-        <span>{isAr ? "التجهيز" : "Batch"}</span>
+        <span>{isAr ? "المعدات" : "Gear"}</span>
       </button>
     </nav>
   );
 
-  if (view === "gear") {
+  const renderSettingsDrawer = () => (
+    <SettingsProfileDrawer
+      open={settingsOpen}
+      isOnboarding={onboardingMode}
+      storagePort={resolvedStoragePort}
+      locale={locale}
+      onChangeLocale={applyLocale}
+      onProfileSaved={() => {
+        setWorkspaceVersion((v) => v + 1);
+      }}
+      onClose={() => {
+        setSettingsOpen(false);
+        setOnboardingMode(false);
+      }}
+    />
+  );
+
+  if (view === "specimen") {
     return (
       <div className={styles.shell}>
         <header className={styles.topBar}>
           <div className={styles.headingGroup}>
-            <span className={styles.workspaceKicker} dir="auto">
-              {isAr ? "مطبخ بدون تعقيد · إعداد المطبخ" : "Kitchen OS · Gear Pegboard"}
+            <span className={styles.kicker}>
+              {isAr ? "مطبخ منظم · معاينة التصميم" : "Kitchen OS · Design Workbench"}
             </span>
-            <h1 className={styles.pageTitle} dir="auto">
-              {isAr ? "خزانة أدوات المطبخ" : "Kitchen Gear Locker"}
+            <h1 className={styles.pageTitle}>
+              {isAr ? "طاولة العمل للمطبخ العملي" : "Tactile Culinary Workbench"}
             </h1>
           </div>
           <div className={styles.topActions}>
-            <nav className={styles.navGroup} aria-label={isAr ? "التنقل" : "Workspace views"}>
-              <Button
-                variant="quiet"
-                size="md"
-                data-testid="nav-view-today"
-                onClick={() => handleSwitchView("today")}
-              >
-                {isAr ? "اليوم" : "Today"}
-              </Button>
-              <Button
-                variant="quiet"
-                size="md"
-                data-testid="nav-view-codex"
-                onClick={() => handleSwitchView("codex")}
-              >
-                {isAr ? "الدليل" : "Codex"}
-              </Button>
-              <Button
-                variant="primary"
-                size="md"
-                data-testid="nav-view-gear"
-                onClick={() => handleSwitchView("gear")}
-              >
-                {isAr ? "خزانة الأدوات" : "Gear Locker"}
-              </Button>
-              <Button
-                variant="quiet"
-                size="md"
-                data-testid="nav-view-specimen"
-                onClick={() => handleSwitchView("specimen")}
-              >
-                {isAr ? "مختبر التصميم" : "Specimen"}
-              </Button>
-            </nav>
+            {renderPrimaryTopNav()}
+            <MetricPill
+              data-testid="equipped-count"
+              label={isAr ? "أدوات متاحة" : "Equipped gear"}
+              value={`${equippedIds.size}/${DEFAULT_EQUIPMENT_CATALOG.length}`}
+              tone="sage"
+            />
             {renderHeaderUtilityToggles()}
           </div>
         </header>
 
-        <GearLockerView storagePort={resolvedStoragePort} locale={locale} />
+        <main className={styles.workbenchGrid}>
+          <section className={styles.primaryColumn}>
+            <Card
+              surface="elevated"
+              padding="lg"
+              title={
+                isAr
+                  ? "الوجبة الجاية: صدور دجاج في الطاسة المغطاة"
+                  : "Next Meal: Covered-Skillet Spiced Chicken"
+              }
+              subtitle={
+                isAr
+                  ? "بطريقة بديلة في طاسة بغطاء بدون فرن · وعاءان بس"
+                  : "Covered-pan stovetop workaround · single hotplate lane"
+              }
+              headerAction={
+                <MetricPill
+                  label={isAr ? "بطريقة بديلة" : "WORKAROUND"}
+                  value="8"
+                  unit={isAr ? "د" : "min"}
+                  tone="amber"
+                />
+              }
+            >
+              <div className={styles.pillCluster}>
+                <MetricPill
+                  label={isAr ? "بروتين" : "Protein"}
+                  value="46"
+                  unit={isAr ? "جم" : "g"}
+                  tone="sage"
+                />
+                <MetricPill
+                  label={isAr ? "دهون" : "Fat"}
+                  value="6.5"
+                  unit={isAr ? "جم" : "g"}
+                  tone="neutral"
+                />
+                <MetricPill
+                  label={isAr ? "التكلفة" : "Cost"}
+                  value="41"
+                  unit={isAr ? "ج.م" : "EGP"}
+                  tone="cobalt"
+                />
+                <MetricPill
+                  label={isAr ? "مواعين" : "Dishes"}
+                  value="2"
+                  unit={isAr ? "قطعة" : "max"}
+                  tone="neutral"
+                />
+              </div>
+
+              <div className={styles.actionRow}>
+                <Button variant="primary" size="lg" onClick={() => setActionStatus("ate")} fullWidth>
+                  {isAr ? "أكلت الوجبة" : "Ate This"}
+                </Button>
+                <Button variant="escape" size="lg" onClick={() => setActionStatus("low_battery")}>
+                  {isAr ? "تعبان النهاردة؟" : "Low Energy Today"}
+                </Button>
+                <Button variant="quiet" onClick={() => setActionStatus("idle")}>
+                  {isAr ? "تبديل" : "Shuffle"}
+                </Button>
+              </div>
+
+              {actionStatus !== "idle" ? (
+                <p className={styles.statusNote} data-testid="specimen-action-status" dir="auto">
+                  {actionStatus === "ate"
+                    ? isAr
+                      ? "تم تسجيل الوجبة تلقائياً (46 جم بروتين)"
+                      : "Planned meal checked off (46 g protein recorded)"
+                    : isAr
+                      ? "تم تبديل العشا لوجبة 5 دقايق بدون تقطيع"
+                      : "Evening switched to 5-min quick plate; prep shifted +24h"}
+                </p>
+              ) : null}
+            </Card>
+
+            <Card
+              surface="inset"
+              padding="md"
+              title={isAr ? "هدف البروتين اليومي" : "Daily Protein Goal"}
+              subtitle={
+                isAr ? "أرقام واضحة بدون تسجيل يدوي" : "Clear daily progress without manual logging"
+              }
+            >
+              <ProgressBar
+                label={isAr ? "هدف البروتين" : "Daily Protein Goal"}
+                value={118}
+                max={130}
+                valueText={isAr ? "118 / 130 جم بروتين" : "118 / 130 g protein"}
+                tone="sage"
+                thresholdPct={85}
+                helperText={
+                  isAr
+                    ? "تحلية البروتين اليومية بتكمل باقي الـ 28 جم بروتين"
+                    : "Your planned Quraish Tiramisu completes the remaining 28 g protein"
+                }
+              />
+            </Card>
+
+            <Card
+              surface="reward"
+              padding="md"
+              title={
+                isAr ? "تيراميسو بروتين بالقريش والإسبريسو" : "Quraish Espresso Protein Tiramisu"
+              }
+              subtitle={
+                isAr
+                  ? "بدون فرن · 4 دقايق تحضير بالكبة والمضرب"
+                  : "No-bake sweet treat · chopper + hand mixer"
+              }
+              headerAction={
+                <MetricPill
+                  label={isAr ? "تحلية اليوم" : "Sweet Treat"}
+                  value="220"
+                  unit={isAr ? "سعرة" : "kcal"}
+                  tone="dessert"
+                />
+              }
+            >
+              <div className={styles.pillCluster}>
+                <MetricPill
+                  label={isAr ? "بروتين" : "Protein"}
+                  value="31"
+                  unit={isAr ? "جم" : "g"}
+                  tone="dessert"
+                />
+                <MetricPill
+                  label={isAr ? "دهون" : "Fat"}
+                  value="3.5"
+                  unit={isAr ? "جم" : "g"}
+                  tone="neutral"
+                />
+                <MetricPill
+                  label={isAr ? "الوقت" : "Prep"}
+                  value="4"
+                  unit={isAr ? "د" : "min"}
+                  tone="sage"
+                />
+                <MetricPill
+                  label={isAr ? "التكلفة" : "Cost"}
+                  value="29"
+                  unit={isAr ? "ج.م" : "EGP"}
+                  tone="terracotta"
+                />
+              </div>
+            </Card>
+          </section>
+
+          <section className={styles.secondaryColumn}>
+            <Card
+              surface="default"
+              padding="md"
+              title={isAr ? "معدات المطبخ المتاحة" : "My Kitchen Gear"}
+              subtitle={
+                isAr
+                  ? "اختار أجهزتك الفعلية لفلترة الوصفات المناسبة لمطبخك"
+                  : "Pick the appliances you own to filter playable recipes"
+              }
+            >
+              <div className={styles.gearGrid}>
+                {DEFAULT_EQUIPMENT_CATALOG.map((item) => {
+                  const delta = UPGRADE_RECIPE_DELTAS[item.id];
+                  const previewText = delta ? (isAr ? delta.ar : delta.en) : undefined;
+                  return (
+                    <GearTile
+                      key={item.id}
+                      item={item}
+                      equipped={equippedIds.has(item.id)}
+                      locale={locale}
+                      unlockPreviewText={previewText}
+                      onToggle={toggleEquipment}
+                    />
+                  );
+                })}
+              </div>
+            </Card>
+          </section>
+        </main>
         {renderBottomNav()}
+        {renderSettingsDrawer()}
       </div>
     );
   }
 
-  if (view === "planner") {
-    return (
-      <div className={styles.shell}>
-        <header className={styles.topBar}>
-          <div className={styles.headingGroup}>
-            <span className={styles.workspaceKicker} dir="auto">
-              {isAr ? "مطبخ بدون تعقيد · مخطط الأسبوع" : "Kitchen OS · Weekly Planner"}
-            </span>
-            <h1 className={styles.pageTitle} dir="auto">
-              {isAr ? "مخطط الأسبوع وقائمة المشتريات" : "Weekly Planner & Grocery List"}
-            </h1>
-          </div>
-          <div className={styles.topActions}>
-            <nav className={styles.navGroup} aria-label={isAr ? "التنقل" : "Workspace views"}>
-              <Button
-                variant="primary"
-                size="md"
-                data-testid="nav-view-planner"
-                onClick={() => handleSwitchView("planner")}
-              >
-                {isAr ? "خطة الأسبوع" : "Weekly Planner"}
-              </Button>
-              <Button
-                variant="quiet"
-                size="md"
-                data-testid="nav-view-codex"
-                onClick={() => handleSwitchView("codex")}
-              >
-                {isAr ? "الدليل" : "Codex"}
-              </Button>
-              <Button
-                variant="quiet"
-                size="md"
-                data-testid="nav-view-gear"
-                onClick={() => handleSwitchView("gear")}
-              >
-                {isAr ? "خزانة الأدوات" : "Gear Locker"}
-              </Button>
-              <Button
-                variant="quiet"
-                size="md"
-                data-testid="nav-view-specimen"
-                onClick={() => handleSwitchView("specimen")}
-              >
-                {isAr ? "مختبر التصميم" : "Specimen"}
-              </Button>
-            </nav>
-            {renderHeaderUtilityToggles()}
-          </div>
-        </header>
+  const headerKicker =
+    view === "today"
+      ? isAr
+        ? "مطبخ منظم · لوحة اليوم"
+        : "Kitchen OS · Daily Hub"
+      : view === "planner"
+        ? isAr
+          ? "مطبخ منظم · الخطة والمشتريات"
+          : "Kitchen OS · Plan & Shop"
+        : view === "codex"
+          ? isAr
+            ? "مطبخ منظم · كتاب الوصفات"
+            : "Kitchen OS · Recipe Library"
+          : view === "gear"
+            ? isAr
+              ? "مطبخ منظم · معدات المطبخ"
+              : "Kitchen OS · My Kitchen Gear"
+            : isAr
+              ? "مطبخ منظم · وضع الطبخ والتحضير"
+              : "Kitchen OS · Cook & Prep Mode";
 
-        <WeeklyPlannerView
-          storagePort={resolvedStoragePort}
-          locale={locale}
-          onNavigateGear={() => handleSwitchView("gear")}
-        />
-        {renderBottomNav()}
-      </div>
-    );
-  }
-
-  if (view === "today" || view === "batch" || view === "codex") {
-    return (
-      <div className={styles.shell}>
-        <header className={styles.topBar}>
-          <div className={styles.headingGroup}>
-            <span className={styles.workspaceKicker} dir="auto">
-              {view === "today"
-                ? isAr
-                  ? "مطبخ بدون تعقيد · لوحة اليوم"
-                  : "Kitchen OS · Today Workbench"
-                : view === "codex"
-                  ? isAr
-                    ? "مطبخ بدون تعقيد · دليل الوصفات"
-                    : "Kitchen OS · Recipe Codex"
-                  : isAr
-                    ? "مطبخ بدون تعقيد · وضع التجهيز"
-                    : "Kitchen OS · Cook & Batch Cockpit"}
-            </span>
-            <h1 className={styles.pageTitle} dir="auto">
-              {view === "today"
-                ? isAr
-                  ? "لوحة تنفيذ اليوم"
-                  : "Today Command Center"
-                : view === "codex"
-                  ? isAr
-                    ? "دليل الوصفات والمكونات"
-                    : "Recipe Codex"
-                  : isAr
-                    ? "مرافق التجهيز بإبقاء الشاشة مضاءة"
-                    : "Wake-Locked Batch Companion"}
-            </h1>
-          </div>
-          <div className={styles.topActions}>
-            <nav className={styles.navGroup} aria-label={isAr ? "التنقل" : "Workspace views"}>
-              <Button
-                variant={view === "today" ? "primary" : "quiet"}
-                size="md"
-                data-testid="nav-view-today"
-                onClick={() => handleSwitchView("today")}
-              >
-                {isAr ? "اليوم" : "Today"}
-              </Button>
-              <Button
-                variant={view === "codex" ? "primary" : "quiet"}
-                size="md"
-                data-testid="nav-view-codex"
-                onClick={() => handleSwitchView("codex")}
-              >
-                {isAr ? "الدليل" : "Codex"}
-              </Button>
-              <Button
-                variant={view === "batch" ? "primary" : "quiet"}
-                size="md"
-                data-testid="nav-view-batch"
-                onClick={() => handleSwitchView("batch")}
-              >
-                {isAr ? "وضع التجهيز" : "Batch Mode"}
-              </Button>
-              <Button
-                variant="quiet"
-                size="md"
-                data-testid="nav-view-planner"
-                onClick={() => handleSwitchView("planner")}
-              >
-                {isAr ? "خطة الأسبوع" : "Weekly Planner"}
-              </Button>
-              <Button
-                variant="quiet"
-                size="md"
-                data-testid="nav-view-gear"
-                onClick={() => handleSwitchView("gear")}
-              >
-                {isAr ? "خزانة الأدوات" : "Gear Locker"}
-              </Button>
-              <Button
-                variant="quiet"
-                size="md"
-                data-testid="nav-view-specimen"
-                onClick={() => handleSwitchView("specimen")}
-              >
-                {isAr ? "مختبر التصميم" : "Specimen"}
-              </Button>
-            </nav>
-            {renderHeaderUtilityToggles()}
-          </div>
-        </header>
-
-        {view === "today" ? (
-          <TodayCommandView
-            storagePort={resolvedStoragePort}
-            locale={locale}
-            onNavigateBatch={() => handleSwitchView("batch")}
-            onNavigateCodex={() => handleSwitchView("codex")}
-          />
-        ) : view === "codex" ? (
-          <RecipeCodexView
-            storagePort={resolvedStoragePort}
-            locale={locale}
-            onNavigateGear={() => handleSwitchView("gear")}
-            onNavigateBatch={() => handleSwitchView("batch")}
-          />
-        ) : (
-          <BatchModeView storagePort={resolvedStoragePort} locale={locale} />
-        )}
-        {renderBottomNav()}
-      </div>
-    );
-  }
+  const headerTitle =
+    view === "today"
+      ? isAr
+        ? "وجبات النهاردة"
+        : "Today in the Kitchen"
+      : view === "planner"
+        ? isAr
+          ? "الخطة الأسبوعية والمشتريات"
+          : "Weekly Plan & Grocery List"
+        : view === "codex"
+          ? isAr
+            ? "الوصفات والتحضير المسبق"
+            : "Recipes & Prep Ahead"
+          : view === "gear"
+            ? isAr
+              ? "معدات المطبخ المتاحة"
+              : "My Kitchen Gear"
+            : isAr
+              ? "وضع الطبخ (الشاشة تفضل منورة)"
+              : "Cook & Batch Mode";
 
   return (
     <div className={styles.shell}>
       <header className={styles.topBar}>
         <div className={styles.headingGroup}>
-          <span className={styles.kicker}>
-            {isAr ? "مختبر المكونات والأدوات · المعاينة" : "Kitchen OS · Token Workbench"}
+          <span className={styles.workspaceKicker} dir="auto">
+            {headerKicker}
           </span>
-          <h1 className={styles.pageTitle}>
-            {isAr ? "طاولة العمل للمطبخ العملي" : "Tactile Culinary Workbench"}
+          <h1 className={styles.pageTitle} dir="auto">
+            {headerTitle}
           </h1>
         </div>
         <div className={styles.topActions}>
-          <MetricPill
-            data-testid="equipped-count"
-            label={isAr ? "أدوات متاحة" : "Equipped gear"}
-            value={`${equippedIds.size}/${DEFAULT_EQUIPMENT_CATALOG.length}`}
-            tone="sage"
-          />
+          {renderPrimaryTopNav()}
+          {view === "batch" ? (
+            <Button
+              variant="secondary"
+              size="md"
+              data-testid="batch-back-today"
+              onClick={() => handleSwitchView("today")}
+            >
+              {isAr ? "رجوع لليوم" : "Back to Today"}
+            </Button>
+          ) : null}
           {renderHeaderUtilityToggles()}
         </div>
       </header>
 
-      <main className={styles.workbenchGrid}>
-        <section className={styles.primaryColumn}>
-          <Card
-            surface="elevated"
-            padding="lg"
-            title={
-              isAr
-                ? "الوجبة التالية: صدور دجاج في الطاسة المغطاة"
-                : "Next Assembly: Covered-Skillet Spiced Chicken"
-            }
-            subtitle={
-              isAr
-                ? "بديل طاسة بغطاء بدون فرن · وعاءان فقط"
-                : "Covered-pan stovetop workaround · single hotplate lane"
-            }
-            headerAction={
-              <MetricPill
-                label={isAr ? "بديل معتمد" : "WORKAROUND"}
-                value="8"
-                unit={isAr ? "د" : "min"}
-                tone="amber"
-              />
-            }
-          >
-            <div className={styles.pillCluster}>
-              <MetricPill
-                label={isAr ? "بروتين" : "Protein"}
-                value="46"
-                unit={isAr ? "جم" : "g"}
-                tone="sage"
-              />
-              <MetricPill
-                label={isAr ? "دهون" : "Fat"}
-                value="6.5"
-                unit={isAr ? "جم" : "g"}
-                tone="neutral"
-              />
-              <MetricPill
-                label={isAr ? "تكلفة الوجبة" : "Cost"}
-                value="41"
-                unit={isAr ? "جنيه" : "EGP"}
-                tone="cobalt"
-              />
-              <MetricPill
-                label={isAr ? "أواني الغسيل" : "Dishes"}
-                value="2"
-                unit={isAr ? "قطعة" : "max"}
-                tone="neutral"
-              />
-            </div>
+      {view === "today" ? (
+        <TodayCommandView
+          key={`today-${workspaceVersion}`}
+          storagePort={resolvedStoragePort}
+          locale={locale}
+          onNavigateBatch={() => handleSwitchView("batch")}
+          onNavigateCodex={() => handleSwitchView("codex")}
+          onNavigatePlanner={() => handleSwitchView("planner")}
+        />
+      ) : view === "planner" ? (
+        <WeeklyPlannerView
+          key={`planner-${workspaceVersion}`}
+          storagePort={resolvedStoragePort}
+          locale={locale}
+          onNavigateGear={() => handleSwitchView("gear")}
+          onNavigateBatch={() => handleSwitchView("batch")}
+        />
+      ) : view === "codex" ? (
+        <RecipeCodexView
+          key={`codex-${workspaceVersion}`}
+          storagePort={resolvedStoragePort}
+          locale={locale}
+          onNavigateGear={() => handleSwitchView("gear")}
+          onNavigateBatch={() => handleSwitchView("batch")}
+        />
+      ) : view === "gear" ? (
+        <GearLockerView
+          key={`gear-${workspaceVersion}`}
+          storagePort={resolvedStoragePort}
+          locale={locale}
+        />
+      ) : (
+        <BatchModeView
+          key={`batch-${workspaceVersion}`}
+          storagePort={resolvedStoragePort}
+          locale={locale}
+        />
+      )}
 
-            <div className={styles.actionRow}>
-              <Button variant="primary" size="lg" onClick={() => setActionStatus("ate")} fullWidth>
-                {isAr ? "تمت الوجبة" : "Ate This"}
-              </Button>
-              <Button variant="escape" size="lg" onClick={() => setActionStatus("low_battery")}>
-                {isAr ? "طاقة منخفضة اليوم" : "Low Battery Today"}
-              </Button>
-              <Button variant="quiet" onClick={() => setActionStatus("idle")}>
-                {isAr ? "تبديل" : "Shuffle"}
-              </Button>
-            </div>
-
-            {actionStatus !== "idle" ? (
-              <p className={styles.statusNote} data-testid="specimen-action-status" dir="auto">
-                {actionStatus === "ate"
-                  ? isAr
-                    ? "تم تسجيل الوجبة تلقائيا (46 جم بروتين)"
-                    : "Planned meal checked off (46 g protein recorded)"
-                  : isAr
-                    ? "تم تأجيل المكونات 24 ساعة لوجبة بدون تقطيع"
-                    : "Evening switched to <=5 min No-Chop plate; batch shifted +24h"}
-              </p>
-            ) : null}
-          </Card>
-
-          <Card
-            surface="inset"
-            padding="md"
-            title={isAr ? "مؤشر البروتين اليومي" : "Daily Protein Floor"}
-            subtitle={
-              isAr ? "أرقام محايدة بدون تتبع يدوي" : "Neutral telemetry without manual logging"
-            }
-          >
-            <ProgressBar
-              label={isAr ? "هدف البروتين" : "Daily Protein Floor"}
-              value={118}
-              max={130}
-              valueText={isAr ? "118 / 130 جم بروتين" : "118 / 130 g protein"}
-              tone="sage"
-              thresholdPct={85}
-              helperText={
-                isAr
-                  ? "الحلوى الليلية تغطي 28 جم بروتين المتبقية"
-                  : "Planned Quraish Tiramisu slot completes the remaining 28 g protein"
-              }
-            />
-          </Card>
-
-          <Card
-            surface="reward"
-            padding="md"
-            title={
-              isAr ? "تيراميسو بروتين بالقريش والإسبريسو" : "Quraish Espresso Protein Tiramisu"
-            }
-            subtitle={
-              isAr
-                ? "بدون فرن · 4 دقائق تحضير بالكبة والمضرب"
-                : "No-bake dessert slot · chopper + hand mixer"
-            }
-            headerAction={
-              <MetricPill
-                label={isAr ? "مكافأة يومية" : "Dessert Slot"}
-                value="220"
-                unit={isAr ? "سعرة" : "kcal"}
-                tone="dessert"
-              />
-            }
-          >
-            <div className={styles.pillCluster}>
-              <MetricPill
-                label={isAr ? "بروتين" : "Protein"}
-                value="31"
-                unit={isAr ? "جم" : "g"}
-                tone="dessert"
-              />
-              <MetricPill
-                label={isAr ? "دهون" : "Fat"}
-                value="3.5"
-                unit={isAr ? "جم" : "g"}
-                tone="neutral"
-              />
-              <MetricPill
-                label={isAr ? "الوقت" : "Prep"}
-                value="4"
-                unit={isAr ? "د" : "min"}
-                tone="sage"
-              />
-              <MetricPill
-                label={isAr ? "التكلفة" : "Batch"}
-                value="29"
-                unit={isAr ? "جنيه" : "EGP"}
-                tone="terracotta"
-              />
-            </div>
-          </Card>
-        </section>
-
-        <section className={styles.secondaryColumn}>
-          <Card
-            surface="default"
-            padding="md"
-            title={isAr ? "أدوات المطبخ المتاحة" : "Kitchen Loadout Rack"}
-            subtitle={
-              isAr
-                ? "تحديد الأدوات لفلترة الوصفات بدون فرن أو ميكروويف"
-                : "Capability tiles gate recipes to your real hardware"
-            }
-          >
-            <div className={styles.gearGrid}>
-              {DEFAULT_EQUIPMENT_CATALOG.map((item) => {
-                const delta = UPGRADE_RECIPE_DELTAS[item.id];
-                const previewText = delta ? (isAr ? delta.ar : delta.en) : undefined;
-                return (
-                  <GearTile
-                    key={item.id}
-                    item={item}
-                    equipped={equippedIds.has(item.id)}
-                    locale={locale}
-                    unlockPreviewText={previewText}
-                    onToggle={toggleEquipment}
-                  />
-                );
-              })}
-            </div>
-          </Card>
-        </section>
-      </main>
       {renderBottomNav()}
+      {renderSettingsDrawer()}
     </div>
   );
 }

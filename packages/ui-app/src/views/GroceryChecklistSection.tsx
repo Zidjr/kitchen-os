@@ -111,8 +111,8 @@ function IngredientChecklistRow({
       setValidationState({
         syncedKey: syncKey,
         message: isAr
-          ? "أدخل سعراً صحيحاً لا يقل عن ٠ ج.م/كجم"
-          : "Enter a valid non-negative price (EGP/kg).",
+          ? "أدخل سعر صحيح (٠ أو أكتر)"
+          : "Enter a valid price (0 or higher).",
       });
       return;
     }
@@ -195,7 +195,7 @@ function IngredientChecklistRow({
             />
           </label>
           <span className={styles.priceSuffix} dir="auto">
-            {isAr ? "ج.م/كجم" : "EGP/kg"}
+            {isAr ? `${currencyUnit}/كجم` : `${currencyUnit}/kg`}
           </span>
           <Button
             type="submit"
@@ -263,22 +263,22 @@ export function GroceryChecklistSection({
       <Card
         surface="elevated"
         padding="lg"
-        title={isAr ? "قائمة المشتريات الذكية" : "Pre-Shop Cross-Off Grocery Checklist"}
+        title={isAr ? "قائمة المشتريات الذكية" : "Smart Grocery List"}
         subtitle={
           isAr
-            ? "علّم على المتوفر بالمنزل لخصمه من الفاتورة أو حدّث سعر الكيلو المحلي دون تغيير البروتين اليومي"
-            : "Cross off staples you already own or update local EGP/kg prices without altering daily macros"
+            ? "علّم على اللي عندك في البيت عشان يتخصم من الفاتورة، أو عدّل السعر المحلي في أي وقت"
+            : "Check off items you already have at home or update local prices anytime"
         }
         headerAction={
           <MetricPill
             data-testid="grocery-overlap-pill"
-            label={isAr ? "تداخل المكونات" : "Perishable overlap"}
+            label={isAr ? "استغلال المكونات" : "Fresh ingredient reuse"}
             value={
               telemetry.allPerishablesOverlapOk
                 ? "100%"
                 : String(telemetry.flaggedSingleUsePerishableIds.length)
             }
-            {...(!telemetry.allPerishablesOverlapOk ? { unit: isAr ? "منفرد" : "flagged" } : {})}
+            {...(!telemetry.allPerishablesOverlapOk ? { unit: isAr ? "مفرد" : "flagged" } : {})}
             tone={telemetry.allPerishablesOverlapOk ? "sage" : "amber"}
           />
         }
@@ -286,15 +286,15 @@ export function GroceryChecklistSection({
         <div className={styles.checklistHeaderStats} data-testid="grocery-economics-summary">
           <ProgressBar
             data-testid="checklist-progress"
-            label={isAr ? "تم شطب المتوفر بالمنزل" : "Pantry cross-off progress"}
+            label={isAr ? "المتوفر في البيت" : "Already at home"}
             value={checkedShoppingItemsCount}
             max={Math.max(1, totalShoppingItems)}
             valueText={`${checkedShoppingItemsCount} / ${totalShoppingItems} ${isAr ? "أصناف" : "items"}`}
             tone="sage"
             helperText={
               isAr
-                ? `${telemetry.withinBudget ? `أقل من الميزانية بـ ${absBudgetDelta}` : `تجاوز الميزانية بـ ${absBudgetDelta}`} ${currencyUnit} · توفير هدر ${Math.round(telemetry.wasteAvoidedG)} جم`
-                : `${telemetry.withinBudget ? `${absBudgetDelta} ${currencyUnit} under cap` : `${absBudgetDelta} ${currencyUnit} over cap`} · ${Math.round(telemetry.wasteAvoidedG)}g waste avoided via wave pooling`
+                ? `${telemetry.withinBudget ? `أقل من الميزانية بـ ${absBudgetDelta}` : `فوق الميزانية بـ ${absBudgetDelta}`} ${currencyUnit} · توفير هدر ${Math.round(telemetry.wasteAvoidedG)} جم`
+                : `${telemetry.withinBudget ? `${absBudgetDelta} ${currencyUnit} under budget` : `${absBudgetDelta} ${currencyUnit} over budget`} · ${Math.round(telemetry.wasteAvoidedG)}g less food waste`
             }
           />
         </div>

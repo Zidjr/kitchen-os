@@ -112,13 +112,31 @@ export function DishCard({
     .filter(Boolean)
     .join(" ");
 
+  const handleMediaOrTitleClick = () => {
+    if (!isLocked && onOpenDetails) {
+      onOpenDetails();
+    }
+  };
+
   return (
     <article
       className={cardClass}
       data-testid={testId ?? `dish-card-${recipeId}`}
       data-playability={playabilityStatus}
     >
-      <div className={isLocked ? `${styles.mediaWrap} ${styles.mediaLocked}` : styles.mediaWrap}>
+      <div
+        className={[
+          styles.mediaWrap,
+          isLocked ? styles.mediaLocked : "",
+          !isLocked && onOpenDetails ? styles.clickableZone : "",
+        ]
+          .filter(Boolean)
+          .join(" ")}
+        onClick={(e) => {
+          if ((e.target as HTMLElement).closest("button, input, label")) return;
+          handleMediaOrTitleClick();
+        }}
+      >
         <RecipePlateMedia
           recipeId={recipeId}
           title={title}
@@ -168,43 +186,54 @@ export function DishCard({
 
       <div className={styles.body}>
         <div className={styles.titleRow}>
-          <h3 className={styles.title} dir="auto" data-testid={`dish-title-${recipeId}`}>
-            {title}
-          </h3>
+          {!isLocked && onOpenDetails ? (
+            <button
+              type="button"
+              className={styles.titleTrigger}
+              onClick={handleMediaOrTitleClick}
+            >
+              <h3 className={styles.title} dir="auto" data-testid={`dish-title-${recipeId}`}>
+                {title}
+              </h3>
+            </button>
+          ) : (
+            <h3 className={styles.title} dir="auto" data-testid={`dish-title-${recipeId}`}>
+              {title}
+            </h3>
+          )}
           {isWorkaround ? (
             <span className={styles.workaroundBadge} data-testid={`dish-workaround-chip-${recipeId}`}>
-              {isAr ? "بديل طاسة" : "Workaround"}
+              {isAr ? "بطريقة بديلة" : "Stovetop Workaround"}
             </span>
           ) : null}
           {isLocked ? (
             <span className={styles.lockedBadge} data-testid={`dish-locked-chip-${recipeId}`}>
               <Icon name="lock" size="sm" rtl="never" />
-              <span>{isAr ? "مغلق" : "Locked"}</span>
+              <span>{isAr ? "مقفول" : "Locked"}</span>
             </span>
           ) : null}
         </div>
 
         <div className={styles.statStrip} data-testid={`dish-stat-strip-${recipeId}`}>
           <div className={styles.statCell}>
-            <span className={styles.statLabel}>{isAr ? "بروتين" : "Protein"}</span>
             <NumericStat
               value={proteinG}
               unit={isAr ? "جم" : "g"}
               lang={lang}
               className={styles.statValue}
             />
+            <span className={styles.statLabel}>{isAr ? "بروتين" : "Protein"}</span>
           </div>
           <div className={styles.statCell}>
-            <span className={styles.statLabel}>{isAr ? "دهون" : "Fat"}</span>
             <NumericStat
               value={fatG}
               unit={isAr ? "جم" : "g"}
               lang={lang}
               className={styles.statValue}
             />
+            <span className={styles.statLabel}>{isAr ? "دهون" : "Fat"}</span>
           </div>
           <div className={styles.statCell}>
-            <span className={styles.statLabel}>{isAr ? "التكلفة" : "Cost"}</span>
             <NumericStat
               value={costEgp}
               unit={isAr ? "ج.م" : currency}
@@ -212,33 +241,36 @@ export function DishCard({
               lang={lang}
               className={styles.statValue}
             />
+            <span className={styles.statLabel}>{isAr ? "التكلفة" : "Cost"}</span>
           </div>
         </div>
 
-        {children ? <div className={styles.footerSlot}>{children}</div> : null}
+        <div className={styles.cardFooterGroup}>
+          {children ? <div className={styles.footerSlot}>{children}</div> : null}
 
-        {isLocked && onUnlockGear ? (
-          <button
-            type="button"
-            className={styles.inspectBtn}
-            data-testid={`dish-unlock-gear-${recipeId}`}
-            onClick={onUnlockGear}
-          >
-            <Icon name="lock" size="sm" rtl="never" />
-            <span>{isAr ? "افتح في خزانة الأدوات" : "Unlock in Gear Locker"}</span>
-            <Icon name="chevron-right" size="sm" rtl="mirror" />
-          </button>
-        ) : onOpenDetails ? (
-          <button
-            type="button"
-            className={styles.inspectBtn}
-            data-testid={`dish-open-sheet-${recipeId}`}
-            onClick={onOpenDetails}
-          >
-            <span>{isAr ? "معاينة الخطوات" : "Inspect Recipe"}</span>
-            <Icon name="chevron-right" size="sm" rtl="mirror" />
-          </button>
-        ) : null}
+          {isLocked && onUnlockGear ? (
+            <button
+              type="button"
+              className={styles.inspectBtn}
+              data-testid={`dish-unlock-gear-${recipeId}`}
+              onClick={onUnlockGear}
+            >
+              <Icon name="lock" size="sm" rtl="never" />
+              <span>{isAr ? "افتحها من معدات المطبخ" : "Unlock in Kitchen Gear"}</span>
+              <Icon name="chevron-right" size="sm" rtl="mirror" />
+            </button>
+          ) : onOpenDetails ? (
+            <button
+              type="button"
+              className={styles.inspectBtn}
+              data-testid={`dish-open-sheet-${recipeId}`}
+              onClick={onOpenDetails}
+            >
+              <span>{isAr ? "شوف الوصفة والخطوات" : "View Recipe & Steps"}</span>
+              <Icon name="chevron-right" size="sm" rtl="mirror" />
+            </button>
+          ) : null}
+        </div>
       </div>
     </article>
   );

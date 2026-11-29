@@ -11,10 +11,19 @@
   gap: var(--space-3);
 }
 
+.searchActionRow {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
 .searchWrap {
   position: relative;
   display: flex;
   align-items: center;
+  flex: 1 1 var(--size-paper-grain-tile);
+  min-inline-size: 0;
 }
 
 .searchIcon {
@@ -88,6 +97,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
+  align-items: stretch;
   min-inline-size: 0;
 }
 
@@ -203,7 +213,14 @@
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 720px) {
+  .codexGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+}
+
+@media (min-width: 1100px) {
   .codexGrid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--space-5);

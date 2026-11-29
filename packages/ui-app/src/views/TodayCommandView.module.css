@@ -102,6 +102,20 @@
   min-inline-size: 0;
 }
 
+.nextAssemblyCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-inline-size: 0;
+}
+
+.rightRailStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-inline-size: 0;
+}
+
 .pillRow {
   display: flex;
   flex-wrap: wrap;
@@ -113,6 +127,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(var(--size-batch-thumb), 1fr));
   gap: var(--space-2);
+  align-items: stretch;
 }
 
 .batchBaseTile {
@@ -121,14 +136,85 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-1);
-  aspect-ratio: 1 / 1;
+  min-block-size: var(--size-batch-thumb);
   padding: var(--space-2);
   border-radius: var(--radius-md);
   border: var(--dtcg-border-blueprint-slot);
   background-color: var(--color-surface-inset);
   box-shadow: var(--dtcg-shadow-recessed-socket);
   color: var(--color-text-primary);
+  font: inherit;
   text-align: center;
+  cursor: pointer;
+}
+
+.batchBaseTile:hover {
+  border-color: var(--color-accent-primary);
+}
+
+.batchBaseTile:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--size-focus-offset);
+}
+
+.laterMealsList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.laterMealRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  border: var(--border-width-hairline) solid var(--color-border-subtle);
+  background-color: var(--color-surface-inset);
+}
+
+.laterMealBtn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex: 1;
+  min-inline-size: 0;
+  padding: var(--space-1);
+  border: none;
+  background: transparent;
+  color: var(--color-text-primary);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.laterMealBtn:hover .laterMealTitle {
+  color: var(--color-accent-primary);
+}
+
+.laterMealSlot {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-accent-primary);
+  white-space: nowrap;
+}
+
+.laterMealTitle {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.laterMealMeta {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
 }
 
 .batchBaseRole {
@@ -156,6 +242,22 @@
   text-align: start;
 }
 
+.swapNoticeBanner {
+  padding-block: var(--space-2);
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-md);
+  border: var(--border-width-hairline) solid var(--color-accent-sage);
+  background-color: var(--color-accent-sage-bg);
+  color: var(--color-accent-sage);
+  text-align: start;
+}
+
+.swapNoticeText {
+  margin: 0;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
 .actionRow {
   display: flex;
   flex-wrap: wrap;
@@ -163,8 +265,52 @@
   align-items: center;
 }
 
+.secondaryActionPair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  inline-size: 100%;
+}
+
 .escapeWrap {
   min-block-size: var(--size-escape-pill-height);
+}
+
+.fridgeStrip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  align-items: stretch;
+}
+
+.fridgeMiniPill {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border: var(--dtcg-border-stoneware);
+  background-color: var(--color-surface-card);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.fridgeMiniPill:hover {
+  border-color: var(--color-accent-sage);
+}
+
+.fridgeMiniName {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.fridgeMiniMeta {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-accent-sage);
 }
 
 .completeNote {
@@ -307,6 +453,29 @@
   gap: var(--space-2);
 }
 
+.dessertTitleGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-inline-size: 0;
+  flex: 1;
+}
+
+.dessertTitleBtn {
+  display: block;
+  padding: var(--space-0);
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.dessertTitleBtn:hover .dessertTitle {
+  color: var(--color-accent-berry);
+}
+
 .dessertTitle {
   margin: 0;
   font-family: var(--dtcg-typography-display-family);
@@ -350,8 +519,10 @@
 
 @media (min-width: 1024px) {
   .cardsGrid {
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.35fr) minmax(var(--size-rail-min-desktop), 1fr);
+    grid-template-rows: auto 1fr;
     gap: var(--space-5);
+    align-items: start;
   }
 
   .nextAssemblyCard {

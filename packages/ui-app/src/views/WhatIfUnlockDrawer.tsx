@@ -169,7 +169,7 @@ function ImpactSummaryBody({
       {acceleratedComponents.length > 0 ? (
         <div className={styles.impactGroup}>
           <h3 className={styles.impactHeading} dir="auto">
-            {isAr ? "مكونات أسرع في التحضير المسبق" : "Accelerated batch components"}
+            {isAr ? "تحضير مسبق أسرع" : "Faster prep-ahead bases"}
           </h3>
           <ul className={styles.impactList}>
             {acceleratedComponents.map((comp) => (
@@ -265,7 +265,7 @@ export function WhatIfSplitInspector({
       >
         <div className={styles.drawerHeader}>
           <span className={styles.inspectorEyebrow}>
-            {isAr ? "معاينة الترقية (+1)" : "What-If Unlock Preview"}
+            {isAr ? "معاينة لو أضفت الجهاز ده" : "Upgrade Preview (+1 Gear)"}
           </span>
           <h2 className={styles.drawerTitle} dir="auto">
             {displayName}
