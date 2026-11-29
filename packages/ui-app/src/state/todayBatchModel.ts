@@ -360,7 +360,12 @@ export function buildTodayViewModel(
   const componentsById = new Map(snapshot.components.map((c) => [c.id, c]));
   const ingredientsById = buildEffectiveIngredientsMap(snapshot, activePlan);
   const mealsById = new Map(snapshot.meals.map((m) => [m.id, m]));
-  const dayEntries = activePlan.plan.entries.filter((e) => e.day_index === dayIndex);
+  const dayEntries = activePlan.plan.entries
+    .filter((e) => e.day_index === dayIndex)
+    .map((e) => {
+      const liveMeal = mealsById.get(e.meal.id);
+      return liveMeal ? { ...e, meal: liveMeal } : e;
+    });
 
   const selection = selectTodayTargetMeal(dayEntries, snapshot.mealHistory, dayIndex);
   const consumedSlotsMap = new Map<MealSlot, MealHistoryEntry>();

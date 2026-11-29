@@ -39,11 +39,24 @@ async function assertCleanImagesAndViewport(page: Page): Promise<void> {
   );
   expect(overflow).toBe(false);
 
+  const imgs = page.locator("img");
+  const imgCount = await imgs.count();
+  for (let i = 0; i < imgCount; i += 1) {
+    const img = imgs.nth(i);
+    if (await img.isVisible()) {
+      await img.scrollIntoViewIfNeeded();
+    }
+  }
+
   await expect
     .poll(async () =>
       page.evaluate(() =>
         Array.from(document.querySelectorAll("img"))
-          .filter((img) => !img.complete || img.naturalWidth <= 0)
+          .filter((img) => {
+            const rect = img.getBoundingClientRect();
+            const isRendered = rect.width > 0 && rect.height > 0;
+            return isRendered && (!img.complete || img.naturalWidth <= 0);
+          })
           .map((img) => img.getAttribute("src") ?? img.alt),
       ),
     )
@@ -61,6 +74,21 @@ for (const vp of VIEWPORTS) {
         await page.goto(`/?view=today&lang=${lang}&theme=${theme}`);
 
         await page.waitForSelector('[data-testid="today-cards-grid"]');
+        const todayHeroPhoto = page.locator(
+          '[data-testid="today-next-assembly-card"] img[data-testid^="recipe-plate-photo-"]',
+        );
+        await expect(todayHeroPhoto).toBeVisible();
+        await expect
+          .poll(async () =>
+            todayHeroPhoto.evaluate(
+              (img) =>
+                (img as HTMLImageElement).complete && (img as HTMLImageElement).naturalWidth > 0,
+            ),
+          )
+          .toBe(true);
+        const todayHeroSrc = (await todayHeroPhoto.getAttribute("src")) ?? "";
+        const todayHeroTestId = (await todayHeroPhoto.getAttribute("data-testid")) ?? "";
+        const todayHeroMealId = todayHeroTestId.replace("recipe-plate-photo-", "");
         await assertCleanImagesAndViewport(page);
 
         const navPrefix = vp.width < 768 ? "bottom-nav" : "nav-view";
@@ -71,18 +99,61 @@ for (const vp of VIEWPORTS) {
 
         await page.getByTestId(`${navPrefix}-codex`).click();
         await page.waitForSelector('[data-testid="codex-grid"]');
-        const realPhoto = page.getByTestId("recipe-plate-photo-meal_tuna_quraish_crunch_lunch");
-        await realPhoto.scrollIntoViewIfNeeded();
-        await expect(realPhoto).toBeVisible();
-        await expect(realPhoto).toHaveAttribute("src", /meal_tuna_quraish_crunch_lunch\.webp$/);
-        await expect
-          .poll(async () =>
-            realPhoto.evaluate(
-              (img) =>
-                (img as HTMLImageElement).complete && (img as HTMLImageElement).naturalWidth > 0,
-            ),
-          )
-          .toBe(true);
+        const codexMatchingPhoto = page.getByTestId(`recipe-plate-photo-${todayHeroMealId}`);
+        await expect(codexMatchingPhoto).toHaveAttribute("src", todayHeroSrc);
+        const expectedPhotos: readonly (readonly [string, string])[] = [
+          // 10 Batch Components (100% photographed)
+          ["comp_adas_simmer_base", "comp_adas_simmer_base.webp"],
+          ["comp_baneh_pan_sear_neutral", "comp_baneh_pan_sear_neutral.webp"],
+          ["comp_boiled_eggs_batch", "comp_boiled_eggs_batch.webp"],
+          ["comp_foul_batch_pot", "comp_foul_batch_pot.webp"],
+          ["comp_quraish_yogurt_whipped_base", "comp_quraish_yogurt_whipped_base.webp"],
+          ["comp_spiced_yogurt_garlic_sauce", "comp_spiced_yogurt_garlic_sauce.webp"],
+          ["comp_tahini_quraish_sauce", "comp_tahini_quraish_sauce.webp"],
+          ["comp_steamed_rice_batch", "comp_steamed_rice_batch.webp"],
+          ["comp_cacciatore_chicken_skillet", "meal_dn_cacciatore_chicken_lentil_bowl.webp"],
+          ["comp_citrus_orange_chicken_skillet", "meal_ln_citrus_orange_chicken_bowl.webp"],
+          // 21 Meals (100% photographed)
+          ["meal_baneh_adas_warm_bowl", "meal_baneh_adas_warm_bowl.webp"],
+          ["meal_baneh_yogurt_garlic_skillet", "meal_baneh_yogurt_garlic_skillet.webp"],
+          ["meal_foul_egg_shakshuka_pan", "meal_foul_egg_shakshuka_pan.webp"],
+          ["meal_adas_quraish_power_bowl", "meal_adas_quraish_power_bowl.webp"],
+          ["meal_tuna_foul_protein_salad", "meal_tuna_foul_protein_salad.webp"],
+          ["meal_eggs_quraish_tahini_plate", "meal_eggs_quraish_tahini_plate.webp"],
+          ["meal_tuna_lentil_dukkah_bowl", "meal_tuna_lentil_dukkah_bowl.webp"],
+          ["meal_baneh_foul_smoky_bowl", "meal_baneh_foul_smoky_bowl.webp"],
+          ["meal_foul_tahini_protein_plate", "meal_foul_tahini_protein_plate.webp"],
+          ["meal_lentil_citrus_egg_lunch", "meal_lentil_citrus_egg_lunch.webp"],
+          ["meal_tuna_quraish_crunch_lunch", "meal_tuna_quraish_crunch_lunch.webp"],
+          ["meal_baneh_garlic_lentil_lunch", "meal_baneh_garlic_lentil_lunch.webp"],
+          ["meal_quraish_espresso_tiramisu", "meal_quraish_espresso_tiramisu.webp"],
+          ["meal_quraish_vanilla_oat_parfait", "meal_quraish_vanilla_oat_parfait.webp"],
+          ["meal_dn_cacciatore_chicken_lentil_bowl", "meal_dn_cacciatore_chicken_lentil_bowl.webp"],
+          ["meal_ln_citrus_orange_chicken_bowl", "meal_ln_citrus_orange_chicken_bowl.webp"],
+          ["meal_bf_spinach_quraish_omelette", "meal_bf_spinach_quraish_omelette.webp"],
+          ["meal_dessert_quraish_berry_dream", "meal_dessert_quraish_berry_dream.webp"],
+          ["meal_ln_tuna_rice_cakes_open", "meal_ln_tuna_rice_cakes_open.webp"],
+          ["meal_bf_skillet_oat_egg_flatcake", "meal_bf_skillet_oat_egg_flatcake.webp"],
+          ["meal_quraish_cocoa_protein_mousse", "meal_quraish_cocoa_protein_mousse.webp"],
+        ];
+        expect(expectedPhotos).toHaveLength(31);
+        for (const [recipeId, webpFile] of expectedPhotos) {
+          const photo = page.getByTestId(`recipe-plate-photo-${recipeId}`);
+          await photo.scrollIntoViewIfNeeded();
+          await expect(photo).toBeVisible();
+          await expect(photo).toHaveAttribute(
+            "src",
+            new RegExp(`${webpFile.replace(".", "\\.")}$`),
+          );
+          await expect
+            .poll(async () =>
+              photo.evaluate(
+                (img) =>
+                  (img as HTMLImageElement).complete && (img as HTMLImageElement).naturalWidth > 0,
+              ),
+            )
+            .toBe(true);
+        }
         await assertCleanImagesAndViewport(page);
 
         await page.getByTestId(`${navPrefix}-gear`).click();

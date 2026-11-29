@@ -9,209 +9,227 @@
       "title_en": "Simmered Yellow Lentils Base",
       "title_ar": "عدس أصفر مطبوخ جاهز",
       "category": "PREP_AHEAD_GRAIN",
-      "source_ref": "starter_catalog",
+      "source_ref": "https://twojadebowls.com/recipes/egyptian-lemony-red-lentil-soup/",
       "blueprint_vessel": "pot",
       "target_filename": "comp_adas_simmer_base.webp",
-      "status": "blueprint",
-      "image_source": "blueprint"
+      "status": "real_photo",
+      "image_source": "web_og",
+      "image_path": "/recipes/comp_adas_simmer_base.webp"
     },
     {
       "id": "comp_baneh_citrus_skillet",
       "title_en": "Citrus Garlic Skillet Chicken Breast",
       "title_ar": "صدور فراخ بانيه بالثوم والليمون في الطاسة",
       "category": "PREP_AHEAD_PROTEIN",
-      "source_ref": "starter_catalog",
+      "source_ref": "https://downshiftology.com/recipes/lemon-pepper-chicken/",
       "blueprint_vessel": "skillet",
       "target_filename": "comp_baneh_citrus_skillet.webp",
-      "status": "blueprint",
-      "image_source": "blueprint"
+      "status": "real_photo",
+      "image_source": "web_og",
+      "image_path": "/recipes/comp_baneh_citrus_skillet.webp"
     },
     {
       "id": "comp_baneh_pan_sear_neutral",
       "title_en": "Pan-Seared Chicken Breast Base",
       "title_ar": "صدور فراخ بانيه مشوية سادة",
       "category": "PREP_AHEAD_PROTEIN",
-      "source_ref": "starter_catalog",
+      "source_ref": "https://downshiftology.com/recipes/chicken-dijon/",
       "blueprint_vessel": "skillet",
       "target_filename": "comp_baneh_pan_sear_neutral.webp",
-      "status": "blueprint",
-      "image_source": "blueprint"
+      "status": "real_photo",
+      "image_source": "web_og",
+      "image_path": "/recipes/comp_baneh_pan_sear_neutral.webp"
     },
     {
       "id": "comp_boiled_eggs_batch",
       "title_en": "Hard-Boiled Prep-Ahead Eggs",
       "title_ar": "بيض مسلوق جاهز للأسبوع",
       "category": "PREP_AHEAD_PROTEIN",
-      "source_ref": "starter_catalog",
+      "source_ref": "https://downshiftology.com/recipes/perfect-soft-boiled-hard-boiled-eggs/",
       "blueprint_vessel": "pot",
       "target_filename": "comp_boiled_eggs_batch.webp",
-      "status": "blueprint",
-      "image_source": "blueprint"
+      "status": "real_photo",
+      "image_source": "web_og",
+      "image_path": "/recipes/comp_boiled_eggs_batch.webp"
     },
     {
       "id": "comp_foul_batch_pot",
       "title_en": "Slow-Simmered Fava Beans (Foul)",
       "title_ar": "فول مدمس بيتي جاهز",
       "category": "PREP_AHEAD_PROTEIN",
-      "source_ref": "starter_catalog",
+      "source_ref": "https://www.blendwithspices.com/ful-medames-egyptian-fava-beans/",
       "blueprint_vessel": "pot",
       "target_filename": "comp_foul_batch_pot.webp",
-      "status": "blueprint",
-      "image_source": "blueprint"
+      "status": "real_photo",
+      "image_source": "web_og",
+      "image_path": "/recipes/comp_foul_batch_pot.webp"
     },
     {
       "id": "comp_quraish_yogurt_whipped_base",
       "title_en": "Whipped Quraish & Greek Yogurt Sweet Cream",
       "title_ar": "كريمة جبنة قريش وزبادي يوناني مخفوقة",
       "category": "PREP_AHEAD_SAUCE",
-      "source_ref": "starter_catalog",
+      "source_ref": "https://www.servingdumplings.com/recipe/whipped-cottage-cheese-dip/",
       "blueprint_vessel": "dessert_cup",
       "target_filename": "comp_quraish_yogurt_whipped_base.webp",
-      "status": "blueprint",
-      "image_source": "blueprint"
+      "status": "real_photo",
+      "image_source": "web_og",
+      "image_path": "/recipes/comp_quraish_yogurt_whipped_base.webp"
     },
     {
       "id": "comp_spiced_yogurt_garlic_sauce",
       "title_en": "Garlic Cumin Greek Yogurt Sauce",
       "title_ar": "صوص زبادي يوناني بالثوم والكمون",
       "category": "PREP_AHEAD_SAUCE",
-      "source_ref": "starter_catalog",
+      "source_ref": "https://www.recipetineats.com/tzatziki/",
       "blueprint_vessel": "jar",
       "target_filename": "comp_spiced_yogurt_garlic_sauce.webp",
-      "status": "blueprint",
-      "image_source": "blueprint"
+      "status": "real_photo",
+      "image_source": "web_og",
+      "image_path": "/recipes/comp_spiced_yogurt_garlic_sauce.webp"
     },
     {
       "id": "comp_tahini_quraish_sauce",
       "title_en": "Whipped Quraish & Tahini Lemon Sauce",
       "title_ar": "صوص جبنة قريش بالطحينة والليمون",
       "category": "PREP_AHEAD_SAUCE",
-      "source_ref": "starter_catalog",
+      "source_ref": "https://www.recipetineats.com/tahini-sauce/",
       "blueprint_vessel": "jar",
       "target_filename": "comp_tahini_quraish_sauce.webp",
-      "status": "blueprint",
-      "image_source": "blueprint"
+      "status": "real_photo",
+      "image_source": "web_og",
+      "image_path": "/recipes/comp_tahini_quraish_sauce.webp"
     },
     {
       "id": "meal_baneh_adas_warm_bowl",
       "title_en": "Seared Chicken Breast & Warm Yellow Lentil Bowl",
       "title_ar": "طبق صدور فراخ مشوية مع عدس أصفر دافي",
       "category": "DINNER",
-      "source_ref": "starter_catalog",
+      "source_ref": "https://www.eatforwellness.com.au/high-protein-mediterranean-chicken-lentil-bowl/",
       "blueprint_vessel": "bowl",
       "target_filename": "meal_baneh_adas_warm_bowl.webp",
-      "status": "blueprint",
-      "image_source": "blueprint"
+      "status": "real_photo",
+      "image_source": "web_og",
+      "image_path": "/recipes/meal_baneh_adas_warm_bowl.webp"
     },
     {
       "id": "meal_baneh_yogurt_garlic_skillet",
       "title_en": "Seared Chicken Breast with Garlic Yogurt & Crispy Rice Cakes",
       "title_ar": "صدور فراخ مشوية بصوص الزبادي والثوم مع رايس كيك",
       "category": "DINNER",
-      "source_ref": "starter_catalog",
+      "source_ref": "https://www.recipetineats.com/chicken-breast-recipe/",
       "blueprint_vessel": "skillet",
       "target_filename": "meal_baneh_yogurt_garlic_skillet.webp",
-      "status": "blueprint",
-      "image_source": "blueprint"
+      "status": "real_photo",
+      "image_source": "web_og",
+      "image_path": "/recipes/meal_baneh_yogurt_garlic_skillet.webp"
     },
     {
       "id": "meal_foul_egg_shakshuka_pan",
       "title_en": "Warm Fava Beans (Foul) & Sliced Egg Garlic Yogurt Bowl",
       "title_ar": "فول مدمس بالبيض المسلوق وصوص الزبادي بالثوم",
       "category": "DINNER",
-      "source_ref": "starter_catalog",
+      "source_ref": "https://downshiftology.com/recipes/shakshuka/",
       "blueprint_vessel": "skillet",
       "target_filename": "meal_foul_egg_shakshuka_pan.webp",
-      "status": "blueprint",
-      "image_source": "blueprint"
+      "status": "real_photo",
+      "image_source": "web_og",
+      "image_path": "/recipes/meal_foul_egg_shakshuka_pan.webp"
     },
     {
       "id": "meal_adas_quraish_power_bowl",
       "title_en": "Warm Yellow Lentils & Whipped Quraish Tahini Bowl",
       "title_ar": "عدس أصفر دافي بصوص الجبنة القريش والطحينة",
       "category": "DINNER",
-      "source_ref": "starter_catalog",
+      "source_ref": "https://colorfulrecipes.com/shorbet-adas-mediterranean-red-lentil-soup/",
       "blueprint_vessel": "bowl",
       "target_filename": "meal_adas_quraish_power_bowl.webp",
-      "status": "blueprint",
-      "image_source": "blueprint"
+      "status": "real_photo",
+      "image_source": "web_og",
+      "image_path": "/recipes/meal_adas_quraish_power_bowl.webp"
     },
     {
       "id": "meal_tuna_foul_protein_salad",
       "title_en": "Shredded Tuna & Warm Fava Beans Tahini Plate",
       "title_ar": "تونة مفتتة مع فول مدمس دافي وصوص القريش بالطحينة",
       "category": "DINNER",
-      "source_ref": "starter_catalog",
+      "source_ref": "https://www.oliveandmango.com/tuna-white-bean-salad-italian-style/",
       "blueprint_vessel": "plate",
       "target_filename": "meal_tuna_foul_protein_salad.webp",
-      "status": "blueprint",
-      "image_source": "blueprint"
+      "status": "real_photo",
+      "image_source": "web_og",
+      "image_path": "/recipes/meal_tuna_foul_protein_salad.webp"
     },
     {
       "id": "meal_eggs_quraish_tahini_plate",
       "title_en": "Herb Boiled Eggs & Quraish Tahini Protein Plate",
       "title_ar": "بيض مسلوق بالأعشاب مع صوص القريش والطحينة",
       "category": "DINNER",
-      "source_ref": "starter_catalog",
+      "source_ref": "https://eggs.ca/recipes/egg-and-cottage-cheese-breakfast-bowl/",
       "blueprint_vessel": "plate",
       "target_filename": "meal_eggs_quraish_tahini_plate.webp",
-      "status": "blueprint",
-      "image_source": "blueprint"
+      "status": "real_photo",
+      "image_source": "web_og",
+      "image_path": "/recipes/meal_eggs_quraish_tahini_plate.webp"
     },
     {
       "id": "meal_tuna_lentil_dukkah_bowl",
       "title_en": "Shredded Tuna & Warm Yellow Lentils Garlic Yogurt Bowl",
       "title_ar": "تونة مفتتة مع عدس أصفر دافي وصوص الزبادي",
       "category": "DINNER",
-      "source_ref": "starter_catalog",
+      "source_ref": "https://www.erinparekh.com/recipes/lemony-tuna-lentil-salad",
       "blueprint_vessel": "bowl",
       "target_filename": "meal_tuna_lentil_dukkah_bowl.webp",
-      "status": "blueprint",
-      "image_source": "blueprint"
+      "status": "real_photo",
+      "image_source": "web_og",
+      "image_path": "/recipes/meal_tuna_lentil_dukkah_bowl.webp"
     },
     {
       "id": "meal_baneh_foul_smoky_bowl",
       "title_en": "Seared Chicken Breast & Warm Foul Tahini Bowl",
       "title_ar": "صدور فراخ بانيه مع فول مدمس دافي وصوص الطحينة",
       "category": "DINNER",
-      "source_ref": "starter_catalog",
+      "source_ref": "https://downshiftology.com/recipes/baked-chicken-breasts/",
       "blueprint_vessel": "bowl",
       "target_filename": "meal_baneh_foul_smoky_bowl.webp",
-      "status": "blueprint",
-      "image_source": "blueprint"
+      "status": "real_photo",
+      "image_source": "web_og",
+      "image_path": "/recipes/meal_baneh_foul_smoky_bowl.webp"
     },
     {
       "id": "meal_foul_tahini_protein_plate",
       "title_en": "Warm Fava Beans (Foul) & Whipped Quraish Tahini Plate",
       "title_ar": "فول مدمس بالكمون مع كريمة القريش بالطحينة",
       "category": "LUNCH",
-      "source_ref": "starter_catalog",
+      "source_ref": "https://homeisakitchen.com/2020/04/26/egyptian-ful-medames/",
       "blueprint_vessel": "plate",
       "target_filename": "meal_foul_tahini_protein_plate.webp",
-      "status": "blueprint",
-      "image_source": "blueprint"
+      "status": "real_photo",
+      "image_source": "web_og",
+      "image_path": "/recipes/meal_foul_tahini_protein_plate.webp"
     },
     {
       "id": "meal_lentil_citrus_egg_lunch",
       "title_en": "Warm Yellow Lentils & Boiled Egg Garlic Yogurt Lunch",
       "title_ar": "غداء عدس أصفر مع بيض مسلوق وصوص الزبادي",
       "category": "LUNCH",
-      "source_ref": "starter_catalog",
+      "source_ref": "https://www.ranchogordo.com/blogs/recipes/emily-nunns-salmon-and-lentil-salad-with-soft-boiled-eggs-and-herbs",
       "blueprint_vessel": "bowl",
       "target_filename": "meal_lentil_citrus_egg_lunch.webp",
-      "status": "blueprint",
-      "image_source": "blueprint"
+      "status": "real_photo",
+      "image_source": "web_og",
+      "image_path": "/recipes/meal_lentil_citrus_egg_lunch.webp"
     },
     {
       "id": "meal_tuna_quraish_crunch_lunch",
       "title_en": "Shredded Tuna & Whipped Quraish Rice-Cake Crunch",
       "title_ar": "سلطة تونة مفتتة بالجبنة القريش ورايس كيك مقرمش",
       "category": "LUNCH",
-      "source_ref": "The Anabolic Cookbook 2.0.pdf p.92",
+      "source_ref": "https://www.ketofocus.com/recipes/tuna-and-cottage-cheese-bowl/",
       "blueprint_vessel": "plate",
       "target_filename": "meal_tuna_quraish_crunch_lunch.webp",
       "status": "real_photo",
-      "image_source": "cookbook",
+      "image_source": "web_og",
       "image_path": "/recipes/meal_tuna_quraish_crunch_lunch.webp"
     },
     {
@@ -219,55 +237,60 @@
       "title_en": "Seared Chicken Breast & Yellow Lentil Yogurt Lunch",
       "title_ar": "صدور فراخ بانيه مع عدس أصفر وصوص زبادي",
       "category": "LUNCH",
-      "source_ref": "starter_catalog",
+      "source_ref": "https://www.lentils.org/foodservice/foodservice-recipes/mediterranean-bowl/",
       "blueprint_vessel": "bowl",
       "target_filename": "meal_baneh_garlic_lentil_lunch.webp",
-      "status": "blueprint",
-      "image_source": "blueprint"
+      "status": "real_photo",
+      "image_source": "web_og",
+      "image_path": "/recipes/meal_baneh_garlic_lentil_lunch.webp"
     },
     {
       "id": "meal_quraish_espresso_tiramisu",
       "title_en": "No-Bake Quraish Espresso Protein Tiramisu",
       "title_ar": "تراميسو القهوة بالجبنة القريش بدون فرن",
       "category": "DESSERT",
-      "source_ref": "starter_catalog",
+      "source_ref": "https://wholesomelymorgan.com/cottage-cheese-tiramisu/",
       "blueprint_vessel": "dessert_cup",
       "target_filename": "meal_quraish_espresso_tiramisu.webp",
-      "status": "blueprint",
-      "image_source": "blueprint"
+      "status": "real_photo",
+      "image_source": "web_og",
+      "image_path": "/recipes/meal_quraish_espresso_tiramisu.webp"
     },
     {
       "id": "meal_quraish_vanilla_oat_parfait",
       "title_en": "No-Bake Whipped Quraish Vanilla Oat Parfait",
       "title_ar": "بارفيه الجبنة القريش بالفانيليا والشوفان بدون فرن",
       "category": "DESSERT",
-      "source_ref": "starter_catalog",
+      "source_ref": "https://www.wellplated.com/greek-yogurt-parfait/",
       "blueprint_vessel": "dessert_cup",
       "target_filename": "meal_quraish_vanilla_oat_parfait.webp",
-      "status": "blueprint",
-      "image_source": "blueprint"
+      "status": "real_photo",
+      "image_source": "web_og",
+      "image_path": "/recipes/meal_quraish_vanilla_oat_parfait.webp"
     },
     {
       "id": "meal_bf_quraish_egg_rice_cakes",
       "title_en": "Crisp Rice Cakes with Boiled Egg & Whipped Quraish",
       "title_ar": "رايس كيك مقرمش بالبيض المسلوق وكريمة القريش",
       "category": "BREAKFAST",
-      "source_ref": "egypt-starter-bundle.json",
+      "source_ref": "https://www.egginfo.co.uk/recipes/warm-lentil-and-egg-salad",
       "blueprint_vessel": "plate",
       "target_filename": "meal_bf_quraish_egg_rice_cakes.webp",
-      "status": "blueprint",
-      "image_source": "blueprint"
+      "status": "real_photo",
+      "image_source": "web_og",
+      "image_path": "/recipes/meal_bf_quraish_egg_rice_cakes.webp"
     },
     {
       "id": "meal_bf_quraish_foul_cumin_plate",
       "title_en": "Warm Foul & Quraish Cheese Cumin Morning Plate",
       "title_ar": "فول مدمس دافي بالكمون والجبنة القريش والطماطم",
       "category": "BREAKFAST",
-      "source_ref": "egypt-starter-bundle.json",
+      "source_ref": "https://eatwellabi.com/egyptian-ful-medames-recipe/",
       "blueprint_vessel": "plate",
       "target_filename": "meal_bf_quraish_foul_cumin_plate.webp",
-      "status": "blueprint",
-      "image_source": "blueprint"
+      "status": "real_photo",
+      "image_source": "web_og",
+      "image_path": "/recipes/meal_bf_quraish_foul_cumin_plate.webp"
     },
     {
       "id": "meal_bf_skillet_oat_egg_flatcake",
@@ -286,77 +309,84 @@
       "title_en": "Covered-Skillet Chicken Breast & Yellow Lentil Bowl",
       "title_ar": "صدور فراخ بانيه في الطاسة بغطاء مع عدس أصفر وصوص القريش",
       "category": "DINNER",
-      "source_ref": "egypt-starter-bundle.json",
+      "source_ref": "https://immigrantstable.com/mediterranean-chicken-bowl/",
       "blueprint_vessel": "bowl",
       "target_filename": "meal_dn_baneh_adas_warm_bowl.webp",
-      "status": "blueprint",
-      "image_source": "blueprint"
+      "status": "real_photo",
+      "image_source": "web_og",
+      "image_path": "/recipes/meal_dn_baneh_adas_warm_bowl.webp"
     },
     {
       "id": "meal_dn_citrus_garlic_baneh_skillet",
       "title_en": "Citrus-Garlic Skillet Chicken Breast over Lentils & Yogurt",
       "title_ar": "صدور فراخ بانيه بالليمون والثوم مع عدس وزبادي",
       "category": "DINNER",
-      "source_ref": "egypt-starter-bundle.json",
+      "source_ref": "https://www.recipetineats.com/creamy-lemon-chicken/",
       "blueprint_vessel": "skillet",
       "target_filename": "meal_dn_citrus_garlic_baneh_skillet.webp",
-      "status": "blueprint",
-      "image_source": "blueprint"
+      "status": "real_photo",
+      "image_source": "web_og",
+      "image_path": "/recipes/meal_dn_citrus_garlic_baneh_skillet.webp"
     },
     {
       "id": "meal_dn_eggs_quraish_no_chop_plate",
       "title_en": "Quick Herb Eggs, Quraish Tahini & Crisp Rice-Cake Plate",
       "title_ar": "بيض مسلوق مع صوص القريش والطحينة بدون تقطيع",
       "category": "DINNER",
-      "source_ref": "egypt-starter-bundle.json",
+      "source_ref": "https://realfoodwholelife.com/recipes/sheet-pan-eggs/",
       "blueprint_vessel": "plate",
       "target_filename": "meal_dn_eggs_quraish_no_chop_plate.webp",
-      "status": "blueprint",
-      "image_source": "blueprint"
+      "status": "real_photo",
+      "image_source": "web_og",
+      "image_path": "/recipes/meal_dn_eggs_quraish_no_chop_plate.webp"
     },
     {
       "id": "meal_dn_foul_egg_shakshuka_pan",
       "title_en": "Warm Foul & Boiled Egg Tomato Garlic Skillet",
       "title_ar": "فول مدمس بالطماطم والبيض المسلوق وصوص الزبادي",
       "category": "DINNER",
-      "source_ref": "egypt-starter-bundle.json",
+      "source_ref": "https://www.mediterraneanliving.com/shakshuka-stewed-eggs-tomatoes-morocco/",
       "blueprint_vessel": "skillet",
       "target_filename": "meal_dn_foul_egg_shakshuka_pan.webp",
-      "status": "blueprint",
-      "image_source": "blueprint"
+      "status": "real_photo",
+      "image_source": "web_og",
+      "image_path": "/recipes/meal_dn_foul_egg_shakshuka_pan.webp"
     },
     {
       "id": "meal_dn_spicy_baneh_rice_cakes",
       "title_en": "Shredded Spiced Chicken Breast on Crisp Rice Cakes with Yogurt",
       "title_ar": "صدور فراخ مفتتة حارة على رايس كيك بصوص الزبادي",
       "category": "DINNER",
-      "source_ref": "egypt-starter-bundle.json",
+      "source_ref": "https://downshiftology.com/recipes/air-fryer-chicken-breast/comment-page-1/",
       "blueprint_vessel": "plate",
       "target_filename": "meal_dn_spicy_baneh_rice_cakes.webp",
-      "status": "blueprint",
-      "image_source": "blueprint"
+      "status": "real_photo",
+      "image_source": "web_og",
+      "image_path": "/recipes/meal_dn_spicy_baneh_rice_cakes.webp"
     },
     {
       "id": "meal_dn_tuna_foul_tahini_plate",
       "title_en": "Shredded Tuna & Warm Foul Tahini Quraish Plate",
       "title_ar": "تونة مفتتة مع فول مدمس دافي وصوص طحينة القريش",
       "category": "DINNER",
-      "source_ref": "egypt-starter-bundle.json",
+      "source_ref": "https://ryantylercooks.com/mediterranean-tuna-and-white-bean-salad/",
       "blueprint_vessel": "plate",
       "target_filename": "meal_dn_tuna_foul_tahini_plate.webp",
-      "status": "blueprint",
-      "image_source": "blueprint"
+      "status": "real_photo",
+      "image_source": "web_og",
+      "image_path": "/recipes/meal_dn_tuna_foul_tahini_plate.webp"
     },
     {
       "id": "meal_dn_tuna_lentil_herb_bowl",
       "title_en": "Shredded Tuna & Warm Lentil Dukkha Yogurt Bowl",
       "title_ar": "تونة مفتتة بالعدس الأصفر والدقة وصوص الزبادي",
       "category": "DINNER",
-      "source_ref": "egypt-starter-bundle.json",
+      "source_ref": "https://themodernproper.com/tuna-lentil-salad",
       "blueprint_vessel": "bowl",
       "target_filename": "meal_dn_tuna_lentil_herb_bowl.webp",
-      "status": "blueprint",
-      "image_source": "blueprint"
+      "status": "real_photo",
+      "image_source": "web_og",
+      "image_path": "/recipes/meal_dn_tuna_lentil_herb_bowl.webp"
     },
     {
       "id": "meal_ln_baneh_lentil_yogurt_lunch",
@@ -385,22 +415,24 @@
       "title_en": "Yellow Lentils & Boiled Egg Garlic Yogurt Lunch",
       "title_ar": "عدس أصفر بالبيض المسلوق وصوص الزبادي بالثوم",
       "category": "LUNCH",
-      "source_ref": "egypt-starter-bundle.json",
+      "source_ref": "https://firstlookthencook.com/2014/02/23/lentil-salad-with-soft-cooked-eggs/",
       "blueprint_vessel": "bowl",
       "target_filename": "meal_ln_lentil_yogurt_egg_plate.webp",
-      "status": "blueprint",
-      "image_source": "blueprint"
+      "status": "real_photo",
+      "image_source": "web_og",
+      "image_path": "/recipes/meal_ln_lentil_yogurt_egg_plate.webp"
     },
     {
       "id": "meal_ln_tuna_foul_citrus_lunch",
       "title_en": "Chilled Tuna & Cumin Foul Tomato Crunch Lunch",
       "title_ar": "سلطة تونة مفتتة وفول بالكمون والطماطم ورايس كيك",
       "category": "LUNCH",
-      "source_ref": "egypt-starter-bundle.json",
+      "source_ref": "https://downshiftology.com/recipes/tuscan-tuna-salad/",
       "blueprint_vessel": "bowl",
       "target_filename": "meal_ln_tuna_foul_citrus_lunch.webp",
-      "status": "blueprint",
-      "image_source": "blueprint"
+      "status": "real_photo",
+      "image_source": "web_og",
+      "image_path": "/recipes/meal_ln_tuna_foul_citrus_lunch.webp"
     },
     {
       "id": "meal_ln_tuna_rice_cakes_open",
@@ -419,11 +451,12 @@
       "title_en": "No-Bake Cinnamon Oat & Quraish Cheesecake Parfait",
       "title_ar": "بارفيه الجبنة القريش بالشوفان والقرفة بدون فرن",
       "category": "DESSERT",
-      "source_ref": "egypt-starter-bundle.json",
+      "source_ref": "https://cupcakesandkalechips.com/apple-crisp-yogurt-parfaits/",
       "blueprint_vessel": "dessert_cup",
       "target_filename": "meal_quraish_cinnamon_oat_parfait.webp",
-      "status": "blueprint",
-      "image_source": "blueprint"
+      "status": "real_photo",
+      "image_source": "web_og",
+      "image_path": "/recipes/meal_quraish_cinnamon_oat_parfait.webp"
     },
     {
       "id": "meal_quraish_cocoa_protein_mousse",
@@ -466,11 +499,12 @@
       "title_en": "Steamed Egyptian White Rice Batch",
       "title_ar": "أرز مصري أبيض مفلفل",
       "category": "PREP_AHEAD_GRAIN",
-      "source_ref": "Egypt Nov-2026 Staples · Steamed Rice Base",
+      "source_ref": "https://downshiftology.com/recipes/how-to-cook-rice/",
       "blueprint_vessel": "pot",
       "target_filename": "comp_steamed_rice_batch.webp",
-      "status": "blueprint",
-      "image_source": "blueprint"
+      "status": "real_photo",
+      "image_source": "web_og",
+      "image_path": "/recipes/comp_steamed_rice_batch.webp"
     },
     {
       "id": "meal_bf_spinach_quraish_omelette",
@@ -523,9 +557,9 @@
   ],
   "summary": {
     "total_entries": 46,
-    "unique_webp_files": 8,
-    "real_photo_count": 10,
-    "blueprint_count": 36,
+    "unique_webp_files": 42,
+    "real_photo_count": 44,
+    "blueprint_count": 2,
     "note": "Drop any newly generated 4:3 <=960x720 WebP file into public/recipes/<target_filename> and wire via pnpm --filter ingest-tools backfill:images."
   }
 }

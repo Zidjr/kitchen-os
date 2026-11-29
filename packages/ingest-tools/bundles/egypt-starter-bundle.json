@@ -32,8 +32,9 @@
       "workarounds": [],
       "media": {
         "blueprint_vessel": "pot",
-        "image_source": "blueprint",
-        "source_ref": "egypt-starter-bundle.json"
+        "image_path": "/recipes/comp_adas_simmer_base.webp",
+        "image_source": "web_og",
+        "source_ref": "https://twojadebowls.com/recipes/egyptian-lemony-red-lentil-soup/"
       },
       "instructions": [
         {
@@ -110,8 +111,9 @@
       "workarounds": [],
       "media": {
         "blueprint_vessel": "skillet",
-        "image_source": "blueprint",
-        "source_ref": "egypt-starter-bundle.json"
+        "image_path": "/recipes/comp_baneh_citrus_skillet.webp",
+        "image_source": "web_og",
+        "source_ref": "https://downshiftology.com/recipes/lemon-pepper-chicken/"
       },
       "instructions": [
         {
@@ -187,8 +189,9 @@
       ],
       "media": {
         "blueprint_vessel": "skillet",
-        "image_source": "blueprint",
-        "source_ref": "egypt-starter-bundle.json"
+        "image_path": "/recipes/comp_baneh_pan_sear_neutral.webp",
+        "image_source": "web_og",
+        "source_ref": "https://downshiftology.com/recipes/chicken-dijon/"
       },
       "instructions": [
         {
@@ -267,8 +270,9 @@
       "workarounds": [],
       "media": {
         "blueprint_vessel": "pot",
-        "image_source": "blueprint",
-        "source_ref": "egypt-starter-bundle.json"
+        "image_path": "/recipes/comp_boiled_eggs_batch.webp",
+        "image_source": "web_og",
+        "source_ref": "https://downshiftology.com/recipes/perfect-soft-boiled-hard-boiled-eggs/"
       },
       "instructions": [
         {
@@ -340,8 +344,9 @@
       "workarounds": [],
       "media": {
         "blueprint_vessel": "pot",
-        "image_source": "blueprint",
-        "source_ref": "egypt-starter-bundle.json"
+        "image_path": "/recipes/comp_foul_batch_pot.webp",
+        "image_source": "web_og",
+        "source_ref": "https://www.blendwithspices.com/ful-medames-egyptian-fava-beans/"
       },
       "instructions": [
         {
@@ -423,8 +428,9 @@
       "workarounds": [],
       "media": {
         "blueprint_vessel": "dessert_cup",
-        "image_source": "blueprint",
-        "source_ref": "egypt-starter-bundle.json"
+        "image_path": "/recipes/comp_quraish_yogurt_whipped_base.webp",
+        "image_source": "web_og",
+        "source_ref": "https://www.servingdumplings.com/recipe/whipped-cottage-cheese-dip/"
       },
       "instructions": [
         {
@@ -496,8 +502,9 @@
       "workarounds": [],
       "media": {
         "blueprint_vessel": "jar",
-        "image_source": "blueprint",
-        "source_ref": "egypt-starter-bundle.json"
+        "image_path": "/recipes/comp_spiced_yogurt_garlic_sauce.webp",
+        "image_source": "web_og",
+        "source_ref": "https://www.recipetineats.com/tzatziki/"
       },
       "instructions": [
         {
@@ -566,8 +573,9 @@
       "workarounds": [],
       "media": {
         "blueprint_vessel": "jar",
-        "image_source": "blueprint",
-        "source_ref": "egypt-starter-bundle.json"
+        "image_path": "/recipes/comp_tahini_quraish_sauce.webp",
+        "image_source": "web_og",
+        "source_ref": "https://www.recipetineats.com/tahini-sauce/"
       },
       "instructions": [
         {
@@ -954,8 +962,9 @@
       "workarounds": [],
       "media": {
         "blueprint_vessel": "plate",
-        "image_source": "blueprint",
-        "source_ref": "egypt-starter-bundle.json"
+        "image_path": "/recipes/meal_bf_quraish_egg_rice_cakes.webp",
+        "image_source": "web_og",
+        "source_ref": "https://www.egginfo.co.uk/recipes/warm-lentil-and-egg-salad"
       },
       "instructions": [
         {
@@ -1055,8 +1064,9 @@
       "workarounds": [],
       "media": {
         "blueprint_vessel": "plate",
-        "image_source": "blueprint",
-        "source_ref": "egypt-starter-bundle.json"
+        "image_path": "/recipes/meal_bf_quraish_foul_cumin_plate.webp",
+        "image_source": "web_og",
+        "source_ref": "https://eatwellabi.com/egyptian-ful-medames-recipe/"
       },
       "instructions": [
         {
@@ -1271,8 +1281,9 @@
       "workarounds": [],
       "media": {
         "blueprint_vessel": "bowl",
-        "image_source": "blueprint",
-        "source_ref": "egypt-starter-bundle.json"
+        "image_path": "/recipes/meal_dn_baneh_adas_warm_bowl.webp",
+        "image_source": "web_og",
+        "source_ref": "https://immigrantstable.com/mediterranean-chicken-bowl/"
       },
       "instructions": [
         {
@@ -1362,8 +1373,9 @@
       "workarounds": [],
       "media": {
         "blueprint_vessel": "skillet",
-        "image_source": "blueprint",
-        "source_ref": "egypt-starter-bundle.json"
+        "image_path": "/recipes/meal_dn_citrus_garlic_baneh_skillet.webp",
+        "image_source": "web_og",
+        "source_ref": "https://www.recipetineats.com/creamy-lemon-chicken/"
       },
       "instructions": [
         {
@@ -1453,8 +1465,9 @@
       "workarounds": [],
       "media": {
         "blueprint_vessel": "plate",
-        "image_source": "blueprint",
-        "source_ref": "egypt-starter-bundle.json"
+        "image_path": "/recipes/meal_dn_eggs_quraish_no_chop_plate.webp",
+        "image_source": "web_og",
+        "source_ref": "https://realfoodwholelife.com/recipes/sheet-pan-eggs/"
       },
       "instructions": [
         {
@@ -1531,8 +1544,9 @@
       "workarounds": [],
       "media": {
         "blueprint_vessel": "skillet",
-        "image_source": "blueprint",
-        "source_ref": "egypt-starter-bundle.json"
+        "image_path": "/recipes/meal_dn_foul_egg_shakshuka_pan.webp",
+        "image_source": "web_og",
+        "source_ref": "https://www.mediterraneanliving.com/shakshuka-stewed-eggs-tomatoes-morocco/"
       },
       "instructions": [
         {
@@ -1622,8 +1636,9 @@
       "workarounds": [],
       "media": {
         "blueprint_vessel": "plate",
-        "image_source": "blueprint",
-        "source_ref": "egypt-starter-bundle.json"
+        "image_path": "/recipes/meal_dn_spicy_baneh_rice_cakes.webp",
+        "image_source": "web_og",
+        "source_ref": "https://downshiftology.com/recipes/air-fryer-chicken-breast/comment-page-1/"
       },
       "instructions": [
         {
@@ -1709,8 +1724,9 @@
       "workarounds": [],
       "media": {
         "blueprint_vessel": "plate",
-        "image_source": "blueprint",
-        "source_ref": "egypt-starter-bundle.json"
+        "image_path": "/recipes/meal_dn_tuna_foul_tahini_plate.webp",
+        "image_source": "web_og",
+        "source_ref": "https://ryantylercooks.com/mediterranean-tuna-and-white-bean-salad/"
       },
       "instructions": [
         {
@@ -1796,8 +1812,9 @@
       "workarounds": [],
       "media": {
         "blueprint_vessel": "bowl",
-        "image_source": "blueprint",
-        "source_ref": "egypt-starter-bundle.json"
+        "image_path": "/recipes/meal_dn_tuna_lentil_herb_bowl.webp",
+        "image_source": "web_og",
+        "source_ref": "https://themodernproper.com/tuna-lentil-salad"
       },
       "instructions": [
         {
@@ -2051,8 +2068,9 @@
       "workarounds": [],
       "media": {
         "blueprint_vessel": "bowl",
-        "image_source": "blueprint",
-        "source_ref": "egypt-starter-bundle.json"
+        "image_path": "/recipes/meal_ln_lentil_yogurt_egg_plate.webp",
+        "image_source": "web_og",
+        "source_ref": "https://firstlookthencook.com/2014/02/23/lentil-salad-with-soft-cooked-eggs/"
       },
       "instructions": [
         {
@@ -2142,8 +2160,9 @@
       "workarounds": [],
       "media": {
         "blueprint_vessel": "bowl",
-        "image_source": "blueprint",
-        "source_ref": "egypt-starter-bundle.json"
+        "image_path": "/recipes/meal_ln_tuna_foul_citrus_lunch.webp",
+        "image_source": "web_og",
+        "source_ref": "https://downshiftology.com/recipes/tuscan-tuna-salad/"
       },
       "instructions": [
         {
@@ -2336,8 +2355,9 @@
       "workarounds": [],
       "media": {
         "blueprint_vessel": "dessert_cup",
-        "image_source": "blueprint",
-        "source_ref": "egypt-starter-bundle.json"
+        "image_path": "/recipes/meal_quraish_cinnamon_oat_parfait.webp",
+        "image_source": "web_og",
+        "source_ref": "https://cupcakesandkalechips.com/apple-crisp-yogurt-parfaits/"
       },
       "instructions": [
         {
@@ -2539,8 +2559,9 @@
       "workarounds": [],
       "media": {
         "blueprint_vessel": "dessert_cup",
-        "image_source": "blueprint",
-        "source_ref": "egypt-starter-bundle.json"
+        "image_path": "/recipes/meal_quraish_espresso_tiramisu.webp",
+        "image_source": "web_og",
+        "source_ref": "https://wholesomelymorgan.com/cottage-cheese-tiramisu/"
       },
       "instructions": [
         {

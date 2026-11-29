@@ -37,7 +37,7 @@ import {
   type WeeklyPlanResult,
   type WeeklyScheduleSlotEntry,
 } from "food-core";
-import { toIsoWeekKey, type StoragePort } from "storage-local";
+import { linkWeeklyPlanToCatalogMeals, toIsoWeekKey, type StoragePort } from "storage-local";
 import type { WorkspaceSnapshotData } from "../storage/workspaceStorage.js";
 import { auditActivePlan, type ActiveScheduleAudit } from "./gearLockerModel.js";
 
@@ -428,17 +428,19 @@ export function buildWeeklyPlannerViewModel(
   snapshot: WorkspaceSnapshotData,
   planRecord: SavedWeeklyPlanRecord,
 ): Result<WeeklyPlannerViewModel> {
+  const mealsById = new Map(snapshot.meals.map((m) => [m.id, m]));
+  const linkedPlanRecord = linkWeeklyPlanToCatalogMeals(planRecord, mealsById).record;
   const { mealEvaluations, componentsById } = buildMealEvaluationsMap(snapshot);
-  const audit = auditActivePlan(planRecord, mealEvaluations);
+  const audit = auditActivePlan(linkedPlanRecord, mealEvaluations);
 
-  const checkedList = planRecord.checked_ingredient_ids ?? [];
+  const checkedList = linkedPlanRecord.checked_ingredient_ids ?? [];
   const checkedSet = new Set(checkedList);
-  const priceOverrides = planRecord.price_overrides_egp ?? {};
+  const priceOverrides = linkedPlanRecord.price_overrides_egp ?? {};
   const overriddenIngredients = applyIngredientPriceOverrides(snapshot.ingredients, priceOverrides);
   const ingredientsById = new Map(overriddenIngredients.map((i) => [i.id, i]));
 
   const econRes = evaluatePlanEconomics({
-    entries: planRecord.plan.entries.map((e) => ({ day_index: e.day_index, meal: e.meal })),
+    entries: linkedPlanRecord.plan.entries.map((e) => ({ day_index: e.day_index, meal: e.meal })),
     profile: snapshot.profile,
     componentsById,
     ingredientsById,
@@ -451,7 +453,7 @@ export function buildWeeklyPlannerViewModel(
 
   const effectiveEcon = econRes.value;
   const effectivePlan: WeeklyPlanResult = {
-    ...planRecord.plan,
+    ...linkedPlanRecord.plan,
     economics_summary: effectiveEcon,
   };
 
@@ -483,9 +485,9 @@ export function buildWeeklyPlannerViewModel(
   ).length;
 
   return ok({
-    planRecord,
+    planRecord: linkedPlanRecord,
     effectivePlan,
-    lockedSlotKeys: new Set(planRecord.locked_slots ?? []),
+    lockedSlotKeys: new Set(linkedPlanRecord.locked_slots ?? []),
     checkedIngredientIds: checkedSet,
     priceOverridesEgp: priceOverrides,
     telemetry: {
@@ -1055,7 +1057,9 @@ export function getFallbackCompatibleSwapsForSlot(input: {
       candidate: {
         meal,
         marginal_grocery_delta: normalizeZero(Math.round((swappedCost - baseCost) * 100) / 100),
-        consumed_cost_delta: normalizeZero(Math.round((swappedConsumed - baseConsumed) * 100) / 100),
+        consumed_cost_delta: normalizeZero(
+          Math.round((swappedConsumed - baseConsumed) * 100) / 100,
+        ),
         swapped_grocery_purchase_cost: normalizeZero(swappedCost),
         waste_delta_g: normalizeZero(Math.round((swappedWaste - baseWaste) * 100) / 100),
         boredom_delta: normalizeZero(Math.round((swappedBoredom - baseBoredom) * 1000) / 1000),

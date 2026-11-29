@@ -1,5 +1,12 @@
 # Kitchen OS — Session Handoff Log
 
+### 2026-11-29 Full Recipe Photo Wiring (100% Live UI Coverage) & Linked Landing Page — COMPLETED
+
+- **Photo Extraction & Uniqueness:** Extracted 34 verified editorial `4:3` WebP dish photos + distinct `meal_tuna_quraish_crunch_lunch` cottage-cheese tuna bowl photo (`ketofocus.com`), eliminating duplicate image sharing with `meal_ln_tuna_rice_cakes_open` (`42` unique `.webp` files in `packages/ui-app/public/recipes/`, `44/46` `MEDIA_TODO.json` `real_photo`, `2` starter-bundle-only `blueprint` items in `IMAGE_PROMPTS_TODO.md`).
+- **Single-Source-of-Truth Linking & Sync:** Added `linkWeeklyPlanToCatalogMeals` (`cookbookCatalog.ts`) and `persistRecipeMediaUpdate` (`workspaceStorage.ts`) so `TodayCommandView`, `todayBatchModel.ts`, `WeeklyPlannerView`, `weeklyPlannerModel.ts`, and `RecipeCodexView` dynamically resolve scheduled entries from canonical `snapshot.meals` and persist edits/photos identically across all views and cached IndexedDB `activePlan` records (plus shared `browserCatalogSyncPromise` race fix).
+- **Verified Commands:** `validate-bundle.mjs` + `backfill-images.mjs` clean (`updated=0`); `bash .harness/init.sh` (0: typecheck, lint, WCAG 23/23, token lint 75 files, `201/201` Vitest: `food-core` 60, `ingest-tools` 35, `storage-local` 30, `ui-app` 76); `pnpm --filter ui-app build` (0); Playwright active 6-spec suite (`29/29` passed, verifying landing-page hero photo linkage to Recipes + `31/31` live cards with 0 404s, 0 console errors, 0 overflow + MealSwap persistence).
+- **Live Server & Next Step:** Preview served at `http://127.0.0.1:5173/`. Propose commit on top of `548862e` when approved.
+
 ### 2026-11-29 Local Media Pipeline, Cookbook Additions & Verification — COMPLETED
 
 - **Sync & Workspace Fix:** Synced `origin/main` (`0b2c87c`), added `pnpm-workspace.yaml` + `packages/ui-app/src/test-setup.ts` (Node 25 `localStorage` polyfill) without adding npm/Python deps.

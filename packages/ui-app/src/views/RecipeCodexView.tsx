@@ -18,6 +18,7 @@ import {
   getStoragePortKey,
   type ReadyRetentionWorkspace,
 } from "../state/todayBatchModel.js";
+import { persistRecipeMediaUpdate } from "../storage/workspaceStorage.js";
 import { AddRecipeModal } from "./AddRecipeModal.js";
 import { DishCard } from "./media/DishCard.js";
 import {
@@ -89,6 +90,30 @@ function RecipeCodexSession({
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const isAr = locale === "ar";
+
+  const handleRecipePhotoUnlocked = (recipeId: string, nextMedia: RecipeMedia) => {
+    setMediaOverrides((prev) => ({ ...prev, [recipeId]: nextMedia }));
+    const current = readyState;
+    if (!current) return;
+    void persistRecipeMediaUpdate({
+      port: storagePort,
+      snapshot: current.snapshot,
+      recipeId,
+      nextMedia,
+    }).then((res) => {
+      if (!res.ok) return;
+      const nextSnap = res.value;
+      setReadyState((prev) =>
+        prev
+          ? {
+              ...prev,
+              snapshot: nextSnap,
+              activePlan: nextSnap.activePlan ?? prev.activePlan,
+            }
+          : prev,
+      );
+    });
+  };
 
   useEffect(() => {
     let cancelled = false;
@@ -180,7 +205,17 @@ function RecipeCodexSession({
       };
     });
 
-    return [...mealEntries, ...compEntries];
+    const hasRealPhoto = (entry: CodexEntry): boolean =>
+      entry.media?.image_source !== undefined &&
+      entry.media.image_source !== "blueprint" &&
+      Boolean(entry.media.image_path || entry.media.blob_key);
+
+    return [
+      ...mealEntries.filter(hasRealPhoto),
+      ...mealEntries.filter((e) => !hasRealPhoto(e)),
+      ...compEntries.filter(hasRealPhoto),
+      ...compEntries.filter((e) => !hasRealPhoto(e)),
+    ];
   }, [readyState, mediaOverrides]);
 
   const filteredEntries = useMemo(() => {
@@ -210,11 +245,19 @@ function RecipeCodexSession({
     return (
       <main className={styles.viewRoot} data-testid="recipe-codex-view">
         {errorMsg ? (
-          <Card surface="warning" padding="md" title={isAr ? "تعذر تحميل الوصفات" : "Could Not Load Recipes"}>
+          <Card
+            surface="warning"
+            padding="md"
+            title={isAr ? "تعذر تحميل الوصفات" : "Could Not Load Recipes"}
+          >
             <p>{errorMsg}</p>
           </Card>
         ) : (
-          <Card surface="inset" padding="md" title={isAr ? "جاري تحميل الوصفات" : "Loading Recipes"}>
+          <Card
+            surface="inset"
+            padding="md"
+            title={isAr ? "جاري تحميل الوصفات" : "Loading Recipes"}
+          >
             <p>
               {isAr
                 ? "بنشوف الوصفات المناسبة لمعدات مطبخك..."
@@ -226,7 +269,11 @@ function RecipeCodexSession({
     );
   }
 
-  const filterOptions: readonly { readonly id: CodexFilter; readonly en: string; readonly ar: string }[] = [
+  const filterOptions: readonly {
+    readonly id: CodexFilter;
+    readonly en: string;
+    readonly ar: string;
+  }[] = [
     { id: "all", en: "All", ar: "الكل" },
     { id: "playable", en: "Ready with Your Gear", ar: "متاح بمعداتك" },
     { id: "workaround", en: "Stovetop Workaround", ar: "بطريقة بديلة" },
@@ -250,7 +297,9 @@ function RecipeCodexSession({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={
-                isAr ? "ابحث في الوصفات أو التحضير المسبق..." : "Search recipes or prep-ahead bases..."
+                isAr
+                  ? "ابحث في الوصفات أو التحضير المسبق..."
+                  : "Search recipes or prep-ahead bases..."
               }
               aria-label={isAr ? "بحث في الوصفات" : "Search recipes"}
             />
@@ -267,7 +316,11 @@ function RecipeCodexSession({
           </Button>
         </div>
 
-        <div className={styles.filterRail} role="tablist" aria-label={isAr ? "تصفية الوصفات" : "Filter recipes"}>
+        <div
+          className={styles.filterRail}
+          role="tablist"
+          aria-label={isAr ? "تصفية الوصفات" : "Filter recipes"}
+        >
           {filterOptions.map((chip) => {
             const active = activeFilter === chip.id;
             return (
@@ -315,9 +368,7 @@ function RecipeCodexSession({
               media={entry.media}
               storage={storagePort}
               lang={locale}
-              onPhotoUnlocked={(nextMedia) =>
-                setMediaOverrides((prev) => ({ ...prev, [entry.id]: nextMedia }))
-              }
+              onPhotoUnlocked={(nextMedia) => handleRecipePhotoUnlocked(entry.id, nextMedia)}
               onOpenDetails={() => {
                 setSheetDensity(entry.masteryLevel >= 3 ? "pro" : "guided");
                 setSelectedEntryId(entry.id);
@@ -338,9 +389,7 @@ function RecipeCodexSession({
         dialogTestId="codex-recipe-sheet"
         onClose={() => setSelectedEntryId(null)}
         onStartCook={onNavigateBatch}
-        onPhotoUnlocked={(recipeId, nextMedia) =>
-          setMediaOverrides((prev) => ({ ...prev, [recipeId]: nextMedia }))
-        }
+        onPhotoUnlocked={handleRecipePhotoUnlocked}
       />
 
       <AddRecipeModal

@@ -18,6 +18,7 @@ import {
 } from "../state/weeklyPlannerModel.js";
 import {
   loadWorkspaceSnapshotData,
+  persistRecipeMediaUpdate,
   type WorkspaceSnapshotData,
 } from "../storage/workspaceStorage.js";
 import { GroceryChecklistSection } from "./GroceryChecklistSection.js";
@@ -591,7 +592,11 @@ function WeeklyPlannerSession({
               ) : null}
             </div>
 
-            <p className={styles.plannerBudgetSummary} data-testid="planner-budget-summary" dir="auto">
+            <p
+              className={styles.plannerBudgetSummary}
+              data-testid="planner-budget-summary"
+              dir="auto"
+            >
               {isAr
                 ? `الميزانية ${Math.round(telemetry.weeklyBudgetCap)} ${currencyUnit} · وفّرت ${Math.round(telemetry.wasteAvoidedG)} جم هدر · ${lockedSlotKeys.size} وجبة مثبتة`
                 : `Budget cap ${Math.round(telemetry.weeklyBudgetCap)} ${currencyUnit} · ${Math.round(telemetry.wasteAvoidedG)}g waste avoided · ${lockedSlotKeys.size} locked slot(s)`}
@@ -832,6 +837,18 @@ function WeeklyPlannerSession({
         currency={telemetry.currency}
         onClose={() => setInspectedRecipe(null)}
         onStartCook={onNavigateBatch}
+        onPhotoUnlocked={(recipeId, nextMedia) => {
+          void persistRecipeMediaUpdate({
+            port: storagePort,
+            snapshot: workspace,
+            recipeId,
+            nextMedia,
+          }).then((res) => {
+            if (res.ok) {
+              setWorkspace(res.value);
+            }
+          });
+        }}
       />
 
       <MealSwapDrawer

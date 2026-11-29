@@ -3,7 +3,10 @@
   "region": "EGYPT_NOV_2026",
   "equipment_catalog": [
     {
-      "capabilities": ["DRY_CONVECTION", "CRISP_AIR_FRY"],
+      "capabilities": [
+        "DRY_CONVECTION",
+        "CRISP_AIR_FRY"
+      ],
       "category": "HEAT",
       "est_price_egp": 3200,
       "heat_lanes": 1,
@@ -12,7 +15,10 @@
       "name_ar": "إير فراير"
     },
     {
-      "capabilities": ["DEEP_PAN", "COVERED_SKILLET"],
+      "capabilities": [
+        "DEEP_PAN",
+        "COVERED_SKILLET"
+      ],
       "category": "VESSEL",
       "est_price_egp": 650,
       "heat_lanes": 0,
@@ -21,7 +27,10 @@
       "name_ar": "طاسة جرانيت غويطة بغطاء"
     },
     {
-      "capabilities": ["CHOP_MINCE", "PUREE_SOFT"],
+      "capabilities": [
+        "CHOP_MINCE",
+        "PUREE_SOFT"
+      ],
       "category": "PREP",
       "est_price_egp": 1100,
       "heat_lanes": 0,
@@ -30,7 +39,10 @@
       "name_ar": "كبة"
     },
     {
-      "capabilities": ["REFRIGERATION", "FREEZER"],
+      "capabilities": [
+        "REFRIGERATION",
+        "FREEZER"
+      ],
       "category": "COLD",
       "est_price_egp": 0,
       "heat_lanes": 0,
@@ -39,7 +51,9 @@
       "name_ar": "تلاجة وفريزر"
     },
     {
-      "capabilities": ["WHIP_EMULSIFY"],
+      "capabilities": [
+        "WHIP_EMULSIFY"
+      ],
       "category": "PREP",
       "est_price_egp": 950,
       "heat_lanes": 0,
@@ -48,7 +62,9 @@
       "name_ar": "مضرب بيض"
     },
     {
-      "capabilities": ["BOIL_WATER_FAST"],
+      "capabilities": [
+        "BOIL_WATER_FAST"
+      ],
       "category": "HEAT",
       "est_price_egp": 650,
       "heat_lanes": 1,
@@ -57,7 +73,9 @@
       "name_ar": "كاتل مياه"
     },
     {
-      "capabilities": ["MICROWAVE_REHEAT"],
+      "capabilities": [
+        "MICROWAVE_REHEAT"
+      ],
       "category": "HEAT",
       "est_price_egp": 4200,
       "heat_lanes": 1,
@@ -66,7 +84,10 @@
       "name_ar": "ميكروويف"
     },
     {
-      "capabilities": ["OVEN_BAKE", "BROIL"],
+      "capabilities": [
+        "OVEN_BAKE",
+        "BROIL"
+      ],
       "category": "HEAT",
       "est_price_egp": 7500,
       "heat_lanes": 1,
@@ -75,7 +96,10 @@
       "name_ar": "فرن تقليدي"
     },
     {
-      "capabilities": ["SEAR_SAUTE", "BOIL_SIMMER"],
+      "capabilities": [
+        "SEAR_SAUTE",
+        "BOIL_SIMMER"
+      ],
       "category": "HEAT",
       "est_price_egp": 900,
       "heat_lanes": 1,
@@ -242,15 +266,23 @@
   ],
   "components": [
     {
-      "accelerator_caps": ["PRESSURE_COOK"],
+      "accelerator_caps": [
+        "PRESSURE_COOK"
+      ],
       "active_prep_min": 5,
       "dish_count": 1,
       "freezer_safe": true,
       "fridge_life_days": 4,
       "id": "comp_adas_simmer_base",
       "ingredient_usages": [
-        { "grams_per_serving": 65, "ingredient_id": "ing_lentils_dry" },
-        { "grams_per_serving": 40, "ingredient_id": "ing_tomato_fresh" }
+        {
+          "grams_per_serving": 65,
+          "ingredient_id": "ing_lentils_dry"
+        },
+        {
+          "grams_per_serving": 40,
+          "ingredient_id": "ing_tomato_fresh"
+        }
       ],
       "instructions": [
         {
@@ -290,14 +322,18 @@
       ],
       "media": {
         "blueprint_vessel": "pot",
-        "image_source": "blueprint",
-        "source_ref": "egypt-starter-bundle.json"
+        "image_path": "/recipes/comp_adas_simmer_base.webp",
+        "image_source": "web_og",
+        "source_ref": "https://twojadebowls.com/recipes/egyptian-lemony-red-lentil-soup/"
       },
       "name": "Simmered Golden Lentil Base (Adas)",
       "name_ar": "عدس أصفر مطبوخ سادة",
       "passive_cook_min": 18,
       "primary_protein": "LENTILS",
-      "required_caps": ["BOIL_SIMMER", "DEEP_PAN"],
+      "required_caps": [
+        "BOIL_SIMMER",
+        "DEEP_PAN"
+      ],
       "role": "GRAIN",
       "source_ref": "Egypt Nov-2026 Staples · Golden Adas Base",
       "workarounds": []
@@ -310,8 +346,14 @@
       "fridge_life_days": 3,
       "id": "comp_cacciatore_chicken_skillet",
       "ingredient_usages": [
-        { "grams_per_serving": 140, "ingredient_id": "ing_chicken_breast_baneh" },
-        { "grams_per_serving": 160, "ingredient_id": "ing_tomato_fresh" }
+        {
+          "grams_per_serving": 140,
+          "ingredient_id": "ing_chicken_breast_baneh"
+        },
+        {
+          "grams_per_serving": 160,
+          "ingredient_id": "ing_tomato_fresh"
+        }
       ],
       "instructions": [
         {
@@ -381,7 +423,11 @@
       "name_ar": "مكعبات فراخ كاتشاتوري بصوص الطماطم في الطاسة",
       "passive_cook_min": 20,
       "primary_protein": "CHICKEN",
-      "required_caps": ["SEAR_SAUTE", "DEEP_PAN", "COVERED_SKILLET"],
+      "required_caps": [
+        "SEAR_SAUTE",
+        "DEEP_PAN",
+        "COVERED_SKILLET"
+      ],
       "role": "PROTEIN",
       "source_ref": "The Anabolic Cookbook 2.0.pdf p.105-106",
       "workarounds": []
@@ -394,8 +440,14 @@
       "fridge_life_days": 3,
       "id": "comp_citrus_orange_chicken_skillet",
       "ingredient_usages": [
-        { "grams_per_serving": 155, "ingredient_id": "ing_chicken_breast_baneh" },
-        { "grams_per_serving": 50, "ingredient_id": "ing_orange_fresh" }
+        {
+          "grams_per_serving": 155,
+          "ingredient_id": "ing_chicken_breast_baneh"
+        },
+        {
+          "grams_per_serving": 50,
+          "ingredient_id": "ing_orange_fresh"
+        }
       ],
       "instructions": [
         {
@@ -453,7 +505,11 @@
       "name_ar": "مكعبات فراخ بالبرتقال والسمسم في الطاسة",
       "passive_cook_min": 12,
       "primary_protein": "CHICKEN",
-      "required_caps": ["SEAR_SAUTE", "DEEP_PAN", "COVERED_SKILLET"],
+      "required_caps": [
+        "SEAR_SAUTE",
+        "DEEP_PAN",
+        "COVERED_SKILLET"
+      ],
       "role": "PROTEIN",
       "source_ref": "FIT FOODIE.pdf p.20 · Skillet No-Oven Adaptation",
       "workarounds": []
@@ -465,7 +521,12 @@
       "freezer_safe": true,
       "fridge_life_days": 4,
       "id": "comp_steamed_rice_batch",
-      "ingredient_usages": [{ "grams_per_serving": 55, "ingredient_id": "ing_white_rice_dry" }],
+      "ingredient_usages": [
+        {
+          "grams_per_serving": 55,
+          "ingredient_id": "ing_white_rice_dry"
+        }
+      ],
       "instructions": [
         {
           "doneness_cue_ar": "حبايات الأرز مفلفلة ومستوية تماماً.",
@@ -488,18 +549,35 @@
           "title_ar": "سوي الأرز المفلفل بالغطاء على نار هادية",
           "title_en": "Covered low steam Egyptian rice batch",
           "tool_used": "single_hotplate"
+        },
+        {
+          "doneness_cue_ar": "الأرز متقسم في علب التلاجة وجاهز للتسخين في دقايق.",
+          "doneness_cue_en": "Steamed rice fluffed with a fork and cooled before sealing batches in Fridge (holds 4 days).",
+          "duration_sec": 120,
+          "heat_level": "NO_HEAT",
+          "step_number": 2,
+          "text_ar": "سيب الغطا مقفول ٥ دقايق بعد ما تطفي، فلفله بالشوكة وبرّده قبل الحفظ في علب التلاجة لحد ٤ أيام.",
+          "text_en": "Rest covered 5 min off heat, fluff with a fork, cool completely, and store in airtight Fridge containers up to 4 days.",
+          "title_ar": "هدّي وفلفل الأرز للحفظ ٤ أيام",
+          "title_en": "Rest, fluff & chill batch in Fridge",
+          "tool_used": "fridge_freezer"
         }
       ],
       "media": {
         "blueprint_vessel": "pot",
-        "image_source": "blueprint",
-        "source_ref": "Egypt Nov-2026 Staples · Steamed Rice Base"
+        "image_path": "/recipes/comp_steamed_rice_batch.webp",
+        "image_source": "web_og",
+        "source_ref": "https://downshiftology.com/recipes/how-to-cook-rice/"
       },
       "name": "Steamed Egyptian White Rice Batch",
       "name_ar": "أرز مصري أبيض مفلفل",
       "passive_cook_min": 14,
       "primary_protein": "GRAINS",
-      "required_caps": ["BOIL_SIMMER", "DEEP_PAN", "COVERED_SKILLET"],
+      "required_caps": [
+        "BOIL_SIMMER",
+        "DEEP_PAN",
+        "COVERED_SKILLET"
+      ],
       "role": "GRAIN",
       "source_ref": "Egypt Nov-2026 Staples · Covered Pan Rice",
       "workarounds": []
@@ -512,10 +590,22 @@
       "component_ids": [],
       "dish_count": 1,
       "finisher_usages": [
-        { "grams_per_serving": 100, "ingredient_id": "ing_eggs_carton" },
-        { "grams_per_serving": 120, "ingredient_id": "ing_quraish_tub" },
-        { "grams_per_serving": 80, "ingredient_id": "ing_fresh_spinach" },
-        { "grams_per_serving": 80, "ingredient_id": "ing_tomato_fresh" }
+        {
+          "grams_per_serving": 100,
+          "ingredient_id": "ing_eggs_carton"
+        },
+        {
+          "grams_per_serving": 120,
+          "ingredient_id": "ing_quraish_tub"
+        },
+        {
+          "grams_per_serving": 80,
+          "ingredient_id": "ing_fresh_spinach"
+        },
+        {
+          "grams_per_serving": 80,
+          "ingredient_id": "ing_tomato_fresh"
+        }
       ],
       "flavor_profile": "SAVORY_HERB_GARLIC",
       "id": "meal_bf_spinach_quraish_omelette",
@@ -591,7 +681,11 @@
       "name_ar": "أومليت بالسبانخ والطماطم والجبنة القريش",
       "no_chop_eligible": true,
       "primary_protein": "EGGS",
-      "required_caps": ["SEAR_SAUTE", "DEEP_PAN", "COVERED_SKILLET"],
+      "required_caps": [
+        "SEAR_SAUTE",
+        "DEEP_PAN",
+        "COVERED_SKILLET"
+      ],
       "sensory_contrasts_count": 3,
       "slot": "BREAKFAST",
       "source_ref": "The Anabolic Cookbook 2.0.pdf p.24 & p.30",
@@ -605,10 +699,22 @@
       "component_ids": [],
       "dish_count": 1,
       "finisher_usages": [
-        { "grams_per_serving": 125, "ingredient_id": "ing_quraish_tub" },
-        { "grams_per_serving": 75, "ingredient_id": "ing_greek_yogurt" },
-        { "grams_per_serving": 25, "ingredient_id": "ing_skim_milk" },
-        { "grams_per_serving": 70, "ingredient_id": "ing_fresh_strawberries" }
+        {
+          "grams_per_serving": 125,
+          "ingredient_id": "ing_quraish_tub"
+        },
+        {
+          "grams_per_serving": 75,
+          "ingredient_id": "ing_greek_yogurt"
+        },
+        {
+          "grams_per_serving": 25,
+          "ingredient_id": "ing_skim_milk"
+        },
+        {
+          "grams_per_serving": 70,
+          "ingredient_id": "ing_fresh_strawberries"
+        }
       ],
       "flavor_profile": "SWEET_BERRY_VANILLA",
       "id": "meal_dessert_quraish_berry_dream",
@@ -684,7 +790,11 @@
       "name_ar": "بولة بروتين الفراولة والقريش المخفوقة بدون فرن",
       "no_chop_eligible": true,
       "primary_protein": "DAIRY",
-      "required_caps": ["CHOP_MINCE", "WHIP_EMULSIFY", "REFRIGERATION"],
+      "required_caps": [
+        "CHOP_MINCE",
+        "WHIP_EMULSIFY",
+        "REFRIGERATION"
+      ],
       "sensory_contrasts_count": 3,
       "slot": "DESSERT",
       "source_ref": "The Anabolic Cookbook 2.0.pdf p.170 · No-Bake Quraish Adaptation",
@@ -695,9 +805,17 @@
     {
       "accelerator_caps": [],
       "assembly_min": 6,
-      "component_ids": ["comp_cacciatore_chicken_skillet", "comp_adas_simmer_base"],
+      "component_ids": [
+        "comp_cacciatore_chicken_skillet",
+        "comp_adas_simmer_base"
+      ],
       "dish_count": 1,
-      "finisher_usages": [{ "grams_per_serving": 40, "ingredient_id": "ing_tomato_fresh" }],
+      "finisher_usages": [
+        {
+          "grams_per_serving": 40,
+          "ingredient_id": "ing_tomato_fresh"
+        }
+      ],
       "flavor_profile": "TOMATO_HERB_SAVORY",
       "id": "meal_dn_cacciatore_chicken_lentil_bowl",
       "instructions": [
@@ -717,11 +835,23 @@
             }
           ],
           "step_number": 1,
-          "text_ar": "سخّن دفعة العدس المطهو مع مكعبات فراخ الكاتشاتوري في الطاسة الجرانيت الغويطة مع معلقتين مية وتغطية بالغطا ٥ دقايق على الشعلة الكهربا، وبعدين اغرفها في طبق وزينها بطماطم طازة.",
-          "text_en": "Reheat portioned Simmered Adas Base and Skillet Chicken Cacciatore side-by-side in the Deep Granite Pan with 2 tbsp water, covered on Electric Hotplate Low for 5 min. Bowl up and top with crisp fresh tomato cubes.",
+          "text_ar": "سخّن دفعة العدس المطهو مع مكعبات فراخ الكاتشاتوري في الطاسة الجرانيت الغويطة مع معلقتين مية وتغطية بالغطا ٥ دقايق على الشعلة الكهربا.",
+          "text_en": "Warm portioned Simmered Adas Base and Skillet Chicken Cacciatore side-by-side in the Deep Granite Pan with 2 tbsp water, covered on Electric Hotplate Low for 5 min.",
           "title_ar": "سخّن الفراخ الكاتشاتوري مع العدس في الطاسة",
           "title_en": "Covered pan-reheat Cacciatore chicken & warm Adas",
           "tool_used": "deep_nonstick_pan"
+        },
+        {
+          "doneness_cue_ar": "طبق غويط سخن ومتزين بطماطم فريش مقطعة للون والطعم.",
+          "doneness_cue_en": "Served steaming over creamy Adas with crisp diced Roma tomatoes on top.",
+          "duration_sec": 60,
+          "heat_level": "NO_HEAT",
+          "step_number": 2,
+          "text_ar": "اغرف العدس الدافي في طبق عميق وفوقه مكعبات فراخ الكاتشاتوري بالصوص، ورش الطماطم الطازجة على الوش.",
+          "text_en": "Spoon hot Adas into a deep bowl, ladle tomato-braised chicken Cacciatore over top, and scatter crisp fresh diced Roma tomatoes.",
+          "title_ar": "اغرف وزين بالطماطم الطازجة",
+          "title_en": "Bowl up & garnish with crisp tomato",
+          "tool_used": "fridge_freezer"
         }
       ],
       "media": {
@@ -734,7 +864,12 @@
       "name_ar": "طاجن فراخ كاتشاتوري في الطاسة مع عدس دافي",
       "no_chop_eligible": true,
       "primary_protein": "CHICKEN",
-      "required_caps": ["SEAR_SAUTE", "BOIL_SIMMER", "DEEP_PAN", "COVERED_SKILLET"],
+      "required_caps": [
+        "SEAR_SAUTE",
+        "BOIL_SIMMER",
+        "DEEP_PAN",
+        "COVERED_SKILLET"
+      ],
       "sensory_contrasts_count": 3,
       "slot": "DINNER",
       "source_ref": "The Anabolic Cookbook 2.0.pdf p.105-106 · Stovetop Batch Bowl",
@@ -745,9 +880,17 @@
     {
       "accelerator_caps": [],
       "assembly_min": 5,
-      "component_ids": ["comp_citrus_orange_chicken_skillet", "comp_steamed_rice_batch"],
+      "component_ids": [
+        "comp_citrus_orange_chicken_skillet",
+        "comp_steamed_rice_batch"
+      ],
       "dish_count": 1,
-      "finisher_usages": [{ "grams_per_serving": 20, "ingredient_id": "ing_orange_fresh" }],
+      "finisher_usages": [
+        {
+          "grams_per_serving": 20,
+          "ingredient_id": "ing_orange_fresh"
+        }
+      ],
       "flavor_profile": "CITRUS_SAVORY_UMAMI",
       "id": "meal_ln_citrus_orange_chicken_bowl",
       "instructions": [
@@ -767,11 +910,23 @@
             }
           ],
           "step_number": 1,
-          "text_ar": "سخّن الأرز الأبيض المفلفل مع فراخ البرتقال في الطاسة الجرانيت الغويطة بالغطاء على نار هادية ٤ دقايق مع معلقة مية، واغرفهم مع رشة بشر برتقال طازج وسمسم.",
-          "text_en": "Steam-reheat portioned Steamed White Rice alongside Orange Chicken in the Deep Granite Pan with Lid on Low for 4 min with 1 tbsp water; plate hot with fresh Baladi orange zest and toasted sesame.",
-          "title_ar": "سخّن وقدّم أرز مع فراخ البرتقال اللامعة",
-          "title_en": "Covered pan-steam orange chicken over rice",
+          "text_ar": "سخّن الأرز الأبيض المفلفل مع فراخ البرتقال في الطاسة الجرانيت الغويطة بالغطاء على نار هادية ٤ دقايق مع معلقة مية.",
+          "text_en": "Steam-reheat portioned Steamed White Rice alongside Orange Chicken in the Deep Granite Pan with Lid on Low for 4 min with 1 tbsp water.",
+          "title_ar": "سخّن الأرز مع فراخ البرتقال بالغطاء",
+          "title_en": "Covered pan-steam orange chicken & rice",
           "tool_used": "deep_nonstick_pan"
+        },
+        {
+          "doneness_cue_ar": "الأرز وفراخ البرتقال متزينة ببشر برتقال فريش وسمسم محمص.",
+          "doneness_cue_en": "Glossy orange chicken fanned over fluffy rice with crisp sesame and fragrant orange zest.",
+          "duration_sec": 60,
+          "heat_level": "NO_HEAT",
+          "step_number": 2,
+          "text_ar": "اغرف الأرز المفلفل وفوقه فراخ البرتقال بالصوص اللامع، ورش بشر برتقال طازج مع رشة سمسم خفيفة.",
+          "text_en": "Plate steamed rice, top with glossy hot citrus orange chicken, and finish with freshly grated Baladi orange zest and toasted sesame.",
+          "title_ar": "قدّم مع بشر البرتقال الطازج والسمسم",
+          "title_en": "Plate hot & finish with orange zest",
+          "tool_used": "single_hotplate"
         }
       ],
       "media": {
@@ -784,7 +939,12 @@
       "name_ar": "طبق فراخ بالبرتقال والسمسم مع أرز مفلفل",
       "no_chop_eligible": true,
       "primary_protein": "CHICKEN",
-      "required_caps": ["SEAR_SAUTE", "BOIL_SIMMER", "DEEP_PAN", "COVERED_SKILLET"],
+      "required_caps": [
+        "SEAR_SAUTE",
+        "BOIL_SIMMER",
+        "DEEP_PAN",
+        "COVERED_SKILLET"
+      ],
       "sensory_contrasts_count": 3,
       "slot": "LUNCH",
       "source_ref": "FIT FOODIE.pdf p.20 · Stovetop Egypt Adaptation",

@@ -20,6 +20,7 @@ import {
   triggerTodayLowBatteryRescue,
   type ReadyRetentionWorkspace,
 } from "../state/todayBatchModel.js";
+import { persistRecipeMediaUpdate } from "../storage/workspaceStorage.js";
 import {
   commitMealSwap,
   getFallbackCompatibleSwapsForSlot,
@@ -167,6 +168,11 @@ function TodayCommandSession({
     [readyState],
   );
 
+  const mealsById = useMemo(
+    () => new Map(readyState?.snapshot.meals.map((m) => [m.id, m]) ?? []),
+    [readyState],
+  );
+
   const ingredientsById = useMemo(
     () => new Map(readyState?.snapshot.ingredients.map((i) => [i.id, i]) ?? []),
     [readyState],
@@ -178,15 +184,40 @@ function TodayCommandSession({
     return deriveFridgeBaseItems(readyState.activePlan.plan, componentsById, savedStates);
   }, [readyState, componentsById]);
 
+  const handleRecipePhotoUnlocked = (recipeId: string, nextMedia: RecipeMedia) => {
+    setLocalMediaOverrides((prev) => ({ ...prev, [recipeId]: nextMedia }));
+    const current = readyState;
+    if (!current) return;
+    void persistRecipeMediaUpdate({
+      port: storagePort,
+      snapshot: current.snapshot,
+      recipeId,
+      nextMedia,
+    }).then((res) => {
+      if (!res.ok) return;
+      const nextSnap = res.value;
+      setReadyState((prev) =>
+        prev
+          ? {
+              ...prev,
+              snapshot: nextSnap,
+              activePlan: nextSnap.activePlan ?? prev.activePlan,
+            }
+          : prev,
+      );
+    });
+  };
+
   const openMealDetail = (meal: AssemblyMeal) => {
     if (!readyState) return;
+    const liveMeal = mealsById.get(meal.id) ?? meal;
     setInspectedRecipe(
       buildMealDetailTarget({
-        meal,
+        meal: liveMeal,
         componentsById,
         ingredientsById,
         currency: readyState.snapshot.profile.currency,
-        mediaOverride: localMediaOverrides[meal.id],
+        mediaOverride: localMediaOverrides[liveMeal.id],
       }),
     );
   };
@@ -220,7 +251,10 @@ function TodayCommandSession({
         fallbackCandidates: [] as const,
       };
     }
-    const targetEntry: ScheduledMealEntry = { day_index: found.day_index, meal: found.meal };
+    const targetEntry: ScheduledMealEntry = {
+      day_index: found.day_index,
+      meal: mealsById.get(found.meal.id) ?? found.meal,
+    };
     const rankedRes = getRankedMealSwapsForSlot({
       snapshot: readyState.snapshot,
       activePlan: readyState.activePlan,
@@ -241,7 +275,7 @@ function TodayCommandSession({
       candidates: strictCandidates,
       fallbackCandidates,
     };
-  }, [swapSlot, readyState, dayIndex]);
+  }, [swapSlot, readyState, dayIndex, mealsById]);
 
   const runMutation = async (task: (current: ReadyRetentionWorkspace) => Promise<void>) => {
     const current = readyState;
@@ -281,8 +315,8 @@ function TodayCommandSession({
       }
       setLastProteinGainG(target.proteinG);
       const nextPct =
-        ((vmResult && vmResult.ok ? vmResult.value.consumedProteinG : 0) + target.proteinG) /
-        Math.max(1, current.snapshot.profile.daily_protein_floor_g) *
+        (((vmResult && vmResult.ok ? vmResult.value.consumedProteinG : 0) + target.proteinG) /
+          Math.max(1, current.snapshot.profile.daily_protein_floor_g)) *
         100;
       if (prevPct < 80 && nextPct >= 80) {
         audio.playCue("dessertUnlock");
@@ -415,11 +449,7 @@ function TodayCommandSession({
             {storageError}
           </div>
         ) : (
-          <Card
-            surface="inset"
-            padding="md"
-            title={isAr ? "جاري تجهيز يومك" : "Loading Today"}
-          >
+          <Card surface="inset" padding="md" title={isAr ? "جاري تجهيز يومك" : "Loading Today"}>
             <p className={styles.completeNote} dir="auto">
               {isAr ? "بنجهّز وجبات اليوم من جهازك..." : "Loading your planned meals..."}
             </p>
@@ -444,12 +474,17 @@ function TodayCommandSession({
   const dessert = vm.dessert;
   const currencyUnit = isAr && vm.currency === "EGP" ? "ج.م" : vm.currency;
 
-  const otherDayMeals = readyState.activePlan.plan.entries.filter(
-    (entry) =>
-      entry.day_index === dayIndex &&
-      entry.meal.slot !== "DESSERT" &&
-      entry.meal.id !== nextMeal?.entry.meal.id,
-  );
+  const otherDayMeals = readyState.activePlan.plan.entries
+    .filter(
+      (entry) =>
+        entry.day_index === dayIndex &&
+        entry.meal.slot !== "DESSERT" &&
+        entry.meal.id !== nextMeal?.entry.meal.id,
+    )
+    .map((entry) => {
+      const liveMeal = mealsById.get(entry.meal.id);
+      return liveMeal ? { ...entry, meal: liveMeal } : entry;
+    });
 
   const proteinPct = Math.min(
     100,
@@ -597,10 +632,7 @@ function TodayCommandSession({
               onOpenDetails={() => openMealDetail(nextMeal.entry.meal)}
               onPhotoUnlocked={(nextMedia) => {
                 audio.playCue("stepComplete");
-                setLocalMediaOverrides((prev) => ({
-                  ...prev,
-                  [nextMeal.entry.meal.id]: nextMedia,
-                }));
+                handleRecipePhotoUnlocked(nextMeal.entry.meal.id, nextMedia);
               }}
             >
               {nextMeal.chips.length > 0 ? (
@@ -733,7 +765,10 @@ function TodayCommandSession({
                     ? (entry.meal.name_ar ?? entry.meal.name ?? entry.meal.id)
                     : (entry.meal.name ?? entry.meal.id);
                   return (
-                    <div key={`${entry.day_index}-${entry.meal.slot}`} className={styles.laterMealRow}>
+                    <div
+                      key={`${entry.day_index}-${entry.meal.slot}`}
+                      className={styles.laterMealRow}
+                    >
                       <button
                         type="button"
                         className={styles.laterMealBtn}
@@ -1010,9 +1045,7 @@ function TodayCommandSession({
         currency={vm.currency}
         onClose={() => setInspectedRecipe(null)}
         onStartCook={onNavigateBatch}
-        onPhotoUnlocked={(recipeId, nextMedia) =>
-          setLocalMediaOverrides((prev) => ({ ...prev, [recipeId]: nextMedia }))
-        }
+        onPhotoUnlocked={handleRecipePhotoUnlocked}
       />
 
       <MealSwapDrawer
