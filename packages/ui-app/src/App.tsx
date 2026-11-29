@@ -4,10 +4,12 @@ import { Button, Card, GearTile, MetricPill, ProgressBar } from "./components/in
 import { getDefaultBrowserStoragePort } from "./storage/workspaceStorage.js";
 import { GearLockerView } from "./views/GearLockerView.js";
 import { WeeklyPlannerView } from "./views/WeeklyPlannerView.js";
+import { TodayCommandView } from "./views/TodayCommandView.js";
+import { BatchModeView } from "./views/BatchModeView.js";
 import styles from "./App.module.css";
 
 export type Locale = "en" | "ar";
-export type AppView = "specimen" | "gear" | "planner";
+export type AppView = "specimen" | "gear" | "planner" | "today" | "batch";
 
 export interface AppProps {
   readonly storagePort?: StoragePort;
@@ -56,6 +58,12 @@ function readInitialView(explicit?: AppView): AppView {
   }
   if (param === "planner") {
     return "planner";
+  }
+  if (param === "today") {
+    return "today";
+  }
+  if (param === "batch") {
+    return "batch";
   }
   return "specimen";
 }
@@ -209,6 +217,92 @@ export function App({ storagePort, initialView, initialLocale }: AppProps = {}) 
           locale={locale}
           onNavigateGear={() => handleSwitchView("gear")}
         />
+      </div>
+    );
+  }
+
+  if (view === "today" || view === "batch") {
+    return (
+      <div className={styles.shell}>
+        <header className={styles.topBar}>
+          <div className={styles.headingGroup}>
+            <span className={styles.workspaceKicker} dir="auto">
+              {view === "today"
+                ? isAr
+                  ? "مطبخ بدون تعقيد · لوحة اليوم"
+                  : "Kitchen OS · SLICE-10"
+                : isAr
+                  ? "مطبخ بدون تعقيد · وضع التجهيز"
+                  : "Kitchen OS · Batch Mode"}
+            </span>
+            <h1 className={styles.pageTitle} dir="auto">
+              {view === "today"
+                ? isAr
+                  ? "لوحة تنفيذ اليوم"
+                  : "Today Command Center"
+                : isAr
+                  ? "مرافق التجهيز بإبقاء الشاشة مضاءة"
+                  : "Wake-Locked Batch Companion"}
+            </h1>
+          </div>
+          <div className={styles.topActions}>
+            <nav className={styles.navGroup} aria-label={isAr ? "التنقل" : "Workspace views"}>
+              <Button
+                variant={view === "today" ? "primary" : "quiet"}
+                size="md"
+                data-testid="nav-view-today"
+                onClick={() => handleSwitchView("today")}
+              >
+                {isAr ? "اليوم" : "Today"}
+              </Button>
+              <Button
+                variant={view === "batch" ? "primary" : "quiet"}
+                size="md"
+                data-testid="nav-view-batch"
+                onClick={() => handleSwitchView("batch")}
+              >
+                {isAr ? "وضع التجهيز" : "Batch Mode"}
+              </Button>
+              <Button
+                variant="quiet"
+                size="md"
+                data-testid="nav-view-planner"
+                onClick={() => handleSwitchView("planner")}
+              >
+                {isAr ? "خطة الأسبوع" : "Weekly Planner"}
+              </Button>
+              <Button
+                variant="quiet"
+                size="md"
+                data-testid="nav-view-gear"
+                onClick={() => handleSwitchView("gear")}
+              >
+                {isAr ? "خزانة الأدوات" : "Gear Locker"}
+              </Button>
+              <Button
+                variant="quiet"
+                size="md"
+                data-testid="nav-view-specimen"
+                onClick={() => handleSwitchView("specimen")}
+              >
+                {isAr ? "مختبر التصميم" : "Specimen"}
+              </Button>
+            </nav>
+            <Button variant="secondary" data-testid="locale-toggle" onClick={handleToggleLocale}>
+              {isAr ? "English (LTR)" : "العربية (RTL)"}
+            </Button>
+          </div>
+        </header>
+
+        {view === "today" ? (
+          <TodayCommandView
+            storagePort={resolvedStoragePort}
+            locale={locale}
+            onNavigateBatch={() => handleSwitchView("batch")}
+          />
+        ) : (
+          <BatchModeView storagePort={resolvedStoragePort} locale={locale} />
+        )}
       </div>
     );
   }
