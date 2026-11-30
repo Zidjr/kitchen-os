@@ -1,0 +1,100 @@
+.diagramWrap {
+  inline-size: 100%;
+  padding-block: var(--space-3);
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-md);
+  border: var(--border-width-hairline) solid var(--color-border-subtle);
+  background-color: var(--color-surface-blueprint);
+  color: var(--color-text-primary);
+}
+
+.diagramSvg {
+  display: block;
+  inline-size: 100%;
+  block-size: var(--size-diagram-height);
+}
+
+.boxFill {
+  fill: var(--color-surface-card);
+  stroke: var(--color-border-strong);
+  stroke-width: 1.5;
+}
+
+.boxAccentTerracotta {
+  fill: var(--color-accent-primary-bg);
+  stroke: var(--color-accent-primary);
+  stroke-width: 1.5;
+}
+
+.boxAccentSage {
+  fill: var(--color-accent-sage-bg);
+  stroke: var(--color-accent-sage);
+  stroke-width: 1.5;
+}
+
+.boxAccentHoney {
+  fill: var(--color-accent-honey-bg);
+  stroke: var(--color-accent-honey);
+  stroke-width: 1.5;
+}
+
+.boxDashed {
+  fill: var(--color-surface-inset);
+  stroke: var(--color-border-strong);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+
+.connectorLine {
+  stroke: var(--color-border-strong);
+  stroke-width: 1.5;
+  fill: none;
+}
+
+.svgTitle {
+  fill: var(--color-text-primary);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+.svgSub {
+  fill: var(--color-text-secondary);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-xs);
+}
+
+.qrFrame {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--size-qr-code);
+  block-size: var(--size-qr-code);
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
+  border: var(--border-width-hairline) solid var(--color-border-strong);
+  background-color: var(--color-print-paper);
+  color: var(--color-print-ink);
+  flex-shrink: 0;
+}
+
+.qrSvg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+@media print {
+  .diagramWrap {
+    background-color: var(--color-print-paper);
+    border: var(--border-width-print) solid var(--color-print-border);
+  }
+
+  .boxFill,
+  .boxAccentTerracotta,
+  .boxAccentSage,
+  .boxAccentHoney,
+  .boxDashed {
+    fill: var(--color-print-paper);
+  }
+}

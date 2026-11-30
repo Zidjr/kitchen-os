@@ -14,6 +14,8 @@ export interface SettingsProfileDrawerProps {
   readonly storagePort: StoragePort;
   readonly locale: "en" | "ar";
   readonly onChangeLocale: (next: "en" | "ar") => void;
+  readonly onOpenGuide?: () => void;
+  readonly onOpenBrochure?: () => void;
   readonly onProfileSaved: () => void;
   readonly onClose: () => void;
 }
@@ -27,6 +29,8 @@ export function SettingsProfileDrawer({
   storagePort,
   locale,
   onChangeLocale,
+  onOpenGuide,
+  onOpenBrochure,
   onProfileSaved,
   onClose,
 }: SettingsProfileDrawerProps) {
@@ -530,6 +534,40 @@ export function SettingsProfileDrawer({
 
           {!isOnboarding ? (
             <section className={styles.backupSection}>
+              {onOpenGuide || onOpenBrochure ? (
+                <>
+                  <h3 className={styles.sectionHeading} dir="auto">
+                    {isAr ? "الدليل والكتيّب التعريفي" : "Field Manual & Brochure"}
+                  </h3>
+                  <div className={styles.backupActions}>
+                    {onOpenGuide ? (
+                      <Button
+                        type="button"
+                        variant="secondary"
+                        size="md"
+                        data-testid="settings-open-guide"
+                        onClick={onOpenGuide}
+                      >
+                        <Icon name="book-open" size="sm" rtl="never" />
+                        <span>{isAr ? "دليل التشغيل" : "Open Field Manual"}</span>
+                      </Button>
+                    ) : null}
+                    {onOpenBrochure ? (
+                      <Button
+                        type="button"
+                        variant="secondary"
+                        size="md"
+                        data-testid="settings-open-brochure"
+                        onClick={onOpenBrochure}
+                      >
+                        <Icon name="file-text" size="sm" rtl="never" />
+                        <span>{isAr ? "الكتيّب التعريفي (PDF)" : "Commercial Brochure (PDF)"}</span>
+                      </Button>
+                    ) : null}
+                  </div>
+                </>
+              ) : null}
+
               <h3 className={styles.sectionHeading} dir="auto">
                 {isAr ? "النسخ الاحتياطي والتصدير" : "Export & Backup"}
               </h3>

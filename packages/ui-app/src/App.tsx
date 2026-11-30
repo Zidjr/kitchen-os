@@ -8,12 +8,22 @@ import { WeeklyPlannerView } from "./views/WeeklyPlannerView.js";
 import { TodayCommandView } from "./views/TodayCommandView.js";
 import { BatchModeView } from "./views/BatchModeView.js";
 import { RecipeCodexView } from "./views/RecipeCodexView.js";
+import { GuideView } from "./views/GuideView.js";
+import { BrochureView } from "./views/BrochureView.js";
 import { ONBOARDING_DONE_KEY, SettingsProfileDrawer } from "./views/SettingsProfileDrawer.js";
 import styles from "./App.module.css";
 
 export type Locale = "en" | "ar";
 export type ThemeMode = "daylight" | "evening";
-export type AppView = "specimen" | "gear" | "planner" | "today" | "batch" | "codex";
+export type AppView =
+  | "specimen"
+  | "gear"
+  | "planner"
+  | "today"
+  | "batch"
+  | "codex"
+  | "guide"
+  | "brochure";
 
 export interface AppProps {
   readonly storagePort?: StoragePort;
@@ -87,6 +97,11 @@ function readInitialView(explicit?: AppView): AppView {
   if (param === "batch") return "batch";
   if (param === "codex") return "codex";
   if (param === "specimen") return "specimen";
+  if (param === "guide") return "guide";
+  if (param === "brochure") return "brochure";
+  const path = window.location.pathname.replace(/\/+$/, "");
+  if (path === "/guide") return "guide";
+  if (path === "/brochure") return "brochure";
   return "today";
 }
 
@@ -95,7 +110,10 @@ function shouldAutoOpenOnboarding(explicitView?: AppView): boolean {
   if (typeof window === "undefined") return false;
   if (import.meta.env.MODE === "test") return false;
   const params = new URLSearchParams(window.location.search);
-  if (params.has("view") || params.has("autostart")) return false;
+  const path = window.location.pathname.replace(/\/+$/, "");
+  if (params.has("view") || params.has("autostart") || path === "/guide" || path === "/brochure") {
+    return false;
+  }
   try {
     return window.localStorage.getItem(ONBOARDING_DONE_KEY) !== "1";
   } catch {
@@ -237,6 +255,16 @@ export function App({ storagePort, initialView, initialLocale, initialTheme }: A
     <>
       <button
         type="button"
+        className={styles.iconToggleBtn}
+        data-testid="help-guide-button"
+        aria-label={isAr ? "دليل التشغيل والكتيّب" : "Field Manual & Help"}
+        onClick={() => handleSwitchView("guide")}
+      >
+        <Icon name="help-circle" size="md" rtl="never" />
+      </button>
+
+      <button
+        type="button"
         className={
           settingsOpen
             ? `${styles.iconToggleBtn} ${styles.iconToggleBtnActive}`
@@ -363,6 +391,16 @@ export function App({ storagePort, initialView, initialLocale, initialTheme }: A
       storagePort={resolvedStoragePort}
       locale={locale}
       onChangeLocale={applyLocale}
+      onOpenGuide={() => {
+        setSettingsOpen(false);
+        setOnboardingMode(false);
+        handleSwitchView("guide");
+      }}
+      onOpenBrochure={() => {
+        setSettingsOpen(false);
+        setOnboardingMode(false);
+        handleSwitchView("brochure");
+      }}
       onProfileSaved={() => {
         setWorkspaceVersion((v) => v + 1);
       }}
@@ -372,6 +410,33 @@ export function App({ storagePort, initialView, initialLocale, initialTheme }: A
       }}
     />
   );
+
+  if (view === "guide") {
+    return (
+      <GuideView
+        storagePort={resolvedStoragePort}
+        locale={locale}
+        theme={theme}
+        onToggleLocale={handleToggleLocale}
+        onToggleTheme={handleToggleTheme}
+        onOpenBrochure={() => handleSwitchView("brochure")}
+        onNavigateApp={(next) => handleSwitchView(next)}
+      />
+    );
+  }
+
+  if (view === "brochure") {
+    return (
+      <BrochureView
+        locale={locale}
+        theme={theme}
+        onToggleLocale={handleToggleLocale}
+        onToggleTheme={handleToggleTheme}
+        onOpenGuide={() => handleSwitchView("guide")}
+        onEnterApp={() => handleSwitchView("today")}
+      />
+    );
+  }
 
   if (view === "specimen") {
     return (

@@ -3,6 +3,7 @@ import {
   ArrowRight,
   Award,
   BatteryLow,
+  BookOpen,
   Bookmark,
   CalendarDays,
   Camera,
@@ -11,14 +12,17 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
+  FileText,
   Filter,
   Flame,
+  HelpCircle,
   Info,
   Lock,
   Moon,
   Pause,
   Play,
   Plus,
+  Printer,
   RotateCcw,
   Search,
   Settings,
@@ -49,6 +53,7 @@ export type LucideIconName =
   | "arrow-right"
   | "award"
   | "battery-low"
+  | "book-open"
   | "bookmark"
   | "calendar-days"
   | "camera"
@@ -57,14 +62,17 @@ export type LucideIconName =
   | "chevron-left"
   | "chevron-right"
   | "clock"
+  | "file-text"
   | "filter"
   | "flame"
+  | "help-circle"
   | "info"
   | "lock"
   | "moon"
   | "pause"
   | "play"
   | "plus"
+  | "printer"
   | "rotate-ccw"
   | "search"
   | "settings"
@@ -90,6 +98,7 @@ const LUCIDE_MAP = {
   "arrow-right": ArrowRight,
   award: Award,
   "battery-low": BatteryLow,
+  "book-open": BookOpen,
   bookmark: Bookmark,
   "calendar-days": CalendarDays,
   camera: Camera,
@@ -98,14 +107,17 @@ const LUCIDE_MAP = {
   "chevron-left": ChevronLeft,
   "chevron-right": ChevronRight,
   clock: Clock,
+  "file-text": FileText,
   filter: Filter,
   flame: Flame,
+  "help-circle": HelpCircle,
   info: Info,
   lock: Lock,
   moon: Moon,
   pause: Pause,
   play: Play,
   plus: Plus,
+  printer: Printer,
   "rotate-ccw": RotateCcw,
   search: Search,
   settings: Settings,
