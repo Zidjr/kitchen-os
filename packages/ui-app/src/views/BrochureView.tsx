@@ -51,8 +51,7 @@ export function BrochureView({
 }: BrochureViewProps) {
   const isAr = locale === "ar";
   const isEvening = theme === "evening";
-  const canonicalUrl =
-    typeof window !== "undefined" ? `${window.location.origin}/?view=today` : "kitchen-os.app";
+  const canonicalUrl = "https://cook.abdullahzidan.me/?view=today";
 
   const handlePrintPdf = () => {
     if (typeof window !== "undefined" && typeof window.print === "function") {
@@ -154,12 +153,7 @@ export function BrochureView({
                 >
                   {pickText(BROCHURE_CONTENT.heroCtaPrimary, locale)}
                 </Button>
-                <Button
-                  type="button"
-                  variant="secondary"
-                  size="lg"
-                  onClick={handlePrintPdf}
-                >
+                <Button type="button" variant="secondary" size="lg" onClick={handlePrintPdf}>
                   <Icon name="printer" size="sm" rtl="never" />
                   <span>{pickText(BROCHURE_CONTENT.heroCtaPdf, locale)}</span>
                 </Button>
@@ -393,7 +387,9 @@ export function BrochureView({
             <table className={styles.comparisonTable}>
               <thead>
                 <tr>
-                  <th scope="col">{pickText(BROCHURE_CONTENT.comparisonHeaders.feature, locale)}</th>
+                  <th scope="col">
+                    {pickText(BROCHURE_CONTENT.comparisonHeaders.feature, locale)}
+                  </th>
                   <th scope="col">
                     {pickText(BROCHURE_CONTENT.comparisonHeaders.kitchenOs, locale)}
                   </th>
@@ -442,7 +438,9 @@ export function BrochureView({
             </div>
 
             <div className={styles.qrBlock}>
-              <BrochureQrCode label={isAr ? "رمز فتح تطبيق Kitchen OS" : "Open Kitchen OS QR Code"} />
+              <BrochureQrCode
+                label={isAr ? "رمز فتح تطبيق Kitchen OS" : "Open Kitchen OS QR Code"}
+              />
               <div className={styles.qrMeta}>
                 <span>{isAr ? "افتح التطبيق أوفلاين:" : "Open Kitchen OS:"}</span>
                 <span className={styles.qrUrl}>

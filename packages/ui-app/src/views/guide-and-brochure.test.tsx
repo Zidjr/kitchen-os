@@ -32,7 +32,11 @@ describe("Interactive Field Manual (Guide) & 4-Page Commercial Brochure", () => 
     expect(screen.getByTestId("brochure-sheet-1")).toBeTruthy();
     expect(screen.getByTestId("brochure-sheet-2")).toBeTruthy();
     expect(screen.getByTestId("brochure-sheet-3")).toBeTruthy();
-    expect(screen.getByTestId("brochure-sheet-4")).toBeTruthy();
+    const sheet4 = screen.getByTestId("brochure-sheet-4");
+    expect(sheet4).toBeTruthy();
+    expect(sheet4.textContent).toContain("https://cook.abdullahzidan.me/?view=today");
+    expect(sheet4.textContent).not.toContain("run.app");
+    expect(sheet4.textContent).not.toContain("kitchen-os.app");
   });
 
   it("operates the APG Command Palette with Ctrl+K, typing, Escape, and Arabic RTL search", async () => {
