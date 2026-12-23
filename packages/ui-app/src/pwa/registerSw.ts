@@ -13,7 +13,8 @@ export async function registerServiceWorker(): Promise<ServiceWorkerStatus> {
 
   const doRegister = async (): Promise<ServiceWorkerStatus> => {
     try {
-      await navigator.serviceWorker.register("/sw.js", { scope: "/" });
+      const base = import.meta.env.BASE_URL;
+      await navigator.serviceWorker.register(`${base}sw.js`, { scope: base });
       return "ready";
     } catch {
       return "pending";

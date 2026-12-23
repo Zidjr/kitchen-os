@@ -4,6 +4,8 @@ import { fileURLToPath } from "node:url";
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 
+const BASE_PATH = "/kitchen-os/";
+
 function collectPublicUrls(dir: string, rootDir: string, urls: string[] = []): string[] {
   if (!fs.existsSync(dir)) {
     return urls;
@@ -18,7 +20,7 @@ function collectPublicUrls(dir: string, rootDir: string, urls: string[] = []): s
     if (rel === "sw.js") {
       continue;
     }
-    urls.push(`/${rel}`);
+    urls.push(`${BASE_PATH}${rel}`);
   }
   return urls;
 }
@@ -35,7 +37,7 @@ function hashStringsFnv1a(items: readonly string[]): string {
 }
 
 function buildServiceWorkerSource(cacheName: string, precacheUrls: readonly string[]): string {
-  const uniqueUrls = [...new Set(["/", "/index.html", ...precacheUrls])].sort();
+  const uniqueUrls = [...new Set([BASE_PATH, `${BASE_PATH}index.html`, ...precacheUrls])].sort();
   return `const CACHE_NAME = ${JSON.stringify(cacheName)};
 const PRECACHE_URLS = ${JSON.stringify(uniqueUrls, null, 2)};
 
@@ -81,7 +83,7 @@ self.addEventListener("fetch", (event) => {
 
   if (request.mode === "navigate") {
     event.respondWith(
-      caches.match("/index.html").then((cached) => cached ?? fetch(request)),
+      caches.match(${JSON.stringify(`${BASE_PATH}index.html`)}).then((cached) => cached ?? fetch(request)),
     );
     return;
   }
@@ -116,6 +118,7 @@ function kitchenOsOfflinePwaPlugin(): Plugin {
 }
 
 export default defineConfig({
+  base: BASE_PATH,
   plugins: [react(), kitchenOsOfflinePwaPlugin()],
   server: {
     host: "0.0.0.0",
