@@ -76,11 +76,16 @@ export function TodayView({
       <HeroDisplay
         eyebrow={
           isAr
-            ? `${dayName(day.day_index, lang)} · خطة اليوم`
-            : `${dayName(day.day_index, lang)} · DAILY FUEL`
+            ? `${dayName(day.day_index, lang)} · منيو اليوم`
+            : `${dayName(day.day_index, lang)} · Today's Menu`
         }
-        title={isAr ? "وجبات النهاردة" : "TODAY'S FUEL"}
-        aside={`(${Math.round(summary.planned.protein_g)}G ${isAr ? "بروتين" : "PROTEIN"})`}
+        title={isAr ? "وجبات النهاردة" : "Today's Meals"}
+        aside={`${Math.round(summary.planned.protein_g)}g ${isAr ? "بروتين" : "protein"}`}
+        subtitle={
+          isAr
+            ? "سجّل كل وجبة بضغطة، بدّل بأي طبق تاني، أو افتح خطوات التحضير فوراً."
+            : "Check off meals in one tap, swap any dish, or jump straight into step-by-step cook mode."
+        }
         leftImage={heroLeft}
         rightImage={heroRight}
         actions={
@@ -92,7 +97,7 @@ export function TodayView({
               data-testid="five-min-rescue-btn"
             >
               <Zap size={15} aria-hidden="true" />
-              <span>{isAr ? "تعبان النهاردة؟ وجبة ٥ دقايق" : "EXHAUSTED? 5-MIN RESCUE"}</span>
+              <span>{isAr ? "مستعجل؟ بدّل لوجبة ٥ دقايق" : "In a rush? 5-Min Swap"}</span>
             </Button>
           ) : null
         }
@@ -125,15 +130,15 @@ export function TodayView({
         ))}
       </div>
 
-      {/* 4-Column Flat Macro Strip */}
+      {/* 4-Column Bright Macro Strip */}
       <section
         className={styles.macroStrip}
         aria-label={isAr ? "ملخص الماكروز" : "Daily Macros"}
         data-testid="today-macro-strip"
       >
         <div className={styles.macroBox}>
-          <span className={styles.macroLabel}>{isAr ? "السعرات" : "CALORIES"}</span>
-          <div>
+          <span className={styles.macroLabel}>{isAr ? "السعرات" : "Calories"}</span>
+          <div className={styles.macroValueRow}>
             <span className={`${styles.macroValue} numeric`}>{summary.eaten.kcal}</span>
             <span className={`${styles.macroTarget} numeric`}>
               / {summary.planned.kcal} ({profile.calories_target})
@@ -141,15 +146,15 @@ export function TodayView({
           </div>
           <div className={styles.macroBarTrack}>
             <div
-              className={styles.macroBarFill}
+              className={styles.macroBarFillNeutral}
               style={{ width: `${pct(summary.eaten.kcal, profile.calories_target)}%` }}
             />
           </div>
         </div>
 
         <div className={styles.macroBox}>
-          <span className={styles.macroLabel}>{isAr ? "البروتين" : "PROTEIN"}</span>
-          <div>
+          <span className={styles.macroLabel}>{isAr ? "البروتين" : "Protein"}</span>
+          <div className={styles.macroValueRow}>
             <span className={`${styles.macroValue} numeric`}>
               {Math.round(summary.eaten.protein_g)}g
             </span>
@@ -166,8 +171,8 @@ export function TodayView({
         </div>
 
         <div className={styles.macroBox}>
-          <span className={styles.macroLabel}>{isAr ? "الكارب" : "CARBS"}</span>
-          <div>
+          <span className={styles.macroLabel}>{isAr ? "الكارب" : "Carbs"}</span>
+          <div className={styles.macroValueRow}>
             <span className={`${styles.macroValue} numeric`}>
               {Math.round(summary.eaten.carbs_g)}g
             </span>
@@ -177,7 +182,7 @@ export function TodayView({
           </div>
           <div className={styles.macroBarTrack}>
             <div
-              className={styles.macroBarFillBlush}
+              className={styles.macroBarFillAccent}
               style={{ width: `${pct(summary.eaten.carbs_g, profile.carbs_target_g)}%` }}
             />
           </div>
@@ -185,9 +190,9 @@ export function TodayView({
 
         <div className={styles.macroBox}>
           <span className={styles.macroLabel}>
-            {hidePrices ? (isAr ? "الدهون" : "FAT") : isAr ? "الدهون · تقديري" : "FAT · EST."}
+            {hidePrices ? (isAr ? "الدهون" : "Fat") : isAr ? "الدهون · التكلفة" : "Fat · Est."}
           </span>
-          <div>
+          <div className={styles.macroValueRow}>
             <span className={`${styles.macroValue} numeric`}>
               {Math.round(summary.planned.fat_g)}g
             </span>
@@ -205,14 +210,14 @@ export function TodayView({
           </div>
           <div className={styles.macroBarTrack}>
             <div
-              className={styles.macroBarFillBlush}
+              className={styles.macroBarFillNeutral}
               style={{ width: `${pct(summary.eaten.fat_g, profile.fat_target_g)}%` }}
             />
           </div>
         </div>
       </section>
 
-      {/* Meal Cards Grid */}
+      {/* Bright Restaurant-Menu Meal Cards */}
       <section className={styles.mealList}>
         {day.slots.map((slot) => {
           const recipe = recipesMap.get(slot.recipe_id);
@@ -233,7 +238,10 @@ export function TodayView({
               className={`${styles.mealCard} ${slot.eaten ? styles.mealCardEaten : ""}`}
             >
               <div className={styles.mealCardTop}>
-                <div onClick={() => onOpenRecipe(recipe, slot.servings, false)}>
+                <div
+                  className={styles.mealThumbWrap}
+                  onClick={() => onOpenRecipe(recipe, slot.servings, false)}
+                >
                   <RecipePhoto
                     src={recipe.image_path}
                     blobKey={recipe.photo_blob_key}
@@ -241,7 +249,13 @@ export function TodayView({
                     alt={isAr ? recipe.name_ar : recipe.name_en}
                     className={styles.mealThumb}
                   />
+                  <div className={styles.photoBadgeRow}>
+                    <span className={`${styles.photoGlassBadge} numeric`}>
+                      {totalMin} {isAr ? "د" : "min"}
+                    </span>
+                  </div>
                 </div>
+
                 <div className={styles.mealBody}>
                   <div className={styles.mealMetaTop}>
                     <span className={styles.slotTag}>{slotLabel(slot.slot_type, lang)}</span>
@@ -282,17 +296,11 @@ export function TodayView({
 
                   <div className={styles.statChips}>
                     <span className={`${styles.statChip} ${styles.statChipStrong} numeric`}>
-                      {Math.round(macros.protein_g)}g P
+                      {Math.round(macros.protein_g)}g {isAr ? "بروتين" : "Protein"}
                     </span>
-                    <span className={`${styles.statChip} numeric`}>{macros.kcal} kcal</span>
-                    <span className={`${styles.statChip} numeric`}>
-                      {Math.round(macros.carbs_g)}g C
-                    </span>
-                    <span className={`${styles.statChip} numeric`}>
-                      {Math.round(macros.fat_g)}g F
-                    </span>
-                    <span className={`${styles.statChip} numeric`}>
-                      {totalMin} {isAr ? "د" : "m"}
+                    <span className={`${styles.macroInline} numeric`}>
+                      {macros.kcal} kcal · {Math.round(macros.carbs_g)}C ·{" "}
+                      {Math.round(macros.fat_g)}F
                     </span>
                     {!hidePrices ? (
                       <span className={`${styles.statChip} numeric`}>
@@ -310,14 +318,14 @@ export function TodayView({
 
               <div className={styles.mealFooter}>
                 <Button
-                  variant={slot.eaten ? "black" : "primary"}
+                  variant={slot.eaten ? "success" : "primary"}
                   size="sm"
                   onClick={() => onToggleEaten(day.day_index, slot.id)}
                   data-testid={`ate-btn-${slot.slot_type}`}
                 >
                   <Check size={15} aria-hidden="true" />
                   <span>
-                    {slot.eaten ? (isAr ? "تم الأكل ✓" : "EATEN ✓") : isAr ? "أكلتها" : "ATE IT"}
+                    {slot.eaten ? (isAr ? "تم الأكل ✓" : "Eaten ✓") : isAr ? "أكلتها" : "Ate It"}
                   </span>
                 </Button>
 
@@ -328,7 +336,7 @@ export function TodayView({
                   data-testid={`swap-btn-${slot.slot_type}`}
                 >
                   <RefreshCw size={14} aria-hidden="true" />
-                  <span>{isAr ? "بدّل" : "SWAP"}</span>
+                  <span>{isAr ? "بدّل" : "Swap"}</span>
                 </Button>
 
                 <Button
@@ -337,7 +345,7 @@ export function TodayView({
                   onClick={() => onOpenRecipe(recipe, slot.servings, true)}
                 >
                   <Flame size={14} aria-hidden="true" />
-                  <span>{isAr ? "وضع الطبخ" : "COOK"}</span>
+                  <span>{isAr ? "الطريقة" : "Cook"}</span>
                 </Button>
               </div>
             </article>

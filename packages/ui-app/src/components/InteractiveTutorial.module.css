@@ -1,4 +1,4 @@
-/* Game-style interactive spotlight tutorial (4-panel cutout, zero shadows, flat Impossible style) */
+/* Bright editorial interactive spotlight tutorial (4-panel cutout, zero shadows, strict lock) */
 
 .overlayRoot {
   position: fixed;
@@ -11,7 +11,7 @@
 .scrimPanel {
   position: fixed;
   z-index: 120;
-  background: rgba(0, 0, 0, 0.78);
+  background: var(--scrim-tutorial);
   pointer-events: auto;
   touch-action: none;
 }
@@ -29,8 +29,8 @@
   position: fixed;
   z-index: 125;
   pointer-events: none;
-  border: 3px solid var(--color-impossible-red);
-  outline: 2px solid var(--color-bone-white);
+  border: 3px solid var(--accent-primary);
+  outline: 2px solid var(--surface-card);
   border-radius: var(--radius-buttons);
   animation: pulseBorder 1.2s ease-in-out infinite;
 }
@@ -45,7 +45,7 @@
   }
 }
 
-/* Ultra-visible game-style EXIT TUTORIAL button pinned to the corner */
+/* High-visibility corner EXIT TUTORIAL button pinned to top corner */
 .exitCornerBtn {
   position: fixed;
   top: max(12px, env(safe-area-inset-top));
@@ -55,39 +55,37 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: var(--color-butcher-black);
-  color: var(--color-bone-white);
-  border: 2px solid var(--color-impossible-red);
+  background: var(--surface-card);
+  color: var(--text-primary);
+  border: 2px solid var(--surface-ink);
   border-radius: var(--radius-buttons);
   padding: 10px 16px;
   min-height: 44px;
   font-size: 13px;
   font-weight: 800;
   letter-spacing: var(--tracking-ui);
-  text-transform: uppercase;
 }
 
 .exitCornerBtn:hover {
-  background: var(--color-impossible-red);
-  border-color: var(--color-bone-white);
+  background: var(--surface-ink);
+  color: var(--text-on-dark);
 }
 
-/* Floating tooltip card anchored cleanly above or below the spotlight */
+/* Crisp white floating guide card anchored cleanly above or below the spotlight */
 .tooltipCard {
   position: fixed;
   z-index: 135;
   pointer-events: auto;
   touch-action: none;
   width: min(360px, calc(100vw - 24px));
-  background: var(--color-burgundy-stage);
-  border: 2px solid var(--color-impossible-red);
-  outline: 2px solid var(--color-butcher-black);
+  background: var(--surface-card);
+  border: 2px solid var(--surface-ink);
   border-radius: var(--radius-cards);
   padding: var(--spacing-16);
   display: flex;
   flex-direction: column;
   gap: var(--spacing-12);
-  color: var(--color-bone-white);
+  color: var(--text-primary);
 }
 
 .stepHeader {
@@ -101,36 +99,34 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: var(--color-impossible-red);
-  color: var(--color-bone-white);
-  border-radius: var(--radius-buttons);
+  background: var(--surface-ink);
+  color: var(--text-on-dark);
+  border-radius: var(--radius-pill);
   padding: 3px 10px;
   font-size: 11px;
-  font-weight: 800;
-  text-transform: uppercase;
+  font-weight: 700;
 }
 
 .actionHint {
   font-size: 11px;
-  font-weight: 800;
-  color: var(--color-blush-highlight);
-  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--accent-primary);
 }
 
 .tooltipTitle {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 20px;
-  line-height: 1.15;
-  color: var(--color-bone-white);
-  text-transform: uppercase;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--text-primary);
 }
 
 .tooltipBody {
   margin: 0;
   font-size: 14px;
-  line-height: 1.5;
-  color: var(--color-blush-highlight);
+  line-height: 1.55;
+  color: var(--text-secondary);
 }
 
 .tooltipFooter {
@@ -151,12 +147,10 @@
   width: 7px;
   height: 7px;
   border-radius: var(--radius-pill);
-  background: var(--color-velvet-wine);
-  border: 1px solid var(--color-blush-highlight);
+  background: var(--surface-muted);
 }
 
 .dotActive {
   width: 18px;
-  background: var(--color-impossible-red);
-  border-color: var(--color-impossible-red);
+  background: var(--accent-primary);
 }

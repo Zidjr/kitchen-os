@@ -337,7 +337,9 @@ export function RecipeBuilderModal({
           />
         </label>
 
-        {error ? <p style={{ color: "var(--color-impossible-red)", margin: 0 }}>{error}</p> : null}
+        {error ? (
+          <p style={{ color: "var(--accent-primary)", margin: 0, fontWeight: 700 }}>{error}</p>
+        ) : null}
 
         <div className={styles.rowBetween}>
           <Button variant="ghost" onClick={onClose}>

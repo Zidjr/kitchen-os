@@ -3,7 +3,20 @@ import { expect, test } from "@playwright/test";
 const ARTIFACT_DIR = "test-results/v2-screenshots";
 
 async function assertCleanPage(page: import("@playwright/test").Page, checkIosZoom = false) {
-  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    const imgs = Array.from(document.querySelectorAll("img"));
+    await Promise.all(
+      imgs.map(
+        (img) =>
+          img.complete ||
+          new Promise<void>((resolve) => {
+            img.addEventListener("load", () => resolve(), { once: true });
+            img.addEventListener("error", () => resolve(), { once: true });
+          }),
+      ),
+    );
+  });
   const metrics = await page.evaluate((verifyInputs) => {
     const imgs = Array.from(document.querySelectorAll("img"));
     const broken = imgs
@@ -44,11 +57,12 @@ test("Desktop 1280x800 Arabic RTL & English LTR full journey", async ({ page }) 
   page.on("pageerror", (err) => errors.push(err.message));
 
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto("/");
+  await page.goto("./");
 
   await expect(page.getByTestId("onboarding-view")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.dir)).toBe("rtl");
   await assertCleanPage(page);
+  await page.screenshot({ path: `${ARTIFACT_DIR}/desktop-onboarding-ar.png`, fullPage: false });
 
   await page.getByTestId("onboarding-next-1").click();
   await page.getByTestId("onboarding-next-2").click();
@@ -58,6 +72,12 @@ test("Desktop 1280x800 Arabic RTL & English LTR full journey", async ({ page }) 
   await expect(page.getByTestId("interactive-tutorial")).toBeVisible();
   await page.getByTestId("tutorial-exit-btn").click();
   await assertCleanPage(page);
+  await page.screenshot({ path: `${ARTIFACT_DIR}/desktop-today-ar.png`, fullPage: false });
+
+  await page.getByTestId("nav-recipes").click();
+  await expect(page.getByTestId("recipes-view")).toBeVisible();
+  await assertCleanPage(page);
+  await page.screenshot({ path: `${ARTIFACT_DIR}/desktop-menu-ar.png`, fullPage: false });
 
   await page.getByTestId("nav-shop").click();
   await expect(page.getByTestId("shop-view")).toBeVisible();
@@ -76,9 +96,10 @@ test("iPhone 14/15 (390x844) & iPhone SE (375x667) mobile UX + game-style spotli
   page.on("pageerror", (err) => errors.push(err.message));
 
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
+  await page.goto("./");
   await expect(page.getByTestId("onboarding-view")).toBeVisible();
   await assertCleanPage(page, true);
+  await page.screenshot({ path: `${ARTIFACT_DIR}/v2-iphone-onboarding-ar.png`, fullPage: false });
   await page.getByTestId("onboarding-skip-btn").click();
 
   // Forced game-style interactive tutorial launches automatically!
@@ -124,6 +145,11 @@ test("iPhone 14/15 (390x844) & iPhone SE (375x667) mobile UX + game-style spotli
   expect(await page.getByTestId("brand-logo").textContent()).not.toContain("V2");
   await assertCleanPage(page, true);
   await page.screenshot({ path: `${ARTIFACT_DIR}/v2-iphone-today-ar.png`, fullPage: false });
+
+  await page.getByTestId("mobile-nav-recipes").click();
+  await expect(page.getByTestId("recipes-view")).toBeVisible();
+  await assertCleanPage(page, true);
+  await page.screenshot({ path: `${ARTIFACT_DIR}/v2-iphone-menu-ar.png`, fullPage: false });
 
   // Compact iPhone SE (375x667) check
   await page.setViewportSize({ width: 375, height: 667 });

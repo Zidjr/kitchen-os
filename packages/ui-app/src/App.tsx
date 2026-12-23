@@ -113,6 +113,13 @@ export function App({ store = defaultStore, initialTab = "today" }: AppProps = {
     document.documentElement.dir = profile.language === "ar" ? "rtl" : "ltr";
   }, [profile.language]);
 
+  // Reset scroll to top on tab switch so every section opens cleanly from its header
+  useEffect(() => {
+    if (typeof window !== "undefined" && typeof window.scrollTo === "function") {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+  }, [activeTab]);
+
   const persistProfile = (next: UserProfile) => {
     setProfile(next);
     void store.saveProfile(next);

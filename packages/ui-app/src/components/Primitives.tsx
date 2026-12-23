@@ -7,6 +7,7 @@ import {
   Flame,
   Settings,
   ShoppingBag,
+  UtensilsCrossed,
   X,
 } from "lucide-react";
 import type { Language } from "food-core";
@@ -15,8 +16,26 @@ import styles from "./ui.module.css";
 
 export type NavTab = "today" | "plan" | "shop" | "recipes";
 
+export function resolveAssetUrl(path?: string): string | undefined {
+  if (!path) return undefined;
+  if (
+    path.startsWith("http://") ||
+    path.startsWith("https://") ||
+    path.startsWith("blob:") ||
+    path.startsWith("data:")
+  ) {
+    return path;
+  }
+  const base = import.meta.env.BASE_URL ?? "/";
+  if (path.startsWith("/")) {
+    if (base !== "/" && path.startsWith(base)) return path;
+    return `${base}${path.slice(1)}`;
+  }
+  return `${base}${path}`;
+}
+
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  readonly variant?: "primary" | "ghost" | "blush" | "black";
+  readonly variant?: "primary" | "accent" | "success" | "ghost" | "blush" | "black";
   readonly size?: "sm" | "md" | "lg";
   readonly fullWidth?: boolean;
   readonly showCaret?: boolean;
@@ -37,11 +56,15 @@ export function Button({
   const variantClass =
     variant === "primary"
       ? styles.btnPrimary
-      : variant === "ghost"
-        ? styles.btnGhost
-        : variant === "blush"
-          ? styles.btnBlush
-          : styles.btnBlack;
+      : variant === "accent"
+        ? styles.btnAccent
+        : variant === "success"
+          ? styles.btnSuccess
+          : variant === "ghost"
+            ? styles.btnGhost
+            : variant === "blush"
+              ? styles.btnSoft
+              : styles.btnSuccess;
 
   const sizeClass = size === "sm" ? styles.btnSm : size === "lg" ? styles.btnLg : "";
   const widthClass = fullWidth ? styles.btnFull : "";
@@ -141,32 +164,29 @@ export function HeroDisplay({
   readonly rightImage?: string;
   readonly actions?: ReactNode;
 }) {
+  const cleanAside = aside?.replace(/^\(|\)$/g, "").trim();
+  const imgA = resolveAssetUrl(leftImage);
+  const imgB = resolveAssetUrl(rightImage);
+
   return (
     <section className={styles.hero}>
-      {leftImage ? (
-        <img
-          src={leftImage}
-          alt=""
-          aria-hidden="true"
-          className={`${styles.heroFloatLeft} mask-cut-a`}
-        />
-      ) : null}
-      {rightImage ? (
-        <img
-          src={rightImage}
-          alt=""
-          aria-hidden="true"
-          className={`${styles.heroFloatRight} mask-cut-b`}
-        />
-      ) : null}
-      <div className={styles.heroInner}>
-        <span className={styles.heroEyebrow}>{`◂ ${eyebrow} ▸`}</span>
-        <h1 className={styles.heroTitle}>
-          {title}
-          {aside ? <span className={styles.heroAside}>{aside}</span> : null}
-        </h1>
-        {subtitle ? <p className={styles.heroSubtitle}>{subtitle}</p> : null}
-        {actions ? <div className={styles.pillRow}>{actions}</div> : null}
+      <div className={styles.heroMain}>
+        <div className={styles.heroText}>
+          <span className={styles.heroEyebrow}>{eyebrow}</span>
+          <div className={styles.heroTitleRow}>
+            <h1 className={styles.heroTitle}>{title}</h1>
+            {cleanAside ? <span className={styles.heroAsidePill}>{cleanAside}</span> : null}
+          </div>
+          {subtitle ? <p className={styles.heroSubtitle}>{subtitle}</p> : null}
+          {actions ? <div className={styles.heroActions}>{actions}</div> : null}
+        </div>
+
+        {imgA || imgB ? (
+          <div className={styles.heroVisuals} aria-hidden="true">
+            {imgA ? <img src={imgA} alt="" className={styles.heroThumbPrimary} /> : null}
+            {imgB ? <img src={imgB} alt="" className={styles.heroThumbSecondary} /> : null}
+          </div>
+        ) : null}
       </div>
     </section>
   );
@@ -187,10 +207,10 @@ export function TopNav({
 }) {
   const isAr = lang === "ar";
   const tabs: readonly { readonly id: NavTab; readonly ar: string; readonly en: string }[] = [
-    { id: "today", ar: "اليوم", en: "TODAY" },
-    { id: "plan", ar: "الخطة", en: "PLAN" },
-    { id: "shop", ar: "المشتريات", en: "SHOP" },
-    { id: "recipes", ar: "الوصفات", en: "RECIPES" },
+    { id: "today", ar: "اليوم", en: "Today" },
+    { id: "plan", ar: "الخطة", en: "Plan" },
+    { id: "shop", ar: "المشتريات", en: "Shop" },
+    { id: "recipes", ar: "المنيو والوصفات", en: "Menu" },
   ];
 
   return (
@@ -203,7 +223,10 @@ export function TopNav({
             onClick={() => onSelectTab("today")}
             data-testid="brand-logo"
           >
-            <span>{isAr ? "مطبخ OS" : "KITCHEN OS"}</span>
+            <span className={styles.brandMark} aria-hidden="true">
+              <UtensilsCrossed size={16} />
+            </span>
+            <span>{isAr ? "مطبخ OS" : "Kitchen OS"}</span>
           </button>
 
           <nav className={styles.desktopLinks} aria-label={isAr ? "الأقسام" : "Primary navigation"}>
@@ -231,14 +254,14 @@ export function TopNav({
               {isAr ? "EN" : "عربي"}
             </button>
             <Button
-              variant="primary"
+              variant="ghost"
               size="sm"
               onClick={onOpenSettings}
               data-testid="open-settings-btn"
               aria-label={isAr ? "إعدادات الأهداف والمطبخ" : "Goals & Kitchen Settings"}
             >
               <Settings size={15} aria-hidden="true" />
-              <span>{isAr ? "أهدافي" : "TARGETS"}</span>
+              <span>{isAr ? "أهدافي" : "Targets"}</span>
             </Button>
           </div>
         </div>
@@ -252,7 +275,7 @@ export function TopNav({
           data-testid="mobile-nav-today"
         >
           <Flame size={18} aria-hidden="true" />
-          <span>{isAr ? "اليوم" : "TODAY"}</span>
+          <span>{isAr ? "اليوم" : "Today"}</span>
         </button>
         <button
           type="button"
@@ -261,7 +284,7 @@ export function TopNav({
           data-testid="mobile-nav-plan"
         >
           <CalendarDays size={18} aria-hidden="true" />
-          <span>{isAr ? "الخطة" : "PLAN"}</span>
+          <span>{isAr ? "الخطة" : "Plan"}</span>
         </button>
         <button
           type="button"
@@ -270,7 +293,7 @@ export function TopNav({
           data-testid="mobile-nav-shop"
         >
           <ShoppingBag size={18} aria-hidden="true" />
-          <span>{isAr ? "المشتريات" : "SHOP"}</span>
+          <span>{isAr ? "المشتريات" : "Shop"}</span>
         </button>
         <button
           type="button"
@@ -279,7 +302,7 @@ export function TopNav({
           data-testid="mobile-nav-recipes"
         >
           <BookOpen size={18} aria-hidden="true" />
-          <span>{isAr ? "الوصفات" : "RECIPES"}</span>
+          <span>{isAr ? "المنيو" : "Menu"}</span>
         </button>
       </nav>
     </>
@@ -371,7 +394,8 @@ export function RecipePhoto({
     };
   }, [blobKey, store]);
 
-  const effectiveSrc = blobKey && loadedBlob?.key === blobKey ? loadedBlob.url : src;
+  const effectiveSrc =
+    blobKey && loadedBlob?.key === blobKey ? loadedBlob.url : resolveAssetUrl(src);
 
   if (!effectiveSrc || failedSrc === effectiveSrc) {
     return <div className={`${styles.photoFallback} ${className}`}>{alt}</div>;
@@ -382,7 +406,7 @@ export function RecipePhoto({
       src={effectiveSrc}
       alt={alt}
       className={className}
-      loading="lazy"
+      decoding="async"
       onError={() => setFailedSrc(effectiveSrc)}
     />
   );

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { SlidersHorizontal, Sparkles } from "lucide-react";
 import {
   calculateRecommendedTargets,
   getGoalPresetTargets,
@@ -10,7 +11,7 @@ import {
   type UserProfile,
 } from "food-core";
 import { CURATED_MEAL_PACKS } from "storage-local";
-import { Button, FilterPill, HeroDisplay } from "../components/Primitives.js";
+import { Button, FilterPill, HeroDisplay, resolveAssetUrl } from "../components/Primitives.js";
 import { gearLabel, goalLabel } from "../i18n.js";
 import styles from "./views.module.css";
 
@@ -42,8 +43,9 @@ export function OnboardingView({
   const [includeSweet, setIncludeSweet] = useState(initialProfile.include_sweet_slot);
   const [ownedGear, setOwnedGear] = useState<readonly GearTag[]>(initialProfile.owned_gear);
   const [showCalc, setShowCalc] = useState(false);
+  const [showCustomMacros, setShowCustomMacros] = useState(initialProfile.goal === "custom");
 
-  // Quick optional TDEE biometrics for gym-goers
+  // Quick optional TDEE biometrics
   const [sex, setSex] = useState<"male" | "female">("male");
   const [age, setAge] = useState(25);
   const [weightKg, setWeightKg] = useState(78);
@@ -55,7 +57,9 @@ export function OnboardingView({
 
   const handleSelectGoal = (nextGoal: GoalType) => {
     setGoal(nextGoal);
-    if (nextGoal !== "custom") {
+    if (nextGoal === "custom") {
+      setShowCustomMacros(true);
+    } else {
       const preset = getGoalPresetTargets(nextGoal);
       setCalories(preset.calories);
       setProtein(preset.protein_g);
@@ -103,318 +107,359 @@ export function OnboardingView({
 
   return (
     <div className={styles.onboardingWrap} data-testid="onboarding-view">
-      <div className={styles.rowBetween} style={{ width: "100%", maxWidth: 780 }}>
-        <span className={styles.sectionEyebrow}>
-          {isAr ? `الخطوة ${step} من 3` : `STEP ${step} OF 3`}
-        </span>
-        <div className={styles.rowWrap}>
-          <Button variant="ghost" size="sm" onClick={onToggleLang}>
-            {isAr ? "EN" : "عربي"}
-          </Button>
-          <Button
-            variant="blush"
-            size="sm"
-            onClick={() => finishWithPack(CURATED_MEAL_PACKS[0])}
-            data-testid="onboarding-skip-btn"
-          >
-            {isAr ? "تخطي وابدأ فوراً" : "SKIP & START"}
-          </Button>
-        </div>
-      </div>
-
-      <HeroDisplay
-        eyebrow={isAr ? "مطبخ OS · إعداد في ٣٠ ثانية" : "KITCHEN OS · 30-SECOND SETUP"}
-        title={isAr ? "ظبّط أكلك" : "FUEL YOUR WEEK"}
-        aside={isAr ? "(بدون تعقيد)" : "(ZERO GUESSWORK)"}
-        leftImage="/recipes/meal_baneh_adas_warm_bowl.webp"
-        rightImage="/recipes/meal_quraish_espresso_tiramisu.webp"
-      />
-
-      <div className={styles.onboardingCard}>
-        {step === 1 ? (
-          <>
-            <div className={styles.rowBetween}>
-              <h2 className={styles.sectionTitle}>
-                {isAr ? "١. هدفك وأرقامك اليومية" : "1. YOUR GOAL & DAILY TARGETS"}
-              </h2>
-              <Button variant="ghost" size="sm" onClick={() => setShowCalc((v) => !v)}>
-                {showCalc
-                  ? isAr
-                    ? "إخفاء الحاسبة"
-                    : "HIDE CALCULATOR"
-                  : isAr
-                    ? "احسب سعراتي بالوزن والطول"
-                    : "CALCULATE BY WEIGHT"}
-              </Button>
-            </div>
-
-            <div className={styles.goalGrid}>
-              {(["cut", "lean_bulk", "maintain", "custom"] as const).map((g) => (
-                <button
-                  key={g}
-                  type="button"
-                  data-testid={`goal-opt-${g}`}
-                  className={`${styles.goalOption} ${goal === g ? styles.goalOptionActive : ""}`}
-                  onClick={() => handleSelectGoal(g)}
-                >
-                  <strong>{goalLabel(g, lang)}</strong>
-                  <span className={styles.mutedText}>
-                    {g === "cut"
-                      ? isAr
-                        ? "بروتين عالي · سعرات أقل لحرق الدهون"
-                        : "High protein · calorie deficit"
-                      : g === "lean_bulk"
-                        ? isAr
-                          ? "سعرات وكارب أعلى لبناء العضل"
-                          : "Clean surplus for muscle gain"
-                        : g === "maintain"
-                          ? isAr
-                            ? "توازن يومي مريح وسهل"
-                            : "Balanced daily fuel"
-                          : isAr
-                            ? "ادخل أرقام الكوتش أو التغذية مباشرة"
-                            : "Enter exact coach/nutritionist numbers"}
-                  </span>
-                </button>
-              ))}
-            </div>
-
-            {showCalc ? (
-              <div className={styles.fieldGrid}>
-                <label className={styles.fieldLabel}>
-                  {isAr ? "النوع" : "Sex"}
-                  <select
-                    className={styles.fieldSelect}
-                    value={sex}
-                    onChange={(e) => setSex(e.target.value as "male" | "female")}
-                  >
-                    <option value="male">{isAr ? "ذكر" : "Male"}</option>
-                    <option value="female">{isAr ? "أنثى" : "Female"}</option>
-                  </select>
-                </label>
-                <label className={styles.fieldLabel}>
-                  {isAr ? "الوزن (كجم)" : "Weight (kg)"}
-                  <input
-                    className={styles.fieldInput}
-                    type="number"
-                    value={weightKg}
-                    onChange={(e) => setWeightKg(Number(e.target.value) || 70)}
-                  />
-                </label>
-                <label className={styles.fieldLabel}>
-                  {isAr ? "الطول (سم)" : "Height (cm)"}
-                  <input
-                    className={styles.fieldInput}
-                    type="number"
-                    value={heightCm}
-                    onChange={(e) => setHeightCm(Number(e.target.value) || 175)}
-                  />
-                </label>
-                <label className={styles.fieldLabel}>
-                  {isAr ? "العمر" : "Age"}
-                  <input
-                    className={styles.fieldInput}
-                    type="number"
-                    value={age}
-                    onChange={(e) => setAge(Number(e.target.value) || 25)}
-                  />
-                </label>
-                <label className={styles.fieldLabel}>
-                  {isAr ? "نشاطك / الجيم" : "Activity / Gym"}
-                  <select
-                    className={styles.fieldSelect}
-                    value={activity}
-                    onChange={(e) => setActivity(e.target.value as ActivityLevel)}
-                  >
-                    <option value="sedentary">{isAr ? "مكتبي بدون تمرين" : "Sedentary"}</option>
-                    <option value="light">{isAr ? "١–٣ أيام جيم" : "1-3 gym days/wk"}</option>
-                    <option value="moderate">{isAr ? "٣–٥ أيام جيم" : "3-5 gym days/wk"}</option>
-                    <option value="active">
-                      {isAr ? "٦ أيام جيم / نشاط عالي" : "6 days/wk active"}
-                    </option>
-                    <option value="athlete">{isAr ? "تمرين مكثف يومياً" : "Athlete"}</option>
-                  </select>
-                </label>
-                <div style={{ display: "flex", alignItems: "flex-end" }}>
-                  <Button variant="primary" fullWidth onClick={handleRunTdee}>
-                    {isAr ? "احسب الماكروز" : "APPLY TARGETS"}
-                  </Button>
-                </div>
-              </div>
-            ) : null}
-
-            <div className={styles.fieldGrid}>
-              <label className={styles.fieldLabel}>
-                {isAr ? "السعرات اليومية (kcal)" : "Daily Calories (kcal)"}
-                <input
-                  className={styles.fieldInput}
-                  type="number"
-                  value={calories}
-                  onChange={(e) => setCalories(Number(e.target.value) || 1800)}
-                />
-              </label>
-              <label className={styles.fieldLabel}>
-                {isAr ? "البروتين اليومي (جم)" : "Daily Protein (g)"}
-                <input
-                  className={styles.fieldInput}
-                  type="number"
-                  value={protein}
-                  onChange={(e) => setProtein(Number(e.target.value) || 140)}
-                />
-              </label>
-              <label className={styles.fieldLabel}>
-                {isAr ? "الكاربوهيدرات (جم)" : "Daily Carbs (g)"}
-                <input
-                  className={styles.fieldInput}
-                  type="number"
-                  value={carbs}
-                  onChange={(e) => setCarbs(Number(e.target.value) || 180)}
-                />
-              </label>
-              <label className={styles.fieldLabel}>
-                {isAr ? "الدهون (جم)" : "Daily Fat (g)"}
-                <input
-                  className={styles.fieldInput}
-                  type="number"
-                  value={fat}
-                  onChange={(e) => setFat(Number(e.target.value) || 55)}
-                />
-              </label>
-            </div>
-
-            <Button
-              variant="primary"
-              size="lg"
-              fullWidth
-              showCaret
-              lang={lang}
-              onClick={() => setStep(2)}
-              data-testid="onboarding-next-1"
-            >
-              {isAr ? "التالي: مطبخك ووجباتك" : "NEXT: MEALS & KITCHEN"}
+      <div className={styles.onboardingInner}>
+        <div className={styles.rowBetween}>
+          <span className={styles.sectionEyebrow}>
+            {isAr ? `الخطوة ${step} من 3` : `Step ${step} of 3`}
+          </span>
+          <div className={styles.rowWrap}>
+            <Button variant="ghost" size="sm" onClick={onToggleLang}>
+              {isAr ? "EN" : "عربي"}
             </Button>
-          </>
-        ) : step === 2 ? (
-          <>
-            <h2 className={styles.sectionTitle}>
-              {isAr
-                ? "٢. كام وجبة في اليوم وإيه المتاح في مطبخك؟"
-                : "2. DAILY MEALS & KITCHEN GEAR"}
-            </h2>
+            <Button
+              variant="accent"
+              size="sm"
+              onClick={() => finishWithPack(CURATED_MEAL_PACKS[0])}
+              data-testid="onboarding-skip-btn"
+            >
+              <Sparkles size={14} aria-hidden="true" />
+              <span>{isAr ? "استعرض المنيو فوراً" : "Instant Menu Demo"}</span>
+            </Button>
+          </div>
+        </div>
 
-            <div>
-              <p className={styles.mutedText} style={{ marginBottom: 8 }}>
-                {isAr ? "عدد الوجبات الأساسية:" : "Meals per day:"}
-              </p>
-              <div className={styles.rowWrap}>
-                {([2, 3, 4, 5] as const).map((count) => (
-                  <FilterPill
-                    key={count}
-                    active={mealsPerDay === count}
-                    onClick={() => setMealsPerDay(count)}
-                  >
-                    {isAr ? `${count} وجبات` : `${count} MEALS`}
-                  </FilterPill>
-                ))}
-                <FilterPill active={includeSweet} onClick={() => setIncludeSweet((v) => !v)}>
-                  {isAr ? "+ تحلية بروتين يومية" : "+ PROTEIN SWEET"}
-                </FilterPill>
+        <HeroDisplay
+          eyebrow={isAr ? "مطبخ OS · إعداد سريع في ٣٠ ثانية" : "Kitchen OS · 30-Second Setup"}
+          title={isAr ? "منيو وجباتك الصحية" : "Your Daily Meal Menu"}
+          aside={isAr ? "تخصيص ذكي وسريع" : "Tailored in seconds"}
+          subtitle={
+            isAr
+              ? "اختار هدفك وهنجهّزلك جدول وجبات أسبوعي كامل بالماكروز وقائمة المشتريات — أو اضغط فوق لتجربة المنيو فوراً."
+              : "Pick a goal for a personalized weekly menu & grocery list — or tap Instant Menu Demo above to explore right away."
+          }
+          leftImage="/recipes/meal_baneh_adas_warm_bowl.webp"
+          rightImage="/recipes/meal_quraish_espresso_tiramisu.webp"
+        />
+
+        <div className={styles.onboardingCard}>
+          {step === 1 ? (
+            <>
+              <div className={styles.rowBetween}>
+                <h2 className={styles.sectionTitle}>
+                  {isAr ? "١. اختار هدفك اليومي" : "1. Choose Your Goal"}
+                </h2>
+                <Button variant="ghost" size="sm" onClick={() => setShowCalc((v) => !v)}>
+                  {showCalc
+                    ? isAr
+                      ? "إخفاء الحاسبة"
+                      : "Hide Calculator"
+                    : isAr
+                      ? "احسب بالوزن والطول"
+                      : "Calculate by Weight"}
+                </Button>
               </div>
-            </div>
 
-            <div>
-              <p className={styles.mutedText} style={{ marginBottom: 8 }}>
-                {isAr
-                  ? "الأجهزة الموجودة عندك (تقدر تغيّرها في أي وقت):"
-                  : "What's in your kitchen?"}
-              </p>
-              <div className={styles.rowWrap}>
-                {ALL_GEAR.map((tag) => (
-                  <FilterPill
-                    key={tag}
-                    active={ownedGear.includes(tag)}
-                    onClick={() => toggleGear(tag)}
+              <div className={styles.goalGrid}>
+                {(["cut", "lean_bulk", "maintain", "custom"] as const).map((g) => (
+                  <button
+                    key={g}
+                    type="button"
+                    data-testid={`goal-opt-${g}`}
+                    className={`${styles.goalOption} ${goal === g ? styles.goalOptionActive : ""}`}
+                    onClick={() => handleSelectGoal(g)}
                   >
-                    {gearLabel(tag, lang)}
-                  </FilterPill>
+                    <strong>{goalLabel(g, lang)}</strong>
+                    <span className={styles.mutedText}>
+                      {g === "cut"
+                        ? isAr
+                          ? "بروتين عالي وسعرات أقل لحرق الدهون"
+                          : "High protein, gentle calorie deficit"
+                        : g === "lean_bulk"
+                          ? isAr
+                            ? "سعرات وكارب أعلى لبناء العضل"
+                            : "Clean surplus for lean muscle"
+                          : g === "maintain"
+                            ? isAr
+                              ? "وجبات متوازنة لطاقة اليوم"
+                              : "Balanced daily nutrition"
+                            : isAr
+                              ? "أدخل أرقامك الخاصة يدوياً"
+                              : "Enter custom nutrition targets"}
+                    </span>
+                  </button>
                 ))}
               </div>
-            </div>
 
-            <div className={styles.rowBetween}>
-              <Button variant="ghost" onClick={() => setStep(1)}>
-                {isAr ? "رجوع" : "BACK"}
-              </Button>
-              <Button
-                variant="primary"
-                size="lg"
-                showCaret
-                lang={lang}
-                onClick={() => setStep(3)}
-                data-testid="onboarding-next-2"
-              >
-                {isAr ? "التالي: اختار باقة الأسبوع" : "NEXT: PICK YOUR WEEK"}
-              </Button>
-            </div>
-          </>
-        ) : (
-          <>
-            <div className={styles.rowBetween}>
-              <h2 className={styles.sectionTitle}>
-                {isAr
-                  ? "٣. اختار باقة جاهزة أو ابني أسبوعك تلقائي"
-                  : "3. PICK A ZERO-WASTE PACK OR AUTO-BUILD"}
-              </h2>
-              <Button variant="ghost" size="sm" onClick={() => setStep(2)}>
-                {isAr ? "رجوع" : "BACK"}
-              </Button>
-            </div>
+              {/* Clean scannable macro summary instead of overwhelming form fields */}
+              <div className={styles.macroSummaryBar}>
+                <div className={styles.statChips}>
+                  <span className={`${styles.statChip} ${styles.statChipStrong} numeric`}>
+                    {protein}g {isAr ? "بروتين" : "Protein"}
+                  </span>
+                  <span className={`${styles.statChip} numeric`}>{calories} kcal</span>
+                  <span className={`${styles.statChip} numeric`}>
+                    {carbs}g {isAr ? "كارب" : "C"}
+                  </span>
+                  <span className={`${styles.statChip} numeric`}>
+                    {fat}g {isAr ? "دهون" : "F"}
+                  </span>
+                </div>
+                <Button variant="ghost" size="sm" onClick={() => setShowCustomMacros((v) => !v)}>
+                  <SlidersHorizontal size={14} aria-hidden="true" />
+                  <span>
+                    {showCustomMacros
+                      ? isAr
+                        ? "إخفاء الأرقام"
+                        : "Hide Numbers"
+                      : isAr
+                        ? "تعديل الأرقام"
+                        : "Adjust Numbers"}
+                  </span>
+                </Button>
+              </div>
 
-            <div className={styles.packGrid}>
-              {CURATED_MEAL_PACKS.map((pack) => (
-                <div key={pack.id} className={styles.packCard}>
-                  <img
-                    src={pack.hero_image}
-                    alt={isAr ? pack.name_ar : pack.name_en}
-                    className={styles.packImg}
-                  />
-                  <div className={styles.packContent}>
-                    <div>
-                      <span className={styles.packBadge}>
-                        {isAr ? pack.badge_ar : pack.badge_en}
-                      </span>
-                      <h3 className={styles.packTitle} style={{ marginTop: 8 }}>
-                        {isAr ? pack.name_ar : pack.name_en}
-                      </h3>
-                      <p className={styles.packTagline}>
-                        {isAr ? pack.tagline_ar : pack.tagline_en}
-                      </p>
-                    </div>
-                    <Button
-                      variant="primary"
-                      size="sm"
-                      fullWidth
-                      onClick={() => finishWithPack(pack)}
-                      data-testid={`pick-pack-${pack.id}`}
+              {showCalc ? (
+                <div className={styles.fieldGrid}>
+                  <label className={styles.fieldLabel}>
+                    {isAr ? "النوع" : "Sex"}
+                    <select
+                      className={styles.fieldSelect}
+                      value={sex}
+                      onChange={(e) => setSex(e.target.value as "male" | "female")}
                     >
-                      {isAr ? "ابدأ بالباقة دي" : "START THIS PACK"}
+                      <option value="male">{isAr ? "ذكر" : "Male"}</option>
+                      <option value="female">{isAr ? "أنثى" : "Female"}</option>
+                    </select>
+                  </label>
+                  <label className={styles.fieldLabel}>
+                    {isAr ? "الوزن (كجم)" : "Weight (kg)"}
+                    <input
+                      className={styles.fieldInput}
+                      type="number"
+                      inputMode="numeric"
+                      value={weightKg}
+                      onChange={(e) => setWeightKg(Number(e.target.value) || 70)}
+                    />
+                  </label>
+                  <label className={styles.fieldLabel}>
+                    {isAr ? "الطول (سم)" : "Height (cm)"}
+                    <input
+                      className={styles.fieldInput}
+                      type="number"
+                      inputMode="numeric"
+                      value={heightCm}
+                      onChange={(e) => setHeightCm(Number(e.target.value) || 175)}
+                    />
+                  </label>
+                  <label className={styles.fieldLabel}>
+                    {isAr ? "العمر" : "Age"}
+                    <input
+                      className={styles.fieldInput}
+                      type="number"
+                      inputMode="numeric"
+                      value={age}
+                      onChange={(e) => setAge(Number(e.target.value) || 25)}
+                    />
+                  </label>
+                  <label className={styles.fieldLabel}>
+                    {isAr ? "نشاطك الأسبوعي" : "Weekly Activity"}
+                    <select
+                      className={styles.fieldSelect}
+                      value={activity}
+                      onChange={(e) => setActivity(e.target.value as ActivityLevel)}
+                    >
+                      <option value="sedentary">{isAr ? "مكتبي بدون تمرين" : "Sedentary"}</option>
+                      <option value="light">{isAr ? "١–٣ أيام تمرين" : "1-3 workouts/wk"}</option>
+                      <option value="moderate">
+                        {isAr ? "٣–٥ أيام تمرين" : "3-5 workouts/wk"}
+                      </option>
+                      <option value="active">
+                        {isAr ? "٦ أيام نشاط عالي" : "6 days/wk active"}
+                      </option>
+                      <option value="athlete">{isAr ? "تمرين مكثف يومياً" : "Athlete"}</option>
+                    </select>
+                  </label>
+                  <div style={{ display: "flex", alignItems: "flex-end" }}>
+                    <Button variant="primary" fullWidth onClick={handleRunTdee}>
+                      {isAr ? "تطبيق الحساب" : "Apply Targets"}
                     </Button>
                   </div>
                 </div>
-              ))}
-            </div>
+              ) : null}
 
-            <Button
-              variant="ghost"
-              size="lg"
-              fullWidth
-              onClick={() => finishWithPack(undefined)}
-              data-testid="onboarding-autobuild-btn"
-            >
-              {isAr ? "أو ابنيلي خطة تلقائية على مقاسي" : "OR AUTO-BUILD MY CUSTOM WEEK"}
-            </Button>
-          </>
-        )}
+              {showCustomMacros ? (
+                <div className={styles.fieldGrid}>
+                  <label className={styles.fieldLabel}>
+                    {isAr ? "السعرات اليومية (kcal)" : "Daily Calories (kcal)"}
+                    <input
+                      className={styles.fieldInput}
+                      type="number"
+                      inputMode="numeric"
+                      value={calories}
+                      onChange={(e) => setCalories(Number(e.target.value) || 1800)}
+                    />
+                  </label>
+                  <label className={styles.fieldLabel}>
+                    {isAr ? "البروتين اليومي (جم)" : "Daily Protein (g)"}
+                    <input
+                      className={styles.fieldInput}
+                      type="number"
+                      inputMode="numeric"
+                      value={protein}
+                      onChange={(e) => setProtein(Number(e.target.value) || 140)}
+                    />
+                  </label>
+                  <label className={styles.fieldLabel}>
+                    {isAr ? "الكاربوهيدرات (جم)" : "Daily Carbs (g)"}
+                    <input
+                      className={styles.fieldInput}
+                      type="number"
+                      inputMode="numeric"
+                      value={carbs}
+                      onChange={(e) => setCarbs(Number(e.target.value) || 180)}
+                    />
+                  </label>
+                  <label className={styles.fieldLabel}>
+                    {isAr ? "الدهون (جم)" : "Daily Fat (g)"}
+                    <input
+                      className={styles.fieldInput}
+                      type="number"
+                      inputMode="numeric"
+                      value={fat}
+                      onChange={(e) => setFat(Number(e.target.value) || 55)}
+                    />
+                  </label>
+                </div>
+              ) : null}
+
+              <Button
+                variant="primary"
+                size="lg"
+                fullWidth
+                showCaret
+                lang={lang}
+                onClick={() => setStep(2)}
+                data-testid="onboarding-next-1"
+              >
+                {isAr ? "التالي: عدد الوجبات والمطبخ" : "Next: Meals & Kitchen"}
+              </Button>
+            </>
+          ) : step === 2 ? (
+            <>
+              <h2 className={styles.sectionTitle}>
+                {isAr ? "٢. وجباتك ومعدات المطبخ" : "2. Daily Meals & Kitchen Gear"}
+              </h2>
+
+              <div>
+                <p className={styles.mutedText} style={{ marginBottom: 8 }}>
+                  {isAr ? "عدد الوجبات اليومية:" : "Meals per day:"}
+                </p>
+                <div className={styles.rowWrap}>
+                  {([2, 3, 4, 5] as const).map((count) => (
+                    <FilterPill
+                      key={count}
+                      active={mealsPerDay === count}
+                      onClick={() => setMealsPerDay(count)}
+                    >
+                      {isAr ? `${count} وجبات` : `${count} Meals`}
+                    </FilterPill>
+                  ))}
+                  <FilterPill active={includeSweet} onClick={() => setIncludeSweet((v) => !v)}>
+                    {isAr ? "+ تحلية بروتين يومية" : "+ Protein Sweet"}
+                  </FilterPill>
+                </div>
+              </div>
+
+              <div>
+                <p className={styles.mutedText} style={{ marginBottom: 8 }}>
+                  {isAr ? "المعدات المتاحة عندك:" : "What's in your kitchen?"}
+                </p>
+                <div className={styles.rowWrap}>
+                  {ALL_GEAR.map((tag) => (
+                    <FilterPill
+                      key={tag}
+                      active={ownedGear.includes(tag)}
+                      onClick={() => toggleGear(tag)}
+                    >
+                      {gearLabel(tag, lang)}
+                    </FilterPill>
+                  ))}
+                </div>
+              </div>
+
+              <div className={styles.rowBetween}>
+                <Button variant="ghost" onClick={() => setStep(1)}>
+                  {isAr ? "رجوع" : "Back"}
+                </Button>
+                <Button
+                  variant="primary"
+                  size="lg"
+                  showCaret
+                  lang={lang}
+                  onClick={() => setStep(3)}
+                  data-testid="onboarding-next-2"
+                >
+                  {isAr ? "التالي: اختار باقة الأسبوع" : "Next: Pick Your Menu Box"}
+                </Button>
+              </div>
+            </>
+          ) : (
+            <>
+              <div className={styles.rowBetween}>
+                <h2 className={styles.sectionTitle}>
+                  {isAr ? "٣. اختار باقة أسبوع جاهزة" : "3. Pick a Curated Weekly Menu"}
+                </h2>
+                <Button variant="ghost" size="sm" onClick={() => setStep(2)}>
+                  {isAr ? "رجوع" : "Back"}
+                </Button>
+              </div>
+
+              <div className={styles.packGrid}>
+                {CURATED_MEAL_PACKS.map((pack) => (
+                  <div key={pack.id} className={styles.packCard}>
+                    <img
+                      src={resolveAssetUrl(pack.hero_image)}
+                      alt={isAr ? pack.name_ar : pack.name_en}
+                      className={styles.packImg}
+                    />
+                    <div className={styles.packContent}>
+                      <div>
+                        <span className={styles.packBadge}>
+                          {isAr ? pack.badge_ar : pack.badge_en}
+                        </span>
+                        <h3 className={styles.packTitle} style={{ marginTop: 8 }}>
+                          {isAr ? pack.name_ar : pack.name_en}
+                        </h3>
+                        <p className={styles.packTagline}>
+                          {isAr ? pack.tagline_ar : pack.tagline_en}
+                        </p>
+                      </div>
+                      <Button
+                        variant="primary"
+                        size="sm"
+                        fullWidth
+                        onClick={() => finishWithPack(pack)}
+                        data-testid={`pick-pack-${pack.id}`}
+                      >
+                        {isAr ? "ابدأ بالباقة دي" : "Start This Menu"}
+                      </Button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <Button
+                variant="ghost"
+                size="lg"
+                fullWidth
+                onClick={() => finishWithPack(undefined)}
+                data-testid="onboarding-autobuild-btn"
+              >
+                {isAr ? "أو ابنيلي جدول تلقائي على مقاسي" : "Or Auto-Build My Custom Week"}
+              </Button>
+            </>
+          )}
+        </div>
       </div>
     </div>
   );

@@ -1,49 +1,57 @@
-/* Impossible Foods Style Reference — Strict 6-Color Flat Token System */
+/* Culinary Editorial Off-White Token System — Bright, Flat, Restaurant-Ready */
 :root {
-  /* Palette (Exact 6 colors — zero additional chromatic hues) */
-  --color-velvet-wine: #260212;
-  --color-burgundy-stage: #4f0423;
-  --color-impossible-red: #e10600;
-  --color-blush-highlight: #ffc7c6;
-  --color-butcher-black: #000000;
-  --color-bone-white: #ffffff;
+  /* Warm Off-White & Neutral Surfaces */
+  --surface-canvas: #faf8f4;
+  --surface-card: #ffffff;
+  --surface-subtle: #f2eee7;
+  --surface-muted: #e6dfd5;
+  --surface-nav: #ffffff;
+  --surface-ink: #1a1715;
 
-  /* Semantic Aliases */
-  --surface-canvas: var(--color-velvet-wine);
-  --surface-card: var(--color-burgundy-stage);
-  --surface-nav: var(--color-butcher-black);
-  --surface-accent: var(--color-impossible-red);
+  /* Typography & Ink */
+  --text-primary: #1a1715;
+  --text-secondary: #5c544d;
+  --text-muted: #766d64;
+  --text-on-dark: #ffffff;
 
-  --text-primary: var(--color-bone-white);
-  --text-secondary: var(--color-blush-highlight);
-  --text-accent: var(--color-impossible-red);
-  --border-hairline: var(--color-butcher-black);
-  --border-ghost: var(--color-bone-white);
-  --border-soft: rgba(255, 199, 198, 0.28);
+  /* Restrained Culinary Accents (Terracotta spark + Fresh Herb completion) */
+  --accent-primary: #c84b31;
+  --accent-primary-hover: #ad3d25;
+  --accent-primary-soft: #fcefeb;
+  --accent-success: #1e6b4b;
+  --accent-success-soft: #e8f5ee;
+
+  /* Hairline Borders & Overlays */
+  --border-hairline: #e6dfd5;
+  --border-strong: #ccc2b4;
+  --border-soft: #ebe5dc;
+  --scrim-modal: rgba(26, 23, 21, 0.52);
+  --scrim-tutorial: rgba(26, 23, 21, 0.72);
+  --surface-badge-glass: rgba(255, 255, 255, 0.94);
 
   /* Typography — Families */
-  --font-display-latin: "Anton", "IBM Plex Sans", Impact, ui-sans-serif, sans-serif;
+  --font-display-latin: "Bricolage Grotesque Variable", "IBM Plex Sans", ui-sans-serif, sans-serif;
   --font-display-ar: "Cairo Variable", "IBM Plex Sans Arabic", sans-serif;
   --font-body:
     "IBM Plex Sans Arabic", "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-display: var(--font-display-latin);
 
   /* Typography — Scale */
-  --text-caption: 11px;
+  --text-caption: 12px;
   --text-body-sm: 14px;
   --text-body: 16px;
-  --text-subheading: 22px;
-  --text-heading-sm: 28px;
-  --text-heading: 42px;
-  --text-heading-lg: clamp(40px, 6.8vw, 88px);
-  --text-display: clamp(46px, 8.2vw, 114px);
+  --text-subheading: 20px;
+  --text-heading-sm: 24px;
+  --text-heading: 32px;
+  --text-heading-lg: clamp(26px, 3.8vw, 38px);
+  --text-display: clamp(28px, 4.2vw, 44px);
 
-  --leading-display: 0.78;
-  --tracking-display: 0.05em;
-  --leading-heading-lg: 0.82;
-  --tracking-heading-lg: 0.03em;
-  --leading-body: 1.45;
-  --tracking-ui: 0.02em;
+  --leading-display: 1.1;
+  --tracking-display: -0.02em;
+  --leading-heading-lg: 1.15;
+  --tracking-heading-lg: -0.015em;
+  --leading-body: 1.5;
+  --tracking-ui: 0.01em;
 
   /* Spacing (4px base unit) */
   --spacing-4: 4px;
@@ -59,30 +67,30 @@
   --spacing-80: 80px;
 
   /* Border Radius */
-  --radius-sm: 6px;
-  --radius-cards: 12px;
-  --radius-buttons: 15px;
-  --radius-toggles: 15px;
-  --radius-nav: 15px;
-  --radius-feature-cards: 38px;
+  --radius-sm: 8px;
+  --radius-cards: 16px;
+  --radius-buttons: 12px;
+  --radius-toggles: 9999px;
+  --radius-nav: 12px;
+  --radius-feature-cards: 20px;
   --radius-pill: 9999px;
 
   /* Layout */
-  --page-max-width: 1280px;
+  --page-max-width: 1180px;
   --nav-height: 64px;
-  --bottom-nav-height: 68px;
+  --bottom-nav-height: 66px;
   --z-nav: 40;
   --z-modal: 80;
 }
 
-/* Arabic RTL Typographic Discipline: keep cursive ligatures unbroken (0 letter-spacing, clear line-height) */
+/* Arabic RTL Typographic Discipline: clean cursive ligatures, zero letter-spacing */
 html[lang="ar"],
 html[dir="rtl"] {
   --font-display: var(--font-display-ar);
-  --leading-display: 1.04;
+  --leading-display: 1.2;
   --tracking-display: 0;
-  --leading-heading-lg: 1.08;
+  --leading-heading-lg: 1.25;
   --tracking-heading-lg: 0;
-  --leading-body: 1.6;
+  --leading-body: 1.65;
   --tracking-ui: 0;
 }

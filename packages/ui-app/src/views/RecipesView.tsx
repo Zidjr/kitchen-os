@@ -117,20 +117,25 @@ export function RecipesView({
   return (
     <main className={styles.page} data-testid="recipes-view">
       <HeroDisplay
-        eyebrow={isAr ? "وصفات عالية البروتين بأسعار حقيقية" : "HIGH-PROTEIN RECIPES · REAL MACROS"}
-        title={isAr ? "الوصفات" : "RECIPES"}
-        aside={`(${recipes.length} ${isAr ? "وصفة جاهزة" : "PLAYABLE DISHES"})`}
+        eyebrow={isAr ? "منيو أطباق عالية البروتين" : "Signature High-Protein Menu"}
+        title={isAr ? "المنيو والوصفات" : "Menu & Recipes"}
+        aside={`${recipes.length} ${isAr ? "طبق جاهز" : "dishes"}`}
+        subtitle={
+          isAr
+            ? "استعرض كل الأطباق بالماكروز الدقيقة ووقت التحضير — أو أضف طبقك الخاص للمنيو."
+            : "Browse every dish with live macros and prep time — or add your own custom recipe to the menu."
+        }
         leftImage="/recipes/meal_bf_skillet_oat_egg_flatcake.webp"
         rightImage="/recipes/meal_quraish_cocoa_protein_mousse.webp"
         actions={
           <Button
             variant="primary"
-            size="lg"
+            size="sm"
             onClick={onOpenBuilder}
             data-testid="open-recipe-builder-btn"
           >
-            <Plus size={17} aria-hidden="true" />
-            <span>{isAr ? "أضف وصفتك الخاصة" : "BUILD CUSTOM RECIPE"}</span>
+            <Plus size={16} aria-hidden="true" />
+            <span>{isAr ? "أضف طبقك الخاص" : "Add Custom Dish"}</span>
           </Button>
         }
       />
@@ -138,7 +143,7 @@ export function RecipesView({
       <CategoryTabs items={categoryTabs} activeId={activeCat} onSelect={setActiveCat} />
 
       <div className={styles.toolbar}>
-        <div style={{ position: "relative", flex: 1, maxWidth: 340 }}>
+        <div style={{ position: "relative", flex: 1, maxWidth: 360 }}>
           <Search
             size={16}
             style={{
@@ -146,7 +151,7 @@ export function RecipesView({
               top: "50%",
               transform: "translateY(-50%)",
               insetInlineStart: 12,
-              opacity: 0.7,
+              opacity: 0.65,
               pointerEvents: "none",
             }}
             aria-hidden="true"
@@ -166,16 +171,16 @@ export function RecipesView({
 
         <div className={styles.rowWrap}>
           <FilterPill active={activeTags.has("gear_ok")} onClick={() => toggleTag("gear_ok")}>
-            {isAr ? "جاهزة بمعداتي" : "MY GEAR"}
+            {isAr ? "بمعداتي" : "My Gear"}
           </FilterPill>
           <FilterPill active={activeTags.has("quick")} onClick={() => toggleTag("quick")}>
-            {isAr ? "≤ ١٥ دقيقة" : "≤ 15 MIN"}
+            {isAr ? "≤ ١٥ دقيقة" : "≤ 15 min"}
           </FilterPill>
           <FilterPill active={activeTags.has("no_cook")} onClick={() => toggleTag("no_cook")}>
-            {isAr ? "بدون طبخ" : "NO COOK"}
+            {isAr ? "بدون طبخ" : "No Cook"}
           </FilterPill>
           <FilterPill active={activeTags.has("batch")} onClick={() => toggleTag("batch")}>
-            {isAr ? "تحضير بالعلب" : "BATCH FRIENDLY"}
+            {isAr ? "تحضير مسبق" : "Batch Friendly"}
           </FilterPill>
         </div>
       </div>
@@ -184,8 +189,8 @@ export function RecipesView({
         <div className={styles.aisleCard}>
           <p className={styles.mutedText}>
             {isAr
-              ? "مفيش وصفات مطابقة للفلتر ده. جرّب تمسح البحث أو تضيف وصفتك بنفسك!"
-              : "No recipes match your current filter. Clear filters or create your own recipe."}
+              ? "مفيش أطباق مطابقة للفلتر ده. جرّب تمسح البحث أو تضيف طبقك بنفسك!"
+              : "No dishes match your current filter. Clear filters or add your own dish."}
           </p>
         </div>
       ) : (
@@ -219,7 +224,7 @@ export function RecipesView({
                     className={styles.recipeCardImg}
                   />
                   <span className={`${styles.recipeTimeBadge} numeric`}>
-                    {totalMin} {isAr ? "د" : "MIN"}
+                    {totalMin} {isAr ? "د" : "min"}
                   </span>
                 </div>
 
@@ -232,7 +237,7 @@ export function RecipesView({
                     <span className={`${styles.statChip} ${styles.statChipStrong} numeric`}>
                       {Math.round(macros.protein_g)}g P
                     </span>
-                    <span className={`${styles.statChip} numeric`}>{macros.kcal} kcal</span>
+                    <span className={`${styles.macroInline} numeric`}>{macros.kcal} kcal</span>
                     {!hidePrices ? (
                       <span className={`${styles.statChip} numeric`}>
                         {formatPriceRange(
@@ -252,14 +257,14 @@ export function RecipesView({
                       onClick={() => onOpenRecipe(recipe, 1, true)}
                     >
                       <Flame size={13} />
-                      <span>{isAr ? "اطبخ" : "COOK"}</span>
+                      <span>{isAr ? "اطبخ" : "Cook"}</span>
                     </Button>
                     <Button
                       variant="ghost"
                       size="sm"
                       onClick={() => onOpenRecipe(recipe, 1, false)}
                     >
-                      {isAr ? "المكونات" : "VIEW"}
+                      {isAr ? "التفاصيل" : "Details"}
                     </Button>
                   </div>
 
@@ -271,7 +276,7 @@ export function RecipesView({
                       onClick={() => onDeleteCustomRecipe(recipe.id)}
                     >
                       <Trash2 size={13} />
-                      <span>{isAr ? "حذف الوصفة" : "DELETE"}</span>
+                      <span>{isAr ? "حذف الطبق" : "Delete"}</span>
                     </Button>
                   ) : null}
                 </div>

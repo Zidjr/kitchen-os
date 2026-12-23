@@ -1,4 +1,4 @@
-import "@fontsource/anton/400.css";
+import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource-variable/cairo";
 import "@fontsource/ibm-plex-sans/400.css";
 import "@fontsource/ibm-plex-sans/600.css";

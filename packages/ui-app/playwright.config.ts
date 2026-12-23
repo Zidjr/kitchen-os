@@ -8,7 +8,7 @@ export default defineConfig({
   retries: 0,
   reporter: "list",
   use: {
-    baseURL: "http://127.0.0.1:4173",
+    baseURL: "http://127.0.0.1:4179/kitchen-os/",
     headless: true,
   },
   projects: [
@@ -21,8 +21,8 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "pnpm build && pnpm preview",
-    url: "http://127.0.0.1:4173",
+    command: "pnpm build && pnpm exec vite preview --host 127.0.0.1 --port 4179 --strictPort",
+    url: "http://127.0.0.1:4179/kitchen-os/",
     reuseExistingServer: false,
     timeout: 60000,
   },

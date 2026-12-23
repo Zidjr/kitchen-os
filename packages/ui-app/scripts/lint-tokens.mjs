@@ -46,9 +46,7 @@ for (const file of cssFiles) {
       issues.push(`${rel}:${lineNo} raw hex '${m[0]}' — use tokens.css CSS variables`);
     }
     if (BOX_SHADOW_RE.test(cleaned)) {
-      issues.push(
-        `${rel}:${lineNo} box-shadow forbidden — Impossible Foods system is strictly flat`,
-      );
+      issues.push(`${rel}:${lineNo} box-shadow forbidden — design system uses flat crisp surfaces`);
     }
     if (GRADIENT_RE.test(cleaned)) {
       issues.push(`${rel}:${lineNo} gradient forbidden — use flat color surfaces`);
@@ -66,4 +64,4 @@ if (issues.length > 0) {
   process.exit(1);
 }
 
-console.log(`OK: Impossible Foods flat token lint passed across ${cssFiles.length} CSS file(s).`);
+console.log(`OK: Flat editorial token lint passed across ${cssFiles.length} CSS file(s).`);

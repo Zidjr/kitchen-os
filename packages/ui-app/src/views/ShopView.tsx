@@ -119,16 +119,16 @@ export function ShopView({
   };
 
   const heroAside = hidePrices
-    ? `(${remainingCount} ${isAr ? "أصناف باقية" : "ITEMS LEFT"})`
-    : `(${formatPriceRange(summary.to_buy_low_egp, summary.to_buy_high_egp, profile.currency, lang)})`;
+    ? `${remainingCount} ${isAr ? "أصناف باقية" : "items left"}`
+    : formatPriceRange(summary.to_buy_low_egp, summary.to_buy_high_egp, profile.currency, lang);
 
   const heroSubtitle = hidePrices
     ? isAr
-      ? `${remainingCount} صنف أسبوعي طازج · بوحدات السوق الفعلية (بيض بالطبق، تونة بالعلبة، لبن باللتر)`
-      : `${remainingCount} weekly essentials in real market units (eggs by carton, tuna by can, milk by liter)`
+      ? `${remainingCount} صنف أسبوعي طازج بوحدات السوق الحقيقية (بيض بالطبق، تونة بالعلبة، لبن باللتر).`
+      : `${remainingCount} weekly essentials in real market units (egg cartons, tuna cans, milk liters).`
     : isAr
-      ? `نطاق تقديري لأن الأسعار بتتغير من محل للتاني · عدّل أي سعر بوحدته أو استورد قائمة أسعار محلك`
-      : `Estimated range — prices vary across Egypt stores. Edit any unit price or import your store price sheet.`;
+      ? `نطاق تقديري مرن — عدّل سعر أي صنف مباشرة أو استورد قائمة أسعار محلك.`
+      : `Flexible estimated range — edit any unit price inline or import your store's price sheet.`;
 
   return (
     <main className={styles.page} data-testid="shop-view">
@@ -137,46 +137,42 @@ export function ShopView({
           hidePrices
             ? isAr
               ? "بوحدات السوق الحقيقية · بدون أسعار"
-              : "REAL MARKET UNITS · PRICES HIDDEN"
+              : "Real Market Units · Prices Hidden"
             : profile.price_mode === "supermarket"
               ? isAr
                 ? "أسعار تقديرية · سوبرماركت / طلبات مارت"
-                : "ESTIMATED · SUPERMARKET / TALABAT MART"
+                : "Estimated · Supermarket / Talabat Mart"
               : isAr
                 ? "أسعار تقديرية · السوق المحلي المصري"
-                : "ESTIMATED · LOCAL EGYPT MARKET"
+                : "Estimated · Local Market"
         }
-        title={isAr ? "المشتريات" : "GROCERY RUN"}
+        title={isAr ? "قائمة المشتريات" : "Grocery List"}
         aside={heroAside}
         subtitle={heroSubtitle}
         leftImage="/recipes/comp_baneh_pan_sear_neutral.webp"
         rightImage="/recipes/comp_steamed_rice_batch.webp"
         actions={
-          <div
-            className={styles.rowWrap}
-            data-testid="shop-price-controls"
-            style={{ justifyContent: "center" }}
-          >
+          <div className={styles.rowWrap} data-testid="shop-price-controls">
             <FilterPill
               active={profile.price_mode === "local_market"}
               onClick={() => onChangePriceMode("local_market")}
               data-testid="price-mode-local"
             >
-              {isAr ? "السوق المحلي (~)" : "LOCAL MARKET (~)"}
+              {isAr ? "السوق المحلي (~)" : "Local Market (~)"}
             </FilterPill>
             <FilterPill
               active={profile.price_mode === "supermarket"}
               onClick={() => onChangePriceMode("supermarket")}
               data-testid="price-mode-supermarket"
             >
-              {isAr ? "سوبرماركت / طلبات (~)" : "SUPERMARKET / TALABAT (~)"}
+              {isAr ? "سوبرماركت / طلبات (~)" : "Supermarket (~)"}
             </FilterPill>
             <FilterPill
               active={profile.price_mode === "hidden"}
               onClick={() => onChangePriceMode("hidden")}
               data-testid="price-mode-hidden"
             >
-              {isAr ? "إخفاء الأسعار" : "HIDE PRICES"}
+              {isAr ? "إخفاء الأسعار" : "Hide Prices"}
             </FilterPill>
             <Button
               variant="ghost"
@@ -188,7 +184,7 @@ export function ShopView({
               data-testid="open-price-import-btn"
             >
               <Upload size={14} />
-              <span>{isAr ? "استيراد أسعار JSON/CSV" : "IMPORT PRICES"}</span>
+              <span>{isAr ? "استيراد أسعار" : "Import Prices"}</span>
             </Button>
           </div>
         }
@@ -201,7 +197,7 @@ export function ShopView({
             onClick={() => setTab("to_buy")}
             data-testid="shop-tab-to-buy"
           >
-            {isAr ? `المشتريات الأسبوعية (${remainingCount})` : `WEEKLY BUY (${remainingCount})`}
+            {isAr ? `المشتريات (${remainingCount})` : `To Buy (${remainingCount})`}
           </FilterPill>
           <FilterPill
             active={tab === "have_it"}
@@ -210,7 +206,7 @@ export function ShopView({
           >
             {isAr
               ? `عندي في البيت (${summary.checked_count})`
-              : `ALREADY HAVE (${summary.checked_count})`}
+              : `Have It (${summary.checked_count})`}
           </FilterPill>
           <FilterPill
             active={tab === "pantry"}
@@ -219,7 +215,7 @@ export function ShopView({
           >
             {isAr
               ? `خزين البيت (${summary.pantry_items.length})`
-              : `PANTRY STAPLES (${summary.pantry_items.length})`}
+              : `Pantry (${summary.pantry_items.length})`}
           </FilterPill>
           <FilterPill
             active={tab === "prep"}
@@ -227,15 +223,15 @@ export function ShopView({
             data-testid="shop-tab-prep"
           >
             {isAr
-              ? `خطة التحضير والعلب (${summary.prep_tasks.length})`
-              : `BULK PREP (${summary.prep_tasks.length})`}
+              ? `خطة التحضير (${summary.prep_tasks.length})`
+              : `Bulk Prep (${summary.prep_tasks.length})`}
           </FilterPill>
         </div>
 
         {hasPriceOverrides && !hidePrices ? (
           <Button variant="ghost" size="sm" onClick={onResetPrices}>
             <RotateCcw size={14} />
-            <span>{isAr ? "رجّع الأسعار التقديرية" : "RESET CUSTOM PRICES"}</span>
+            <span>{isAr ? "رجّع الأسعار التقديرية" : "Reset Custom Prices"}</span>
           </Button>
         ) : null}
       </div>
@@ -244,8 +240,8 @@ export function ShopView({
         <div className={styles.noticeBanner}>
           <span>
             {isAr
-              ? "دي أساسيات بتقعد أسابيع في البيت (زيت زيتون، طحينة، كاكاو، واي بروتين) — مفصولة عن فاتورة الأسبوع عشان متضخمش الحساب على الفاضي."
-              : "Multi-week staples (olive oil, tahini, cocoa, whey tub) are separated from your weekly checkout so 1 tbsp doesn't inflate your weekly bill."}
+              ? "دي أساسيات بتقعد أسابيع في البيت (زيت زيتون، طحينة، كاكاو، واي بروتين) — مفصولة عن فاتورة الأسبوع."
+              : "Multi-week staples (olive oil, tahini, cocoa, whey) are separated from your weekly checkout."}
           </span>
         </div>
       ) : null}
@@ -253,11 +249,13 @@ export function ShopView({
       {tab === "prep" ? (
         <section className={styles.mealList}>
           {summary.prep_tasks.length === 0 ? (
-            <p className={styles.mutedText}>
-              {isAr
-                ? "مفيش وجبات متكررة الأسبوع ده. استخدم زر 'كررها ٣ أيام' في الخطة عشان توفر وقت الطبخ."
-                : "No repeated batch meals yet. Use 'Stamp 3 Days' in Plan to cook once and pack multiple containers."}
-            </p>
+            <div className={styles.aisleCard}>
+              <p className={styles.mutedText}>
+                {isAr
+                  ? "مفيش وجبات متكررة الأسبوع ده. استخدم زر 'كررها ٣ أيام' في الخطة عشان توفر وقت الطبخ."
+                  : "No repeated batch meals yet. Use 'Stamp 3 Days' in Plan to cook once and pack multiple containers."}
+              </p>
+            </div>
           ) : (
             summary.prep_tasks.map((task) => {
               const recipe = recipesMap.get(task.recipe_id);
@@ -268,7 +266,7 @@ export function ShopView({
                       <span className={styles.slotTag}>
                         {isAr
                           ? `${task.containers_count} علب`
-                          : `${task.containers_count} CONTAINERS`}
+                          : `${task.containers_count} Containers`}
                       </span>
                       <h3 className={styles.aisleName} style={{ marginTop: 6 }}>
                         {isAr ? task.name_ar : task.name_en}
@@ -303,7 +301,7 @@ export function ShopView({
                       <span>
                         {isAr
                           ? `ابدأ تحضير الكمية (${task.total_servings}×)`
-                          : `COOK BULK BATCH (${task.total_servings}×)`}
+                          : `Cook Bulk Batch (${task.total_servings}×)`}
                       </span>
                     </Button>
                   ) : null}
@@ -408,18 +406,18 @@ export function ShopView({
         </section>
       )}
 
-      {/* External Price Sheet Importer (Talabat Mart / Carrefour Egypt / Custom JSON or CSV) */}
+      {/* External Price Sheet Importer */}
       <ModalSheet
         open={importOpen}
         title={
-          isAr ? "استيراد قائمة أسعار محلك (JSON / CSV)" : "IMPORT STORE PRICE SHEET (JSON / CSV)"
+          isAr ? "استيراد قائمة أسعار محلك (JSON / CSV)" : "Import Store Price Sheet (JSON / CSV)"
         }
         onClose={() => setImportOpen(false)}
       >
         <p className={styles.mutedText}>
           {isAr
-            ? "الأسعار في مصر بتتغير باستمرار ومفيش API رسمي مفتوح لطلبات أو كارفور. لو عندك ملف أسعار JSON أو CSV (من طلبات مارت، كارفور، أو أسعار محلك)، الزقه هنا أو ارفع الملف وهيتطبق فوراً بوحدات كل صنف (طبق البيض، علبة التونة، كيلو الفراخ...)."
-            : "Egypt prices vary across stores and apps like Talabat Mart / Carrefour don't offer open APIs. Paste or upload any JSON/CSV price sheet to override unit prices instantly."}
+            ? "الأسعار في مصر بتتغير باستمرار ومفيش API رسمي مفتوح لطلبات أو كارفور. الزق أو ارفع أي ملف JSON أو CSV وهيتطبق فوراً بوحدات كل صنف."
+            : "Paste or upload any JSON/CSV price sheet to override unit prices instantly."}
         </p>
 
         <div className={styles.rowWrap}>
@@ -435,7 +433,7 @@ export function ShopView({
               style={{ padding: "8px 12px", display: "inline-flex", gap: 6 }}
             >
               <Upload size={14} />
-              <span>{isAr ? "اختر ملف JSON / CSV" : "CHOOSE JSON / CSV FILE"}</span>
+              <span>{isAr ? "اختر ملف JSON / CSV" : "Choose JSON / CSV File"}</span>
             </span>
           </label>
           <Button
@@ -447,7 +445,7 @@ export function ShopView({
               )
             }
           >
-            {isAr ? "جرّب مثال جاهز" : "LOAD SAMPLE CSV"}
+            {isAr ? "جرّب مثال جاهز" : "Load Sample CSV"}
           </Button>
         </div>
 
@@ -466,14 +464,14 @@ export function ShopView({
 
         <div className={styles.rowBetween}>
           <Button variant="ghost" onClick={() => setImportOpen(false)}>
-            {isAr ? "إغلاق" : "CLOSE"}
+            {isAr ? "إغلاق" : "Close"}
           </Button>
           <Button
             variant="primary"
             onClick={handleApplyImport}
             data-testid="price-import-apply-btn"
           >
-            {isAr ? "تطبيق الأسعار" : "APPLY PRICES"}
+            {isAr ? "تطبيق الأسعار" : "Apply Prices"}
           </Button>
         </div>
       </ModalSheet>
