@@ -5,6 +5,7 @@
   inset: 0;
   z-index: 120;
   pointer-events: none;
+  touch-action: none;
 }
 
 .scrimPanel {
@@ -12,6 +13,16 @@
   z-index: 120;
   background: rgba(0, 0, 0, 0.78);
   pointer-events: auto;
+  touch-action: none;
+}
+
+/* Blocks interaction over highlighted target on read-only 'info' steps */
+.infoShield {
+  position: fixed;
+  z-index: 122;
+  background: transparent;
+  pointer-events: auto;
+  touch-action: none;
 }
 
 .spotlightRing {
@@ -66,6 +77,7 @@
   position: fixed;
   z-index: 135;
   pointer-events: auto;
+  touch-action: none;
   width: min(360px, calc(100vw - 24px));
   background: var(--color-burgundy-stage);
   border: 2px solid var(--color-impossible-red);

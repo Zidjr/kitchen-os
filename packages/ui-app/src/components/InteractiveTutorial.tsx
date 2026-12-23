@@ -168,6 +168,76 @@ export function InteractiveTutorial({
   const isAr = lang === "ar";
   const isLast = stepIndex >= TUTORIAL_STEPS.length - 1;
 
+  // Strict scroll & stray-input lock while tutorial is active (iOS Safari + Desktop)
+  useEffect(() => {
+    if (!active || !step) return;
+
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+
+    const blockScroll = (e: Event) => {
+      e.preventDefault();
+    };
+
+    const blockKeys = (e: KeyboardEvent) => {
+      const blocked = new Set([
+        "Space",
+        " ",
+        "ArrowUp",
+        "ArrowDown",
+        "PageUp",
+        "PageDown",
+        "Home",
+        "End",
+        "Escape",
+      ]);
+      if (blocked.has(e.key) || blocked.has(e.code)) {
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+      }
+    };
+
+    const isAllowedNode = (node: Node | null): boolean => {
+      if (!node) return false;
+      const exitBtn = document.querySelector<HTMLElement>('[data-testid="tutorial-exit-btn"]');
+      const tooltip = document.querySelector<HTMLElement>('[data-testid="tutorial-tooltip"]');
+      if (exitBtn && (exitBtn === node || exitBtn.contains(node))) return true;
+      if (tooltip && (tooltip === node || tooltip.contains(node))) return true;
+      if (step.mode === "action") {
+        const targetEl = findVisibleTarget(step.selectors);
+        if (targetEl && (targetEl === node || targetEl.contains(node))) return true;
+      }
+      return false;
+    };
+
+    const guardInteraction = (e: Event) => {
+      if (!isAllowedNode(e.target as Node | null)) {
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+      }
+    };
+
+    document.addEventListener("touchmove", blockScroll, { passive: false, capture: true });
+    document.addEventListener("wheel", blockScroll, { passive: false, capture: true });
+    window.addEventListener("keydown", blockKeys, { capture: true });
+    document.addEventListener("pointerdown", guardInteraction, { capture: true });
+    document.addEventListener("click", guardInteraction, { capture: true });
+
+    return () => {
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.removeEventListener("touchmove", blockScroll, true);
+      document.removeEventListener("wheel", blockScroll, true);
+      window.removeEventListener("keydown", blockKeys, true);
+      document.removeEventListener("pointerdown", guardInteraction, true);
+      document.removeEventListener("click", guardInteraction, true);
+    };
+  }, [active, step]);
+
   // Scroll target cleanly into center safe zone and lock cutout immediately
   useEffect(() => {
     if (!active || !step) return;
@@ -200,7 +270,12 @@ export function InteractiveTutorial({
         const r = el.getBoundingClientRect();
         const inSafeBand = r.top >= 80 && r.bottom <= window.innerHeight - 88;
         if (!inSafeBand && typeof el.scrollIntoView === "function") {
+          // Briefly unlock overflow for our own programmatic scroll, then re-lock immediately
+          document.body.style.overflow = "";
+          document.documentElement.style.overflow = "";
           el.scrollIntoView({ behavior: "instant", block: "center", inline: "nearest" });
+          document.body.style.overflow = "hidden";
+          document.documentElement.style.overflow = "hidden";
         }
       }
       requestAnimationFrame(measure);
@@ -209,13 +284,11 @@ export function InteractiveTutorial({
     const rafId = requestAnimationFrame(focusAndMeasure);
     const interval = window.setInterval(measure, 120);
     window.addEventListener("resize", measure);
-    window.addEventListener("scroll", measure, true);
 
     return () => {
       cancelAnimationFrame(rafId);
       window.clearInterval(interval);
       window.removeEventListener("resize", measure);
-      window.removeEventListener("scroll", measure, true);
     };
   }, [active, step]);
 
@@ -332,6 +405,17 @@ export function InteractiveTutorial({
               height: rect.height,
             }}
           />
+          {step.mode === "info" ? (
+            <div
+              className={styles.infoShield}
+              style={{
+                top: rect.top,
+                left: rect.left,
+                width: rect.width,
+                height: rect.height,
+              }}
+            />
+          ) : null}
           <div
             className={styles.spotlightRing}
             data-testid="tutorial-spotlight-ring"

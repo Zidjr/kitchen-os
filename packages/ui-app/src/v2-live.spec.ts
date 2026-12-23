@@ -85,6 +85,16 @@ test("iPhone 14/15 (390x844) & iPhone SE (375x667) mobile UX + game-style spotli
   await expect(page.getByTestId("interactive-tutorial")).toBeVisible();
   await expect(page.getByTestId("tutorial-exit-btn")).toBeVisible();
 
+  // Verify scroll is locked while tutorial is active (wheel cannot move page)
+  const scrollBefore = await page.evaluate(() => window.scrollY);
+  await page.mouse.wheel(0, 400);
+  await page.waitForTimeout(150);
+  expect(await page.evaluate(() => window.scrollY)).toBe(scrollBefore);
+
+  // Verify Escape cannot close/break tutorial or underlying modals
+  await page.keyboard.press("Escape");
+  await expect(page.getByTestId("interactive-tutorial")).toBeVisible();
+
   // Step 1 -> Next -> Step 2 spotlights live ATE IT button
   await page.getByTestId("tutorial-next-btn").click();
   await expect(page.getByTestId("tutorial-spotlight-ring")).toBeVisible();
