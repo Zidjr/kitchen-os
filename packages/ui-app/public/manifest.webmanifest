@@ -1,14 +1,10 @@
 {
-  "name": "Kitchen OS — Tactile Culinary Workbench",
+  "name": "Kitchen OS — High-Protein Meal Prep",
   "short_name": "Kitchen OS",
-  "description": "Offline-first equipment-aware meal planning and batch prep assistant.",
-  "start_url": "/?view=today",
-  "scope": "/",
+  "start_url": "/",
   "display": "standalone",
-  "background_color": "#f6f3ec",
-  "theme_color": "#a9441f",
-  "lang": "en",
-  "dir": "ltr",
+  "background_color": "#260212",
+  "theme_color": "#000000",
   "icons": [
     {
       "src": "/icon.svg",

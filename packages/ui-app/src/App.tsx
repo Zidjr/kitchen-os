@@ -1,761 +1,530 @@
 import { useEffect, useMemo, useState } from "react";
-import { DEFAULT_EQUIPMENT_CATALOG, type StoragePort } from "storage-local";
-import { Button, Card, GearTile, Icon, MetricPill, ProgressBar } from "./components/index.js";
-import { useTactileAudio } from "./design/useTactileAudio.js";
-import { getDefaultBrowserStoragePort } from "./storage/workspaceStorage.js";
-import { GearLockerView } from "./views/GearLockerView.js";
-import { WeeklyPlannerView } from "./views/WeeklyPlannerView.js";
-import { TodayCommandView } from "./views/TodayCommandView.js";
-import { BatchModeView } from "./views/BatchModeView.js";
-import { RecipeCodexView } from "./views/RecipeCodexView.js";
-import { GuideView } from "./views/GuideView.js";
-import { BrochureView } from "./views/BrochureView.js";
-import { ONBOARDING_DONE_KEY, SettingsProfileDrawer } from "./views/SettingsProfileDrawer.js";
-import styles from "./App.module.css";
+import {
+  applyFiveMinRescue,
+  applySwap,
+  generateWeeklyPlan,
+  rankSwapCandidates,
+  stampBatchRecipe,
+  type MealPack,
+  type Recipe,
+  type UserProfile,
+  type WeeklyPlan,
+  type WorkspaceBackupV2,
+} from "food-core";
+import {
+  BUILT_IN_RECIPES,
+  CURATED_MEAL_PACKS,
+  DEFAULT_PROFILE_V2,
+  DexieKitchenStore,
+  EGYPT_INGREDIENTS,
+  type KitchenStore,
+} from "storage-local";
+import { InteractiveTutorial } from "./components/InteractiveTutorial.js";
+import { TopNav, type NavTab } from "./components/Primitives.js";
+import { OnboardingView } from "./views/OnboardingView.js";
+import { PlanView } from "./views/PlanView.js";
+import { RecipeBuilderModal } from "./views/RecipeBuilderModal.js";
+import { RecipeDetailModal } from "./views/RecipeDetailModal.js";
+import { RecipesView } from "./views/RecipesView.js";
+import { SettingsModal } from "./views/SettingsModal.js";
+import { ShopView } from "./views/ShopView.js";
+import { SwapModal } from "./views/SwapModal.js";
+import { TodayView } from "./views/TodayView.js";
 
-export type Locale = "en" | "ar";
-export type ThemeMode = "daylight" | "evening";
-export type AppView =
-  | "specimen"
-  | "gear"
-  | "planner"
-  | "today"
-  | "batch"
-  | "codex"
-  | "guide"
-  | "brochure";
+const defaultStore = new DexieKitchenStore();
 
 export interface AppProps {
-  readonly storagePort?: StoragePort;
-  readonly initialView?: AppView;
-  readonly initialLocale?: Locale;
-  readonly initialTheme?: ThemeMode;
+  readonly store?: KitchenStore;
+  readonly initialTab?: NavTab;
 }
 
-const THEME_STORAGE_KEY = "kitchenos_theme_mode";
+export function App({ store = defaultStore, initialTab = "today" }: AppProps = {}) {
+  const [loaded, setLoaded] = useState(false);
+  const [activeTab, setActiveTab] = useState<NavTab>(initialTab);
+  const [selectedDay, setSelectedDay] = useState(0);
+  const [profile, setProfile] = useState<UserProfile>(DEFAULT_PROFILE_V2);
+  const [customRecipes, setCustomRecipes] = useState<readonly Recipe[]>([]);
+  const [photoOverrides, setPhotoOverrides] = useState<Readonly<Record<string, string>>>({});
+  const [priceOverrides, setPriceOverrides] = useState<Readonly<Record<string, number>>>({});
+  const [checkedIds, setCheckedIds] = useState<readonly string[]>([]);
+  const [plan, setPlan] = useState<WeeklyPlan | null>(null);
+  const [shuffleSeed, setShuffleSeed] = useState(101);
+  const [notice, setNotice] = useState<string | null>(null);
 
-const BASELINE_EQUIPPED_IDS = [
-  "single_hotplate",
-  "deep_nonstick_pan",
-  "electric_chopper",
-  "hand_mixer",
-  "fridge_freezer",
-] as const;
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [builderOpen, setBuilderOpen] = useState(false);
+  const [tutorialOpen, setTutorialOpen] = useState(false);
+  const [tutorialRunId, setTutorialRunId] = useState(0);
+  const [swapTarget, setSwapTarget] = useState<{ dayIndex: number; slotId: string } | null>(null);
+  const [detailState, setDetailState] = useState<{
+    recipe: Recipe;
+    servings: number;
+    cookMode: boolean;
+  } | null>(null);
 
-const UPGRADE_RECIPE_DELTAS: Readonly<
-  Record<string, { readonly en: string; readonly ar: string }>
-> = {
-  kettle: { en: "+1 fast brew", ar: "+1 تحضير سريع" },
-  air_fryer: { en: "+3 crisp", ar: "+3 مقرمش" },
-  oven: { en: "+4 baked", ar: "+4 فرن" },
-  microwave: { en: "+2 reheat", ar: "+2 تسخين" },
-};
-
-function readInitialLocale(explicit?: Locale): Locale {
-  if (explicit) {
-    return explicit;
-  }
-  if (typeof window === "undefined") {
-    return "en";
-  }
-  const param = new URLSearchParams(window.location.search).get("lang");
-  return param === "ar" ? "ar" : "en";
-}
-
-function readInitialTheme(explicit?: ThemeMode): ThemeMode {
-  if (explicit) {
-    return explicit;
-  }
-  if (typeof window === "undefined") {
-    return "daylight";
-  }
-  const param = new URLSearchParams(window.location.search).get("theme");
-  if (param === "evening" || param === "dark") {
-    return "evening";
-  }
-  if (param === "daylight" || param === "light") {
-    return "daylight";
-  }
-  try {
-    return window.localStorage.getItem(THEME_STORAGE_KEY) === "evening" ? "evening" : "daylight";
-  } catch {
-    return "daylight";
-  }
-}
-
-function readInitialView(explicit?: AppView): AppView {
-  if (explicit) {
-    return explicit;
-  }
-  if (typeof window === "undefined") {
-    return "today";
-  }
-  const param = new URLSearchParams(window.location.search).get("view");
-  if (param === "gear") return "gear";
-  if (param === "planner") return "planner";
-  if (param === "today") return "today";
-  if (param === "batch") return "batch";
-  if (param === "codex") return "codex";
-  if (param === "specimen") return "specimen";
-  if (param === "guide") return "guide";
-  if (param === "brochure") return "brochure";
-  const path = window.location.pathname.replace(/\/+$/, "");
-  if (path === "/guide") return "guide";
-  if (path === "/brochure") return "brochure";
-  return "today";
-}
-
-function shouldAutoOpenOnboarding(explicitView?: AppView): boolean {
-  if (explicitView !== undefined) return false;
-  if (typeof window === "undefined") return false;
-  if (import.meta.env.MODE === "test") return false;
-  const params = new URLSearchParams(window.location.search);
-  const path = window.location.pathname.replace(/\/+$/, "");
-  if (params.has("view") || params.has("autostart") || path === "/guide" || path === "/brochure") {
-    return false;
-  }
-  try {
-    return window.localStorage.getItem(ONBOARDING_DONE_KEY) !== "1";
-  } catch {
-    return false;
-  }
-}
-
-export function App({ storagePort, initialView, initialLocale, initialTheme }: AppProps = {}) {
-  const [view, setView] = useState<AppView>(() => readInitialView(initialView));
-  const [locale, setLocale] = useState<Locale>(() => readInitialLocale(initialLocale));
-  const [theme, setTheme] = useState<ThemeMode>(() => readInitialTheme(initialTheme));
-  const [settingsOpen, setSettingsOpen] = useState<boolean>(() =>
-    shouldAutoOpenOnboarding(initialView),
-  );
-  const [onboardingMode, setOnboardingMode] = useState<boolean>(() =>
-    shouldAutoOpenOnboarding(initialView),
-  );
-  const [workspaceVersion, setWorkspaceVersion] = useState(0);
-  const [equippedIds, setEquippedIds] = useState<ReadonlySet<string>>(
-    () => new Set(BASELINE_EQUIPPED_IDS),
-  );
-  const [actionStatus, setActionStatus] = useState<"idle" | "ate" | "low_battery">("idle");
-  const audio = useTactileAudio();
-
-  const resolvedStoragePort = useMemo(
-    () => storagePort ?? getDefaultBrowserStoragePort(),
-    [storagePort],
+  const allRecipes = useMemo<readonly Recipe[]>(
+    () =>
+      [...BUILT_IN_RECIPES, ...customRecipes].map((r) =>
+        photoOverrides[r.id] ? { ...r, photo_blob_key: photoOverrides[r.id] } : r,
+      ),
+    [customRecipes, photoOverrides],
   );
 
+  const recipesMap = useMemo(() => new Map(allRecipes.map((r) => [r.id, r])), [allRecipes]);
+  const ingredientsMap = useMemo(() => new Map(EGYPT_INGREDIENTS.map((i) => [i.id, i])), []);
+  const checkedSet = useMemo(() => new Set(checkedIds), [checkedIds]);
+
+  // Initial load from unified IndexedDB store
   useEffect(() => {
-    document.documentElement.lang = locale;
-    document.documentElement.dir = locale === "ar" ? "rtl" : "ltr";
-  }, [locale]);
+    let active = true;
+    void store.loadState().then(async (state) => {
+      if (!active) return;
+      setProfile(state.profile);
+      setCustomRecipes(state.customRecipes);
+      setPriceOverrides(state.priceOverrides);
+      setCheckedIds(state.checkedIngredientIds);
 
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    try {
-      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
-    } catch {
-      // Ignore restricted storage in sandboxed iframes
-    }
-  }, [theme]);
-
-  const applyLocale = (next: Locale) => {
-    setLocale(next);
-    if (typeof window !== "undefined") {
-      const url = new URL(window.location.href);
-      url.searchParams.set("lang", next);
-      window.history.replaceState(null, "", url.toString());
-    }
-  };
-
-  const handleToggleLocale = () => {
-    applyLocale(locale === "en" ? "ar" : "en");
-  };
-
-  const handleToggleTheme = () => {
-    setTheme((prev) => {
-      const next: ThemeMode = prev === "daylight" ? "evening" : "daylight";
-      if (typeof window !== "undefined") {
-        const url = new URL(window.location.href);
-        if (next === "evening") {
-          url.searchParams.set("theme", "evening");
-        } else {
-          url.searchParams.delete("theme");
-        }
-        window.history.replaceState(null, "", url.toString());
+      if (state.activePlan) {
+        setPlan(state.activePlan);
+      } else if (state.profile.onboarded) {
+        const fresh = generateWeeklyPlan({
+          profile: state.profile,
+          recipes: [...BUILT_IN_RECIPES, ...state.customRecipes],
+          ingredients: EGYPT_INGREDIENTS,
+          pack: CURATED_MEAL_PACKS[0],
+          seed: 42,
+        });
+        setPlan(fresh);
+        await store.saveActivePlan(fresh);
       }
-      return next;
+      if (state.profile.onboarded && !state.profile.tutorial_seen) {
+        setTutorialOpen(true);
+      }
+      setLoaded(true);
+    });
+    return () => {
+      active = false;
+    };
+  }, [store]);
+
+  // Sync HTML lang & dir (Arabic RTL default, English LTR toggle)
+  useEffect(() => {
+    document.documentElement.lang = profile.language;
+    document.documentElement.dir = profile.language === "ar" ? "rtl" : "ltr";
+  }, [profile.language]);
+
+  const persistProfile = (next: UserProfile) => {
+    setProfile(next);
+    void store.saveProfile(next);
+  };
+
+  const persistPlan = (next: WeeklyPlan) => {
+    setPlan(next);
+    void store.saveActivePlan(next);
+  };
+
+  const handleToggleLang = () => {
+    const nextLang = profile.language === "ar" ? "en" : "ar";
+    persistProfile({ ...profile, language: nextLang });
+  };
+
+  const handleCompleteOnboarding = (nextProfile: UserProfile, selectedPack?: MealPack) => {
+    const freshPlan = generateWeeklyPlan({
+      profile: nextProfile,
+      recipes: allRecipes,
+      ingredients: EGYPT_INGREDIENTS,
+      pack: selectedPack,
+      seed: 42,
+    });
+    persistProfile(nextProfile);
+    persistPlan(freshPlan);
+    setActiveTab("today");
+    setSelectedDay(0);
+    if (!nextProfile.tutorial_seen) {
+      setTutorialRunId((n) => n + 1);
+      setTutorialOpen(true);
+    }
+  };
+
+  const handleExitTutorial = () => {
+    setTutorialOpen(false);
+    if (!profile.tutorial_seen) {
+      persistProfile({ ...profile, tutorial_seen: true });
+    }
+  };
+
+  const handleReplayTutorial = () => {
+    setSettingsOpen(false);
+    setDetailState(null);
+    setSwapTarget(null);
+    setBuilderOpen(false);
+    setActiveTab("today");
+    setSelectedDay(0);
+    setTutorialRunId((n) => n + 1);
+    setTutorialOpen(true);
+  };
+
+  const handleSaveSettings = (nextProfile: UserProfile, rebuildPlan: boolean) => {
+    persistProfile(nextProfile);
+    if (rebuildPlan) {
+      const nextPlan = generateWeeklyPlan({
+        profile: nextProfile,
+        recipes: allRecipes,
+        ingredients: EGYPT_INGREDIENTS,
+        existingPlan: plan,
+        seed: shuffleSeed,
+      });
+      persistPlan(nextPlan);
+      setNotice(
+        nextProfile.language === "ar"
+          ? "تم تحديث أهدافك وضبط حصص الأسبوع تلقائياً."
+          : "Targets updated and weekly portions rescaled.",
+      );
+    }
+  };
+
+  const handleToggleEaten = (dayIndex: number, slotId: string) => {
+    if (!plan) return;
+    const next: WeeklyPlan = {
+      ...plan,
+      days: plan.days.map((d) =>
+        d.day_index !== dayIndex
+          ? d
+          : {
+              ...d,
+              slots: d.slots.map((s) => (s.id === slotId ? { ...s, eaten: !s.eaten } : s)),
+            },
+      ),
+    };
+    persistPlan(next);
+  };
+
+  const handleChangeServings = (dayIndex: number, slotId: string, delta: number) => {
+    if (!plan) return;
+    const next: WeeklyPlan = {
+      ...plan,
+      days: plan.days.map((d) =>
+        d.day_index !== dayIndex
+          ? d
+          : {
+              ...d,
+              slots: d.slots.map((s) =>
+                s.id === slotId
+                  ? {
+                      ...s,
+                      servings: Math.max(
+                        0.5,
+                        Math.min(3, Math.round((s.servings + delta) * 4) / 4),
+                      ),
+                    }
+                  : s,
+              ),
+            },
+      ),
+    };
+    persistPlan(next);
+  };
+
+  const handleFiveMinRescue = (dayIndex: number, slotId: string) => {
+    if (!plan) return;
+    const res = applyFiveMinRescue(plan, dayIndex, slotId, profile, allRecipes, EGYPT_INGREDIENTS);
+    if (res.rescueRecipe) {
+      persistPlan(res.plan);
+      setNotice(
+        profile.language === "ar"
+          ? `تم التبديل لوجبة سريعة: ${res.rescueRecipe.name_ar}`
+          : `Swapped to 5-min rescue: ${res.rescueRecipe.name_en}`,
+      );
+    }
+  };
+
+  const handleLoadPack = (pack: MealPack) => {
+    const next = generateWeeklyPlan({
+      profile,
+      recipes: allRecipes,
+      ingredients: EGYPT_INGREDIENTS,
+      pack,
+      seed: shuffleSeed,
+    });
+    persistPlan(next);
+    setNotice(
+      profile.language === "ar" ? `تم تفعيل ${pack.name_ar} بنجاح!` : `Loaded ${pack.name_en}!`,
+    );
+  };
+
+  const handleShuffleUnlocked = () => {
+    const nextSeed = shuffleSeed + 17;
+    setShuffleSeed(nextSeed);
+    const next = generateWeeklyPlan({
+      profile,
+      recipes: allRecipes,
+      ingredients: EGYPT_INGREDIENTS,
+      existingPlan: plan,
+      seed: nextSeed,
+    });
+    persistPlan(next);
+  };
+
+  const handleUnlockAll = () => {
+    if (!plan) return;
+    persistPlan({
+      ...plan,
+      days: plan.days.map((d) => ({
+        ...d,
+        slots: d.slots.map((s) => ({ ...s, locked: false })),
+      })),
     });
   };
 
-  const handleSwitchView = (nextView: AppView) => {
-    setView(nextView);
-    if (typeof window !== "undefined") {
-      const url = new URL(window.location.href);
-      if (nextView === "today") {
-        url.searchParams.delete("view");
-      } else {
-        url.searchParams.set("view", nextView);
-      }
-      window.history.replaceState(null, "", url.toString());
-    }
-  };
-
-  const toggleEquipment = (id: string) => {
-    setEquippedIds((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) {
-        next.delete(id);
-      } else {
-        next.add(id);
-      }
-      return next;
+  const handleToggleLock = (dayIndex: number, slotId: string) => {
+    if (!plan) return;
+    persistPlan({
+      ...plan,
+      days: plan.days.map((d) =>
+        d.day_index !== dayIndex
+          ? d
+          : {
+              ...d,
+              slots: d.slots.map((s) => (s.id === slotId ? { ...s, locked: !s.locked } : s)),
+            },
+      ),
     });
   };
 
-  const isAr = locale === "ar";
-  const isEvening = theme === "evening";
+  const handleBatchStamp = (dayIndex: number, slotId: string, countDays: number) => {
+    if (!plan) return;
+    const targets: number[] = [];
+    for (let i = 0; i < countDays; i += 1) {
+      const idx = dayIndex + i;
+      if (idx < 7) targets.push(idx);
+    }
+    const next = stampBatchRecipe(plan, dayIndex, slotId, targets);
+    persistPlan(next);
+    setNotice(
+      profile.language === "ar"
+        ? `تم تكرار الوجبة على ${targets.length} أيام كعلب تحضير مسبق!`
+        : `Stamped meal across ${targets.length} batch-prep days!`,
+    );
+  };
 
-  const renderPrimaryTopNav = () => (
-    <nav className={styles.navGroup} aria-label={isAr ? "الأقسام الرئيسية" : "Primary sections"}>
-      <Button
-        variant={view === "today" ? "primary" : "quiet"}
-        size="md"
-        data-testid="nav-view-today"
-        onClick={() => handleSwitchView("today")}
-      >
-        {isAr ? "اليوم" : "Today"}
-      </Button>
-      <Button
-        variant={view === "planner" ? "primary" : "quiet"}
-        size="md"
-        data-testid="nav-view-planner"
-        onClick={() => handleSwitchView("planner")}
-      >
-        {isAr ? "الخطة والمشتريات" : "Plan & Shop"}
-      </Button>
-      <Button
-        variant={view === "codex" ? "primary" : "quiet"}
-        size="md"
-        data-testid="nav-view-codex"
-        onClick={() => handleSwitchView("codex")}
-      >
-        {isAr ? "الوصفات" : "Recipes"}
-      </Button>
-      <Button
-        variant={view === "gear" ? "primary" : "quiet"}
-        size="md"
-        data-testid="nav-view-gear"
-        onClick={() => handleSwitchView("gear")}
-      >
-        {isAr ? "معدات المطبخ" : "My Kitchen Gear"}
-      </Button>
-    </nav>
-  );
+  const handleToggleChecked = (ingredientId: string) => {
+    const next = checkedSet.has(ingredientId)
+      ? checkedIds.filter((id) => id !== ingredientId)
+      : [...checkedIds, ingredientId];
+    setCheckedIds(next);
+    void store.saveCheckedIngredients(next);
+  };
 
-  const renderHeaderUtilityToggles = () => (
-    <>
-      <button
-        type="button"
-        className={styles.iconToggleBtn}
-        data-testid="help-guide-button"
-        aria-label={isAr ? "دليل التشغيل والكتيّب" : "Field Manual & Help"}
-        onClick={() => handleSwitchView("guide")}
-      >
-        <Icon name="help-circle" size="md" rtl="never" />
-      </button>
+  const handleUpdatePrice = (ingredientId: string, pricePerUnit: number) => {
+    const next = { ...priceOverrides, [ingredientId]: pricePerUnit };
+    setPriceOverrides(next);
+    void store.savePriceOverrides(next);
+  };
 
-      <button
-        type="button"
-        className={
-          settingsOpen
-            ? `${styles.iconToggleBtn} ${styles.iconToggleBtnActive}`
-            : styles.iconToggleBtn
-        }
-        data-testid="settings-open-button"
-        aria-label={isAr ? "الإعدادات والملف الشخصي" : "Settings & Kitchen Profile"}
-        onClick={() => {
-          setOnboardingMode(false);
-          setSettingsOpen(true);
-        }}
-      >
-        <Icon name="settings" size="md" rtl="never" />
-      </button>
+  const handleMergePriceOverrides = (incoming: Readonly<Record<string, number>>) => {
+    const next = { ...priceOverrides, ...incoming };
+    setPriceOverrides(next);
+    void store.savePriceOverrides(next);
+  };
 
-      <button
-        type="button"
-        className={
-          isEvening
-            ? `${styles.iconToggleBtn} ${styles.iconToggleBtnActive}`
-            : styles.iconToggleBtn
-        }
-        data-testid="theme-toggle"
-        aria-pressed={isEvening}
-        aria-label={
-          isAr
-            ? isEvening
-              ? "التبديل لوضع النهار"
-              : "التبديل لوضع المساء الداكن"
-            : isEvening
-              ? "Switch to Daylight Kitchen"
-              : "Switch to Evening Dark Mode"
-        }
-        onClick={handleToggleTheme}
-      >
-        <Icon name={isEvening ? "sun" : "moon"} size="md" rtl="never" />
-      </button>
+  const handleResetPrices = () => {
+    setPriceOverrides({});
+    void store.savePriceOverrides({});
+  };
 
-      <button
-        type="button"
-        className={
-          audio.muted
-            ? styles.iconToggleBtn
-            : `${styles.iconToggleBtn} ${styles.iconToggleBtnActive}`
-        }
-        data-testid="audio-mute-toggle"
-        aria-pressed={audio.muted}
-        aria-label={
-          isAr
-            ? audio.muted
-              ? "تشغيل أصوات المطبخ"
-              : "كتم أصوات المطبخ"
-            : audio.muted
-              ? "Unmute kitchen audio"
-              : "Mute kitchen audio"
-        }
-        onClick={audio.toggleMute}
-      >
-        <Icon name={audio.muted ? "volume-x" : "volume-2"} size="md" rtl="never" />
-      </button>
+  const handleSaveCustomRecipe = (recipe: Recipe) => {
+    setCustomRecipes((prev) => [...prev.filter((r) => r.id !== recipe.id), recipe]);
+    void store.saveCustomRecipe(recipe);
+  };
 
-      <Button variant="secondary" data-testid="locale-toggle" onClick={handleToggleLocale}>
-        {isAr ? "English" : "العربية"}
-      </Button>
-    </>
-  );
+  const handleDeleteCustomRecipe = (recipeId: string) => {
+    setCustomRecipes((prev) => prev.filter((r) => r.id !== recipeId));
+    void store.deleteCustomRecipe(recipeId);
+  };
 
-  const renderBottomNav = () => (
-    <nav
-      className={styles.bottomNav}
-      aria-label={isAr ? "التنقل الرئيسي" : "Primary navigation"}
-      data-testid="bottom-thumb-nav"
-    >
-      <button
-        type="button"
-        className={view === "today" ? `${styles.bottomTab} ${styles.bottomTabActive}` : styles.bottomTab}
-        data-testid="bottom-nav-today"
-        aria-current={view === "today" ? "page" : undefined}
-        onClick={() => handleSwitchView("today")}
-      >
-        <Icon name="flame" size="sm" rtl="never" />
-        <span>{isAr ? "اليوم" : "Today"}</span>
-      </button>
-      <button
-        type="button"
-        className={view === "planner" ? `${styles.bottomTab} ${styles.bottomTabActive}` : styles.bottomTab}
-        data-testid="bottom-nav-planner"
-        aria-label={isAr ? "الخطة والمشتريات" : "Plan & Shop"}
-        aria-current={view === "planner" ? "page" : undefined}
-        onClick={() => handleSwitchView("planner")}
-      >
-        <Icon name="calendar-days" size="sm" rtl="never" />
-        <span>{isAr ? "الخطة" : "Plan"}</span>
-      </button>
-      <button
-        type="button"
-        className={view === "codex" ? `${styles.bottomTab} ${styles.bottomTabActive}` : styles.bottomTab}
-        data-testid="bottom-nav-codex"
-        aria-label={isAr ? "الوصفات" : "Recipes"}
-        aria-current={view === "codex" ? "page" : undefined}
-        onClick={() => handleSwitchView("codex")}
-      >
-        <Icon name="bookmark" size="sm" rtl="never" />
-        <span>{isAr ? "الوصفات" : "Recipes"}</span>
-      </button>
-      <button
-        type="button"
-        className={view === "gear" ? `${styles.bottomTab} ${styles.bottomTabActive}` : styles.bottomTab}
-        data-testid="bottom-nav-gear"
-        aria-label={isAr ? "معدات المطبخ" : "My Kitchen Gear"}
-        aria-current={view === "gear" ? "page" : undefined}
-        onClick={() => handleSwitchView("gear")}
-      >
-        <Icon name="granite_pan" size="sm" rtl="never" />
-        <span>{isAr ? "المعدات" : "Gear"}</span>
-      </button>
-    </nav>
-  );
+  const handleImportBackup = async (backup: WorkspaceBackupV2) => {
+    const restored = await store.importBackup(backup);
+    setProfile(restored.profile);
+    setCustomRecipes(restored.customRecipes);
+    setPriceOverrides(restored.priceOverrides);
+    setCheckedIds(restored.checkedIngredientIds);
+    setPlan(restored.activePlan);
+  };
 
-  const renderSettingsDrawer = () => (
-    <SettingsProfileDrawer
-      open={settingsOpen}
-      isOnboarding={onboardingMode}
-      storagePort={resolvedStoragePort}
-      locale={locale}
-      onChangeLocale={applyLocale}
-      onOpenGuide={() => {
-        setSettingsOpen(false);
-        setOnboardingMode(false);
-        handleSwitchView("guide");
-      }}
-      onOpenBrochure={() => {
-        setSettingsOpen(false);
-        setOnboardingMode(false);
-        handleSwitchView("brochure");
-      }}
-      onProfileSaved={() => {
-        setWorkspaceVersion((v) => v + 1);
-      }}
-      onClose={() => {
-        setSettingsOpen(false);
-        setOnboardingMode(false);
-      }}
-    />
-  );
+  const swapCandidates = useMemo(() => {
+    if (!swapTarget || !plan) return [];
+    return rankSwapCandidates({
+      plan,
+      dayIndex: swapTarget.dayIndex,
+      slotId: swapTarget.slotId,
+      profile,
+      recipes: allRecipes,
+      ingredients: EGYPT_INGREDIENTS,
+      priceOverrides,
+    });
+  }, [swapTarget, plan, profile, allRecipes, priceOverrides]);
 
-  if (view === "guide") {
+  if (!loaded) {
+    return null;
+  }
+
+  if (!profile.onboarded || !plan) {
     return (
-      <GuideView
-        storagePort={resolvedStoragePort}
-        locale={locale}
-        theme={theme}
-        onToggleLocale={handleToggleLocale}
-        onToggleTheme={handleToggleTheme}
-        onOpenBrochure={() => handleSwitchView("brochure")}
-        onNavigateApp={(next) => handleSwitchView(next)}
+      <OnboardingView
+        initialProfile={profile}
+        onComplete={handleCompleteOnboarding}
+        onToggleLang={handleToggleLang}
       />
     );
   }
-
-  if (view === "brochure") {
-    return (
-      <BrochureView
-        locale={locale}
-        theme={theme}
-        onToggleLocale={handleToggleLocale}
-        onToggleTheme={handleToggleTheme}
-        onOpenGuide={() => handleSwitchView("guide")}
-        onEnterApp={() => handleSwitchView("today")}
-      />
-    );
-  }
-
-  if (view === "specimen") {
-    return (
-      <div className={styles.shell}>
-        <header className={styles.topBar}>
-          <div className={styles.headingGroup}>
-            <span className={styles.kicker}>
-              {isAr ? "مطبخ منظم · معاينة التصميم" : "Kitchen OS · Design Workbench"}
-            </span>
-            <h1 className={styles.pageTitle}>
-              {isAr ? "طاولة العمل للمطبخ العملي" : "Tactile Culinary Workbench"}
-            </h1>
-          </div>
-          <div className={styles.topActions}>
-            {renderPrimaryTopNav()}
-            <MetricPill
-              data-testid="equipped-count"
-              label={isAr ? "أدوات متاحة" : "Equipped gear"}
-              value={`${equippedIds.size}/${DEFAULT_EQUIPMENT_CATALOG.length}`}
-              tone="sage"
-            />
-            {renderHeaderUtilityToggles()}
-          </div>
-        </header>
-
-        <main className={styles.workbenchGrid}>
-          <section className={styles.primaryColumn}>
-            <Card
-              surface="elevated"
-              padding="lg"
-              title={
-                isAr
-                  ? "الوجبة الجاية: صدور دجاج في الطاسة المغطاة"
-                  : "Next Meal: Covered-Skillet Spiced Chicken"
-              }
-              subtitle={
-                isAr
-                  ? "بطريقة بديلة في طاسة بغطاء بدون فرن · وعاءان بس"
-                  : "Covered-pan stovetop workaround · single hotplate lane"
-              }
-              headerAction={
-                <MetricPill
-                  label={isAr ? "بطريقة بديلة" : "WORKAROUND"}
-                  value="8"
-                  unit={isAr ? "د" : "min"}
-                  tone="amber"
-                />
-              }
-            >
-              <div className={styles.pillCluster}>
-                <MetricPill
-                  label={isAr ? "بروتين" : "Protein"}
-                  value="46"
-                  unit={isAr ? "جم" : "g"}
-                  tone="sage"
-                />
-                <MetricPill
-                  label={isAr ? "دهون" : "Fat"}
-                  value="6.5"
-                  unit={isAr ? "جم" : "g"}
-                  tone="neutral"
-                />
-                <MetricPill
-                  label={isAr ? "التكلفة" : "Cost"}
-                  value="41"
-                  unit={isAr ? "ج.م" : "EGP"}
-                  tone="cobalt"
-                />
-                <MetricPill
-                  label={isAr ? "مواعين" : "Dishes"}
-                  value="2"
-                  unit={isAr ? "قطعة" : "max"}
-                  tone="neutral"
-                />
-              </div>
-
-              <div className={styles.actionRow}>
-                <Button variant="primary" size="lg" onClick={() => setActionStatus("ate")} fullWidth>
-                  {isAr ? "أكلت الوجبة" : "Ate This"}
-                </Button>
-                <Button variant="escape" size="lg" onClick={() => setActionStatus("low_battery")}>
-                  {isAr ? "تعبان النهاردة؟" : "Low Energy Today"}
-                </Button>
-                <Button variant="quiet" onClick={() => setActionStatus("idle")}>
-                  {isAr ? "تبديل" : "Shuffle"}
-                </Button>
-              </div>
-
-              {actionStatus !== "idle" ? (
-                <p className={styles.statusNote} data-testid="specimen-action-status" dir="auto">
-                  {actionStatus === "ate"
-                    ? isAr
-                      ? "تم تسجيل الوجبة تلقائياً (46 جم بروتين)"
-                      : "Planned meal checked off (46 g protein recorded)"
-                    : isAr
-                      ? "تم تبديل العشا لوجبة 5 دقايق بدون تقطيع"
-                      : "Evening switched to 5-min quick plate; prep shifted +24h"}
-                </p>
-              ) : null}
-            </Card>
-
-            <Card
-              surface="inset"
-              padding="md"
-              title={isAr ? "هدف البروتين اليومي" : "Daily Protein Goal"}
-              subtitle={
-                isAr ? "أرقام واضحة بدون تسجيل يدوي" : "Clear daily progress without manual logging"
-              }
-            >
-              <ProgressBar
-                label={isAr ? "هدف البروتين" : "Daily Protein Goal"}
-                value={118}
-                max={130}
-                valueText={isAr ? "118 / 130 جم بروتين" : "118 / 130 g protein"}
-                tone="sage"
-                thresholdPct={85}
-                helperText={
-                  isAr
-                    ? "تحلية البروتين اليومية بتكمل باقي الـ 28 جم بروتين"
-                    : "Your planned Quraish Tiramisu completes the remaining 28 g protein"
-                }
-              />
-            </Card>
-
-            <Card
-              surface="reward"
-              padding="md"
-              title={
-                isAr ? "تيراميسو بروتين بالقريش والإسبريسو" : "Quraish Espresso Protein Tiramisu"
-              }
-              subtitle={
-                isAr
-                  ? "بدون فرن · 4 دقايق تحضير بالكبة والمضرب"
-                  : "No-bake sweet treat · chopper + hand mixer"
-              }
-              headerAction={
-                <MetricPill
-                  label={isAr ? "تحلية اليوم" : "Sweet Treat"}
-                  value="220"
-                  unit={isAr ? "سعرة" : "kcal"}
-                  tone="dessert"
-                />
-              }
-            >
-              <div className={styles.pillCluster}>
-                <MetricPill
-                  label={isAr ? "بروتين" : "Protein"}
-                  value="31"
-                  unit={isAr ? "جم" : "g"}
-                  tone="dessert"
-                />
-                <MetricPill
-                  label={isAr ? "دهون" : "Fat"}
-                  value="3.5"
-                  unit={isAr ? "جم" : "g"}
-                  tone="neutral"
-                />
-                <MetricPill
-                  label={isAr ? "الوقت" : "Prep"}
-                  value="4"
-                  unit={isAr ? "د" : "min"}
-                  tone="sage"
-                />
-                <MetricPill
-                  label={isAr ? "التكلفة" : "Cost"}
-                  value="29"
-                  unit={isAr ? "ج.م" : "EGP"}
-                  tone="terracotta"
-                />
-              </div>
-            </Card>
-          </section>
-
-          <section className={styles.secondaryColumn}>
-            <Card
-              surface="default"
-              padding="md"
-              title={isAr ? "معدات المطبخ المتاحة" : "My Kitchen Gear"}
-              subtitle={
-                isAr
-                  ? "اختار أجهزتك الفعلية لفلترة الوصفات المناسبة لمطبخك"
-                  : "Pick the appliances you own to filter playable recipes"
-              }
-            >
-              <div className={styles.gearGrid}>
-                {DEFAULT_EQUIPMENT_CATALOG.map((item) => {
-                  const delta = UPGRADE_RECIPE_DELTAS[item.id];
-                  const previewText = delta ? (isAr ? delta.ar : delta.en) : undefined;
-                  return (
-                    <GearTile
-                      key={item.id}
-                      item={item}
-                      equipped={equippedIds.has(item.id)}
-                      locale={locale}
-                      unlockPreviewText={previewText}
-                      onToggle={toggleEquipment}
-                    />
-                  );
-                })}
-              </div>
-            </Card>
-          </section>
-        </main>
-        {renderBottomNav()}
-        {renderSettingsDrawer()}
-      </div>
-    );
-  }
-
-  const headerKicker =
-    view === "today"
-      ? isAr
-        ? "مطبخ منظم · لوحة اليوم"
-        : "Kitchen OS · Daily Hub"
-      : view === "planner"
-        ? isAr
-          ? "مطبخ منظم · الخطة والمشتريات"
-          : "Kitchen OS · Plan & Shop"
-        : view === "codex"
-          ? isAr
-            ? "مطبخ منظم · كتاب الوصفات"
-            : "Kitchen OS · Recipe Library"
-          : view === "gear"
-            ? isAr
-              ? "مطبخ منظم · معدات المطبخ"
-              : "Kitchen OS · My Kitchen Gear"
-            : isAr
-              ? "مطبخ منظم · وضع الطبخ والتحضير"
-              : "Kitchen OS · Cook & Prep Mode";
-
-  const headerTitle =
-    view === "today"
-      ? isAr
-        ? "وجبات النهاردة"
-        : "Today in the Kitchen"
-      : view === "planner"
-        ? isAr
-          ? "الخطة الأسبوعية والمشتريات"
-          : "Weekly Plan & Grocery List"
-        : view === "codex"
-          ? isAr
-            ? "الوصفات والتحضير المسبق"
-            : "Recipes & Prep Ahead"
-          : view === "gear"
-            ? isAr
-              ? "معدات المطبخ المتاحة"
-              : "My Kitchen Gear"
-            : isAr
-              ? "وضع الطبخ (الشاشة تفضل منورة)"
-              : "Cook & Batch Mode";
 
   return (
-    <div className={styles.shell}>
-      <header className={styles.topBar}>
-        <div className={styles.headingGroup}>
-          <span className={styles.workspaceKicker} dir="auto">
-            {headerKicker}
-          </span>
-          <h1 className={styles.pageTitle} dir="auto">
-            {headerTitle}
-          </h1>
-        </div>
-        <div className={styles.topActions}>
-          {renderPrimaryTopNav()}
-          {view === "batch" ? (
-            <Button
-              variant="secondary"
-              size="md"
-              data-testid="batch-back-today"
-              onClick={() => handleSwitchView("today")}
-            >
-              {isAr ? "رجوع لليوم" : "Back to Today"}
-            </Button>
-          ) : null}
-          {renderHeaderUtilityToggles()}
-        </div>
-      </header>
+    <>
+      <TopNav
+        activeTab={activeTab}
+        lang={profile.language}
+        onSelectTab={setActiveTab}
+        onToggleLang={handleToggleLang}
+        onOpenSettings={() => setSettingsOpen(true)}
+      />
 
-      {view === "today" ? (
-        <TodayCommandView
-          key={`today-${workspaceVersion}`}
-          storagePort={resolvedStoragePort}
-          locale={locale}
-          onNavigateBatch={() => handleSwitchView("batch")}
-          onNavigateCodex={() => handleSwitchView("codex")}
-          onNavigatePlanner={() => handleSwitchView("planner")}
+      {activeTab === "today" ? (
+        <TodayView
+          plan={plan}
+          selectedDay={selectedDay}
+          profile={profile}
+          recipesMap={recipesMap}
+          ingredientsMap={ingredientsMap}
+          priceOverrides={priceOverrides}
+          store={store}
+          notice={notice}
+          onDismissNotice={() => setNotice(null)}
+          onSelectDay={setSelectedDay}
+          onToggleEaten={handleToggleEaten}
+          onChangeServings={handleChangeServings}
+          onOpenSwap={(dayIndex, slotId) => setSwapTarget({ dayIndex, slotId })}
+          onOpenRecipe={(recipe, servings, cookMode = false) =>
+            setDetailState({ recipe, servings, cookMode })
+          }
+          onFiveMinRescue={handleFiveMinRescue}
         />
-      ) : view === "planner" ? (
-        <WeeklyPlannerView
-          key={`planner-${workspaceVersion}`}
-          storagePort={resolvedStoragePort}
-          locale={locale}
-          onNavigateGear={() => handleSwitchView("gear")}
-          onNavigateBatch={() => handleSwitchView("batch")}
+      ) : activeTab === "plan" ? (
+        <PlanView
+          plan={plan}
+          profile={profile}
+          recipesMap={recipesMap}
+          ingredientsMap={ingredientsMap}
+          priceOverrides={priceOverrides}
+          store={store}
+          onLoadPack={handleLoadPack}
+          onShuffleUnlocked={handleShuffleUnlocked}
+          onUnlockAll={handleUnlockAll}
+          onToggleLock={handleToggleLock}
+          onOpenSwap={(dayIndex, slotId) => setSwapTarget({ dayIndex, slotId })}
+          onBatchStamp={handleBatchStamp}
+          onOpenRecipe={(recipe, servings, cookMode = false) =>
+            setDetailState({ recipe, servings, cookMode })
+          }
         />
-      ) : view === "codex" ? (
-        <RecipeCodexView
-          key={`codex-${workspaceVersion}`}
-          storagePort={resolvedStoragePort}
-          locale={locale}
-          onNavigateGear={() => handleSwitchView("gear")}
-          onNavigateBatch={() => handleSwitchView("batch")}
-        />
-      ) : view === "gear" ? (
-        <GearLockerView
-          key={`gear-${workspaceVersion}`}
-          storagePort={resolvedStoragePort}
-          locale={locale}
+      ) : activeTab === "shop" ? (
+        <ShopView
+          plan={plan}
+          profile={profile}
+          recipesMap={recipesMap}
+          ingredients={EGYPT_INGREDIENTS}
+          ingredientsMap={ingredientsMap}
+          checkedIds={checkedSet}
+          priceOverrides={priceOverrides}
+          onToggleChecked={handleToggleChecked}
+          onUpdatePrice={handleUpdatePrice}
+          onMergePriceOverrides={handleMergePriceOverrides}
+          onResetPrices={handleResetPrices}
+          onChangePriceMode={(price_mode) => persistProfile({ ...profile, price_mode })}
+          onOpenRecipe={(recipe, servings, cookMode = false) =>
+            setDetailState({ recipe, servings, cookMode })
+          }
         />
       ) : (
-        <BatchModeView
-          key={`batch-${workspaceVersion}`}
-          storagePort={resolvedStoragePort}
-          locale={locale}
+        <RecipesView
+          recipes={allRecipes}
+          profile={profile}
+          ingredientsMap={ingredientsMap}
+          priceOverrides={priceOverrides}
+          store={store}
+          onOpenRecipe={(recipe, servings, cookMode = false) =>
+            setDetailState({ recipe, servings, cookMode })
+          }
+          onOpenBuilder={() => setBuilderOpen(true)}
+          onDeleteCustomRecipe={handleDeleteCustomRecipe}
         />
       )}
 
-      {renderBottomNav()}
-      {renderSettingsDrawer()}
-    </div>
+      <SwapModal
+        open={swapTarget !== null}
+        candidates={swapCandidates}
+        profile={profile}
+        store={store}
+        onSelect={(recipeId, servings) => {
+          if (!swapTarget) return;
+          persistPlan(applySwap(plan, swapTarget.dayIndex, swapTarget.slotId, recipeId, servings));
+          setSwapTarget(null);
+        }}
+        onClose={() => setSwapTarget(null)}
+      />
+
+      <RecipeDetailModal
+        key={
+          detailState
+            ? `detail-${detailState.recipe.id}-${detailState.servings}-${detailState.cookMode ? "cook" : "view"}`
+            : "detail-closed"
+        }
+        recipe={detailState?.recipe ?? null}
+        initialServings={detailState?.servings ?? 1}
+        initialCookMode={detailState?.cookMode ?? false}
+        profile={profile}
+        ingredientsMap={ingredientsMap}
+        priceOverrides={priceOverrides}
+        store={store}
+        onPhotoSaved={(recipeId, blobKey) => {
+          setPhotoOverrides((prev) => ({ ...prev, [recipeId]: blobKey }));
+          setDetailState((prev) =>
+            prev && prev.recipe.id === recipeId
+              ? { ...prev, recipe: { ...prev.recipe, photo_blob_key: blobKey } }
+              : prev,
+          );
+        }}
+        onClose={() => setDetailState(null)}
+      />
+
+      <RecipeBuilderModal
+        open={builderOpen}
+        profile={profile}
+        ingredients={EGYPT_INGREDIENTS}
+        priceOverrides={priceOverrides}
+        onSave={handleSaveCustomRecipe}
+        onClose={() => setBuilderOpen(false)}
+      />
+
+      <SettingsModal
+        key={
+          settingsOpen ? `settings-${profile.goal}-${profile.calories_target}` : "settings-closed"
+        }
+        open={settingsOpen}
+        profile={profile}
+        onSave={handleSaveSettings}
+        onExportBackup={() => store.exportBackup()}
+        onImportBackup={handleImportBackup}
+        onRerunOnboarding={() => persistProfile({ ...profile, onboarded: false })}
+        onReplayTutorial={handleReplayTutorial}
+        onClose={() => setSettingsOpen(false)}
+      />
+
+      <InteractiveTutorial
+        key={tutorialRunId}
+        active={tutorialOpen}
+        lang={profile.language}
+        onExit={handleExitTutorial}
+      />
+    </>
   );
 }

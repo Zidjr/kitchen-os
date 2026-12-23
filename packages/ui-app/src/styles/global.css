@@ -2,157 +2,83 @@
 *::before,
 *::after {
   box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html {
-  background-color: var(--color-surface-canvas);
-  color: var(--color-text-primary);
-  font-family: var(--font-family-sans);
-  font-size: var(--font-size-md);
-  line-height: var(--font-leading-normal);
-  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 84px;
+  scroll-padding-bottom: 96px;
 }
 
-html[lang="ar"] {
-  font-family: var(--font-family-arabic);
-  line-height: var(--font-leading-relaxed);
-  letter-spacing: var(--font-tracking-normal);
-}
-
-html[lang="ar"] h1,
-html[lang="ar"] h2,
-html[lang="ar"] h3,
-html[lang="ar"] h4 {
-  font-family: var(--font-family-display-arabic);
-  line-height: var(--font-leading-snug);
-  letter-spacing: var(--font-tracking-normal);
-  font-style: normal;
-  text-transform: none;
-}
-
+html,
 body {
   margin: 0;
-  min-height: 100vh;
-  background-color: var(--color-surface-canvas);
-  color: var(--color-text-primary);
+  padding: 0;
+  background-color: var(--surface-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior-y: none;
   overflow-x: clip;
 }
 
-h1,
-h2,
-h3,
-h4,
-p {
-  margin: 0;
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  color: inherit;
+  touch-action: manipulation;
+}
+
+/* Prevent iOS Safari auto-zoom on form focus (requires >=16px font-size) */
+input,
+select,
+textarea {
+  font-size: 16px;
 }
 
 button {
-  font: inherit;
+  cursor: pointer;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
+img {
+  max-width: 100%;
+  display: block;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition-duration: var(--duration-instant);
-    animation-duration: var(--duration-instant);
-  }
+:focus-visible {
+  outline: 2px solid var(--color-blush-highlight);
+  outline-offset: 2px;
 }
 
-[dir="rtl"] .rtl-mirror {
-  transform: rotateY(180deg);
+.numeric {
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
 }
 
-@page {
-  size: A4 portrait;
-  margin: 18mm 16mm 20mm 16mm;
-
-  @bottom-center {
-    content: "Kitchen OS · " counter(page);
-  }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
-@page :first {
-  @bottom-center {
-    content: none;
-  }
+/* Irregular organic butcher-cut photo masks for hero decoration */
+.mask-cut-a {
+  clip-path: polygon(8% 4%, 88% 0%, 100% 24%, 94% 89%, 66% 100%, 12% 94%, 0% 56%);
 }
 
-@media print {
-  :root,
-  [data-theme="evening"] {
-    --color-surface-canvas: var(--color-print-paper);
-    --color-surface-card: var(--color-print-paper);
-    --color-surface-elevated: var(--color-print-paper);
-    --color-surface-inset: var(--color-print-inset);
-    --color-surface-blueprint: var(--color-print-paper);
-    --color-text-primary: var(--color-print-ink);
-    --color-text-secondary: var(--color-print-ink-secondary);
-    --color-text-muted: var(--color-print-ink-secondary);
-    --color-text-on-accent: var(--color-print-paper);
-    --color-border-subtle: var(--color-print-border-subtle);
-    --color-border-strong: var(--color-print-border);
-    --color-accent-primary: var(--color-print-terracotta);
-    --color-accent-terracotta: var(--color-print-terracotta);
-    --color-accent-sage: var(--color-print-sage);
-    --color-accent-honey: var(--color-print-honey);
-    --color-accent-berry: var(--color-print-berry);
-    --color-accent-dessert: var(--color-print-berry);
-    --color-accent-primary-bg: var(--color-print-paper);
-    --color-accent-sage-bg: var(--color-print-paper);
-    --color-accent-honey-bg: var(--color-print-paper);
-    --color-accent-dessert-bg: var(--color-print-paper);
-    --dtcg-color-surface-canvas: var(--color-print-paper);
-    --dtcg-color-surface-card: var(--color-print-paper);
-    --dtcg-color-surface-inset: var(--color-print-inset);
-    --dtcg-color-ink-primary: var(--color-print-ink);
-    --dtcg-color-ink-secondary: var(--color-print-ink-secondary);
-    --dtcg-color-border-subtle: var(--color-print-border-subtle);
-    --dtcg-color-border-strong: var(--color-print-border);
-    --shadow-card: none;
-    --shadow-raised: none;
-    --dtcg-shadow-stoneware-card: none;
-    --dtcg-shadow-equipped-bevel: none;
-    --dtcg-shadow-recessed-socket: none;
-  }
-
-  html,
-  body,
-  #root,
-  main {
-    display: block !important;
-    height: auto !important;
-    max-width: none !important;
-    overflow: visible !important;
-    background-color: var(--color-print-paper) !important;
-    color: var(--color-print-ink) !important;
-  }
-
-  * {
-    box-shadow: none !important;
-  }
-
-  .no-print {
-    display: none !important;
-  }
-
-  h1,
-  h2,
-  h3,
-  h4 {
-    break-after: avoid-page;
-    page-break-after: avoid;
-  }
-
-  .brochure-sheet + .brochure-sheet {
-    break-before: page;
-    page-break-before: always;
-  }
+.mask-cut-b {
+  clip-path: polygon(14% 0%, 96% 10%, 100% 62%, 82% 98%, 22% 100%, 0% 72%, 4% 20%);
 }
-
