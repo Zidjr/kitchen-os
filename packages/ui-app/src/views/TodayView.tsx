@@ -1,4 +1,4 @@
-import { Check, Flame, RefreshCw, Zap } from "lucide-react";
+import { Check, ChevronDown, Flame, RefreshCw, Zap } from "lucide-react";
 import {
   computeDayMacros,
   computeRecipeMacros,
@@ -198,7 +198,6 @@ export function TodayView({
             </span>
             {!hidePrices ? (
               <span className={`${styles.macroTarget} numeric`}>
-                ·{" "}
                 {formatPriceRange(
                   summary.planned.cost_low_egp,
                   summary.planned.cost_high_egp,
@@ -219,7 +218,7 @@ export function TodayView({
 
       {/* Bright Restaurant-Menu Meal Cards */}
       <section className={styles.mealList}>
-        {day.slots.map((slot) => {
+        {day.slots.map((slot, idx) => {
           const recipe = recipesMap.get(slot.recipe_id);
           if (!recipe) return null;
           const macros = computeRecipeMacros(
@@ -246,6 +245,7 @@ export function TodayView({
                     src={recipe.image_path}
                     blobKey={recipe.photo_blob_key}
                     store={store}
+                    priority={idx < 2}
                     alt={isAr ? recipe.name_ar : recipe.name_en}
                     className={styles.mealThumb}
                   />
@@ -259,30 +259,9 @@ export function TodayView({
                 <div className={styles.mealBody}>
                   <div className={styles.mealMetaTop}>
                     <span className={styles.slotTag}>{slotLabel(slot.slot_type, lang)}</span>
-                    <div
-                      className={styles.servingStepper}
-                      aria-label={isAr ? "تعديل الحصة" : "Adjust servings"}
-                    >
-                      <button
-                        type="button"
-                        className={styles.stepMiniBtn}
-                        onClick={() => onChangeServings(day.day_index, slot.id, -0.25)}
-                        aria-label="-"
-                      >
-                        −
-                      </button>
-                      <span className="numeric" style={{ fontSize: 12, fontWeight: 700 }}>
-                        {formatServings(slot.servings, lang)}
-                      </span>
-                      <button
-                        type="button"
-                        className={styles.stepMiniBtn}
-                        onClick={() => onChangeServings(day.day_index, slot.id, 0.25)}
-                        aria-label="+"
-                      >
-                        +
-                      </button>
-                    </div>
+                    <span className={`${styles.statChip} numeric`}>
+                      {formatServings(slot.servings, lang)}
+                    </span>
                   </div>
 
                   <button
@@ -298,10 +277,7 @@ export function TodayView({
                     <span className={`${styles.statChip} ${styles.statChipStrong} numeric`}>
                       {Math.round(macros.protein_g)}g {isAr ? "بروتين" : "Protein"}
                     </span>
-                    <span className={`${styles.macroInline} numeric`}>
-                      {macros.kcal} kcal · {Math.round(macros.carbs_g)}C ·{" "}
-                      {Math.round(macros.fat_g)}F
-                    </span>
+                    <span className={`${styles.macroInline} numeric`}>{macros.kcal} kcal</span>
                     {!hidePrices ? (
                       <span className={`${styles.statChip} numeric`}>
                         {formatPriceRange(
@@ -316,6 +292,51 @@ export function TodayView({
                 </div>
               </div>
 
+              <details className={styles.mobileDisclosure}>
+                <summary className={styles.mobileDisclosureSummary}>
+                  <span>
+                    {isAr
+                      ? `تعديل الحصة والماكروز · ${Math.round(macros.carbs_g)}C · ${Math.round(macros.fat_g)}F`
+                      : `Portion & details · ${Math.round(macros.carbs_g)}C · ${Math.round(macros.fat_g)}F`}
+                  </span>
+                  <ChevronDown size={16} aria-hidden="true" />
+                </summary>
+                <div className={styles.mobileDisclosureBody}>
+                  <div
+                    className={styles.servingStepper}
+                    aria-label={isAr ? "تعديل الحصة" : "Adjust servings"}
+                  >
+                    <button
+                      type="button"
+                      className={styles.stepMiniBtn}
+                      onClick={() => onChangeServings(day.day_index, slot.id, -0.25)}
+                      aria-label={isAr ? "تقليل الحصة" : "Decrease serving"}
+                    >
+                      −
+                    </button>
+                    <span
+                      className="numeric"
+                      style={{ fontSize: 13, fontWeight: 700, paddingInline: 6 }}
+                    >
+                      {formatServings(slot.servings, lang)}
+                    </span>
+                    <button
+                      type="button"
+                      className={styles.stepMiniBtn}
+                      onClick={() => onChangeServings(day.day_index, slot.id, 0.25)}
+                      aria-label={isAr ? "زيادة الحصة" : "Increase serving"}
+                    >
+                      +
+                    </button>
+                  </div>
+                  <span className={styles.mutedText}>
+                    {isAr
+                      ? `صلاحية التلاجة: ${recipe.fridge_days} أيام`
+                      : `Fridge life: ${recipe.fridge_days}d`}
+                  </span>
+                </div>
+              </details>
+
               <div className={styles.mealFooter}>
                 <Button
                   variant={slot.eaten ? "success" : "primary"}
@@ -325,7 +346,7 @@ export function TodayView({
                 >
                   <Check size={15} aria-hidden="true" />
                   <span>
-                    {slot.eaten ? (isAr ? "تم الأكل ✓" : "Eaten ✓") : isAr ? "أكلتها" : "Ate It"}
+                    {slot.eaten ? (isAr ? "تم الأكل" : "Eaten") : isAr ? "أكلتها" : "Ate It"}
                   </span>
                 </Button>
 

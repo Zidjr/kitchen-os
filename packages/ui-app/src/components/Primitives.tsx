@@ -1,4 +1,11 @@
-import { useEffect, useState, type ButtonHTMLAttributes, type ReactNode } from "react";
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type ButtonHTMLAttributes,
+  type ReactNode,
+} from "react";
 import {
   BookOpen,
   CalendarDays,
@@ -183,8 +190,28 @@ export function HeroDisplay({
 
         {imgA || imgB ? (
           <div className={styles.heroVisuals} aria-hidden="true">
-            {imgA ? <img src={imgA} alt="" className={styles.heroThumbPrimary} /> : null}
-            {imgB ? <img src={imgB} alt="" className={styles.heroThumbSecondary} /> : null}
+            {imgA ? (
+              <img
+                src={imgA}
+                alt=""
+                width={112}
+                height={84}
+                fetchPriority="high"
+                decoding="sync"
+                className={styles.heroThumbPrimary}
+              />
+            ) : null}
+            {imgB ? (
+              <img
+                src={imgB}
+                alt=""
+                width={88}
+                height={88}
+                fetchPriority="high"
+                decoding="sync"
+                className={styles.heroThumbSecondary}
+              />
+            ) : null}
           </div>
         ) : null}
       </div>
@@ -313,23 +340,76 @@ export function ModalSheet({
   open,
   title,
   wide = false,
+  footer,
   onClose,
   children,
 }: {
   readonly open: boolean;
   readonly title: string;
   readonly wide?: boolean;
+  readonly footer?: ReactNode;
   readonly onClose: () => void;
   readonly children: ReactNode;
 }) {
+  const sheetToken = useId();
+  const onCloseRef = useRef(onClose);
+  const closedByPopRef = useRef(false);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
   useEffect(() => {
     if (!open) return;
+    closedByPopRef.current = false;
+
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") onCloseRef.current();
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open, onClose]);
+
+    let pushedHistory = false;
+    if (typeof window.history?.pushState === "function") {
+      try {
+        window.history.pushState(
+          { ...(window.history.state ?? {}), __kitchenSheet: sheetToken },
+          "",
+        );
+        pushedHistory = true;
+      } catch {
+        pushedHistory = false;
+      }
+    }
+
+    const onPopState = () => {
+      closedByPopRef.current = true;
+      onCloseRef.current();
+    };
+    window.addEventListener("popstate", onPopState);
+
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("popstate", onPopState);
+      if (
+        pushedHistory &&
+        !closedByPopRef.current &&
+        (window.history.state as { __kitchenSheet?: string } | null)?.__kitchenSheet === sheetToken
+      ) {
+        try {
+          const swallowProgrammaticPop = (ev: PopStateEvent) => {
+            ev.stopImmediatePropagation();
+          };
+          window.addEventListener("popstate", swallowProgrammaticPop, {
+            capture: true,
+            once: true,
+          });
+          window.history.back();
+        } catch {
+          // Ignore synthetic history errors in restricted environments
+        }
+      }
+    };
+  }, [open, sheetToken]);
 
   if (!open) return null;
 
@@ -357,7 +437,8 @@ export function ModalSheet({
             <X size={18} aria-hidden="true" />
           </button>
         </div>
-        {children}
+        <div className={styles.modalBody}>{children}</div>
+        {footer ? <div className={styles.modalFooter}>{footer}</div> : null}
       </div>
     </div>
   );
@@ -368,12 +449,14 @@ export function RecipePhoto({
   blobKey,
   store,
   alt,
+  priority = false,
   className = "",
 }: {
   readonly src?: string;
   readonly blobKey?: string;
   readonly store: KitchenStore;
   readonly alt: string;
+  readonly priority?: boolean;
   readonly className?: string;
 }) {
   const [loadedBlob, setLoadedBlob] = useState<{ key: string; url: string } | null>(null);
@@ -406,7 +489,8 @@ export function RecipePhoto({
       src={effectiveSrc}
       alt={alt}
       className={className}
-      decoding="async"
+      decoding="sync"
+      fetchPriority={priority ? "high" : undefined}
       onError={() => setFailedSrc(effectiveSrc)}
     />
   );

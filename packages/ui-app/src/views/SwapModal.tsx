@@ -81,10 +81,10 @@ export function SwapModal({
                     </div>
                   </div>
                 </div>
-                <div className={styles.mealFooter}>
+                <div className={styles.swapFooter}>
                   <Button
                     variant="primary"
-                    size="sm"
+                    size="lg"
                     fullWidth
                     onClick={() => onSelect(c.recipe.id, c.suggested_servings)}
                     data-testid={`apply-swap-${c.recipe.id}`}

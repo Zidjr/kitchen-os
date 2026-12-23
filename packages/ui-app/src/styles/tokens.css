@@ -78,7 +78,9 @@
   /* Layout */
   --page-max-width: 1180px;
   --nav-height: 64px;
-  --bottom-nav-height: 66px;
+  --mobile-nav-height: 56px;
+  --bottom-nav-height: 64px;
+  --z-sticky: 35;
   --z-nav: 40;
   --z-modal: 80;
 }
@@ -93,4 +95,5 @@ html[dir="rtl"] {
   --tracking-heading-lg: 0;
   --leading-body: 1.65;
   --tracking-ui: 0;
+  letter-spacing: 0;
 }

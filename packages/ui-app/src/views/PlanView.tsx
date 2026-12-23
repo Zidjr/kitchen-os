@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Layers, Lock, RefreshCw, Shuffle, Unlock } from "lucide-react";
+import { ChevronDown, Layers, Lock, RefreshCw, Shuffle, Unlock } from "lucide-react";
 import {
   computeDayMacros,
   computeRecipeMacros,
@@ -115,7 +115,7 @@ export function PlanView({
         </div>
 
         <div className={styles.packGrid}>
-          {CURATED_MEAL_PACKS.map((pack) => {
+          {CURATED_MEAL_PACKS.map((pack, idx) => {
             const isActive = plan.pack_id === pack.id;
             return (
               <article
@@ -125,6 +125,8 @@ export function PlanView({
                 <img
                   src={resolveAssetUrl(pack.hero_image)}
                   alt={isAr ? pack.name_ar : pack.name_en}
+                  fetchPriority={idx < 2 ? "high" : undefined}
+                  decoding="sync"
                   className={styles.packImg}
                 />
                 <div className={styles.packContent}>
@@ -144,15 +146,21 @@ export function PlanView({
                       {isAr ? pack.name_ar : pack.name_en}
                     </h3>
                     <p className={styles.packTagline}>{isAr ? pack.tagline_ar : pack.tagline_en}</p>
-                    <ul className={styles.packBullets} style={{ marginTop: 8 }}>
-                      {(isAr ? pack.highlights_ar : pack.highlights_en).map((h) => (
-                        <li key={h}>{h}</li>
-                      ))}
-                    </ul>
+                    <details className={styles.mobileDisclosure} style={{ marginTop: 8 }}>
+                      <summary className={styles.mobileDisclosureSummary}>
+                        <span>{isAr ? "مميزات الباقة" : "Box highlights"}</span>
+                        <ChevronDown size={15} aria-hidden="true" />
+                      </summary>
+                      <ul className={styles.packBullets} style={{ paddingBottom: 8 }}>
+                        {(isAr ? pack.highlights_ar : pack.highlights_en).map((h) => (
+                          <li key={h}>{h}</li>
+                        ))}
+                      </ul>
+                    </details>
                   </div>
                   <Button
                     variant={isActive ? "ghost" : "primary"}
-                    size="sm"
+                    size="lg"
                     fullWidth
                     showCaret
                     lang={lang}
@@ -204,7 +212,7 @@ export function PlanView({
         />
 
         <div className={styles.mealList} style={{ marginTop: 16 }}>
-          {day.slots.map((slot) => {
+          {day.slots.map((slot, idx) => {
             const recipe = recipesMap.get(slot.recipe_id);
             if (!recipe) return null;
             const macros = computeRecipeMacros(
@@ -226,6 +234,7 @@ export function PlanView({
                       src={recipe.image_path}
                       blobKey={recipe.photo_blob_key}
                       store={store}
+                      priority={idx < 2}
                       alt={isAr ? recipe.name_ar : recipe.name_en}
                       className={styles.mealThumb}
                     />

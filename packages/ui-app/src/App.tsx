@@ -171,6 +171,34 @@ export function App({ store = defaultStore, initialTab = "today" }: AppProps = {
     setTutorialOpen(true);
   };
 
+  const openSettingsSheet = () => {
+    setSwapTarget(null);
+    setDetailState(null);
+    setBuilderOpen(false);
+    setSettingsOpen(true);
+  };
+
+  const openBuilderSheet = () => {
+    setSettingsOpen(false);
+    setSwapTarget(null);
+    setDetailState(null);
+    setBuilderOpen(true);
+  };
+
+  const openSwapSheet = (dayIndex: number, slotId: string) => {
+    setSettingsOpen(false);
+    setDetailState(null);
+    setBuilderOpen(false);
+    setSwapTarget({ dayIndex, slotId });
+  };
+
+  const openDetailSheet = (recipe: Recipe, servings: number, cookMode = false) => {
+    setSettingsOpen(false);
+    setSwapTarget(null);
+    setBuilderOpen(false);
+    setDetailState({ recipe, servings, cookMode });
+  };
+
   const handleSaveSettings = (nextProfile: UserProfile, rebuildPlan: boolean) => {
     persistProfile(nextProfile);
     if (rebuildPlan) {
@@ -392,7 +420,7 @@ export function App({ store = defaultStore, initialTab = "today" }: AppProps = {
         lang={profile.language}
         onSelectTab={setActiveTab}
         onToggleLang={handleToggleLang}
-        onOpenSettings={() => setSettingsOpen(true)}
+        onOpenSettings={openSettingsSheet}
       />
 
       {activeTab === "today" ? (
@@ -409,10 +437,8 @@ export function App({ store = defaultStore, initialTab = "today" }: AppProps = {
           onSelectDay={setSelectedDay}
           onToggleEaten={handleToggleEaten}
           onChangeServings={handleChangeServings}
-          onOpenSwap={(dayIndex, slotId) => setSwapTarget({ dayIndex, slotId })}
-          onOpenRecipe={(recipe, servings, cookMode = false) =>
-            setDetailState({ recipe, servings, cookMode })
-          }
+          onOpenSwap={openSwapSheet}
+          onOpenRecipe={openDetailSheet}
           onFiveMinRescue={handleFiveMinRescue}
         />
       ) : activeTab === "plan" ? (
@@ -427,11 +453,9 @@ export function App({ store = defaultStore, initialTab = "today" }: AppProps = {
           onShuffleUnlocked={handleShuffleUnlocked}
           onUnlockAll={handleUnlockAll}
           onToggleLock={handleToggleLock}
-          onOpenSwap={(dayIndex, slotId) => setSwapTarget({ dayIndex, slotId })}
+          onOpenSwap={openSwapSheet}
           onBatchStamp={handleBatchStamp}
-          onOpenRecipe={(recipe, servings, cookMode = false) =>
-            setDetailState({ recipe, servings, cookMode })
-          }
+          onOpenRecipe={openDetailSheet}
         />
       ) : activeTab === "shop" ? (
         <ShopView
@@ -447,9 +471,7 @@ export function App({ store = defaultStore, initialTab = "today" }: AppProps = {
           onMergePriceOverrides={handleMergePriceOverrides}
           onResetPrices={handleResetPrices}
           onChangePriceMode={(price_mode) => persistProfile({ ...profile, price_mode })}
-          onOpenRecipe={(recipe, servings, cookMode = false) =>
-            setDetailState({ recipe, servings, cookMode })
-          }
+          onOpenRecipe={openDetailSheet}
         />
       ) : (
         <RecipesView
@@ -458,10 +480,8 @@ export function App({ store = defaultStore, initialTab = "today" }: AppProps = {
           ingredientsMap={ingredientsMap}
           priceOverrides={priceOverrides}
           store={store}
-          onOpenRecipe={(recipe, servings, cookMode = false) =>
-            setDetailState({ recipe, servings, cookMode })
-          }
-          onOpenBuilder={() => setBuilderOpen(true)}
+          onOpenRecipe={openDetailSheet}
+          onOpenBuilder={openBuilderSheet}
           onDeleteCustomRecipe={handleDeleteCustomRecipe}
         />
       )}

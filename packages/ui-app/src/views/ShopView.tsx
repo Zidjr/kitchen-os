@@ -152,7 +152,7 @@ export function ShopView({
         leftImage="/recipes/comp_baneh_pan_sear_neutral.webp"
         rightImage="/recipes/comp_steamed_rice_batch.webp"
         actions={
-          <div className={styles.rowWrap} data-testid="shop-price-controls">
+          <div className={styles.horizontalChipScroll} data-testid="shop-price-controls">
             <FilterPill
               active={profile.price_mode === "local_market"}
               onClick={() => onChangePriceMode("local_market")}
@@ -191,7 +191,7 @@ export function ShopView({
       />
 
       <div className={styles.toolbar}>
-        <div className={styles.rowWrap}>
+        <div className={styles.horizontalChipScroll}>
           <FilterPill
             active={tab === "to_buy"}
             onClick={() => setTab("to_buy")}
@@ -421,20 +421,15 @@ export function ShopView({
         </p>
 
         <div className={styles.rowWrap}>
-          <label style={{ cursor: "pointer" }}>
+          <label className={styles.uploadTriggerPill}>
             <input
               type="file"
               accept=".json,.csv,.txt,application/json,text/csv"
               style={{ display: "none" }}
               onChange={(e) => void handleFileUpload(e.target.files?.[0])}
             />
-            <span
-              className={styles.statChip}
-              style={{ padding: "8px 12px", display: "inline-flex", gap: 6 }}
-            >
-              <Upload size={14} />
-              <span>{isAr ? "اختر ملف JSON / CSV" : "Choose JSON / CSV File"}</span>
-            </span>
+            <Upload size={14} aria-hidden="true" />
+            <span>{isAr ? "اختر ملف JSON / CSV" : "Choose JSON / CSV File"}</span>
           </label>
           <Button
             variant="blush"
@@ -468,6 +463,7 @@ export function ShopView({
           </Button>
           <Button
             variant="primary"
+            size="lg"
             onClick={handleApplyImport}
             data-testid="price-import-apply-btn"
           >

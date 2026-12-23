@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { SlidersHorizontal, Sparkles } from "lucide-react";
+import { ChevronDown, SlidersHorizontal, Sparkles } from "lucide-react";
 import {
   calculateRecommendedTargets,
   getGoalPresetTargets,
@@ -13,6 +13,7 @@ import {
 import { CURATED_MEAL_PACKS } from "storage-local";
 import { Button, FilterPill, HeroDisplay, resolveAssetUrl } from "../components/Primitives.js";
 import { gearLabel, goalLabel } from "../i18n.js";
+import { NumericStepper } from "./NumericStepper.js";
 import styles from "./views.module.css";
 
 const ALL_GEAR: readonly GearTag[] = [
@@ -108,7 +109,7 @@ export function OnboardingView({
   return (
     <div className={styles.onboardingWrap} data-testid="onboarding-view">
       <div className={styles.onboardingInner}>
-        <div className={styles.rowBetween}>
+        <div className={styles.onboardingTopBar}>
           <span className={styles.sectionEyebrow}>
             {isAr ? `الخطوة ${step} من 3` : `Step ${step} of 3`}
           </span>
@@ -231,36 +232,36 @@ export function OnboardingView({
                       <option value="female">{isAr ? "أنثى" : "Female"}</option>
                     </select>
                   </label>
-                  <label className={styles.fieldLabel}>
-                    {isAr ? "الوزن (كجم)" : "Weight (kg)"}
-                    <input
-                      className={styles.fieldInput}
-                      type="number"
-                      inputMode="numeric"
+                  <div className={styles.fieldLabel}>
+                    <span>{isAr ? "الوزن (كجم)" : "Weight (kg)"}</span>
+                    <NumericStepper
                       value={weightKg}
-                      onChange={(e) => setWeightKg(Number(e.target.value) || 70)}
+                      onChange={setWeightKg}
+                      min={35}
+                      max={220}
+                      ariaLabel={isAr ? "الوزن بالكيلو" : "Weight kg"}
                     />
-                  </label>
-                  <label className={styles.fieldLabel}>
-                    {isAr ? "الطول (سم)" : "Height (cm)"}
-                    <input
-                      className={styles.fieldInput}
-                      type="number"
-                      inputMode="numeric"
+                  </div>
+                  <div className={styles.fieldLabel}>
+                    <span>{isAr ? "الطول (سم)" : "Height (cm)"}</span>
+                    <NumericStepper
                       value={heightCm}
-                      onChange={(e) => setHeightCm(Number(e.target.value) || 175)}
+                      onChange={setHeightCm}
+                      min={120}
+                      max={230}
+                      ariaLabel={isAr ? "الطول بالسنتيمتر" : "Height cm"}
                     />
-                  </label>
-                  <label className={styles.fieldLabel}>
-                    {isAr ? "العمر" : "Age"}
-                    <input
-                      className={styles.fieldInput}
-                      type="number"
-                      inputMode="numeric"
+                  </div>
+                  <div className={styles.fieldLabel}>
+                    <span>{isAr ? "العمر" : "Age"}</span>
+                    <NumericStepper
                       value={age}
-                      onChange={(e) => setAge(Number(e.target.value) || 25)}
+                      onChange={setAge}
+                      min={14}
+                      max={95}
+                      ariaLabel={isAr ? "العمر" : "Age"}
                     />
-                  </label>
+                  </div>
                   <label className={styles.fieldLabel}>
                     {isAr ? "نشاطك الأسبوعي" : "Weekly Activity"}
                     <select
@@ -280,7 +281,7 @@ export function OnboardingView({
                     </select>
                   </label>
                   <div style={{ display: "flex", alignItems: "flex-end" }}>
-                    <Button variant="primary" fullWidth onClick={handleRunTdee}>
+                    <Button variant="primary" size="lg" fullWidth onClick={handleRunTdee}>
                       {isAr ? "تطبيق الحساب" : "Apply Targets"}
                     </Button>
                   </div>
@@ -289,46 +290,50 @@ export function OnboardingView({
 
               {showCustomMacros ? (
                 <div className={styles.fieldGrid}>
-                  <label className={styles.fieldLabel}>
-                    {isAr ? "السعرات اليومية (kcal)" : "Daily Calories (kcal)"}
-                    <input
-                      className={styles.fieldInput}
-                      type="number"
-                      inputMode="numeric"
+                  <div className={styles.fieldLabel}>
+                    <span>{isAr ? "السعرات اليومية (kcal)" : "Daily Calories (kcal)"}</span>
+                    <NumericStepper
                       value={calories}
-                      onChange={(e) => setCalories(Number(e.target.value) || 1800)}
+                      onChange={setCalories}
+                      step={50}
+                      min={1100}
+                      max={6000}
+                      ariaLabel={isAr ? "السعرات اليومية" : "Daily Calories"}
                     />
-                  </label>
-                  <label className={styles.fieldLabel}>
-                    {isAr ? "البروتين اليومي (جم)" : "Daily Protein (g)"}
-                    <input
-                      className={styles.fieldInput}
-                      type="number"
-                      inputMode="numeric"
+                  </div>
+                  <div className={styles.fieldLabel}>
+                    <span>{isAr ? "البروتين اليومي (جم)" : "Daily Protein (g)"}</span>
+                    <NumericStepper
                       value={protein}
-                      onChange={(e) => setProtein(Number(e.target.value) || 140)}
+                      onChange={setProtein}
+                      step={5}
+                      min={60}
+                      max={400}
+                      ariaLabel={isAr ? "البروتين اليومي" : "Daily Protein"}
                     />
-                  </label>
-                  <label className={styles.fieldLabel}>
-                    {isAr ? "الكاربوهيدرات (جم)" : "Daily Carbs (g)"}
-                    <input
-                      className={styles.fieldInput}
-                      type="number"
-                      inputMode="numeric"
+                  </div>
+                  <div className={styles.fieldLabel}>
+                    <span>{isAr ? "الكاربوهيدرات (جم)" : "Daily Carbs (g)"}</span>
+                    <NumericStepper
                       value={carbs}
-                      onChange={(e) => setCarbs(Number(e.target.value) || 180)}
+                      onChange={setCarbs}
+                      step={5}
+                      min={40}
+                      max={700}
+                      ariaLabel={isAr ? "الكاربوهيدرات" : "Daily Carbs"}
                     />
-                  </label>
-                  <label className={styles.fieldLabel}>
-                    {isAr ? "الدهون (جم)" : "Daily Fat (g)"}
-                    <input
-                      className={styles.fieldInput}
-                      type="number"
-                      inputMode="numeric"
+                  </div>
+                  <div className={styles.fieldLabel}>
+                    <span>{isAr ? "الدهون (جم)" : "Daily Fat (g)"}</span>
+                    <NumericStepper
                       value={fat}
-                      onChange={(e) => setFat(Number(e.target.value) || 55)}
+                      onChange={setFat}
+                      step={5}
+                      min={25}
+                      max={200}
+                      ariaLabel={isAr ? "الدهون" : "Daily Fat"}
                     />
-                  </label>
+                  </div>
                 </div>
               ) : null}
 
@@ -415,11 +420,13 @@ export function OnboardingView({
               </div>
 
               <div className={styles.packGrid}>
-                {CURATED_MEAL_PACKS.map((pack) => (
+                {CURATED_MEAL_PACKS.map((pack, idx) => (
                   <div key={pack.id} className={styles.packCard}>
                     <img
                       src={resolveAssetUrl(pack.hero_image)}
                       alt={isAr ? pack.name_ar : pack.name_en}
+                      fetchPriority={idx < 2 ? "high" : undefined}
+                      decoding="sync"
                       className={styles.packImg}
                     />
                     <div className={styles.packContent}>
@@ -433,10 +440,21 @@ export function OnboardingView({
                         <p className={styles.packTagline}>
                           {isAr ? pack.tagline_ar : pack.tagline_en}
                         </p>
+                        <details className={styles.mobileDisclosure} style={{ marginTop: 8 }}>
+                          <summary className={styles.mobileDisclosureSummary}>
+                            <span>{isAr ? "مميزات الباقة" : "Box highlights"}</span>
+                            <ChevronDown size={15} aria-hidden="true" />
+                          </summary>
+                          <ul className={styles.packBullets} style={{ paddingBottom: 8 }}>
+                            {(isAr ? pack.highlights_ar : pack.highlights_en).map((h) => (
+                              <li key={h}>{h}</li>
+                            ))}
+                          </ul>
+                        </details>
                       </div>
                       <Button
                         variant="primary"
-                        size="sm"
+                        size="lg"
                         fullWidth
                         onClick={() => finishWithPack(pack)}
                         data-testid={`pick-pack-${pack.id}`}

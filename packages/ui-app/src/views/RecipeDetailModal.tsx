@@ -123,7 +123,26 @@ export function RecipeDetailModal({
   };
 
   return (
-    <ModalSheet open={true} wide title={isAr ? recipe.name_ar : recipe.name_en} onClose={onClose}>
+    <ModalSheet
+      open={true}
+      wide
+      title={isAr ? recipe.name_ar : recipe.name_en}
+      onClose={onClose}
+      footer={
+        !cookMode ? (
+          <Button
+            variant="primary"
+            size="lg"
+            fullWidth
+            onClick={() => setCookMode(true)}
+            data-testid="start-cook-mode-btn"
+          >
+            <Flame size={17} aria-hidden="true" />
+            <span>{isAr ? "ابدأ الطبخ خطوة بخطوة" : "START HANDS-FREE COOK MODE"}</span>
+          </Button>
+        ) : undefined
+      }
+    >
       {/* Top Hero Row */}
       <div className={styles.rowBetween}>
         <div className={styles.rowWrap}>
@@ -139,25 +158,20 @@ export function RecipeDetailModal({
             onClick={() => setCookMode(true)}
             data-testid="detail-tab-cook"
           >
-            <Flame size={14} />
+            <Flame size={14} aria-hidden="true" />
             <span>{isAr ? "وضع الطبخ (شاشة شغالة)" : "COOK MODE (AWAKE)"}</span>
           </FilterPill>
         </div>
 
-        <label className={styles.rowWrap} style={{ cursor: "pointer" }}>
+        <label className={styles.uploadTriggerPill}>
           <input
             type="file"
             accept="image/*"
             onChange={(e) => void handlePhotoUpload(e)}
             style={{ display: "none" }}
           />
-          <span
-            className={styles.statChip}
-            style={{ display: "inline-flex", alignItems: "center", gap: 6 }}
-          >
-            <Camera size={14} />
-            <span>{uploading ? "..." : isAr ? "غيّر الصورة" : "CHANGE PHOTO"}</span>
-          </span>
+          <Camera size={14} aria-hidden="true" />
+          <span>{uploading ? "..." : isAr ? "غيّر الصورة" : "CHANGE PHOTO"}</span>
         </label>
       </div>
 
@@ -215,6 +229,7 @@ export function RecipeDetailModal({
                 src={recipe.image_path}
                 blobKey={recipe.photo_blob_key}
                 store={store}
+                priority
                 alt={isAr ? recipe.name_ar : recipe.name_en}
                 className={styles.recipeCardImg}
               />
@@ -261,17 +276,6 @@ export function RecipeDetailModal({
               </div>
             </div>
           </div>
-
-          <Button
-            variant="primary"
-            size="lg"
-            fullWidth
-            onClick={() => setCookMode(true)}
-            data-testid="start-cook-mode-btn"
-          >
-            <Flame size={17} />
-            <span>{isAr ? "ابدأ الطبخ خطوة بخطوة" : "START HANDS-FREE COOK MODE"}</span>
-          </Button>
         </>
       ) : (
         <div

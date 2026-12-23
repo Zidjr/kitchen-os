@@ -12,6 +12,7 @@ import {
 } from "food-core";
 import { Button, FilterPill, ModalSheet } from "../components/Primitives.js";
 import { categoryLabel, gearLabel } from "../i18n.js";
+import { NumericStepper } from "./NumericStepper.js";
 import styles from "./views.module.css";
 
 const ALL_GEAR: readonly GearTag[] = [
@@ -224,38 +225,36 @@ export function RecipeBuilderModal({
         </div>
 
         <div className={styles.fieldGrid}>
-          <label className={styles.fieldLabel}>
-            {isAr ? "وقت التحضير (دقيقة)" : "Prep (min)"}
-            <input
-              type="number"
-              inputMode="numeric"
-              className={styles.fieldInput}
+          <div className={styles.fieldLabel}>
+            <span>{isAr ? "وقت التحضير (دقيقة)" : "Prep (min)"}</span>
+            <NumericStepper
               value={prepMin}
-              onChange={(e) => setPrepMin(Number(e.target.value) || 5)}
+              onChange={setPrepMin}
+              min={1}
+              max={180}
+              ariaLabel={isAr ? "وقت التحضير" : "Prep minutes"}
             />
-          </label>
-          <label className={styles.fieldLabel}>
-            {isAr ? "وقت الطبخ (دقيقة)" : "Cook (min)"}
-            <input
-              type="number"
-              inputMode="numeric"
-              className={styles.fieldInput}
+          </div>
+          <div className={styles.fieldLabel}>
+            <span>{isAr ? "وقت الطبخ (دقيقة)" : "Cook (min)"}</span>
+            <NumericStepper
               value={cookMin}
-              onChange={(e) => setCookMin(Number(e.target.value) || 0)}
+              onChange={setCookMin}
+              min={0}
+              max={240}
+              ariaLabel={isAr ? "وقت الطبخ" : "Cook minutes"}
             />
-          </label>
-          <label className={styles.fieldLabel}>
-            {isAr ? "ينفع يتعمل كام علبة؟" : "Batch Container Yield"}
-            <input
-              type="number"
-              inputMode="numeric"
+          </div>
+          <div className={styles.fieldLabel}>
+            <span>{isAr ? "ينفع يتعمل كام علبة؟" : "Batch Container Yield"}</span>
+            <NumericStepper
+              value={batchYield}
+              onChange={setBatchYield}
               min={1}
               max={6}
-              className={styles.fieldInput}
-              value={batchYield}
-              onChange={(e) => setBatchYield(Number(e.target.value) || 1)}
+              ariaLabel={isAr ? "عدد العلب" : "Batch Container Yield"}
             />
-          </label>
+          </div>
           <div className={styles.fieldLabel}>
             <span>{isAr ? "الأجهزة المطلوبة" : "Gear Needed"}</span>
             <div className={styles.rowWrap}>
@@ -299,14 +298,13 @@ export function RecipeBuilderModal({
                     </option>
                   ))}
                 </select>
-                <input
-                  type="number"
-                  inputMode="numeric"
-                  min={5}
-                  className={`${styles.fieldInput} numeric`}
+                <NumericStepper
                   value={row.grams}
-                  onChange={(e) => updateRow(idx, { grams: Number(e.target.value) || 0 })}
-                  aria-label="grams"
+                  onChange={(g) => updateRow(idx, { grams: g })}
+                  step={10}
+                  min={5}
+                  max={1000}
+                  ariaLabel="grams"
                 />
                 <Button
                   variant="blush"

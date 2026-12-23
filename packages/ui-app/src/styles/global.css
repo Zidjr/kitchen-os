@@ -6,7 +6,7 @@
 }
 
 html {
-  scroll-padding-top: 84px;
+  scroll-padding-top: 76px;
   scroll-padding-bottom: 96px;
 }
 
@@ -23,12 +23,23 @@ body {
   -webkit-text-size-adjust: 100%;
   overscroll-behavior-y: none;
   overflow-x: clip;
+  touch-action: manipulation;
+}
+
+html[lang="ar"] body,
+html[dir="rtl"] body,
+html[lang="ar"] button,
+html[dir="rtl"] button,
+html[lang="ar"] input,
+html[dir="rtl"] input {
+  letter-spacing: 0;
 }
 
 button,
 input,
 select,
-textarea {
+textarea,
+a {
   font-family: inherit;
   color: inherit;
   touch-action: manipulation;
@@ -39,6 +50,17 @@ input,
 select,
 textarea {
   font-size: 16px;
+}
+
+/* Progressive disclosure accordions */
+details summary {
+  cursor: pointer;
+  list-style: none;
+  touch-action: manipulation;
+}
+
+details summary::-webkit-details-marker {
+  display: none;
 }
 
 button {

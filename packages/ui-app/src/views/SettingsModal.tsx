@@ -11,6 +11,7 @@ import {
 } from "food-core";
 import { Button, FilterPill, ModalSheet } from "../components/Primitives.js";
 import { gearLabel, goalLabel } from "../i18n.js";
+import { NumericStepper } from "./NumericStepper.js";
 import styles from "./views.module.css";
 
 const ALL_GEAR: readonly GearTag[] = [
@@ -133,42 +134,50 @@ export function SettingsModal({
         </div>
 
         <div className={styles.fieldGrid}>
-          <label className={styles.fieldLabel}>
-            {isAr ? "السعرات (kcal)" : "Calories"}
-            <input
-              type="number"
-              className={styles.fieldInput}
+          <div className={styles.fieldLabel}>
+            <span>{isAr ? "السعرات (kcal)" : "Calories"}</span>
+            <NumericStepper
               value={calories}
-              onChange={(e) => setCalories(Number(e.target.value) || 1800)}
+              onChange={setCalories}
+              step={50}
+              min={1100}
+              max={6000}
+              ariaLabel={isAr ? "السعرات" : "Calories"}
             />
-          </label>
-          <label className={styles.fieldLabel}>
-            {isAr ? "البروتين (جم)" : "Protein (g)"}
-            <input
-              type="number"
-              className={styles.fieldInput}
+          </div>
+          <div className={styles.fieldLabel}>
+            <span>{isAr ? "البروتين (جم)" : "Protein (g)"}</span>
+            <NumericStepper
               value={protein}
-              onChange={(e) => setProtein(Number(e.target.value) || 140)}
+              onChange={setProtein}
+              step={5}
+              min={60}
+              max={400}
+              ariaLabel={isAr ? "البروتين" : "Protein"}
             />
-          </label>
-          <label className={styles.fieldLabel}>
-            {isAr ? "الكارب (جم)" : "Carbs (g)"}
-            <input
-              type="number"
-              className={styles.fieldInput}
+          </div>
+          <div className={styles.fieldLabel}>
+            <span>{isAr ? "الكارب (جم)" : "Carbs (g)"}</span>
+            <NumericStepper
               value={carbs}
-              onChange={(e) => setCarbs(Number(e.target.value) || 180)}
+              onChange={setCarbs}
+              step={5}
+              min={40}
+              max={700}
+              ariaLabel={isAr ? "الكارب" : "Carbs"}
             />
-          </label>
-          <label className={styles.fieldLabel}>
-            {isAr ? "الدهون (جم)" : "Fat (g)"}
-            <input
-              type="number"
-              className={styles.fieldInput}
+          </div>
+          <div className={styles.fieldLabel}>
+            <span>{isAr ? "الدهون (جم)" : "Fat (g)"}</span>
+            <NumericStepper
               value={fat}
-              onChange={(e) => setFat(Number(e.target.value) || 55)}
+              onChange={setFat}
+              step={5}
+              min={25}
+              max={200}
+              ariaLabel={isAr ? "الدهون" : "Fat"}
             />
-          </label>
+          </div>
         </div>
 
         <div className={styles.rowBetween}>
@@ -242,25 +251,15 @@ export function SettingsModal({
               <span>{isAr ? "تصدير نسخة JSON" : "EXPORT JSON"}</span>
             </Button>
 
-            <label style={{ cursor: "pointer" }}>
+            <label className={styles.uploadTriggerPill}>
               <input
                 type="file"
                 accept="application/json"
                 style={{ display: "none" }}
                 onChange={(e) => void handleUploadJson(e.target.files?.[0])}
               />
-              <span
-                className={styles.statChip}
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 6,
-                  padding: "8px 12px",
-                }}
-              >
-                <Upload size={14} />
-                <span>{isAr ? "استعادة JSON" : "RESTORE JSON"}</span>
-              </span>
+              <Upload size={14} aria-hidden="true" />
+              <span>{isAr ? "استعادة JSON" : "RESTORE JSON"}</span>
             </label>
           </div>
 
